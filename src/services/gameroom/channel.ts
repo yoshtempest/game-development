@@ -84,6 +84,15 @@ export class PvpDamageGuard {
   }
 }
 
+/**
+ * Maior mensagem do jogo que o canal manda, em caracteres do JSON. O gameroom
+ * fecha a conexão (`1009`) com frame acima de `WS_MAX_MESSAGE_BYTES` (64 KiB);
+ * a margem cobre o envelope `{"type":"send","data":…}` e caracteres que viram
+ * mais de um byte em UTF-8. Medido: `battleSnapshot` chega a ~0,6 KB e
+ * `battleVisuals` a ~2,6 KB, então o teto só pega um payload descontrolado.
+ */
+export const MAX_MESSAGE_CHARS = 48_000;
+
 /** Opções de {@link GameRoomChannel}. */
 export type GameRoomChannelOptions = {
   /** Base HTTP do gameroom. */
@@ -125,6 +134,7 @@ export class GameRoomChannel {
   private readonly roomListeners = new Set<RoomListener>();
   private readonly seatLostListeners = new Set<SeatLostListener>();
   private readonly pvpGuard = new PvpDamageGuard();
+  private readonly oversized = new Set<string>();
   private currentStatus: ChannelStatus = { connected: false, reconnecting: false };
 
   constructor(options: GameRoomChannelOptions) {
@@ -222,6 +232,7 @@ export class GameRoomChannel {
     const client = this.client;
     const seat = client?.seat;
     if (!client || !seat || !this.currentStatus.connected) return false;
+    if (!this.fits(msg)) return false;
     try {
       client.send(msg);
     } catch (error) {
@@ -230,6 +241,29 @@ export class GameRoomChannel {
     }
     queueMicrotask(() => this.dispatch(msg, seat.playerId, seat.code));
     return true;
+  }
+
+  /**
+   * Confere se a mensagem cabe no frame do gameroom.
+   *
+   * Uma mensagem grande demais derrubaria a conexão inteira (`1009`) e o
+   * jogador cairia da sala; descartar só ela mantém a partida. O aviso sai uma
+   * vez por `type`, para o payload descontrolado aparecer no console sem
+   * inundá-lo a cada frame.
+   *
+   * @param msg Mensagem do jogo.
+   * @returns `false` quando passa de {@link MAX_MESSAGE_CHARS}.
+   */
+  private fits(msg: RoomMessage): boolean {
+    const size = JSON.stringify(msg).length;
+    if (size <= MAX_MESSAGE_CHARS) return true;
+    if (!this.oversized.has(msg.type)) {
+      this.oversized.add(msg.type);
+      console.warn(
+        `gameroom: "${msg.type}" com ${size} caracteres passou do teto de ${MAX_MESSAGE_CHARS} e foi descartada`,
+      );
+    }
+    return false;
   }
 
   /** Escuta mensagens do jogo de um `type`. Devolve o cancelamento. */
