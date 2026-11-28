@@ -1,93 +1,64 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  acquireGameRoomSocket,
-  sendGameRoomMessage,
-  subscribeGameRoomAny,
-  subscribeGameRoomStatus,
-} from "@/services/gameroom/socket";
+import { useCallback, useEffect, useState } from "react";
 
-export type BattleSocketMessage = {
-  type: string;
-  [key: string]: unknown;
-};
+import { useOnline } from "@/contexts/OnlineContext";
+
+import type { RoomMessage } from "@/services/gameroom";
+
+export type BattleSocketMessage = RoomMessage;
 
 type BattleSocketListener = (msg: BattleSocketMessage) => void;
 
 /**
- * Socket de sala/batalha via tempest-gameroom.
- * Usa socket compartilhado por `roomId` para evitar múltiplas conexões
- * derrubarem a sessão anterior no gameroom.
+ * Canal de mensagens da sala para batalha, social e lobby.
+ *
+ * Não abre socket: usa a conexão única da aba (`OnlineContext.channel`), então
+ * montar vários destes (GameApp, SocialOverlay, batalha) não cria jogadores a
+ * mais nem derruba a conexão do outro. `send` só sai com a aba sentada na
+ * sala `roomId`; `subscribe` recebe cada mensagem com `from` (quem mandou,
+ * carimbado pelo servidor) e `roomId`, inclusive as próprias.
+ *
+ * @param roomId Sala em que a mensagem vale; `null` silencia o canal.
+ * @param playerId Jogador da aba; `null` silencia o canal.
  */
-export function useBattleSocket(
-  roomId: string | null,
-  playerId: string | null,
-) {
-  const [connected, setConnected] = useState(false);
-  const [reconnecting, setReconnecting] = useState(false);
-  const [lastMessage, setLastMessage] = useState<BattleSocketMessage | null>(
-    null,
-  );
-
-  const entryRef = useRef<ReturnType<typeof acquireGameRoomSocket> | null>(null);
-  const listenersRef = useRef(new Map<string, Set<BattleSocketListener>>());
+export function useBattleSocket(roomId: string | null, playerId: string | null) {
+  const { channel } = useOnline();
+  const active = roomId !== null && playerId !== null;
+  const [status, setStatus] = useState(channel.status);
+  const [lastMessage, setLastMessage] = useState<BattleSocketMessage | null>(null);
 
   useEffect(() => {
-    if (!roomId || !playerId) {
-      setConnected(false);
-      setReconnecting(false);
-      return;
-    }
-
-    const acquired = acquireGameRoomSocket(roomId);
-    entryRef.current = acquired;
-    const { entry } = acquired;
-
-    const syncStatus = () => {
-      setConnected(entry.connected);
-      setReconnecting(entry.reconnecting);
-    };
-    syncStatus();
-    const offStatus = subscribeGameRoomStatus(entry, syncStatus);
-    const offAny = subscribeGameRoomAny(entry, (msg) => {
-      setLastMessage(msg);
-      const listeners = listenersRef.current.get(msg.type);
-      if (listeners) for (const l of listeners) l(msg);
+    if (!active) return;
+    setStatus(channel.status);
+    const offStatus = channel.subscribeStatus(() => setStatus(channel.status));
+    const offAny = channel.subscribeAny((msg) => {
+      if (msg.roomId === roomId) setLastMessage(msg);
     });
-
     return () => {
       offStatus();
       offAny();
-      entryRef.current = null;
-      acquired.release(false);
     };
-  }, [roomId, playerId]);
+  }, [active, channel, roomId]);
 
-  const send = useCallback((msg: BattleSocketMessage) => {
-    const acquired = entryRef.current;
-    if (!acquired) return;
-    sendGameRoomMessage(acquired.entry, msg);
-  }, []);
+  const send = useCallback(
+    (msg: BattleSocketMessage) => {
+      if (!active || channel.seat?.code !== roomId) return;
+      channel.send(msg);
+    },
+    [active, channel, roomId],
+  );
 
   const subscribe = useCallback(
-    (type: string, listener: BattleSocketListener) => {
-      let listeners = listenersRef.current.get(type);
-      if (!listeners) {
-        listeners = new Set();
-        listenersRef.current.set(type, listeners);
-      }
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-        if (listeners.size === 0) listenersRef.current.delete(type);
-      };
-    },
-    [],
+    (type: string, listener: BattleSocketListener) =>
+      channel.subscribe(type, (msg) => {
+        if (msg.roomId === roomId) listener(msg);
+      }),
+    [channel, roomId],
   );
 
   return {
-    connected,
-    reconnecting,
-    lastMessage,
+    connected: active && status.connected,
+    reconnecting: active && status.reconnecting,
+    lastMessage: active ? lastMessage : null,
     send,
     subscribe,
   };

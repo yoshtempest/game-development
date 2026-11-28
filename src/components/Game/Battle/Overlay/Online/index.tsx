@@ -34,20 +34,18 @@ export default function OnlineOverlay({ onClose }: OnlineProps) {
               playerId={lobby.playerId}
               isHost={lobby.isHost}
               onPlay={lobby.play}
-              onLeave={lobby.leaveRoom}
+              onLeave={() => void lobby.leaveRoom()}
             />
           ) : (
             <RoomSelection
-              rooms={lobby.rooms}
               name={lobby.name}
               code={lobby.code}
-              codeError={lobby.codeError}
+              error={lobby.error}
+              busy={lobby.busy}
               onNameChange={lobby.setName}
               onCodeChange={lobby.setCode}
               onCreate={lobby.create}
-              onJoin={lobby.join}
               onJoinByCode={lobby.joinByCode}
-              onRefresh={lobby.refreshRooms}
             />
           )}
         </div>

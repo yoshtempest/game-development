@@ -1,3 +1,4 @@
-export * from "./api";
+export * from "./channel";
+export { GameRoomError } from "./client";
+export type { Room, RoomPlayer, RoomSeat } from "./client";
 export * from "./config";
-export * from "./types";

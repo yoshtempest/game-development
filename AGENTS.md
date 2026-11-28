@@ -343,9 +343,20 @@ estas três regras (origem, dano+push, clip-path de criação).
 
 ## Online: co-op 2v1 e duelo PvP
 
-O `server/` repassa mensagens por sala (`relayRoom`); a decisão é do cliente.
-`useBattleNet` (montado **antes** de `useBattleScene`) é o único dono do
-socket da batalha; `useOnlineBattle` cuida do resto depois da cena. Eventos
+As salas vivem no **tempest-gameroom** (`https://gameroom.buscar.app.br`,
+slug `jomasio-adventures`; `VITE_GAMEROOM_URL` troca para um local). O
+`server/` não participa do online. Cada aba tem **uma** conexão
+(`services/gameroom/channel.ts`, `GameRoomChannel`), aberta só ao criar,
+entrar ou retomar uma sala e compartilhada por `OnlineContext` e por todo
+`useBattleSocket` — abrir um segundo socket vira um segundo jogador na sala
+ou derruba o primeiro com `4409`. O canal reproduz o relay antigo: toda
+mensagem vai para a sala inteira com eco para quem mandou, `from` é o
+`player_id` carimbado pelo servidor e `to` continua sendo filtro do cliente.
+`services/gameroom/client.ts` é cópia do cliente de referência do
+tempest-gameroom: atualize copiando de lá, não editando aqui. A decisão
+continua do cliente. `useBattleNet` (montado **antes** de `useBattleScene`)
+é o único dono do canal da batalha; `useOnlineBattle` cuida do resto
+depois da cena. Eventos
 (dano, hit, fim, retry, convite) são lidos por `subscribe(type, …)` — nunca por
 `lastMessage`, que guarda só a última mensagem e já engoliu `battleEnd`,
 `battleStart` e convites.
@@ -377,10 +388,16 @@ socket da batalha; `useOnlineBattle` cuida do resto depois da cena. Eventos
   overlay de tela novo precisa entrar em `RemoteSceneVisuals`. Só imagem
   atravessa: dano e regra seguem os caminhos de cada modo. Instantes
   `Date.now()` do outro aparelho são rebaseados (`utils/rebaseEpochTimes.ts`).
-- `server/` valida `pvpDamage` (valor e taxa); mensagem nova de batalha
-  precisa entrar na whitelist do relay em `server/src/index.ts`.
-- Sala e guilda ficam no `sessionStorage` da aba e voltam após reload; o
-  servidor só tira o jogador da sala 10 s depois do último socket fechar.
+- `pvpDamage` é validado em quem recebe (`PvpDamageGuard` no canal: valor e
+  taxa). Mensagem nova de batalha não precisa de whitelist: qualquer `type`
+  atravessa.
+- Posição, cena e personagem viajam como `playerState` entre os clientes
+  (agrupado a cada 100 ms), e cada um reanuncia o próprio estado quando
+  alguém entra ou volta. O nome da sala vai num `roomInfo` do anfitrião.
+- Lugar na sala (código, `player_id`, `resume_token`) e guilda ficam no
+  `sessionStorage` da aba e voltam após reload por `resume`; o gameroom
+  guarda o lugar por 10 s depois da queda.
+- Não há listagem pública de salas: entra-se pelo código.
 
 ## Convenções
 
