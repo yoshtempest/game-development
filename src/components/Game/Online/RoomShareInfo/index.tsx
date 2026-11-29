@@ -1,60 +1,31 @@
 import { useEffect, useState } from "react";
+
 import styles from "./styles.module.css";
 
 type Props = {
   roomId: string;
 };
 
-type HostInfo = { addresses: string[] };
-
 /**
- * Monta o endereço que os amigos abrem no navegador: o IP da rede local desta
- * máquina com a mesma porta e o mesmo subpath em que o jogo está rodando.
- *
- * @param address IPv4 da rede local.
- * @returns URL completa do jogo nesse IP.
- */
-function gameUrlFor(address: string): string {
-  const { protocol, port } = window.location;
-  const portPart = port ? `:${port}` : "";
-  return `${protocol}//${address}${portPart}${import.meta.env.BASE_URL}`;
-}
-
-/**
- * Código da sala e endereço do host para o dono compartilhar (#539), sem
- * precisar rodar `ipconfig`. O backend é opcional: sem ele a lista de IPs fica
- * vazia e só o código aparece.
+ * Código da sala para o anfitrião compartilhar. As salas vivem no gameroom
+ * (`gameroom.buscar.app.br`), então o amigo entra de qualquer rede só com o
+ * código — não há mais IP da rede local para mostrar (#539 era do `server/`
+ * rodando na máquina do anfitrião).
  */
 export function RoomShareInfo({ roomId }: Props) {
-  const [addresses, setAddresses] = useState<string[]>([]);
-  const [copied, setCopied] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/online/host-info")
-      .then((res) => (res.ok ? (res.json() as Promise<HostInfo>) : null))
-      .then((info) => {
-        if (!cancelled && info) setAddresses(info.addresses);
-      })
-      .catch(() => {
-        if (!cancelled) setAddresses([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!copied) return;
-    const id = setTimeout(() => setCopied(null), 1500);
+    const id = setTimeout(() => setCopied(false), 1500);
     return () => clearTimeout(id);
   }, [copied]);
 
-  const copy = (value: string) => {
+  const copy = () => {
     void navigator.clipboard
-      ?.writeText(value)
-      .then(() => setCopied(value))
-      .catch(() => setCopied(null));
+      ?.writeText(roomId)
+      .then(() => setCopied(true))
+      .catch(() => setCopied(false));
   };
 
   return (
@@ -62,25 +33,13 @@ export function RoomShareInfo({ roomId }: Props) {
       <div className={styles.row}>
         <span className={styles.label}>Código da sala</span>
         <code className={styles.value}>{roomId}</code>
-        <button type="button" onClick={() => copy(roomId)}>
-          {copied === roomId ? "Copiado!" : "Copiar"}
+        <button type="button" onClick={copy}>
+          {copied ? "Copiado!" : "Copiar"}
         </button>
       </div>
-      {addresses.map((address) => {
-        const url = gameUrlFor(address);
-        return (
-          <div key={address} className={styles.row}>
-            <span className={styles.label}>Seu IP</span>
-            <code className={styles.value}>{url}</code>
-            <button type="button" onClick={() => copy(url)}>
-              {copied === url ? "Copiado!" : "Copiar"}
-            </button>
-          </div>
-        );
-      })}
       <p className={styles.hint}>
-        Na mesma rede Wi-Fi, o amigo abre o endereço acima, vai em Modo Online e
-        entra pela lista ou pelo código.
+        Mande o código para o seu amigo: ele abre o jogo, vai em Multiplayer e
+        entra com o código, de qualquer lugar.
       </p>
     </section>
   );

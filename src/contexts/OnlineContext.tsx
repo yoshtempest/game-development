@@ -12,14 +12,18 @@ import {
 import {
   ONLINE_GUILD_SESSION_KEY,
   ONLINE_ROOM_SESSION_KEY,
+  ONLINE_SEAT_SESSION_KEY,
 } from "@/data/storageKeys";
 import {
   GAMEROOM_BASE_URL,
   GAMEROOM_GAME_SLUG,
-  getGameRoomGame,
-  resolveGameRoomWebSocketUrl,
+  GameRoomChannel,
+  type ChannelStatus,
+  type Room,
+  type RoomEvent,
+  type RoomMessage,
+  type RoomSeat,
 } from "@/services/gameroom";
-import type { GameRoomPlayer } from "@/services/gameroom";
 
 export type OnlinePlayer = {
   id: string;
@@ -35,7 +39,7 @@ export type OnlinePlayer = {
   updatedAt: number;
 };
 
-type OnlineRoom = {
+export type OnlineRoom = {
   id: string;
   name: string;
   hostId: string;
@@ -43,41 +47,55 @@ type OnlineRoom = {
   createdAt: number;
 };
 
+/** O que cada jogador anuncia de si: posição, cena, personagem e guilda. */
+export type PlayerStatePatch = {
+  scene?: string;
+  x?: number;
+  y?: number;
+  character?: string;
+  direction?: string;
+  moving?: boolean;
+  hasPeru?: boolean;
+  guildId?: string | null;
+};
+
 type OnlineContextValue = {
   playerId: string;
   playerName: string;
   roomId: string | null;
   room: OnlineRoom | null;
-  rooms: OnlineRoom[];
   connected: boolean;
+  reconnecting: boolean;
   guildId: string | null;
   setGuildId: (id: string | null) => void;
-  createRoom: (name: string) => Promise<OnlineRoom | null>;
-  joinRoom: (id: string) => Promise<OnlineRoom | null>;
+  createRoom: (name: string) => Promise<OnlineRoom>;
+  joinRoom: (code: string) => Promise<OnlineRoom>;
   leaveRoom: () => Promise<void>;
-  refreshRooms: () => Promise<void>;
-  updateState: (state: {
-    scene?: string;
-    x?: number;
-    y?: number;
-    character?: string;
-    direction?: string;
-    moving?: boolean;
-    hasPeru?: boolean;
-    guildId?: string | null;
-  }) => void;
+  updateState: (state: PlayerStatePatch) => void;
+  channel: GameRoomChannel;
 };
 
 const OnlineContext = createContext<OnlineContextValue | null>(null);
 
 const PLAYER_ID_KEY = "jomasio_online_player_id";
-const GAMEROOM_RESUME_KEY = "jomasio_gameroom_resume_token";
 
-type GameRoomSession = {
-  playerId: string;
-  resumeToken: string;
-  roomCode: string;
-};
+/**
+ * Intervalo mínimo entre dois `playerState` enviados. O jogador anda célula a
+ * célula e cada passo chama `updateState`; agrupar em 100 ms mantém o avatar
+ * remoto fluido sem gastar o rate limit da sala (120 msg/s por jogador).
+ */
+const PLAYER_STATE_INTERVAL_MS = 100;
+
+const PLAYER_STATE_KEYS = [
+  "scene",
+  "x",
+  "y",
+  "character",
+  "direction",
+  "moving",
+  "hasPeru",
+  "guildId",
+] as const satisfies readonly (keyof PlayerStatePatch)[];
 
 function readSession(key: string): string | null {
   try {
@@ -96,35 +114,35 @@ function writeSession(key: string, value: string | null): void {
   }
 }
 
-function readGameroomSession(): GameRoomSession | null {
+/**
+ * Lugar salvo na aba, para o `resume` depois de um reload dentro da janela de
+ * reconexão do gameroom (10 s).
+ */
+function readSeat(): RoomSeat | null {
+  const raw = readSession(ONLINE_SEAT_SESSION_KEY);
+  if (!raw) return null;
   try {
-    const raw = sessionStorage.getItem(GAMEROOM_RESUME_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<GameRoomSession>;
+    const seat = JSON.parse(raw) as Partial<RoomSeat>;
     if (
-      typeof parsed.playerId === "string" &&
-      typeof parsed.resumeToken === "string" &&
-      typeof parsed.roomCode === "string"
+      typeof seat.code === "string" &&
+      typeof seat.playerId === "string" &&
+      typeof seat.resumeToken === "string" &&
+      typeof seat.slot === "number"
     ) {
-      return parsed as GameRoomSession;
+      return seat as RoomSeat;
     }
   } catch {
-    // ignore
+    return null;
   }
   return null;
 }
 
-function writeGameroomSession(session: GameRoomSession | null): void {
-  try {
-    if (session)
-      sessionStorage.setItem(GAMEROOM_RESUME_KEY, JSON.stringify(session));
-    else sessionStorage.removeItem(GAMEROOM_RESUME_KEY);
-  } catch {
-    // ignore
-  }
+function writeSeat(seat: RoomSeat | null): void {
+  writeSession(ONLINE_SEAT_SESSION_KEY, seat ? JSON.stringify(seat) : null);
+  writeSession(ONLINE_ROOM_SESSION_KEY, seat?.code ?? null);
 }
 
-function getPlayerId(): string {
+function getLocalPlayerId(): string {
   let id = localStorage.getItem(PLAYER_ID_KEY);
   if (!id) {
     id = `p_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -133,450 +151,279 @@ function getPlayerId(): string {
   return id;
 }
 
-function mapRoom(
-  room: {
-    code: string;
-    host_id: string | null;
-    players: GameRoomPlayer[];
-  },
-  prev: OnlineRoom | null,
-  playerState: Record<string, Partial<OnlinePlayer>>,
+/**
+ * Extrai de uma mensagem `playerState` só os campos de estado conhecidos, com o
+ * tipo certo — o corpo veio de outro cliente e não é confiável.
+ */
+function pickPlayerState(msg: RoomMessage): PlayerStatePatch {
+  const patch: PlayerStatePatch = {};
+  for (const key of PLAYER_STATE_KEYS) {
+    const value = msg[key];
+    if (value === undefined) continue;
+    if ((key === "x" || key === "y") && typeof value === "number") patch[key] = value;
+    else if ((key === "moving" || key === "hasPeru") && typeof value === "boolean") {
+      patch[key] = value;
+    } else if (key === "guildId" && (typeof value === "string" || value === null)) {
+      patch.guildId = value;
+    } else if (
+      (key === "scene" || key === "character" || key === "direction") &&
+      typeof value === "string"
+    ) {
+      patch[key] = value;
+    }
+  }
+  return patch;
+}
+
+/**
+ * Junta a presença do gameroom (quem está, nome, anfitrião) com o estado que
+ * cada jogador anunciou por `playerState`.
+ */
+function buildRoom(
+  room: Room,
+  name: string,
+  createdAt: number,
+  states: Record<string, PlayerStatePatch & { updatedAt?: number }>,
 ): OnlineRoom {
-  const prevPlayers = new Map((prev?.players ?? []).map((p) => [p.id, p]));
   return {
     id: room.code,
-    name: prev?.id === room.code ? prev.name : `Sala ${room.code}`,
+    name,
     hostId: room.host_id ?? "",
-    createdAt: prev?.id === room.code ? prev.createdAt : Date.now(),
-    players: room.players.map((p) => {
-      const old = prevPlayers.get(p.player_id);
-      const state = playerState[p.player_id] ?? {};
-      return {
-        ...old,
-        ...state,
-        // gameroom é a fonte de verdade para presença/identidade
-        id: p.player_id,
-        name: p.name,
-        updatedAt: Date.now(),
-      };
-    }),
+    createdAt,
+    players: room.players.map((player) => ({
+      ...states[player.player_id],
+      id: player.player_id,
+      name: player.name,
+      updatedAt: states[player.player_id]?.updatedAt ?? createdAt,
+    })),
   };
 }
 
+/**
+ * Sessão online da aba sobre o tempest-gameroom (`gameroom.buscar.app.br`).
+ *
+ * A conexão é aberta só quando o jogador cria, entra ou volta a uma sala — quem
+ * joga offline nunca abre socket. A presença (quem está na sala, anfitrião,
+ * queda e volta) vem do gameroom; posição, cena e personagem de cada jogador
+ * viajam como mensagem `playerState` entre os clientes, o papel que o
+ * `POST /state` do `server/` antigo fazia.
+ */
 export function OnlineProvider({ children }: { children: ReactNode }) {
-  const localPlayerId = useMemo(getPlayerId, []);
+  const localPlayerId = useMemo(getLocalPlayerId, []);
   const [playerName] = useState(
     () => localStorage.getItem("playerName") ?? "Jogador",
   );
-  const [gameroomPlayerId, setGameroomPlayerId] = useState<string | null>(
-    () => readGameroomSession()?.playerId ?? null,
+  const [channel] = useState(
+    () =>
+      new GameRoomChannel({
+        apiUrl: GAMEROOM_BASE_URL,
+        game: GAMEROOM_GAME_SLUG,
+        playerName: () => localStorage.getItem("playerName") ?? "Jogador",
+      }),
   );
-  const playerId = gameroomPlayerId ?? localPlayerId;
-  const [roomId, setRoomId] = useState<string | null>(null);
+  const [status, setStatus] = useState<ChannelStatus>(channel.status);
+  const [seat, setSeat] = useState<RoomSeat | null>(null);
   const [room, setRoom] = useState<OnlineRoom | null>(null);
-  const [rooms, setRooms] = useState<OnlineRoom[]>([]);
   const [guildId, setGuildId] = useState<string | null>(() =>
     readSession(ONLINE_GUILD_SESSION_KEY),
   );
-  const stateRef = useRef<Record<string, Partial<OnlinePlayer>>>({});
-  const localStateRef = useRef<{
-    scene?: string;
-    x?: number;
-    y?: number;
-    character?: string;
-    direction?: string;
-    moving?: boolean;
-    hasPeru?: boolean;
-    guildId?: string | null;
-  }>({});
 
-  const wsRef = useRef<WebSocket | null>(null);
-  const shouldConnectRef = useRef(false);
-  const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const retriesRef = useRef(0);
-  const connectRequestRef = useRef(0);
-  const roomRef = useRef<OnlineRoom | null>(null);
-  roomRef.current = room;
+  const statesRef = useRef<Record<string, PlayerStatePatch & { updatedAt?: number }>>({});
+  const localStateRef = useRef<PlayerStatePatch>({});
+  const roomNameRef = useRef<string | null>(null);
+  const createdAtRef = useRef(Date.now());
+  const sendTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastSentRef = useRef(0);
 
-  const clearReconnectTimer = useCallback(() => {
-    if (reconnectTimerRef.current) {
-      clearTimeout(reconnectTimerRef.current);
-      reconnectTimerRef.current = null;
+  const playerId = seat?.playerId ?? localPlayerId;
+
+  const rebuild = useCallback(() => {
+    const current = channel.room;
+    if (!current) {
+      setRoom(null);
+      return;
     }
-  }, []);
+    const name = roomNameRef.current ?? `Sala ${current.code}`;
+    setRoom(buildRoom(current, name, createdAtRef.current, statesRef.current));
+  }, [channel]);
 
-  const applyRoomMessage = useCallback(
-    (msg: Record<string, unknown>) => {
-      const roomPayload = msg.room as
-        | { code: string; host_id: string | null; players: GameRoomPlayer[] }
-        | undefined;
-      if (roomPayload && typeof roomPayload.code === "string") {
-        const mapped = mapRoom(
-          roomPayload,
-          roomRef.current,
-          stateRef.current,
-        );
-        setRoomId(mapped.id);
-        setRoom(mapped);
-        writeSession(ONLINE_ROOM_SESSION_KEY, mapped.id);
-        const pid = typeof msg.player_id === "string" ? msg.player_id : null;
-        const token =
-          typeof msg.resume_token === "string" ? msg.resume_token : null;
-        if (pid && token) {
-          setGameroomPlayerId(pid);
-          writeGameroomSession({
-            playerId: pid,
-            resumeToken: token,
-            roomCode: mapped.id,
-          });
-        }
-        return;
-      }
-
-      if (msg.type === "player_joined") {
-        const p = msg.player as GameRoomPlayer | undefined;
-        if (!p) return;
-        setRoom((prev) => {
-          if (!prev) return prev;
-          if (prev.players.some((x) => x.id === p.player_id)) return prev;
-          const next = {
-            ...prev,
-            players: [
-              ...prev.players,
-              {
-                ...(stateRef.current[p.player_id] ?? {}),
-                id: p.player_id,
-                name: p.name,
-                updatedAt: Date.now(),
-              },
-            ],
-          };
-          roomRef.current = next;
-          return next;
-        });
-        return;
-      }
-
-      if (msg.type === "player_left") {
-        const leftId = typeof msg.player_id === "string" ? msg.player_id : null;
-        if (!leftId) return;
-        setRoom((prev) => {
-          if (!prev) return prev;
-          const next = {
-            ...prev,
-            players: prev.players.filter((p) => p.id !== leftId),
-          };
-          roomRef.current = next;
-          return next;
-        });
-        return;
-      }
-
-      if (msg.type === "host_changed") {
-        const hostId = typeof msg.host_id === "string" ? msg.host_id : "";
-        setRoom((prev) => {
-          if (!prev) return prev;
-          const next = { ...prev, hostId };
-          roomRef.current = next;
-          return next;
-        });
-        return;
-      }
-
-      if (msg.type === "left") {
-        writeSession(ONLINE_ROOM_SESSION_KEY, null);
-        writeGameroomSession(null);
-        setRoomId(null);
-        setRoom(null);
-        roomRef.current = null;
-      }
-    },
-    [],
-  );
-
-  const connectWs = useCallback(async () => {
-    if (!shouldConnectRef.current) return;
-    const requestId = ++connectRequestRef.current;
-    try {
-      const game = await getGameRoomGame(GAMEROOM_BASE_URL, GAMEROOM_GAME_SLUG);
-      if (requestId !== connectRequestRef.current || !shouldConnectRef.current) {
-        return;
-      }
-      const url = resolveGameRoomWebSocketUrl(
-        GAMEROOM_BASE_URL,
-        game.websocket_path,
-      );
-      const ws = new WebSocket(url);
-      wsRef.current = ws;
-      ws.onopen = () => {
-        if (wsRef.current !== ws) return;
-        retriesRef.current = 0;
-        const session = readGameroomSession();
-        const storedRoom = readSession(ONLINE_ROOM_SESSION_KEY);
-        if (session && storedRoom && session.roomCode === storedRoom) {
-          ws.send(
-            JSON.stringify({
-              type: "resume",
-              player_id: session.playerId,
-              resume_token: session.resumeToken,
-            }),
-          );
-        }
-      };
-      ws.onmessage = (event) => {
-        if (wsRef.current !== ws) return;
-        try {
-          const msg = JSON.parse(String(event.data)) as Record<string, unknown>;
-          applyRoomMessage(msg);
-        } catch {
-          // ignore
-        }
-      };
-      ws.onclose = () => {
-        if (wsRef.current !== ws) return;
-        wsRef.current = null;
-        if (!shouldConnectRef.current) return;
-        if (retriesRef.current >= 6) return;
-        const delay = Math.min(1000 * 2 ** retriesRef.current, 10000);
-        retriesRef.current += 1;
-        clearReconnectTimer();
-        reconnectTimerRef.current = setTimeout(() => {
-          void connectWs();
-        }, delay);
-      };
-    } catch {
-      if (requestId !== connectRequestRef.current || !shouldConnectRef.current) {
-        return;
-      }
-      if (retriesRef.current >= 6) return;
-      const delay = Math.min(1000 * 2 ** retriesRef.current, 10000);
-      retriesRef.current += 1;
-      clearReconnectTimer();
-      reconnectTimerRef.current = setTimeout(() => {
-        void connectWs();
-      }, delay);
+  const sendPlayerState = useCallback(() => {
+    if (sendTimerRef.current) {
+      clearTimeout(sendTimerRef.current);
+      sendTimerRef.current = null;
     }
-  }, [applyRoomMessage, clearReconnectTimer]);
+    lastSentRef.current = Date.now();
+    channel.send({ type: "playerState", ...localStateRef.current });
+  }, [channel]);
 
-  useEffect(() => {
-    shouldConnectRef.current = true;
-    void connectWs();
-    return () => {
-      shouldConnectRef.current = false;
-      connectRequestRef.current += 1;
-      clearReconnectTimer();
-      const ws = wsRef.current;
-      wsRef.current = null;
-      if (ws) {
-        ws.onopen = null;
-        ws.onmessage = null;
-        ws.onclose = null;
-        ws.onerror = null;
-        if (
-          ws.readyState === WebSocket.OPEN ||
-          ws.readyState === WebSocket.CONNECTING
-        ) {
-          ws.close();
-        }
-      }
-    };
-  }, [connectWs, clearReconnectTimer]);
-
-  const sendWs = useCallback((msg: Record<string, unknown>) => {
-    const ws = wsRef.current;
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(msg));
-      return true;
+  const announceSelf = useCallback(() => {
+    sendPlayerState();
+    const current = channel.room;
+    const mySeat = channel.seat;
+    if (current && mySeat && current.host_id === mySeat.playerId && roomNameRef.current) {
+      channel.send({ type: "roomInfo", name: roomNameRef.current });
     }
-    return false;
-  }, []);
+  }, [channel, sendPlayerState]);
 
-  const waitForWelcome = useCallback(
-    (code?: string) =>
-      new Promise<OnlineRoom | null>((resolve) => {
-        const ws = wsRef.current;
-        if (!ws) {
-          resolve(null);
-          return;
-        }
-        const timeout = setTimeout(() => {
-          ws.removeEventListener("message", onMessage);
-          resolve(null);
-        }, 6000);
-        const onMessage = (event: MessageEvent) => {
-          try {
-            const msg = JSON.parse(String(event.data)) as Record<string, unknown>;
-            if (msg.type === "welcome") {
-              const roomPayload = msg.room as
-                | {
-                    code: string;
-                    host_id: string | null;
-                    players: GameRoomPlayer[];
-                  }
-                | undefined;
-              if (!code || roomPayload?.code === code) {
-                clearTimeout(timeout);
-                ws.removeEventListener("message", onMessage);
-                const mapped = roomPayload
-                  ? mapRoom(roomPayload, roomRef.current, stateRef.current)
-                  : null;
-                if (mapped) {
-                  setRoomId(mapped.id);
-                  setRoom(mapped);
-                  roomRef.current = mapped;
-                  writeSession(ONLINE_ROOM_SESSION_KEY, mapped.id);
-                  const pid =
-                    typeof msg.player_id === "string" ? msg.player_id : null;
-                  const token =
-                    typeof msg.resume_token === "string"
-                      ? msg.resume_token
-                      : null;
-                  if (pid && token) {
-                    setGameroomPlayerId(pid);
-                    writeGameroomSession({
-                      playerId: pid,
-                      resumeToken: token,
-                      roomCode: mapped.id,
-                    });
-                  }
-                }
-                resolve(mapped);
-              }
-            }
-            if (msg.type === "error") {
-              clearTimeout(timeout);
-              ws.removeEventListener("message", onMessage);
-              resolve(null);
-            }
-          } catch {
-            // ignore
-          }
-        };
-        ws.addEventListener("message", onMessage);
-      }),
-    [],
-  );
-
-  const refreshRooms = useCallback(() => {
-    // Gameroom não expõe listagem de salas; mantemos a sala atual como referência.
-    setRooms((prev) => {
-      if (roomRef.current) return [roomRef.current];
-      return prev.length ? prev : [];
-    });
-    return Promise.resolve();
-  }, []);
-
-  const createRoom = useCallback(
-    async (name: string) => {
-      const ok = sendWs({ type: "create", name: playerName || name });
-      if (!ok) return null;
-      const created = await waitForWelcome();
-      if (created) {
-        const named = { ...created, name: name || created.name };
-        setRoom(named);
-        roomRef.current = named;
-        return named;
-      }
-      return null;
+  const seated = useCallback(
+    (next: RoomSeat): OnlineRoom | null => {
+      writeSeat(next);
+      setSeat(next);
+      createdAtRef.current = Date.now();
+      rebuild();
+      announceSelf();
+      const current = channel.room;
+      return current
+        ? buildRoom(
+            current,
+            roomNameRef.current ?? `Sala ${current.code}`,
+            createdAtRef.current,
+            statesRef.current,
+          )
+        : null;
     },
-    [sendWs, waitForWelcome, playerName],
+    [announceSelf, channel, rebuild],
   );
 
-  const joinRoom = useCallback(
-    async (id: string) => {
-      const code = id.trim().toUpperCase();
-      const ok = sendWs({ type: "join", code, name: playerName });
-      if (!ok) return null;
-      return waitForWelcome(code);
-    },
-    [sendWs, waitForWelcome, playerName],
-  );
-
-  const leaveRoom = useCallback(() => {
-    sendWs({ type: "leave" });
-    writeSession(ONLINE_ROOM_SESSION_KEY, null);
-    writeGameroomSession(null);
-    setRoomId(null);
+  const clearSeat = useCallback(() => {
+    writeSeat(null);
+    setSeat(null);
     setRoom(null);
-    roomRef.current = null;
-    setGuildId(null);
-    return Promise.resolve();
-  }, [sendWs]);
+    roomNameRef.current = null;
+    statesRef.current = {};
+  }, []);
 
   useEffect(() => {
-    if (roomId) writeSession(ONLINE_ROOM_SESSION_KEY, roomId);
-  }, [roomId]);
+    const offStatus = channel.subscribeStatus(() => setStatus(channel.status));
+    const offRoom = channel.subscribeRoom((event: RoomEvent) => {
+      if (event.type === "player_left") delete statesRef.current[event.player_id];
+      rebuild();
+      if (event.type === "player_joined" || event.type === "player_reconnected") {
+        announceSelf();
+      }
+    });
+    const offLost = channel.subscribeSeatLost(() => clearSeat());
+    const offState = channel.subscribe("playerState", (msg) => {
+      const from = typeof msg.from === "string" ? msg.from : null;
+      if (!from) return;
+      statesRef.current[from] = {
+        ...statesRef.current[from],
+        ...pickPlayerState(msg),
+        updatedAt: Date.now(),
+      };
+      rebuild();
+    });
+    const offInfo = channel.subscribe("roomInfo", (msg) => {
+      if (msg.from !== channel.room?.host_id || typeof msg.name !== "string") return;
+      roomNameRef.current = msg.name.slice(0, 30);
+      rebuild();
+    });
+    return () => {
+      offStatus();
+      offRoom();
+      offLost();
+      offState();
+      offInfo();
+    };
+  }, [announceSelf, channel, clearSeat, rebuild]);
+
+  useEffect(() => {
+    let active = true;
+    const saved = readSeat();
+    if (saved) {
+      channel
+        .resume(saved)
+        .then((next) => {
+          if (active) seated(next);
+        })
+        .catch(() => {
+          if (active) clearSeat();
+        });
+    }
+    return () => {
+      active = false;
+      if (sendTimerRef.current) clearTimeout(sendTimerRef.current);
+      channel.close();
+    };
+  }, [channel, clearSeat, seated]);
 
   useEffect(() => {
     writeSession(ONLINE_GUILD_SESSION_KEY, guildId);
-  }, [guildId]);
-
-  useEffect(() => {
     localStateRef.current = { ...localStateRef.current, guildId };
   }, [guildId]);
 
-  const updateState = useCallback(
-    (state: {
-      scene?: string;
-      x?: number;
-      y?: number;
-      character?: string;
-      direction?: string;
-      moving?: boolean;
-      hasPeru?: boolean;
-      guildId?: string | null;
-    }) => {
-      localStateRef.current = { ...localStateRef.current, ...state };
-      const id = gameroomPlayerId ?? localPlayerId;
-      stateRef.current[id] = { ...(stateRef.current[id] ?? {}), ...state };
-      setRoom((prev) => {
-        if (!prev) return prev;
-        const next = {
-          ...prev,
-          players: prev.players.map((p) =>
-            p.id === id ? { ...p, ...state, updatedAt: Date.now() } : p,
-          ),
-        };
-        roomRef.current = next;
-        return next;
-      });
+  const createRoom = useCallback(
+    async (name: string) => {
+      roomNameRef.current = name.trim().slice(0, 30) || null;
+      const next = await channel.create();
+      const built = seated(next);
+      if (!built) throw new Error("sala criada sem estado");
+      return built;
     },
-    [gameroomPlayerId, localPlayerId],
+    [channel, seated],
   );
 
-  useEffect(() => {
-    void refreshRooms();
-  }, [refreshRooms]);
+  const joinRoom = useCallback(
+    async (code: string) => {
+      roomNameRef.current = null;
+      const next = await channel.join(code.trim().toUpperCase());
+      const built = seated(next);
+      if (!built) throw new Error("sala sem estado");
+      return built;
+    },
+    [channel, seated],
+  );
+
+  const leaveRoom = useCallback(async () => {
+    await channel.leave();
+    clearSeat();
+    setGuildId(null);
+  }, [channel, clearSeat]);
+
+  const updateState = useCallback(
+    (state: PlayerStatePatch) => {
+      localStateRef.current = { ...localStateRef.current, ...state };
+      if (!channel.seat) return;
+      const wait = PLAYER_STATE_INTERVAL_MS - (Date.now() - lastSentRef.current);
+      if (wait <= 0) {
+        sendPlayerState();
+        return;
+      }
+      if (!sendTimerRef.current) {
+        sendTimerRef.current = setTimeout(sendPlayerState, wait);
+      }
+    },
+    [channel, sendPlayerState],
+  );
 
   const value = useMemo<OnlineContextValue>(
     () => ({
       playerId,
       playerName,
-      roomId,
+      roomId: seat?.code ?? null,
       room,
-      rooms,
-      connected: roomId !== null,
+      connected: seat !== null && room !== null,
+      reconnecting: status.reconnecting,
       guildId,
       setGuildId,
       createRoom,
       joinRoom,
       leaveRoom,
-      refreshRooms,
       updateState,
+      channel,
     }),
     [
       playerId,
       playerName,
-      roomId,
+      seat,
       room,
-      rooms,
+      status.reconnecting,
       guildId,
-      setGuildId,
       createRoom,
       joinRoom,
       leaveRoom,
-      refreshRooms,
       updateState,
+      channel,
     ],
   );
 

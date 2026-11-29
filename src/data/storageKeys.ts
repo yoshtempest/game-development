@@ -46,6 +46,11 @@ export const GROUND_ITEMS_KEY = "ground_items";
 export const FOOTBALLCOURT_DOGS_KEY = "footballcourt_dog_spots";
 /** Sala online da aba (sessionStorage): sobrevive a reload, não a outra aba. */
 export const ONLINE_ROOM_SESSION_KEY = "jomasio_online_room_id";
+/**
+ * Lugar na sala do gameroom (código, `player_id`, `resume_token`, slot) na
+ * aba (sessionStorage), para o `resume` depois de um reload.
+ */
+export const ONLINE_SEAT_SESSION_KEY = "jomasio_gameroom_seat";
 /** Parceiro de guilda da aba (sessionStorage), par do `ONLINE_ROOM_SESSION_KEY`. */
 export const ONLINE_GUILD_SESSION_KEY = "jomasio_online_guild_id";
 /** Encontros e episódios já ouvidos do Rick Prime (issue #442). */
