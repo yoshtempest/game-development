@@ -34,6 +34,7 @@ export type Props = {
   vampirism: VampirismStats;
   totalMaxHpDamage: number;
   totalTrueDamage: number;
+  isPvp?: boolean;
   playerCooldown: React.RefObject<boolean>;
   /** Recebe o resolvedor do dano do golpe ativo (lido pelo useProjectile). */
   playerHitDamageRef: React.RefObject<ProjectileHitDamageFn>;

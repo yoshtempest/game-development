@@ -1,5 +1,6 @@
 import { combatService } from "@/services/combat";
 import { getCharacterPassive } from "@/data/characters/passives";
+import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import type { CharacterId } from "@/data/characters/list";
 
 /**
@@ -20,8 +21,13 @@ export function getPlayerBerserkMultiplier(
   level: number,
   currentHP: number,
   maxHP: number,
+  isPvp = false,
 ): number {
   const passive = getCharacterPassive(characterId, "berserk");
-  if (!passive || level < passive.unlockedAtLevel) return 1;
+  if (
+    !passive ||
+    !hasRequiredLevel(level, passive.unlockedAtLevel, isPvp)
+  )
+    return 1;
   return combatService.getBerserkMultiplier(currentHP, maxHP);
 }

@@ -19,6 +19,7 @@ export type BaseHitParams = {
   vampirism: VampirismStats;
   totalMaxHpDamage: number;
   totalTrueDamage: number;
+  isPvp?: boolean;
   setNpcHP: React.Dispatch<React.SetStateAction<number>>;
   setPlayerHP: React.Dispatch<React.SetStateAction<number>>;
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
@@ -49,6 +50,7 @@ export type DamageCalcParams = {
   totalMaxHpDamage: number;
   totalTrueDamage: number;
   damageMultiplier: number;
+  isPvp?: boolean;
   /**
    * Natureza do golpe: decide qual coluna de armadura do NPC ele fura.
    * O ataque básico é sempre físico; o special e as habilidades declaram o

@@ -1229,6 +1229,7 @@ export function BattleScene(props: Props) {
         }}
         controlsDisabled={controlsDisabled}
         isBattleNavOpen={isBattleNavOpen}
+        isPvp={isPvp}
       />
 
       <BabidiMachineGama machineGama={babidiMachineGama} />

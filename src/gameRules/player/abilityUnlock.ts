@@ -46,13 +46,26 @@ export function getAbilityUnlockLevel(
   return ACTIVE_ABILITY_SLOT_UNLOCK_LEVELS[slotIndex] ?? lastSlot;
 }
 
+export function hasRequiredLevel(
+  level: number,
+  requiredLevel: number,
+  isPvp = false,
+): boolean {
+  return isPvp || level >= requiredLevel;
+}
+
 /** `true` quando o personagem, no nível dado, já pode usar a habilidade. */
 export function isAbilityUnlocked(
   characterId: CharacterId,
   abilityId: string,
   level: number,
+  isPvp = false,
 ): boolean {
-  return level >= getAbilityUnlockLevel(characterId, abilityId);
+  return hasRequiredLevel(
+    level,
+    getAbilityUnlockLevel(characterId, abilityId),
+    isPvp,
+  );
 }
 
 function occupiesSlot(ability: ActiveAbility): boolean {

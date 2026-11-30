@@ -65,6 +65,7 @@ export type BattleSystemProps = {
    * ocupa o slot do NPC. `null` mantém o NPC da tabela.
    */
   npcOverride?: PvpOpponentStats | null;
+  isPvp?: boolean;
   weapon?: YvelWeapon;
   /** Passiva O Abençoado: quando retorna true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;

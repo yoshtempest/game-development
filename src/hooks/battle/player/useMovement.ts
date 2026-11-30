@@ -31,6 +31,8 @@ import type { EmatronComboApi } from "@/hooks/battle/player/characters/ematron/u
 import type { BasicComboApi } from "@/hooks/battle/player/basicCombo/useBasicCombo";
 import { usesBasicCombo } from "@/gameRules/battle/basicCombo";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
+import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
 const PLAYER_COLLISION_W = 30;
 const PLAYER_COLLISION_H = 50;
@@ -70,6 +72,7 @@ export function useBattleMovement(
   specialIntroLockRef?: RefObject<boolean>,
   basicCombo?: BasicComboApi,
 ) {
+  const isPvp = useIsPvpBattle();
   const leftIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const rightIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const dashIntervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -218,7 +221,9 @@ export function useBattleMovement(
       const tree = getSkillTree(p.character);
       const skill = tree.skills.find((s) => s.id === "doubleJump");
       const level = progressRef.current[p.character]?.level ?? 1;
-      const canDoubleJump = skill ? level >= skill.levelRequired : false;
+      const canDoubleJump = skill
+        ? hasRequiredLevel(level, skill.levelRequired, isPvp)
+        : false;
 
       if (p.y === p.groundY) {
         hasDoubleJumped.current = false;

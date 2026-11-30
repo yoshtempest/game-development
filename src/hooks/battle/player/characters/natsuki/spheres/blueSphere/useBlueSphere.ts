@@ -18,6 +18,7 @@ import {
 import type { RefObject } from "react";
 import type { BattleManaApi } from "@/contexts/BattleManaContext";
 
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
 import type {
   SphereBattle,
@@ -48,6 +49,7 @@ export function useBlueSphere({
   battleManaRef,
   playSound,
 }: Props): Api {
+  const isPvp = useIsPvpBattle();
   const {
     sphere,
     sphereRef,
@@ -239,6 +241,7 @@ export function useBlueSphere({
         spawnDamageRef: battle.refs.spawnDamageRef,
         registerHitRef: battle.refs.registerHitRef,
         setPlayerHP: b.setPlayerHP,
+        isPvp,
         // Sem `deliciaSetter`/`hitsToSpecial`: o golpe da esfera não rende carga.
       });
     }

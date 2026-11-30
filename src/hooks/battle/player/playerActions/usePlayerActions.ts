@@ -20,6 +20,7 @@ import { useBuildTargetList } from "@/hooks/battle/player/usePlayerTargeting";
 import { resetCooldownRef } from "@/utils/battle/cooldown";
 import { EMATRON_COMBO_STEPS } from "@/data/characters/ematron";
 import { getBasicComboStep } from "@/gameRules/battle/basicCombo";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 
@@ -56,6 +57,7 @@ export function usePlayerBattleActions({
   babidiAttackMode,
 }: Props) {
   const { playSound } = useSoundEffects();
+  const isPvp = useIsPvpBattle();
   const fallingAttackUsedRef = useRef(false);
   const playSoundRef = useLatestRef(playSound);
 
@@ -102,6 +104,7 @@ export function usePlayerBattleActions({
         deliciaSetter: battle.setDelicia,
         hitsToSpecial: battle.hitsToSpecial,
         pushDir,
+        isPvp,
       });
     },
     [
@@ -118,6 +121,7 @@ export function usePlayerBattleActions({
       registerHitRef,
       setPlayerHP,
       battle,
+      isPvp,
     ],
   );
 

@@ -10,6 +10,7 @@ import {
   RED_SPHERE_RANGE,
 } from "@/data/characters/natsuki/natsuki";
 
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
 import type {
   SphereBattle,
@@ -34,6 +35,7 @@ type Props = {
  * (NPC e summons, cada um uma vez).
  */
 export function useRedSphere({ core, battle }: Props): Api {
+  const isPvp = useIsPvpBattle();
   const {
     sphere,
     sphereRef,
@@ -108,6 +110,7 @@ export function useRedSphere({ core, battle }: Props): Api {
         setPlayerHP: b.setPlayerHP,
         deliciaSetter: b.setDelicia,
         hitsToSpecial: b.hitsToSpecial,
+        isPvp,
       });
     }
     if (list.some((sum) => Math.abs(sum.x - s.x) <= RED_SPHERE_HIT_RANGE)) {

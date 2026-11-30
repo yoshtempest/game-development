@@ -10,6 +10,7 @@ import {
   PURPLE_SPHERE_MULTIPLIER,
   PURPLE_SPHERE_RANGE,
 } from "@/data/characters/natsuki/natsuki";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
 
 /** Id estável do projétil da purple (colisão com projéteis inimigos). */
@@ -29,6 +30,7 @@ export function usePurpleSphere({
   battle,
   playerProjectileRef,
 }: Props): Api {
+  const isPvp = useIsPvpBattle();
   const {
     sphere,
     sphereRef,
@@ -178,6 +180,7 @@ export function usePurpleSphere({
         setPlayerHP: b.setPlayerHP,
         deliciaSetter: b.setDelicia,
         hitsToSpecial: b.hitsToSpecial,
+        isPvp,
       });
     }
   }

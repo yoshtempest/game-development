@@ -45,6 +45,7 @@ import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
 import { getWeaponEnchantment } from "@/gameRules/battle/equipment";
 import type { Enchantment } from "@/data/equipment/enchantments";
 import { CHARGE_ATTACK_MIN_LEVEL } from "@/data/characters/unlockLevels";
+import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS } from "@/data/characters/laricell/laricell";
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
@@ -659,7 +660,12 @@ export function useBattleCombat({
 
   // SrGuaxinim não usa o charge (segurar onConfirm = ORA ORA). Os demais mantêm.
   const canCharge =
-    player.character !== "srGuaxinim" && playerLevel >= CHARGE_ATTACK_MIN_LEVEL;
+    player.character !== "srGuaxinim" &&
+    hasRequiredLevel(
+      playerLevel,
+      CHARGE_ATTACK_MIN_LEVEL,
+      coop?.pvp ?? false,
+    );
 
   const baseControlsDisabled =
     isPausedRef.current ||

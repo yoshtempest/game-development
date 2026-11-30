@@ -20,6 +20,7 @@ import {
 } from "@/hooks/battle/utilities/domainExpansionBurst/useDomainExpansionBurst";
 import type { AtomicBoomPayload } from "@/utils/types/battle/atomic";
 import type { BattleDamageProps } from "./types";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
 /**
  * Núcleo do pipeline de dano (`useBattleDamage`): a base sobre a qual o
@@ -48,6 +49,7 @@ export function useBattleDamage({
   weaponEnchantmentRef,
   npcEnchantUntilRef,
 }: BattleDamageProps) {
+  const isPvp = useIsPvpBattle();
   const vastolordBaseDamage = useMemo(
     () =>
       combatService.calculatePlayerDamage(
@@ -151,6 +153,7 @@ export function useBattleDamage({
           setPlayerHP: battle.setPlayerHP,
           deliciaSetter: battle.setDelicia,
           hitsToSpecial: battle.hitsToSpecial,
+          isPvp,
         });
       }
     },
@@ -165,6 +168,7 @@ export function useBattleDamage({
       setSummons,
       summons,
       giveSummonRewards,
+      isPvp,
     ],
   );
 
@@ -237,6 +241,7 @@ export function useBattleDamage({
           setPlayerHP: battle.setPlayerHP,
           deliciaSetter: battle.setDelicia,
           hitsToSpecial: battle.hitsToSpecial,
+          isPvp,
         });
       }
     },
@@ -251,6 +256,7 @@ export function useBattleDamage({
       refs,
       setSummons,
       summons,
+      isPvp,
     ],
   );
 
@@ -295,6 +301,7 @@ export function useBattleDamage({
           setPlayerHP: battle.setPlayerHP,
           deliciaSetter: battle.setDelicia,
           hitsToSpecial: battle.hitsToSpecial,
+          isPvp,
         });
       }
     },
@@ -308,6 +315,7 @@ export function useBattleDamage({
       setSummons,
       summons,
       specialDamageRatio,
+      isPvp,
     ],
   );
 

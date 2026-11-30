@@ -48,6 +48,7 @@ export function BattleAbilities({
   scene,
   controlsDisabled,
   isBattleNavOpen,
+  isPvp,
 }: Props) {
   const abilitySlotsRef = useRef<AbilitySlot[]>([]);
   abilitySlotsRef.current = [];
@@ -130,7 +131,7 @@ export function BattleAbilities({
    * apontando para o botão certo.
    */
   function isLocked(abilityId: string): boolean {
-    return !isAbilityUnlocked(player.character, abilityId, playerLevel);
+    return !isAbilityUnlocked(player.character, abilityId, playerLevel, isPvp);
   }
   const domainLocked = isLocked(
     getDomainExpansionAbilityId(player.character) ?? "domainBurst",

@@ -81,4 +81,5 @@ export type Props = {
   scene: SceneSlice;
   controlsDisabled: boolean;
   isBattleNavOpen: boolean;
+  isPvp: boolean;
 };

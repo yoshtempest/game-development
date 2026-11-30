@@ -2,8 +2,11 @@ import type { DashRefs } from "./types";
 import { useRef } from "react";
 import { DASH_THRESHOLD, DASH_COOLDOWN } from "@/data/cooldowns";
 import { getSkillTree } from "@/data/passiveSkills";
+import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
 export function useDashDetection(refs: DashRefs) {
+  const isPvp = useIsPvpBattle();
   const tryDashRef = useRef<
     (
       dir: "left" | "right",
@@ -24,7 +27,9 @@ export function useDashDetection(refs: DashRefs) {
       const level = refs.progressRef.current?.[character]?.level ?? 1;
       const tree = getSkillTree(character);
       const skill = tree.skills.find((s) => s.id === "dash");
-      const canDash = skill ? level >= skill.levelRequired : false;
+      const canDash = skill
+        ? hasRequiredLevel(level, skill.levelRequired, isPvp)
+        : false;
 
       if (canDash) {
         refs.dashRef.current?.(dir);

@@ -28,6 +28,7 @@ export function computeHitDamage({
   elementDamageBonus,
   damageKind,
   rawDmg,
+  isPvp = false,
 }: ComputeHitDamageParams): {
   damage: number;
   isCrit: boolean;
@@ -45,6 +46,7 @@ export function computeHitDamage({
       char.level,
       playerHP,
       playerMaxHp,
+      isPvp,
     );
   const { damage: critDmg, type: dmgType } = combatService.rollCrit(
     berserkDmg,

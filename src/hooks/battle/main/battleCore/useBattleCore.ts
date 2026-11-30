@@ -707,6 +707,7 @@ export function useBattleCore({
     npcStatMultiplier,
     npcArmorBonus,
     npcOverride: coop?.pvp ? coop.pvpOpponent : null,
+    isPvp: coop?.pvp ?? false,
     weapon: yvelWeapon,
     surviveLethalHitRef: honoredLethalRef,
   });

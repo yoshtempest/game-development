@@ -1,4 +1,6 @@
 import { usePassiveSkills } from "@/hooks/usePassiveSkills";
+import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 import { Zap, ArrowUp, Lock, CheckCircle, type LucideIcon } from "lucide-react";
 import styles from "./styles.module.css";
 
@@ -14,13 +16,14 @@ export function PassiveSkills({
   characterId: CharacterId;
   startIndex?: number;
 }) {
-  const { skills, level } = usePassiveSkills(characterId);
+  const isPvp = useIsPvpBattle();
+  const { skills, level } = usePassiveSkills(characterId, isPvp);
 
   return (
     <div className={styles.marginTop}>
       <p className="StatusTitle">Habilidades Passivas</p>
       {skills.map((skill, i) => {
-        const unlocked = level >= skill.levelRequired;
+        const unlocked = hasRequiredLevel(level, skill.levelRequired, isPvp);
         const Icon = ICON_MAP[skill.icon] ?? Zap;
 
         return (

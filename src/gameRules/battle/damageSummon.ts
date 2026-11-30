@@ -53,6 +53,7 @@ type Params = {
   /** Teto da barra; só entra na conta quando o golpe rende carga. */
   hitsToSpecial?: number;
   pushDir?: number;
+  isPvp?: boolean;
 };
 
 export function damageSummon({
@@ -75,6 +76,7 @@ export function damageSummon({
   deliciaSetter,
   hitsToSpecial,
   pushDir,
+  isPvp = false,
 }: Params) {
   const char = progress[player.character];
   const raw = combatService.calculatePlayerDamage(
@@ -99,6 +101,7 @@ export function damageSummon({
       char.level,
       playerHP,
       playerMaxHp,
+      isPvp,
     );
   const armorReduced = combatService.applyArmor(
     berserkRaw,

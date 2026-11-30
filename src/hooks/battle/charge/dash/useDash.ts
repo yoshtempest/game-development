@@ -18,10 +18,12 @@ import { applyVampirism } from "@/gameRules/battle/vampirism/applyVampirism";
 import { atLeastMinDamage } from "@/gameRules/battle/damage/minDamage";
 import { getPlayerBerserkMultiplier } from "@/gameRules/battle/damage/berserk";
 import { applyHitstop } from "@/gameRules/battle/time";
+import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
 import { clampX } from "@/gameRules/movement/clampX";
 
 export function useChargeDash(props: Props) {
+  const isPvp = useIsPvpBattle();
   const {
     char,
     playerClass,
@@ -200,6 +202,7 @@ export function useChargeDash(props: Props) {
             dashCharRef.current.level,
             playerHpRef.current,
             playerMaxHpRef.current,
+            isPvp,
           );
         const chargeDmg = berserkRaw * 1.5;
         const { damage: critDmg, type: critType } = combatService.rollCrit(
