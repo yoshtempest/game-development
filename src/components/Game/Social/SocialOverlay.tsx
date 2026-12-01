@@ -7,6 +7,7 @@ import {
   type BattleSocketMessage,
 } from "@/hooks/useBattleSocket";
 import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
+import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
 import { playerPath } from "@/utils/paths";
 import {
   PVP_BEST_OF_OPTIONS,
@@ -32,6 +33,13 @@ export function SocialOverlay() {
   const player = playerCtx.player;
   const location = useLocation();
   const { send, subscribe } = useBattleSocket(online.roomId, online.playerId);
+
+  // Em batalha a tecla de ataque (L) é a mesma de interagir: sem esta trava,
+  // apertar o básico no PvP abria o menu social e o jogador mandava convite de
+  // guilda (ou x1) em vez de atacar. Durante a luta, nada de convite/amizade.
+  const inBattle =
+    ROUTE_TO_BATTLE_KEY[location.pathname] !== undefined ||
+    location.pathname.startsWith("/battle/tester/");
 
   const [choice, setChoice] = useState<ChoiceState>(null);
   const [pendingInvite, setPendingInvite] = useState<{
@@ -68,6 +76,9 @@ export function SocialOverlay() {
   const playerId = online.playerId;
   const setGuildId = online.setGuildId;
   useEffect(() => {
+    // Em batalha a única ação é atacar: convites recebidos (guilda, x1) não
+    // abrem ChoiceBox nem navegam o jogador para fora da luta.
+    if (inBattle) return;
     const forMe = (msg: BattleSocketMessage) => msg.to === playerId;
     const offPvpInvite = subscribe("pvpInvite", (msg) => {
       if (!forMe(msg)) return;
@@ -108,9 +119,18 @@ export function SocialOverlay() {
       offGuildResponse();
       offPvpResponse();
     };
-  }, [subscribe, playerId, setGuildId, navigate]);
+  }, [subscribe, playerId, setGuildId, navigate, inBattle]);
 
-  if (!online.connected) return null;
+  // Um convite aberto antes de entrar na luta não pode reaparecer depois dela.
+  useEffect(() => {
+    if (!inBattle) return;
+    setChoice(null);
+    setPendingInvite(null);
+    setPendingPvp(null);
+    sentPvpRef.current = null;
+  }, [inBattle]);
+
+  if (!online.connected || inBattle) return null;
 
   // HUD de guilda (canto inferior esquerdo)
   const guildMate = online.room?.players.find((p) => p.id === online.guildId);

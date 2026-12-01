@@ -164,6 +164,21 @@ export function resolveBattleSprite(
       babidiAttackVariant,
     );
   }
+  // Nenhum personagem tem `inFight/<pasta>/movement/dash.svg` hoje: o estado
+  // de dash sempre caiu em imagem quebrada. Reaproveita o `run` do MESMO
+  // conjunto de pastas (arma e forma incluídas) como fallback universal. Se
+  // algum personagem ganhar arte própria de dash, o mapeamento precisa deixar
+  // de cair aqui.
+  if (state === "dash") {
+    return resolveBattleSprite(
+      character,
+      "run",
+      weapon,
+      form,
+      babidiAttackVariant,
+      sigiloPhase,
+    );
+  }
   const folder = stateData(STATE_FOLDER, state);
   if (folder === null) {
     if (character === "yvel" && weapon) {
