@@ -13,7 +13,7 @@ export const OUTRO_LINES: Record<string, OutroLines> = {
     defeat: "Wubba lubba dub dub!",
   },
   camyKaze: {
-    victory: "Ai sim!",
+    victory: "Eu te matei!",
     defeat: "PQP!!",
   },
   ematron: {
