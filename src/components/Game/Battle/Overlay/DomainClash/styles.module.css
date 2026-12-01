@@ -1,0 +1,131 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  background: rgba(0, 0, 0, 0.35);
+  user-select: none;
+}
+
+.split {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.side {
+  position: relative;
+  min-width: 12%;
+  height: 100%;
+  background-color: rgba(10, 10, 20, 0.9);
+  background-position: center;
+  background-size: cover;
+  transition: width 90ms linear;
+  overflow: hidden;
+}
+
+.sideShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.15));
+}
+
+.sideInfo {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.sideName {
+  font-size: clamp(14px, 2vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--clash-accent, #fff);
+  text-align: center;
+}
+
+.sideScore {
+  font-size: clamp(28px, 5vw, 64px);
+  line-height: 1;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.35), #fff);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  transition: left 90ms linear;
+  pointer-events: none;
+}
+
+.hud {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+  max-width: calc(100vw - 24px);
+}
+
+.title {
+  font-size: clamp(18px, 3vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timer {
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 900;
+}
+
+.hint {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.mashButton {
+  pointer-events: auto;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 800;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mashButton:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.total {
+  font-size: 12px;
+  opacity: 0.75;
+}

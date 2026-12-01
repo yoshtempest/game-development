@@ -82,4 +82,8 @@ export type Props = {
   controlsDisabled: boolean;
   isBattleNavOpen: boolean;
   isPvp: boolean;
+  /** Clash PvP de domínio ativo: libera só o botão de domínio para mash. */
+  domainClashActive?: boolean;
+  /** Clique/mash do domínio durante o clash. */
+  onDomainClashPress?: () => void;
 };

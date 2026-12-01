@@ -59,6 +59,7 @@ import { ConnectionOverlay } from "@/components/Game/Battle/Overlay/Connection";
 import { OnlineBattleOverlay } from "@/components/Game/Battle/Overlay/OnlineBattle";
 import { CoopSpectatorOverlay } from "@/components/Game/Battle/Overlay/CoopSpectator";
 import { PvpMatchOverlay } from "@/components/Game/Battle/Overlay/PvpMatch";
+import { DomainClashOverlay } from "@/components/Game/Battle/Overlay/DomainClash";
 import {
   RemoteDomainBackground,
   RemoteScreenOverlays,
@@ -72,6 +73,7 @@ import {
   usePvpProxy,
 } from "@/hooks/battle/pvp/usePvpProxy";
 import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
+import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
 import { DrikaSigiloOverlay } from "@/components/Game/Battle/Overlay/DrikaSigilo";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
@@ -428,6 +430,37 @@ export function BattleScene(props: Props) {
   });
   pvpDownRef.current = pvpMatch.reportLocalDown;
 
+  // Domínio atual (também usado pelo clash PvP).
+  const domainConfig = getDomainExpansion(
+    player.character,
+    vastolordActive ? "vastolord" : null,
+  );
+  const domainExpansionArt = domainConfig.hasBackgroundArt
+    ? playerAbilityPath(player.character, "domainExpansion", "expansion.svg")
+    : undefined;
+
+  const domainClash = usePvpDomainClash({
+    enabled: isPvp,
+    playerId: online.playerId,
+    opponentId: pvpOpponentId ?? null,
+    round: pvpMatch.round,
+    matchPhase: pvpMatch.phase,
+    send: battleSocketSend,
+    subscribe: battleNet.subscribe,
+    charges: battle.delicia,
+    maxCharges: battle.hitsToSpecial,
+    setCharges: battle.setDelicia,
+    rawPress: domainExpansionPress,
+    rawUsable: domainExpansionUsable,
+    local: {
+      character: player.character,
+      art: domainExpansionArt ?? null,
+      name: domainConfig.name,
+      accent: domainConfig.accent,
+    },
+    paused: battlePaused,
+  });
+
   usePvpProxy({
     enabled: isPvp,
     playerId: online.playerId,
@@ -437,7 +470,7 @@ export function BattleScene(props: Props) {
     npc,
     battle,
     playerX: player.x,
-    acceptingDamage: pvpMatch.phase === "fighting",
+    acceptingDamage: pvpMatch.phase === "fighting" && !domainClash.clashActive,
     send: battleSocketSend,
     subscribe: battleNet.subscribe,
   });
@@ -454,22 +487,16 @@ export function BattleScene(props: Props) {
   if (isPvp && pvpMatch.phase !== "fighting") {
     controlsDisabled = true;
   }
+  // Clash de domínios: arena congela; só o mash do domínio fica ativo.
+  if (domainClash.clashActive) {
+    controlsDisabled = true;
+  }
   // Espectador do co-op: caído, sem agir até a dupla vencer ou cair.
   if (coopSpectator) {
     controlsDisabled = true;
   }
 
-  // Domínio do personagem atual: nome/cor/efeito saem de DOMAIN_EXPANSIONS e
-  // alimentam o botão universal e o overlay do burst.
-  const domainConfig = getDomainExpansion(
-    player.character,
-    vastolordActive ? "vastolord" : null,
-  );
-  // A intro é o `background.svg` (SpecialIntro) e o preenchimento é o
-  // `expansion.svg` (DomainExpansionBackground) — só quem tem `hasBackgroundArt`.
-  const domainExpansionArt = domainConfig.hasBackgroundArt
-    ? playerAbilityPath(player.character, "domainExpansion", "expansion.svg")
-    : undefined;
+  // domainConfig/domainExpansionArt calculados acima (também usados pelo clash PvP).
 
   // Especial do alfa: enquanto ele usa a habilidade (ex: special dig do
   // hungryDog, quando a gauge enche), o overlay `alfa/background.svg` aparece.
@@ -1213,8 +1240,8 @@ export function BattleScene(props: Props) {
           fishingNetRemaining,
           babidiMachineGamaControl,
           babidiMachineGamaSelfDestruct,
-          domainExpansionPress,
-          domainExpansionUsable,
+          domainExpansionPress: isPvp ? domainClash.domainPress : domainExpansionPress,
+          domainExpansionUsable: isPvp ? domainClash.domainUsable : domainExpansionUsable,
           clonePress,
           cloneRelease,
           cloneUsable,
@@ -1230,6 +1257,8 @@ export function BattleScene(props: Props) {
         controlsDisabled={controlsDisabled}
         isBattleNavOpen={isBattleNavOpen}
         isPvp={isPvp}
+        domainClashActive={domainClash.clashActive}
+        onDomainClashPress={domainClash.mash}
       />
 
       <BabidiMachineGama machineGama={babidiMachineGama} />
@@ -1279,6 +1308,10 @@ export function BattleScene(props: Props) {
         isBattleGuest={isBattleGuest}
         guestHasSnapshot={guestHasSnapshot}
       />
+
+      {isPvp && domainClash.state.phase !== "idle" && (
+        <DomainClashOverlay clash={domainClash.state} playerId={online.playerId} onMash={domainClash.mash} />
+      )}
 
       {isPvp && (
         <PvpMatchOverlay match={pvpMatch} opponentName={pvpOpponentLabel} />

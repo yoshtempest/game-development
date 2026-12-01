@@ -12,6 +12,8 @@ type Params = {
     characterId: CharacterId,
     abilityId: string,
   ) => boolean;
+  /** Permite só o atalho do domínio durante o clash PvP. */
+  domainClashActive?: boolean;
 };
 
 export function useAbilityShortcuts({
@@ -21,13 +23,13 @@ export function useAbilityShortcuts({
   playerMode,
   playerCharacter,
   triggerAbilityCameraFocus,
+  domainClashActive = false,
 }: Params) {
   const pressedAbilityKeysRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (playerMode !== "battle") return;
-      if (controlsDisabled) return;
       if (isBattleNavOpen) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -42,6 +44,9 @@ export function useAbilityShortcuts({
       const idx = Number(e.key) - 1;
       const slot = abilitySlotsRef.current[idx];
       if (!slot || slot.disabled) return;
+      const isDomainSlot =
+        slot.abilityId === "domainExpansion" || slot.abilityId === "domainBurst";
+      if (controlsDisabled && !(domainClashActive && isDomainSlot)) return;
       if (slot.hold) {
         if (pressedAbilityKeysRef.current.has(e.key)) return;
         pressedAbilityKeysRef.current.add(e.key);
@@ -79,6 +84,7 @@ export function useAbilityShortcuts({
     playerMode,
     playerCharacter,
     triggerAbilityCameraFocus,
+    domainClashActive,
     abilitySlotsRef,
   ]);
 }

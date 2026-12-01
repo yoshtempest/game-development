@@ -49,6 +49,8 @@ export function BattleAbilities({
   controlsDisabled,
   isBattleNavOpen,
   isPvp,
+  domainClashActive = false,
+  onDomainClashPress,
 }: Props) {
   const abilitySlotsRef = useRef<AbilitySlot[]>([]);
   abilitySlotsRef.current = [];
@@ -155,6 +157,7 @@ export function BattleAbilities({
     playerMode: player.mode,
     playerCharacter: player.character,
     triggerAbilityCameraFocus,
+    domainClashActive,
   });
 
   return (
@@ -668,9 +671,14 @@ export function BattleAbilities({
           não convive com ele. O gate de nível vem do mesmo registro usado pelo
           atalho e pelo menu de Status. */}
       {(() => {
+        const clashPress = onDomainClashPress ?? domainExpansionPress;
+        const click = domainClashActive ? clashPress : domainExpansionPress;
+        const disabled = domainClashActive
+          ? false
+          : controlsDisabled || domainLocked;
         abilitySlotsRef.current.push({
-          click: domainExpansionPress,
-          disabled: controlsDisabled || domainLocked,
+          click,
+          disabled,
           hold: false,
           abilityId:
             domainConfig.kind === "mugetsu" ? "domainExpansion" : "domainBurst",
@@ -681,9 +689,9 @@ export function BattleAbilities({
             description={domainConfig.description}
             accent={domainConfig.accent}
             background={domainBackground}
-            ready={domainExpansionUsable}
-            disabled={controlsDisabled || domainLocked}
-            onClick={domainExpansionPress}
+            ready={domainExpansionUsable || domainClashActive}
+            disabled={disabled}
+            onClick={click}
           />
         );
       })()}
