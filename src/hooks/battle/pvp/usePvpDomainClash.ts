@@ -54,7 +54,10 @@ type Props = {
   paused?: boolean;
 };
 
-const CHALLENGE_WINDOW_MS = 900;
+// Janela para o oponente aceitar o desafio. Precisa cobrir reação humana +
+// latência de rede; curta demais faz o iniciador ativar domínio sozinho e o
+// aceitante ficar travado em clash sem o outro lado ver (bug reportado).
+const CHALLENGE_WINDOW_MS = 4000;
 export const DOMAIN_CLASH_MS = 10_000;
 const START_DELAY_MS = 350;
 const RESOLVE_GRACE_MS = 700;
@@ -131,11 +134,19 @@ export function usePvpDomainClash({
   const pausedRef = useLatestRef(paused);
 
   const challengeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const startTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resolveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastMashSentAtRef = useRef(0);
   const pendingWinnerPressRef = useRef(false);
+  // Desafio aceito localmente, aguardando o "start" do iniciador. O aceite não
+  // abre o mash sozinho: se o iniciador já tiver expirado, só um lado veria o
+  // botão (bug reportado).
+  const acceptedChallengeRef = useRef<{
+    clashId: string;
+    round: number;
+    initiatorId: string;
+    side: DomainClashSide;
+  } | null>(null);
   const [pendingChallenge, setPendingChallenge] = useState<{
     clashId: string;
     round: number;
@@ -150,11 +161,9 @@ export function usePvpDomainClash({
 
   const clearTimers = useCallback(() => {
     if (challengeTimerRef.current) clearTimeout(challengeTimerRef.current);
-    if (startTimerRef.current) clearTimeout(startTimerRef.current);
     if (endTimerRef.current) clearTimeout(endTimerRef.current);
     if (resolveTimerRef.current) clearTimeout(resolveTimerRef.current);
     challengeTimerRef.current = null;
-    startTimerRef.current = null;
     endTimerRef.current = null;
     resolveTimerRef.current = null;
   }, []);
@@ -165,6 +174,7 @@ export function usePvpDomainClash({
     finalScoresRef.current = { me: null, opponent: null };
     lastMashSentAtRef.current = 0;
     pendingWinnerPressRef.current = false;
+    acceptedChallengeRef.current = null;
     setState(IDLE);
   }, [clearTimers]);
 
@@ -190,6 +200,7 @@ export function usePvpDomainClash({
       clearTimers();
       setPendingChallenge(null);
       finalScoresRef.current = { me: null, opponent: null };
+      acceptedChallengeRef.current = null;
       setState(IDLE);
 
       if (!enabledRef.current) return;
@@ -275,6 +286,7 @@ export function usePvpDomainClash({
       setPendingChallenge(null);
       finalScoresRef.current = { me: null, opponent: null };
       lastMashSentAtRef.current = 0;
+      acceptedChallengeRef.current = null;
       setState({
         phase: "active",
         clashId: clash.clashId,
@@ -299,7 +311,17 @@ export function usePvpDomainClash({
         challengeTimerRef.current = null;
         const current = stateRef.current;
         if (current.phase !== "challenging" || current.clashId !== clashId) return;
-        // Oponente não aceitou: ativa o domínio do desafiante normalmente.
+        // Oponente não aceitou: avisa para ele não abrir um clash sozinho e
+        // ativa o domínio do desafiante normalmente.
+        const opp = opponentIdRef.current;
+        if (opp) {
+          send({
+            type: "pvpDomainClashAbort",
+            to: opp,
+            round: clashRound,
+            clashId,
+          });
+        }
         reset();
         rawPressRef.current();
       }, CHALLENGE_WINDOW_MS);
@@ -311,7 +333,7 @@ export function usePvpDomainClash({
         initiatorId: playerId,
       }));
     },
-    [playerId, rawPressRef, reset, stateRef],
+    [opponentIdRef, playerId, rawPressRef, reset, send, stateRef],
   );
 
   const acceptPending = useCallback(
@@ -325,9 +347,36 @@ export function usePvpDomainClash({
         name: localRef.current.name,
         accent: localRef.current.accent,
       };
-      const left = pending.side.playerId < mySide.playerId ? pending.side : mySide;
-      const right = pending.side.playerId < mySide.playerId ? mySide : pending.side;
-      const startAt = Date.now() + START_DELAY_MS;
+      // Fica em "challenging" até o iniciador confirmar com o start. Assim os
+      // dois lados abrem o mash no mesmo instante; nenhum abre sozinho.
+      acceptedChallengeRef.current = {
+        clashId: pending.clashId,
+        round: pending.round,
+        initiatorId: pending.initiatorId,
+        side: pending.side,
+      };
+      // Se o iniciador não confirmar (queda/latência), não deixa o aceitante
+      // preso num estado em que o domínio fica inutilizável.
+      if (challengeTimerRef.current) clearTimeout(challengeTimerRef.current);
+      challengeTimerRef.current = setTimeout(() => {
+        challengeTimerRef.current = null;
+        const waiting = acceptedChallengeRef.current;
+        if (
+          !waiting ||
+          waiting.clashId !== pending.clashId ||
+          waiting.round !== pending.round
+        ) {
+          return;
+        }
+        reset();
+      }, CHALLENGE_WINDOW_MS);
+      setState({
+        ...IDLE,
+        phase: "challenging",
+        clashId: pending.clashId,
+        round: pending.round,
+        initiatorId: pending.initiatorId,
+      });
       send({
         type: "pvpDomainClashAccept",
         to: opp,
@@ -338,18 +387,9 @@ export function usePvpDomainClash({
         art: mySide.art,
         name: mySide.name,
         accent: mySide.accent,
-        startAt,
-      });
-      beginActive({
-        clashId: pending.clashId,
-        round: pending.round,
-        initiatorId: pending.initiatorId,
-        left,
-        right,
-        startAt,
       });
     },
-    [beginActive, localRef, opponentIdRef, playerId, send],
+    [localRef, opponentIdRef, playerId, reset, send],
   );
 
   // Mensagens do oponente.
@@ -367,6 +407,13 @@ export function usePvpDomainClash({
       // Ignora se já existe clash/challenge local.
       const phase = stateRef.current.phase;
       if (phase === "active" || phase === "resolving" || phase === "challenging") return;
+      if (challengeTimerRef.current) clearTimeout(challengeTimerRef.current);
+      challengeTimerRef.current = setTimeout(() => {
+        challengeTimerRef.current = null;
+        setPendingChallenge((prev) =>
+          prev?.clashId === msg.clashId ? null : prev,
+        );
+      }, CHALLENGE_WINDOW_MS + 1_000);
       setPendingChallenge({
         clashId: msg.clashId,
         round: msgRound,
@@ -386,7 +433,7 @@ export function usePvpDomainClash({
       if (!isCurrentClash(msg)) return;
       if (stateRef.current.phase !== "challenging") return;
       const initiatorId = stateRef.current.initiatorId;
-      if (!initiatorId) return;
+      if (!initiatorId || !opponentId) return;
       const mySide: DomainClashSide = {
         playerId,
         character: localRef.current.character,
@@ -403,15 +450,74 @@ export function usePvpDomainClash({
       };
       const left = mySide.playerId < oppSide.playerId ? mySide : oppSide;
       const right = mySide.playerId < oppSide.playerId ? oppSide : mySide;
-      const startAt = Number(msg.startAt);
+      const startAt = Date.now() + START_DELAY_MS;
+      // O iniciador é a autoridade: confirma o start (com o mesmo instante nos
+      // dois lados) antes de abrir o mash.
+      send({
+        type: "pvpDomainClashStart",
+        to: opponentId,
+        round: Number(msg.round),
+        clashId: String(msg.clashId),
+        startAt,
+      });
       beginActive({
         clashId: String(msg.clashId),
         round: Number(msg.round),
         initiatorId,
         left,
         right,
+        startAt,
+      });
+    });
+
+    const offStart = subscribe("pvpDomainClashStart", (msg) => {
+      if (!fromOpponent(msg)) return;
+      const accepted = acceptedChallengeRef.current;
+      if (!accepted) return;
+      if (
+        msg.clashId !== accepted.clashId ||
+        Number(msg.round) !== accepted.round
+      ) {
+        return;
+      }
+      const mySide: DomainClashSide = {
+        playerId,
+        character: localRef.current.character,
+        art: localRef.current.art,
+        name: localRef.current.name,
+        accent: localRef.current.accent,
+      };
+      const oppSide = accepted.side;
+      const left = mySide.playerId < oppSide.playerId ? mySide : oppSide;
+      const right = mySide.playerId < oppSide.playerId ? oppSide : mySide;
+      const startAt = Number(msg.startAt);
+      beginActive({
+        clashId: accepted.clashId,
+        round: accepted.round,
+        initiatorId: accepted.initiatorId,
+        left,
+        right,
         startAt: Number.isFinite(startAt) ? startAt : Date.now() + START_DELAY_MS,
       });
+    });
+
+    const offAbort = subscribe("pvpDomainClashAbort", (msg) => {
+      if (!fromOpponent(msg)) return;
+      if (typeof msg.clashId !== "string") return;
+      const msgRound = Number(msg.round);
+      const current = stateRef.current;
+      const accepted = acceptedChallengeRef.current;
+      const pending = pendingRequestRef.current;
+      const matchesCurrent =
+        current.phase === "challenging" &&
+        current.clashId === msg.clashId &&
+        current.round === msgRound;
+      const matchesAccepted =
+        accepted?.clashId === msg.clashId && accepted.round === msgRound;
+      const matchesPending =
+        pending?.clashId === msg.clashId && pending.round === msgRound;
+      if (!matchesCurrent && !matchesAccepted && !matchesPending) return;
+      reset();
     });
 
     const offMash = subscribe("pvpDomainClashMash", (msg) => {
@@ -451,6 +557,8 @@ export function usePvpDomainClash({
     return () => {
       offRequest();
       offAccept();
+      offStart();
+      offAbort();
       offMash();
       offFinal();
     };
@@ -463,8 +571,11 @@ export function usePvpDomainClash({
     localRef,
     matchPhaseRef,
     opponentId,
+    pendingRequestRef,
     playerId,
+    reset,
     roundRef,
+    send,
     stateRef,
     subscribe,
   ]);
