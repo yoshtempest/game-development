@@ -121,6 +121,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     isPvp = false,
     weapon,
     surviveLethalHitRef,
+    lethalProtectionRef,
     machineGamaShieldRef,
     onMachineGamaBreak,
   } = props;
@@ -418,6 +419,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     onParry,
     onDamageTaken: energy.consumeOnDamage,
     surviveLethalHitRef,
+    lethalProtectionRef,
     machineGamaShieldRef,
     onMachineGamaBreak,
   });
@@ -523,6 +525,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     isMenuRef,
     isPausedRef,
     setPlayerHP,
+    lethalProtectionRef,
     spawnDamageRef,
     bleedTickDamage,
     burnTickDamage,
@@ -540,6 +543,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     isMenuRef,
     isPausedRef,
     setPlayerHP,
+    lethalProtectionRef,
     spawnDamageRef,
     playerXRef: bleedXRef,
     playerYRef: bleedYRef,

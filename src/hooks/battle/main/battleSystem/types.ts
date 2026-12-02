@@ -69,6 +69,13 @@ export type BattleSystemProps = {
   weapon?: YvelWeapon;
   /** Passiva O Abençoado: quando retorna true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;
+  /**
+   * Verdadeiro enquanto a passiva que salvou o jogador está na coreografia.
+   * Bloqueia qualquer dano posterior em `damagePlayerHp`, nos DoTs e no fogo
+   * da arena: o jogador está em 1 de vida e morreria antes de a passiva
+   * terminar (foi o que encerrava a luta no PvP).
+   */
+  lethalProtectionRef?: React.RefObject<boolean>;
   machineGamaShieldRef?: React.RefObject<number>;
   onMachineGamaBreak?: () => void;
 };

@@ -23,6 +23,12 @@ export type Props = {
   onDamageTaken?: () => void;
   /** Passiva O Abençoado: se retornar true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;
+  /**
+   * Passiva que acabou de salvar o jogador está na coreografia. Enquanto true,
+   * nenhum golpe desconta HP: os pacotes seguintes do mesmo combo PvP chegariam
+   * com a vida em 1 e encerrariam a luta antes de a passiva terminar.
+   */
+  lethalProtectionRef?: React.RefObject<boolean>;
   /** Escudo Machine Gama: HP extra (ref). */
   machineGamaShieldRef?: React.RefObject<number>;
   /** Callback quando o escudo quebra. */

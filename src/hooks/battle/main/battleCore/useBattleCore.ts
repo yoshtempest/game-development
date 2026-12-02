@@ -638,6 +638,19 @@ export function useBattleCore({
   // dura, os handlers de puxão/empurrão/investida/laser/arrasto do NPC também
   // ignoram o player (mesmo `honoredFleeRef`).
   const cancelSpecialIntroRef = useRef<() => void>(() => {});
+
+  // A passiva de sobrevivência (O Abençoado ou clones do Babidi) deixa o
+  // jogador em 1 de vida durante a própria coreografia. Sem esta janela, o
+  // próximo pacote do mesmo combo PvP — ou um tick de DoT/arena — zerava a vida
+  // e a luta terminava no meio da passiva. O funil de dano liga o ref no
+  // instante em que salva; ele só cai quando as flags de coreografia desligam.
+  const lethalProtectionRef = useRef(false);
+  useEffect(() => {
+    if (!honoredSequence && !babidiPassiveActive) {
+      lethalProtectionRef.current = false;
+    }
+  }, [honoredSequence, babidiPassiveActive]);
+
   const honoredLethalRef = useLatestRef(() => {
     const survived = surviveLethalHitRef.current?.() ?? false;
     if (survived) cancelSpecialIntroRef.current();
@@ -710,6 +723,7 @@ export function useBattleCore({
     isPvp: coop?.pvp ?? false,
     weapon: yvelWeapon,
     surviveLethalHitRef: honoredLethalRef,
+    lethalProtectionRef,
   });
 
   // O alvo local só existe enquanto o jogador está de pé. A IA lê esse ref a

@@ -12,6 +12,11 @@ export function useStatusDotTicks(params: {
   isMenuRef?: React.RefObject<boolean>;
   isPausedRef?: React.RefObject<boolean>;
   setPlayerHP: React.Dispatch<React.SetStateAction<number>>;
+  /**
+   * Verdadeiro enquanto a passiva de sobrevivência está na coreografia. Os
+   * ticks congelam: o jogador está em 1 de vida e morreria antes do fim dela.
+   */
+  lethalProtectionRef?: React.RefObject<boolean>;
   spawnDamageRef: React.RefObject<
     (value: number, x: number, y: number, type: DamageType) => void
   >;
@@ -29,6 +34,7 @@ export function useStatusDotTicks(params: {
     isMenuRef,
     isPausedRef,
     setPlayerHP,
+    lethalProtectionRef,
     spawnDamageRef,
     bleedTickDamage,
     burnTickDamage,
@@ -44,6 +50,7 @@ export function useStatusDotTicks(params: {
     const interval = setInterval(() => {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
+      if (lethalProtectionRef?.current) return;
       if (bleedUntilRef.current > Date.now()) {
         setPlayerHP((hp) => Math.max(0, hp - bleedTickDamage));
         spawnDamageRef.current?.(
@@ -87,5 +94,6 @@ export function useStatusDotTicks(params: {
     burnUntilRef,
     poisonUntilRef,
     spawnDamageRef,
+    lethalProtectionRef,
   ]);
 }

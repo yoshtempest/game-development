@@ -26,6 +26,7 @@ export function useExternalDamage({
   onParry,
   onDamageTaken,
   surviveLethalHitRef,
+  lethalProtectionRef,
   machineGamaShieldRef,
   onMachineGamaBreak,
 }: Props) {
@@ -35,6 +36,11 @@ export function useExternalDamage({
 
   const damagePlayerHp = useCallback(
     (damage: number): boolean => {
+      // A passiva que salvou o jogador mantém a invulnerabilidade até o fim da
+      // própria coreografia. O gatilho é ligado por quem chamou o
+      // `surviveLethalHitRef`; sem isso, o próximo pacote de dano do combo PvP
+      // encontrava a vida em 1 e vencia o round no meio da passiva.
+      if (lethalProtectionRef?.current) return false;
       onDamageTakenRef.current?.();
       const shield = machineGamaShieldRef?.current ?? 0;
       if (shield > 0) {
@@ -62,9 +68,17 @@ export function useExternalDamage({
         playerHPRef.current - remaining <= 0 &&
         surviveLethalHitRef?.current?.()
       ) {
+        // A passiva abriu a coreografia: liga a proteção antes do próximo
+        // pacote. Sem isso a vida ficaria em 1 e o golpe seguinte do mesmo
+        // combo encerraria a luta no meio da passiva.
+        if (lethalProtectionRef) lethalProtectionRef.current = true;
         setPlayerHP(1);
         return true;
       }
+      // Espelha a vida no ref já neste tick: vários pacotes do mesmo combo
+      // podem chegar antes do próximo render e, com o ref antigo, o segundo
+      // pulava a checagem de golpe letal e zerava a vida sem a passiva.
+      playerHPRef.current = Math.max(0, playerHPRef.current - remaining);
       setPlayerHP((hp) => Math.max(0, hp - remaining));
       return false;
     },
@@ -79,6 +93,7 @@ export function useExternalDamage({
       playerY,
       onDamageTakenRef,
       surviveLethalHitRef,
+      lethalProtectionRef,
       machineGamaShieldRef,
       onMachineGamaBreak,
     ],
@@ -95,6 +110,8 @@ export function useExternalDamage({
       damageKind: DamageKind = "physical",
       attackerX?: number,
     ) => {
+      if (lethalProtectionRef?.current) return;
+
       const shieldSide =
         attackerX === undefined ? undefined : getShieldSide(attackerX, playerX);
 
@@ -150,6 +167,7 @@ export function useExternalDamage({
       onParry,
       lastBlockPressRef,
       lastAttackPressRef,
+      lethalProtectionRef,
     ],
   );
 

@@ -17,6 +17,8 @@ export function useArenaBurnTicks(params: {
   isMenuRef?: React.RefObject<boolean>;
   isPausedRef?: React.RefObject<boolean>;
   setPlayerHP: React.Dispatch<React.SetStateAction<number>>;
+  /** Ver `useStatusDotTicks`: congela o fogo durante a passiva de sobrevivência. */
+  lethalProtectionRef?: React.RefObject<boolean>;
   spawnDamageRef: React.RefObject<
     (value: number, x: number, y: number, type: DamageType) => void
   >;
@@ -29,6 +31,7 @@ export function useArenaBurnTicks(params: {
     isMenuRef,
     isPausedRef,
     setPlayerHP,
+    lethalProtectionRef,
     spawnDamageRef,
     playerXRef,
     playerYRef,
@@ -39,6 +42,7 @@ export function useArenaBurnTicks(params: {
     const interval = setInterval(() => {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
+      if (lethalProtectionRef?.current) return;
       setPlayerHP((hp) => Math.max(0, hp - tickDamage));
       spawnDamageRef.current?.(
         tickDamage,
@@ -57,5 +61,6 @@ export function useArenaBurnTicks(params: {
     spawnDamageRef,
     playerXRef,
     playerYRef,
+    lethalProtectionRef,
   ]);
 }
