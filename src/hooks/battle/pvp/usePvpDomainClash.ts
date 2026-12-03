@@ -137,7 +137,9 @@ export function usePvpDomainClash({
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resolveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastMashSentAtRef = useRef(0);
-  const pendingWinnerPressRef = useRef(false);
+  // State (não ref): se o vencedor já estava com a barra cheia, `setCharges`
+  // não muda o valor e o efeito de press precisaria de outro motivo pra rodar.
+  const [winnerPressPending, setWinnerPressPending] = useState(false);
   // Desafio aceito localmente, aguardando o "start" do iniciador. O aceite não
   // abre o mash sozinho: se o iniciador já tiver expirado, só um lado veria o
   // botão (bug reportado).
@@ -173,7 +175,7 @@ export function usePvpDomainClash({
     setPendingChallenge(null);
     finalScoresRef.current = { me: null, opponent: null };
     lastMashSentAtRef.current = 0;
-    pendingWinnerPressRef.current = false;
+    setWinnerPressPending(false);
     acceptedChallengeRef.current = null;
     setState(IDLE);
   }, [clearTimers]);
@@ -205,12 +207,14 @@ export function usePvpDomainClash({
 
       if (!enabledRef.current) return;
       if (winnerId === playerId) {
-        // Vencedor ativa o próprio domínio. Força carga cheia; o efeito dispara o press.
+        // Vencedor ativa o próprio domínio. Força carga cheia; o state de
+        // pending garante o press mesmo quando a carga já estava no máximo.
         setChargesRef.current(maxChargesRef.current);
-        pendingWinnerPressRef.current = true;
+        setWinnerPressPending(true);
         return;
       }
       // Perdedor perde as cargas e não ativa.
+      setWinnerPressPending(false);
       setChargesRef.current(0);
     },
     [clearTimers, enabledRef, maxChargesRef, playerId, setChargesRef],
@@ -287,6 +291,7 @@ export function usePvpDomainClash({
       finalScoresRef.current = { me: null, opponent: null };
       lastMashSentAtRef.current = 0;
       acceptedChallengeRef.current = null;
+      setWinnerPressPending(false);
       setState({
         phase: "active",
         clashId: clash.clashId,
@@ -591,14 +596,23 @@ export function usePvpDomainClash({
     }
   }, [enabled, matchPhase, reset, round, stateRef]);
 
-  // Vencedor do clash: espera a carga cheia propagar antes de pressionar.
+  // Vencedor do clash: espera a carga cheia (e o domínio ficar utilizável)
+  // antes de pressionar. Não descarta o pedido se o jogador estiver no ar ou
+  // sob um lock curto: o efeito tenta de novo quando `rawUsable` mudar.
   useEffect(() => {
-    if (!pendingWinnerPressRef.current) return;
+    if (!winnerPressPending) return;
     if (!enabled) return;
-    if (charges < maxCharges) return;
-    pendingWinnerPressRef.current = false;
+    if (charges < maxCharges || !rawUsable) return;
+    setWinnerPressPending(false);
     rawPressRef.current();
-  }, [charges, enabled, maxCharges, rawPressRef]);
+  }, [
+    charges,
+    enabled,
+    maxCharges,
+    rawPressRef,
+    rawUsable,
+    winnerPressPending,
+  ]);
 
   const mash = useCallback(() => {
     const current = stateRef.current;
