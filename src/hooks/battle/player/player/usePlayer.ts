@@ -1,10 +1,11 @@
 import type { Props } from "./types";
-import { useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import {
   PLAYER_BASIC_COOLDOWN,
   PLAYER_SPECIAL_COOLDOWN,
 } from "@/data/cooldowns";
 import { canPlayerHit } from "@/gameRules/battle/combat";
+import { gainDeliciaFromHpLoss } from "@/gameRules/battle/special";
 import { evaluateStatusGuards } from "@/gameRules/battle/status/evaluateStatusGuards";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { YVEL_WEAPON_RANGES } from "@/data/characters/yvel/yvelWeapons";
@@ -90,8 +91,40 @@ export function usePlayerBattle({
 }: Props) {
   const { playSound } = useSoundEffects();
 
-  const [delicia, setDelicia] = useState(0);
+  // Quem entra na batalha já ferido carrega a diferença: a regra é por HP
+  // perdido, e isso não depende de ter causado dano a um inimigo.
+  const [delicia, setDelicia] = useState(() =>
+    gainDeliciaFromHpLoss(
+      0,
+      HITS_TO_SPECIAL,
+      playerMaxHp - playerHP,
+      playerMaxHp,
+    ),
+  );
   const [stacks, setStacks] = useState(0);
+
+  // Qualquer queda de HP rende delícia, inclusive self-damage, DoTs e dano de
+  // arena. Observar o estado evita espalhar a regra por todos os setters — e
+  // mantém a soma cumulativa quando o jogador se cura depois.
+  const previousPlayerHpRef = useRef(playerHP);
+  const previousMaxHpRef = useRef(playerMaxHp);
+  useEffect(() => {
+    const previousHp = previousPlayerHpRef.current;
+    const previousMaxHp = previousMaxHpRef.current;
+    previousPlayerHpRef.current = playerHP;
+    previousMaxHpRef.current = playerMaxHp;
+
+    // Trocar o HP máximo muda a referência da porcentagem; não é dano sofrido.
+    if (playerMaxHp !== previousMaxHp || playerHP >= previousHp) return;
+    setDelicia((current) =>
+      gainDeliciaFromHpLoss(
+        current,
+        HITS_TO_SPECIAL,
+        previousHp - playerHP,
+        playerMaxHp,
+      ),
+    );
+  }, [HITS_TO_SPECIAL, playerHP, playerMaxHp, setDelicia]);
 
   const playerHit = useCallback(
     (
