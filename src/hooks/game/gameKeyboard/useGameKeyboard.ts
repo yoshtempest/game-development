@@ -39,6 +39,18 @@ export function useGameKeyboard({
 
       if (action) {
         if (e.repeat && NO_AUTO_REPEAT_ACTIONS.has(action)) return;
+        // CTRL/Cmd+direção no explore: "virar no lugar" (o hook de movimento
+        // trata o facing). Não despacha o movimento normal para não sair do tile.
+        if (
+          (e.ctrlKey || e.metaKey) &&
+          playerModeRef.current === "explore" &&
+          (action === "onUp" ||
+            action === "onDown" ||
+            action === "onLeft" ||
+            action === "onRight")
+        ) {
+          return;
+        }
         controls[action]?.();
         return;
       }

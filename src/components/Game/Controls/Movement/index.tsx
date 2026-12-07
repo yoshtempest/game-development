@@ -1,12 +1,16 @@
 import { useKeyboardMovement } from "@/hooks/player/useKeyboardMovement";
 import { JoystickMovement } from "./Joystick";
 import { ButtonsMovement } from "./Buttons";
+import { usePlayerActions, usePlayerState } from "@/contexts/PlayerContext";
 
 import styles from "./styles.module.css";
 
 export function Movement() {
   const { pressed, mode, setMode, activeControls, press, release } =
     useKeyboardMovement();
+  const { face } = usePlayerActions();
+  const { player } = usePlayerState();
+  const isExplore = player.mode === "explore";
 
   return (
     <>
@@ -32,6 +36,7 @@ export function Movement() {
           pressed={pressed}
           onPressDir={press}
           onReleaseDir={release}
+          onTapDir={isExplore ? face : undefined}
         />
       )}
     </>

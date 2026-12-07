@@ -59,6 +59,18 @@ export function usePlayerMovement(
     setPlayer(result.player);
   }
 
+  /**
+   * Só vira o personagem no lugar. Usado pelo "turn in place" (CTRL+direção /
+   * clique sutil): não avança no grid nem dispara som de bloqueio.
+   */
+  function face(direction: Direction) {
+    setPlayer((p) => {
+      if (p.mode !== "explore") return p;
+      if (p.direction === direction && !p.moving) return p;
+      return { ...p, direction, moving: false };
+    });
+  }
+
   function moveUp() {
     attemptMove("up");
   }
@@ -92,6 +104,7 @@ export function usePlayerMovement(
     moveDown,
     moveLeft,
     moveRight,
+    face,
     startMoveUpExplore: up.start,
     stopMoveUpExplore: up.stop,
     startMoveDownExplore: down.start,

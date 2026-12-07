@@ -17,6 +17,7 @@ export function useKeyboardMovement() {
     moveDown,
     moveLeft,
     moveRight,
+    face,
     moveUpBattle,
     toggleCrouch,
     startMoveLeft,
@@ -66,6 +67,7 @@ export function useKeyboardMovement() {
   const moveDownRef = useLatestRef(moveDown);
   const moveLeftRef = useLatestRef(moveLeft);
   const moveRightRef = useLatestRef(moveRight);
+  const faceRef = useLatestRef(face);
 
   const moveUpBattleRef = useLatestRef(moveUpBattle);
   const toggleCrouchRef = useLatestRef(toggleCrouch);
@@ -151,7 +153,14 @@ export function useKeyboardMovement() {
 
     function onKeyDown(e: KeyboardEvent) {
       const dir = DIR_KEYS[e.key];
-      if (dir) pressRef.current(dir);
+      if (!dir) return;
+      // Explore: CTRL+direção vira no lugar sem sair do tile.
+      if ((e.ctrlKey || e.metaKey) && !isBattleRef.current && !isLockedRef.current) {
+        e.preventDefault();
+        faceRef.current(dir);
+        return;
+      }
+      pressRef.current(dir);
     }
 
     function onKeyUp(e: KeyboardEvent) {
@@ -165,7 +174,7 @@ export function useKeyboardMovement() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [pressRef, releaseRef]);
+  }, [faceRef, isBattleRef, isLockedRef, pressRef, releaseRef]);
 
   const isGrabbed = () => isPlayerRestrained(playerRef.current);
 

@@ -62,6 +62,8 @@ type PlayerActionsContextType = {
   moveDown: () => void;
   moveLeft: () => void;
   moveRight: () => void;
+  /** Vira no lugar (explore). Não move no grid. */
+  face: (direction: Direction) => void;
   openInventory: () => void;
   openNavbar: () => void;
 
@@ -291,6 +293,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const moveDown = useCallback(() => movementRef.current.moveDown(), []);
   const moveLeft = useCallback(() => movementRef.current.moveLeft(), []);
   const moveRight = useCallback(() => movementRef.current.moveRight(), []);
+  const face = useCallback(
+    (direction: Direction) => movementRef.current.face(direction),
+    [],
+  );
   const startMoveUpExplore = useCallback(
     () => movementRef.current.startMoveUpExplore(),
     [],
@@ -493,6 +499,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       moveDown,
       moveLeft,
       moveRight,
+      face,
       openInventory,
       openNavbar,
 
@@ -561,6 +568,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       moveDown,
       moveLeft,
       moveRight,
+      face,
       openInventory,
       openNavbar,
       moveUpBattle,

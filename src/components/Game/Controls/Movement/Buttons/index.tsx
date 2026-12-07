@@ -10,6 +10,9 @@ type Props = {
   pressed: Set<string>;
   onPressDir?: (dir: Direction) => void;
   onReleaseDir?: (dir: Direction) => void;
+  /** Explore: toque curto só vira no lugar; segurar move. */
+  onTapDir?: (dir: Direction) => void;
+  tapToTurnMs?: number;
 };
 
 export function ButtonsMovement({
@@ -17,10 +20,14 @@ export function ButtonsMovement({
   pressed,
   onPressDir,
   onReleaseDir,
+  onTapDir,
+  tapToTurnMs = 160,
 }: Props) {
   const { highlightedControl } = useCombatTutorial();
   const holdRef = useRef<NodeJS.Timeout | null>(null);
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const heldDir = useRef<Direction | null>(null);
+  const tapModeRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -28,12 +35,41 @@ export function ButtonsMovement({
         clearInterval(holdRef.current);
         holdRef.current = null;
       }
+      if (tapTimerRef.current) {
+        clearTimeout(tapTimerRef.current);
+        tapTimerRef.current = null;
+      }
     };
   }, []);
+
+  function clearTapTimer() {
+    if (tapTimerRef.current) {
+      clearTimeout(tapTimerRef.current);
+      tapTimerRef.current = null;
+    }
+  }
 
   function startHold(dir: Direction, fn?: () => void) {
     onPressDir?.(dir);
     heldDir.current = dir;
+
+    // Toque sutil (explore): vira no lugar agora; só move se segurar.
+    if (onTapDir) {
+      tapModeRef.current = true;
+      onTapDir(dir);
+      clearTapTimer();
+      tapTimerRef.current = setTimeout(() => {
+        tapTimerRef.current = null;
+        tapModeRef.current = false;
+        fn?.();
+        holdRef.current = setInterval(() => {
+          fn?.();
+        }, 120);
+      }, tapToTurnMs);
+      return;
+    }
+
+    tapModeRef.current = false;
     fn?.();
     holdRef.current = setInterval(() => {
       fn?.();
@@ -41,12 +77,18 @@ export function ButtonsMovement({
   }
 
   function stopHold(dir: Direction, releaseFn?: () => void) {
+    clearTapTimer();
     if (holdRef.current) {
       clearInterval(holdRef.current);
       holdRef.current = null;
     }
     onReleaseDir?.(dir);
     heldDir.current = null;
+    // Tap sutil: já virou no lugar, não disparar release de movimento.
+    if (tapModeRef.current) {
+      tapModeRef.current = false;
+      return;
+    }
     releaseFn?.();
   }
 
