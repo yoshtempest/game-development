@@ -75,6 +75,12 @@ export type Props = {
   /** NPC em sangramento: mostra o bloodIcon acima da imagem. */
   npcBleeding?: boolean;
   /**
+   * Pet em batalha: tenta primeiro a arte de `<pet>/follow/` (mesma do
+   * seguidor de exploração) e só cai para a arte de batalha/default quando
+   * ela não existe.
+   */
+  isPet?: boolean;
+  /**
    * Furo da esfera purple: se a purple matou o NPC, o sprite perde o lado
    * central-direito no ponto do impacto (em vez de só sumir no fade).
    */

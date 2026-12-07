@@ -6,9 +6,9 @@ import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
 import { PET_FOLLOWER_SIZE_RATIO } from "@/data/characters/pets/petFollow";
 
 import { getEntityZIndex } from "@/utils/entityDepth";
-import { npcPath } from "@/utils/paths";
 import {
   petFallbackImagePath,
+  petFollowSpritePath,
   petStarStyle,
 } from "@/utils/character/petVisuals";
 
@@ -23,24 +23,6 @@ type Props = {
   TILE_SIZE: number;
   PLAYER_SIZE: number;
 };
-
-/**
- * Sprite de andar do pet seguidor, no mesmo esquema de nomes do jogador
- * (`down`, `movingDown`, `right`, `movingRight`, `up`, `movingUp`; esquerda é
- * a direita espelhada). Fica em `<pet>/follow/` para não colidir com os
- * sprites de batalha que já moram na pasta do pet (`walk.svg`, `right.svg`).
- */
-function followSpritePath(
-  npcType: string,
-  direction: Direction,
-  moving: boolean,
-): string {
-  const spriteDirection = direction === "left" ? "right" : direction;
-  const name = moving
-    ? `moving${spriteDirection.charAt(0).toUpperCase()}${spriteDirection.slice(1)}`
-    : spriteDirection;
-  return npcPath(`/${npcType}/follow/${name}.svg`);
-}
 
 /**
  * Pet equipado andando um tile atrás do jogador na exploração (#513/#475).
@@ -65,7 +47,7 @@ export const PetFollower = memo(function PetFollower({
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
 
   const candidates = [
-    followSpritePath(npcType, direction, moving),
+    petFollowSpritePath(npcType, direction, moving),
     petFallbackImagePath(npcType),
   ];
   const src = candidates.find((candidate) => !failed.has(candidate));

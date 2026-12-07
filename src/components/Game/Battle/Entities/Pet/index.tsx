@@ -17,6 +17,7 @@ export function Pet({ pet, TILE_SIZE }: Props) {
       npcType={pet.npcType}
       state={pet.state}
       direction={pet.direction}
+      isPet
     />
   );
 }

@@ -16,6 +16,10 @@ import {
 import { useHitFlash } from "@/hooks/battle/visuals/useHitFlash";
 import { usePushedPose } from "@/hooks/battle/visuals/usePushedPose";
 import { hasPushedSprite } from "@/data/npc";
+import {
+  isPetFollowSpritePath,
+  petBattleFollowSpritePath,
+} from "@/utils/character/petVisuals";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
 
@@ -38,6 +42,7 @@ export function NPCBattle({
   isAlfa = false,
   cutInEnemie = null,
   npcBleeding = false,
+  isPet = false,
   purpleHole = false,
   hp,
   pushCount,
@@ -50,6 +55,14 @@ export function NPCBattle({
 
   const isHungryDeathRunning = npcType === "hungryDeath" && state === "run";
   const [runFrame, setRunFrame] = useState(0);
+  /**
+   * Pet sem arte em `follow/`: guarda o `npcType` que falhou para não repetir
+   * o 404 a cada troca de estado. Sem reset por efeito — se o pet mudar, o
+   * `npcType` diferente deixa de bater e a tentativa volta a valer.
+   */
+  const [followUnavailableFor, setFollowUnavailableFor] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     if (!isHungryDeathRunning) {
@@ -85,12 +98,20 @@ export function NPCBattle({
 
   const showPushed =
     isPushed && !isAlfa && !isDying && hasPushedSprite(npcType);
-  const basePath = getSpritePath(
-    npcType,
-    showPushed ? "pushed" : state,
-    npcPhase,
-    isAlfa,
-  );
+  // Pet: a prioridade é a arte de `follow/` (a mesma que acompanha o jogador
+  // na exploração); se o pet não tiver essa pasta, cai na arte de batalha.
+  const followPath =
+    isPet && followUnavailableFor !== npcType
+      ? petBattleFollowSpritePath(npcType, direction, state)
+      : null;
+  const basePath =
+    followPath ??
+    getSpritePath(
+      npcType,
+      showPushed ? "pushed" : state,
+      npcPhase,
+      isAlfa,
+    );
 
   const src = isExploding
     ? npcPathProjectile("/explosion.svg")
@@ -107,7 +128,33 @@ export function NPCBattle({
     setResolvedSrc(src);
   }, [src]);
 
+  // Arte de `follow/`/`default.svg` do pet é desenhada virada para a direita;
+  // a arte de NPC é desenhada virada para a esquerda. O espelhamento segue a
+  // origem do arquivo que está na tela, inclusive depois de um fallback.
+  const isPetArt =
+    isPetFollowSpritePath(resolvedSrc) ||
+    (isPet && resolvedSrc.endsWith("/default.svg"));
+  const flipX = isPetArt
+    ? direction === "left"
+      ? -1
+      : 1
+    : direction === "right"
+      ? -1
+      : 1;
+
   const handleSpriteError = () => {
+    if (isPetFollowSpritePath(resolvedSrc)) {
+      setFollowUnavailableFor(npcType);
+      setResolvedSrc(
+        getSpritePath(
+          npcType,
+          showPushed ? "pushed" : state,
+          npcPhase,
+          isAlfa,
+        ),
+      );
+      return;
+    }
     setResolvedSrc((prev) => {
       // Fallback genérico: qualquer sprite ausente → default.svg → walk.svg.
       if (prev.endsWith("/walk.svg")) return prev;
@@ -154,7 +201,9 @@ export function NPCBattle({
               height: "100%",
               filter: "brightness(0)",
               opacity: shadow.opacity,
-              transform: `scaleX(${direction === "right" ? -1 : 1}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
+              objectFit: isPetArt ? "contain" : undefined,
+              objectPosition: isPetArt ? "bottom center" : undefined,
+              transform: `scaleX(${flipX}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
               transformOrigin: "bottom center",
             }}
           />
@@ -188,7 +237,9 @@ export function NPCBattle({
             style={{
               width: "100%",
               height: "100%",
-              transform: `scaleX(${direction === "right" ? -1 : 1})`,
+              transform: `scaleX(${flipX})`,
+              objectFit: isPetArt ? "contain" : undefined,
+              objectPosition: isPetArt ? "bottom center" : undefined,
               position: "absolute",
               opacity: showPurpleHole ? 1 : isDying || isUnderground ? 0 : 1,
               filter: isDying ? "grayscale(100%)" : "none",

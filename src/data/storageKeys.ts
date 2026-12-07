@@ -41,6 +41,11 @@ export const SHOW_ABILITY_INTRO_KEY = "showAbilityIntro";
 export const SHARED_XP_KEY = "sharedXp";
 /** Idioma escolhido no menu de config. Global ao aparelho, não por slot. */
 export const LANGUAGE_KEY = "game_language";
+/**
+ * Nível de zoom do minimapa (Mapa Escolar). É preferência de leitura da tela,
+ * não progresso: por isso vive fora do slot e sobrevive a trocar de save.
+ */
+export const MINIMAP_ZOOM_KEY = "minimap_zoom";
 export const REDEEMED_CARDS_KEY = "redeemed_cards";
 export const GROUND_ITEMS_KEY = "ground_items";
 export const FOOTBALLCOURT_DOGS_KEY = "footballcourt_dog_spots";

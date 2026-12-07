@@ -75,3 +75,44 @@ export function petImagePath(petNpc: string, stars = 1): string {
 export function petFallbackImagePath(petNpc: string): string {
   return npcPath(`/${petNpc}/default.svg`);
 }
+
+/** Estados de batalha que não representam deslocamento (usam o sprite parado). */
+const PET_FOLLOW_IDLE_STATES = new Set(["idle", "invoking"]);
+
+/**
+ * Sprite de caminhada do pet em `follow/` (mesmo esquema do jogador); esquerda
+ * é a direita espelhada. É a arte usada tanto no seguidor de exploração quanto
+ * no pet que acompanha o jogador na batalha.
+ */
+export function petFollowSpritePath(
+  npcType: string,
+  direction: Direction,
+  moving: boolean,
+): string {
+  const spriteDirection = direction === "left" ? "right" : direction;
+  const name = moving
+    ? `moving${spriteDirection.charAt(0).toUpperCase()}${spriteDirection.slice(1)}`
+    : spriteDirection;
+  return npcPath(`/${npcType}/follow/${name}.svg`);
+}
+
+/**
+ * Pet em batalha: reaproveita a arte de `follow/` para andar/atacar e só cai
+ * para idle nos estados parados. A batalha só tem direção lateral, então
+ * `up`/`down` nunca chegam aqui.
+ */
+export function petBattleFollowSpritePath(
+  npcType: string,
+  direction: Direction,
+  state: string,
+): string {
+  return petFollowSpritePath(
+    npcType,
+    direction,
+    !PET_FOLLOW_IDLE_STATES.has(state),
+  );
+}
+
+export function isPetFollowSpritePath(path: string): boolean {
+  return path.includes("/follow/");
+}

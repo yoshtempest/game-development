@@ -6,13 +6,6 @@ import type {
   PetSkillEffect,
 } from "./types";
 
-const BATTLE_SPRITES = new Set([
-  "hungryKing",
-  "piupiu",
-  "leviathan",
-  "hungryDeath",
-]);
-
 export function def(
   petId: string,
   name: string,
@@ -28,7 +21,9 @@ export function def(
     name,
     role,
     npcType,
-    battleSprite: BATTLE_SPRITES.has(npcType) ? npcType : "goat",
+    // O sprite de batalha é o próprio pet: o renderizador tenta `follow/`
+    // primeiro e cai para a arte de batalha/default quando ela não existe.
+    battleSprite: npcType,
     passive,
     passiveEffect,
     skill,

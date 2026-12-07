@@ -56,6 +56,7 @@ export type PetSkillDefinition = {
   name: string;
   role: PetRole;
   npcType: string;
+  /** Pasta do sprite em batalha; a arte de `follow/` tem prioridade. */
   battleSprite: string;
   passive: PetAbilityInfo;
   passiveEffect?: PetPassiveEffect;

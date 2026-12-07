@@ -122,6 +122,7 @@ O escopo atual abrange:
 | RF45 | O duelo mostra o placar da série, o round atual e, no fim, vitória/derrota com as opções Revanche e Sair                                        | Média      |
 | RF46 | A revanche só começa quando os dois jogadores pedem                                                                                             | Média      |
 | RF47 | No co-op 2v1, quem cai vira espectador; a derrota só acontece quando os dois jogadores caem                                                     | Alta       |
+| RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais
 
@@ -229,6 +230,7 @@ O escopo atual abrange:
 | UC11 | Ajustar Volume        | Jogador           | Modificar volume de SFX e BGM nas configurações                                        |
 | UC12 | Salvar Jogo           | Sistema           | Save automático ao mudar de cena ou rota                                               |
 | UC13 | Visualizar Mapa       | Jogador           | Alternar para overlay de mapa da cena atual                                            |
+| UC14 | Ajustar Mini-mapa     | Jogador           | Usar os botões circulares − e + para reduzir ou ampliar o mini-mapa persistente         |
 
 ### 3.7 Diagrama de Classes
 
@@ -396,6 +398,15 @@ dá acesso às configurações.
 │            Pressione L para sair             │
 └─────────────────────────────────────────────┘
 ```
+
+### Mini-mapa persistente (Mapa Escolar)
+
+Depois de Jailson entregar o `jorjao_map`, toda cena de exploração passa a
+mostrar no canto superior direito um mini-mapa da cena atual. Ele desenha as
+paredes do mapa de colisão, as entradas (`tiles` com rota), os NPCs visíveis e
+a posição do jogador. Dois botões circulares (− e +) controlam o zoom; o nível
+escolhido fica no `localStorage` (`minimap_zoom`) e o mapa continua aparecendo
+nas cenas seguintes.
 
 ---
 

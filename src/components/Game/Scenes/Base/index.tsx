@@ -10,6 +10,7 @@ import { SceneEventService } from "@/services/engine/sceneEventService";
 import { useQuestActions } from "@/hooks/quest/useQuestActions";
 import { useQuests } from "@/contexts/QuestContext";
 import { MapOverlay } from "@/components/Game/Map/Menu";
+import { MiniMap } from "@/components/Game/Map/MiniMap";
 import { QUESTS } from "@/data/quests";
 import { ITEMS } from "@/data/items";
 import { useExitTile } from "@/hooks/scene/useExitTile";
@@ -180,6 +181,15 @@ export function SceneBase({
           }}
         />
       </div>
+
+      {hasItem("jorjao_map") && (
+        <MiniMap
+          map={scene.map}
+          tiles={scene.tiles}
+          npcs={scene.npcs}
+          player={player}
+        />
+      )}
 
       {player.mode === "map" && (
         <MapOverlay currentRoute={currentRoute} character={player.character} />
