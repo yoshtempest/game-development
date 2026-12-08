@@ -67,6 +67,8 @@ export function GameApp() {
   const location = useLocation();
   const { isAuthenticated } = useAuth();
 
+  const isAdminRoute = location.pathname.startsWith("/admin");
+
   useHungerTimer();
   useSleepTimer();
   useRegenTimer();
@@ -197,7 +199,7 @@ export function GameApp() {
     if (prevRouteRef.current === location.pathname) return;
     prevRouteRef.current = location.pathname;
 
-    const skipRoutes = new Set(["/", "/home", "/tutorial"]);
+    const skipRoutes = new Set(["/", "/home", "/tutorial", "/admin"]);
     const lastRoute =
       skipRoutes.has(location.pathname) ||
       location.pathname.startsWith("/replay")
@@ -261,30 +263,38 @@ export function GameApp() {
   return (
     <div className="app">
       <CombatTutorialProvider>
-        <Movement />
+        {!isAdminRoute && <Movement />}
         <Outlet />
-        <GameButtons />
-        <Animations />
-        <SocialOverlay />
+        {!isAdminRoute && (
+          <>
+            <GameButtons />
+            <Animations />
+            <SocialOverlay />
+          </>
+        )}
       </CombatTutorialProvider>
-      <XPBarNotification />
-      <HungerBarNotification />
-      <SleepBarNotification />
-      <XpProfessionNotification />
-      <MahoragaEventNotifier />
-      <StatusToasts />
-      <CharacterUnlockModal />
-      <PetUnlockModal />
-      <ToastStack />
-      {isOpen && (
-        <Suspense fallback={null}>
-          <Inventory />
-        </Suspense>
-      )}
-      {(isNavOpen || isClosing) && (
-        <div className="navbarClip">
-          <Navbar />
-        </div>
+      {!isAdminRoute && (
+        <>
+          <XPBarNotification />
+          <HungerBarNotification />
+          <SleepBarNotification />
+          <XpProfessionNotification />
+          <MahoragaEventNotifier />
+          <StatusToasts />
+          <CharacterUnlockModal />
+          <PetUnlockModal />
+          <ToastStack />
+          {isOpen && (
+            <Suspense fallback={null}>
+              <Inventory />
+            </Suspense>
+          )}
+          {(isNavOpen || isClosing) && (
+            <div className="navbarClip">
+              <Navbar />
+            </div>
+          )}
+        </>
       )}
     </div>
   );

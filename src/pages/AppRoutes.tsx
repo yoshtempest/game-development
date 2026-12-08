@@ -41,6 +41,8 @@ const Landing = lazyLoad(() => import("@/pages/Landing"));
 const Login = lazyLoad(() => import("@/pages/Login"));
 const Register = lazyLoad(() => import("@/pages/Register"));
 
+const AdminPage = lazyLoad(() => import("@/pages/Admin"));
+
 const nonBattlePages = [
   DirectorPage,
   HellroomPage,
@@ -59,6 +61,7 @@ const nonBattlePages = [
   CafeteriaPage,
   FootballCourtPage,
   BrodiClassPage,
+  AdminPage,
 ];
 
 export function AppRoutes() {
@@ -80,6 +83,7 @@ export function AppRoutes() {
             }
           >
             <Route index element={<Loading />} />
+            <Route path="admin" element={<AdminPage />} />
             <Route path="tutorial" element={<Tutorial />} />
             <Route path="combatTutorial" element={<CombatTutorial />} />
             <Route path="intro" element={<Intro />} />
