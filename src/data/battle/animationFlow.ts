@@ -75,9 +75,11 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // `idle` quando o áudio termina.
   mostHonored: null,
 
-  // Conversão de energia amaldiçoada em cura do natsuki: troca para o sprite
-  // heal.svg por 300ms e volta para idle.
-  heal: { next: "idle", duration: THREE_HUNDRED_MS },
+  // Conversão de energia amaldiçoada em cura do natsuki: `heal` (cura fraca)
+  // e `heal2` (>= 5% da vida máxima) usam sprites próprios por 300ms e voltam
+  // para idle. O efeito `healEffect.svg` é overlay do `PlayerBattle`.
+  heal: { next: "idle", duration: SIX_HUNDRED_MS },
+  heal2: { next: "idle", duration: SIX_HUNDRED_MS },
 
   // Emote/taunt (sem dano): idle2 → idle3 → idle. Qualquer ação sobrescreve.
   idle2: { next: "idle3", duration: SIX_HUNDRED_MS },

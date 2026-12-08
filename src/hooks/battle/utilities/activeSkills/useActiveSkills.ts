@@ -4,6 +4,7 @@ import {
   BLINK_DISTANCE,
   BLINK_ENERGY_COST,
   CURSED_ENERGY_HEAL_RATIO,
+  CURSED_ENERGY_STRONG_HEAL_RATIO,
   DIVERGENT_FIST_COST,
 } from "@/gameRules/battle/cursedEnergy";
 
@@ -42,7 +43,11 @@ export function useActiveSkills({
     battle.setDelicia((d) => gainAbilityCharge(d, battle.hitsToSpecial));
     playSound("reversalRed");
     if (player.character === "natsuki") {
-      setPlayer((p) => ({ ...p, state: "heal" }));
+      // Cura >= 5% da vida máxima usa a pose forte (`heal2.svg`); abaixo
+      // disso usa `heal.svg`. O efeito visual acompanha a pose escolhida.
+      const strongHeal =
+        heal >= battle.playerMaxHp * CURSED_ENERGY_STRONG_HEAL_RATIO;
+      setPlayer((p) => ({ ...p, state: strongHeal ? "heal2" : "heal" }));
     }
   }, [
     battleManaRef,

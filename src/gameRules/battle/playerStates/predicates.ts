@@ -4,6 +4,7 @@ import { ALL_STATES } from "./constants";
 // ── Predicados ────────────────────────────────────────────
 export const isEmote = isOf(ALL_STATES.EMOTE_STATES);
 export const isReady = isOf(ALL_STATES.READY_STATES);
+export const isHeal = isOf(ALL_STATES.HEAL_STATES);
 export const isMoveState = isOf(ALL_STATES.MOVE_STATES);
 export const isRunState = isOf(ALL_STATES.RUN_STATES);
 export const isCrouched = isOf(ALL_STATES.CROUCHED_STATES);
@@ -47,6 +48,7 @@ export const ALL_PREDICATES = {
   // Espera
   isEmote,
   isReady,
+  isHeal,
 
   // Locomoção
   isMoveState,

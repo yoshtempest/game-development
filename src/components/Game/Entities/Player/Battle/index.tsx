@@ -10,6 +10,7 @@ import { getBlinkConfig } from "./utils/getBlink";
 import { ChargingKiEffect } from "./ChargingKiEffect";
 import { BattleSprite } from "./BattleSprite";
 import { AtomicHalo } from "./AtomicHalo";
+import { HealEffect } from "./HealEffect";
 import { BabidiShield } from "./BabidiShield";
 import { StatusOverlay } from "./StatusOverlay";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
@@ -196,6 +197,10 @@ export function PlayerBattle(props: PlayerBattleProps) {
         )}
 
         {sprite}
+
+        {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
+          <HealEffect strong={state === "heal2"} />
+        )}
 
         <StatusOverlay statuses={activeStatuses} />
 

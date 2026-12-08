@@ -434,8 +434,13 @@ declare global {
   type PlayerMoveState = "walk" | "preWalk" | "run" | "preRun";
   /** Agachado — abaixa a hitbox, golpes altos passam por cima. */
   type PlayerCrouchState = "idleCrounched" | "walkCrounched";
+  /**
+   * Cura do natsuki em duas poses: `heal` (cura fraca, `heal.svg`) e `heal2`
+   * (cura de pelo menos 5% da vida máxima, `heal2.svg` + efeito na cabeça).
+   */
+  type PlayerHealState = "heal" | "heal2";
   /** Espera / recuperação. */
-  type PlayerIdleState = "idle" | "heal";
+  type PlayerIdleState = "idle" | PlayerHealState;
   /**
    * Emote/taunt: ação sem dano que reaproveita os sprites `idle2.svg` e
    * `idle3.svg` da pasta `idle/`. Fica em `PlayerCanActState` porque qualquer

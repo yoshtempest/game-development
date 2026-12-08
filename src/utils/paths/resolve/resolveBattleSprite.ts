@@ -71,6 +71,11 @@ export function resolveBattleSprite(
     if (state === "rioiki") {
       return playerPathNatsukiHabilities(`/domainExpansion/rioiki.svg`);
     }
+    // Cura (Conversão de Energia): `heal.svg` para cura fraca e `heal2.svg`
+    // para cura >= 5% da vida máxima. As duas poses vivem em `habilities/heal/`.
+    if (state === "heal" || state === "heal2") {
+      return playerPathNatsukiHabilities(`/heal/${state}.svg`);
+    }
     const sphereSprite = stateData(NATSUKI_SPHERE_SETUP_SPRITES, state);
     if (sphereSprite) {
       return playerPathNatsukiHabilities(`/Setup/${sphereSprite}.svg`);

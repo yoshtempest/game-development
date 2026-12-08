@@ -1,0 +1,58 @@
+/* Overlay do healEffect: o wrapper posiciona, a imagem anima (sem brigar com
+   o translate do wrapper). */
+.wrap {
+  position: absolute;
+  left: 50%;
+  display: block;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* Cura forte (`heal2.svg`): efeito na cabeça, no topo do sprite. */
+.head {
+  top: 16%;
+  height: 36%;
+}
+
+/* Cura fraca (`heal.svg`): efeito no centro do personagem. */
+.center {
+  top: 50%;
+  height: 46%;
+}
+
+.effect {
+  display: block;
+  width: auto;
+  height: 100%;
+  transform-origin: center;
+  animation: healEffectBurst 300ms ease-out forwards;
+}
+
+@keyframes healEffectBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-10deg);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.08) rotate(4deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(0.98) rotate(-1deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .effect {
+    animation: none;
+  }
+}

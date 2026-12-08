@@ -10,6 +10,13 @@
 export const CURSED_ENERGY_DAMAGE_RATIO = 5;
 export const CURSED_ENERGY_HEAL_RATIO = 5;
 
+/**
+ * Fração da vida máxima a partir da qual a cura do natsuki é considerada
+ * forte: ele usa o sprite `heal2.svg` e o efeito `healEffect.svg` na cabeça.
+ * Abaixo disso usa `heal.svg` com o efeito no centro do personagem.
+ */
+export const CURSED_ENERGY_STRONG_HEAL_RATIO = 0.05;
+
 /** Custo do blink (passiva O Abençoado) em energia amaldiçoada. */
 export const BLINK_ENERGY_COST = 10;
 

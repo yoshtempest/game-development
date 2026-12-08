@@ -26,6 +26,11 @@ export const READY_STATES = unionOf(
   stateSet<PlayerIdleState>("idle"),
   EMOTE_STATES,
 );
+/**
+ * Cura do natsuki: `heal` (cura fraca, sprite `heal.svg` + efeito no centro)
+ * e `heal2` (cura >= 5% da vida máxima, sprite `heal2.svg` + efeito na cabeça).
+ */
+export const HEAL_STATES = stateSet<PlayerHealState>("heal", "heal2");
 
 // ── Ar ────────────────────────────────────────────────────
 /** No ar — a gravidade está no comando. */
@@ -233,6 +238,7 @@ export const ALL_STATES = {
   // Espera
   EMOTE_STATES,
   READY_STATES,
+  HEAL_STATES,
 
   // Locomoção
   MOVE_STATES,
