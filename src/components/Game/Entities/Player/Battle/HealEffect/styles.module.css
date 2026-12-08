@@ -37,12 +37,12 @@
 
   35% {
     opacity: 1;
-    transform: scale(1.08) rotate(4deg);
+    transform: scale(1.08) rotate(10deg);
   }
 
   70% {
     opacity: 1;
-    transform: scale(0.98) rotate(-1deg);
+    transform: scale(0.98) rotate(90deg);
   }
 
   100% {
