@@ -10,6 +10,7 @@ import {
 } from "@/gameRules/npc/bestiary";
 import { BestiaryCard } from "./Card";
 import { CLASS_DATA } from "@/data/npc";
+import { getNpcElementTypes } from "@/data/types/npcElementTypes";
 import type { ElementType } from "@/utils/types/battle/element";
 import type { NPCClass } from "@/data/npc";
 
@@ -48,6 +49,17 @@ export function DeliciaDex() {
 
     const encountered = hasEncountered(npcType);
     const npcClass = getNpcClass(npcType);
+
+    // Filtro de classe: NPC sem classe declarada não casa com nenhuma opção.
+    if (classFilter !== "all" && npcClass !== classFilter) return [];
+
+    // Filtro de tipagem: multi-tipagem conta se qualquer coluna bater.
+    if (
+      elementFilter !== "all" &&
+      !getNpcElementTypes(npcType).includes(elementFilter)
+    ) {
+      return [];
+    }
 
     return [
       {
