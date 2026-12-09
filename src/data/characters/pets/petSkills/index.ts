@@ -7,6 +7,7 @@ export {
   getPetRole,
   getPetSkillDefinition,
   isBattlePet,
+  isMountablePet,
   PET_SKILLS,
 } from "./registry";
 export type {

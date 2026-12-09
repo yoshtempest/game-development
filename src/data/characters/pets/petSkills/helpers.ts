@@ -15,6 +15,7 @@ export function def(
   skill: PetAbilityInfo,
   skillEffect: PetSkillEffect,
   passiveEffect?: PetPassiveEffect,
+  mountable = false,
 ): PetSkillDefinition {
   return {
     petId,
@@ -24,6 +25,7 @@ export function def(
     // O sprite de batalha é o próprio pet: o renderizador tenta `follow/`
     // primeiro e cai para a arte de batalha/default quando ela não existe.
     battleSprite: npcType,
+    mountable,
     passive,
     passiveEffect,
     skill,
@@ -43,4 +45,18 @@ export function isBattlePetFromSkills(
   skills: Record<string, PetSkillDefinition>,
 ): boolean {
   return getPetRoleFromSkills(petId, skills) !== "montaria";
+}
+
+/**
+ * Montaria de exploração: declarada por `mountable` ou pelo role legado
+ * `montaria`. É a única fonte dessa decisão — `PlayerContext` (sprite montado
+ * e passo duplo) e `useExplorePet` (botão/tecla R) leem daqui.
+ */
+export function isMountablePetFromSkills(
+  petId: string,
+  skills: Record<string, PetSkillDefinition>,
+): boolean {
+  const definition = skills[petId];
+  if (!definition) return false;
+  return definition.mountable === true || definition.role === "montaria";
 }

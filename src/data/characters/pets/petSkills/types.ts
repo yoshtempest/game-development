@@ -58,6 +58,12 @@ export type PetSkillDefinition = {
   npcType: string;
   /** Pasta do sprite em batalha; a arte de `follow/` tem prioridade. */
   battleSprite: string;
+  /**
+   * Pode ser montado na exploração (#513). É independente de `role`: o Peru
+   * luta (é `suporte`) e mesmo assim é montaria. O sprite montado continua
+   * vindo de `hasPeru` no `PlayerContext`.
+   */
+  mountable?: boolean;
   passive: PetAbilityInfo;
   passiveEffect?: PetPassiveEffect;
   skill: PetAbilityInfo;

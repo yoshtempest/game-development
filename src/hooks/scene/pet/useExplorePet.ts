@@ -4,8 +4,8 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useEquipment } from "@/contexts/EquipmentContext";
 
 import {
-  getPetRole,
   getPetSkillDefinition,
+  isMountablePet,
 } from "@/data/characters/pets/petSkills";
 
 import { petNpcType } from "@/utils/character/petVisuals";
@@ -53,7 +53,7 @@ export function useExplorePet({ enabled }: Props): ExplorePetState {
 
   const equippedPet = getEquippedInfo(player.character, "pet");
   const canMount =
-    equippedPet != null && getPetRole(equippedPet.id) === "montaria";
+    equippedPet != null && isMountablePet(equippedPet.id);
   const mounted = canMount && !player.petDismounted;
   const isExplore = player.mode === "explore";
 

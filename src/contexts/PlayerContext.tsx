@@ -30,8 +30,7 @@ import { CHARACTER_KEY, PLAYER_CLASS_KEY } from "@/data/storageKeys";
 import { slotKey } from "@/services/save/slotManager";
 import { isCharacter } from "@/data/characters/list";
 import { useSettings } from "@/hooks/settings/useSetting";
-import { getPetRole } from "@/data/characters/pets/petSkills";
-
+import { isMountablePet } from "@/data/characters/pets/petSkills";
 /**
  * Estado que muda com alta frequência (a cada movimento/ataque do player).
  * Quem só lê o player assina este contexto.
@@ -473,7 +472,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const equippedPet = getEquippedInfo(player.character, "pet");
     const isMounted =
       equippedPet != null &&
-      getPetRole(equippedPet.id) === "montaria" &&
+      isMountablePet(equippedPet.id) &&
       !player.petDismounted;
     setPlayer((prev) =>
       prev.hasPeru === isMounted ? prev : { ...prev, hasPeru: isMounted },

@@ -19,4 +19,7 @@ export const pet_turkey: PetSkillDefinition = def(
     cooldownMs: PET_SKILL_COOLDOWN_MS,
   },
   { kind: "blindTornado", missChance: 0.3, durationMs: 4000 },
+  // O Peru luta (role "suporte") e também é montaria de terreno (#513).
+  undefined,
+  true,
 );

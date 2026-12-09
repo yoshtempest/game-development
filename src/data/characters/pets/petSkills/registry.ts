@@ -1,4 +1,8 @@
-import { getPetRoleFromSkills, isBattlePetFromSkills } from "./helpers";
+import {
+  getPetRoleFromSkills,
+  isBattlePetFromSkills,
+  isMountablePetFromSkills,
+} from "./helpers";
 import type { PetSkillDefinition, PetRole } from "./types";
 
 import { pet_rapariga } from "./pets/rapariga";
@@ -43,4 +47,8 @@ export function getPetRole(petId: string): PetRole {
 
 export function isBattlePet(petId: string): boolean {
   return isBattlePetFromSkills(petId, PET_SKILLS);
+}
+
+export function isMountablePet(petId: string): boolean {
+  return isMountablePetFromSkills(petId, PET_SKILLS);
 }
