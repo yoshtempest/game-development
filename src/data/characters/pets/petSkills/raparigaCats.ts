@@ -132,8 +132,10 @@ export function pickRaparigaCat(
 }
 
 /**
- * Caminho esperado do sprite do gato. O arquivo ainda não existe no repo —
- * quem renderiza precisa tratar a falha de carregamento (`onError`).
+ * Caminho do sprite do gato. Os arquivos vivem em
+ * `public/assets/npcs/pets/rapariga/cats/`; quem renderiza ainda trata a
+ * falha de carregamento (`onError`) para que um build sem a arte não quebre
+ * a apresentação da habilidade.
  */
 export function raparigaCatSprite(id: RaparigaCatId): string {
   return npcPathPets(`rapariga/cats/${RAPARIGA_CATS[id].sprite}`);

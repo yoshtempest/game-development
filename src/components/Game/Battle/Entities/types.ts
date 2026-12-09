@@ -34,6 +34,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
+import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 
 export type BattleEntitiesBattle = {
   piercings: { id: number; x: number; y: number }[];
@@ -134,6 +135,8 @@ export type Props = {
   fishingNet?: { x: number; y: number } | null;
   /** Efeitos das habilidades da Laricell (parede, brincos, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
+  /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
+  petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];
   /** Portal/bomba/explosão da Energia Dimensional do babidi. */
   babidiBombDrop?: BabidiBombDropVisual | null;

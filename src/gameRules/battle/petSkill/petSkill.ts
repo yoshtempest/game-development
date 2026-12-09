@@ -205,6 +205,11 @@ export function runPetSkill(
         spawnDamageRef.current?.(0, s.x, s.y, "blind");
       }
       deps.summonsPetBlindRef.current = next;
+      deps.onVisual?.({
+        kind: "tornado",
+        x: battle.npcHP > 0 ? npc.x : playerX,
+        y: battle.npcHP > 0 ? npc.y : playerY,
+      });
       break;
     }
     case "summon": {
@@ -229,9 +234,11 @@ export function runPetSkill(
       }
       break;
     }
-    case "summonCat":
-      runRaparigaCat(def.npcType, deps);
+    case "summonCat": {
+      const catId = runRaparigaCat(def.npcType, deps);
+      deps.onVisual?.({ kind: "cat", catId });
       break;
+    }
     case "shield":
       battle.setPlayerShield((shield) => shield + effect.amount);
       break;
@@ -291,6 +298,16 @@ function runTsunami(
   } = deps;
   const baseDamage = getPetBaseDamage(petLevel, petStars);
   const now = Date.now();
+
+  // A onda nasce no jogador e varre para o lado do inimigo mais próximo que
+  // ainda está de pé. Emitir antes do dano garante que o visual apareça mesmo
+  // quando o golpe mata o alvo (o evento é só apresentação).
+  const liveSummon = summons.find((s) => !s.isDying && s.hp > 0);
+  const anchorX = battle.npcHP > 0 ? npc.x : (liveSummon?.x ?? playerX);
+  const dir: 1 | -1 = anchorX >= playerX ? 1 : -1;
+  if (battle.npcHP > 0 || liveSummon) {
+    deps.onVisual?.({ kind: "tsunami", fromX: playerX, dir });
+  }
 
   if (battle.npcHP > 0) {
     const dmg = calcPetDamage({

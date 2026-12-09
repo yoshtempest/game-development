@@ -3,7 +3,23 @@ import type { RefObject } from "react";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { Enchantment } from "@/data/equipment/enchantments";
+import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
+
+/**
+ * O que a cena precisa desenhar quando a habilidade do pet acontece. É só
+ * apresentação: o efeito de jogo (dano, cegueira, empurrão) é resolvido aqui
+ * nos funis normais antes de emitir o evento.
+ *
+ * - `cat`: sprite do gato sorteado pela Rapariga, perto do jogador.
+ * - `tornado`: tornado do Peru na posição do alvo que ficou cego.
+ * - `tsunami`: onda do Leviathan saindo da posição do jogador; `dir` é o lado
+ *   para onde ela varre a arena (1 = direita, -1 = esquerda).
+ */
+export type PetSkillVisualEvent =
+  | { kind: "cat"; catId: RaparigaCatId }
+  | { kind: "tornado"; x: number; y: number }
+  | { kind: "tsunami"; fromX: number; dir: 1 | -1 };
 
 export type PetSkillRunDeps = {
   petLevel: number;
@@ -71,5 +87,7 @@ export type PetSkillRunDeps = {
   npcPetBlindRef: RefObject<PetBlind>;
   /** Cegueira do Tornado de Terra (Peru) por summon inimigo (id → cegueira). */
   summonsPetBlindRef: RefObject<Record<string, PetBlind>>;
+  /** Apresentação da habilidade na cena (não altera nenhuma regra). */
+  onVisual?: (visual: PetSkillVisualEvent) => void;
   playSound: (sound: SoundId, loop?: boolean, volumeOverride?: number) => void;
 };

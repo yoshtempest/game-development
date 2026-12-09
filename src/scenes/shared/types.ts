@@ -61,6 +61,8 @@ export type BattleSceneApi = {
   coffins: ReturnType<typeof useCoffinAnimation>["coffins"];
   pet: Battle["pet"];
   petSkill: Battle["petSkill"];
+  /** Visual da última habilidade do pet (gato, tornado ou tsunami). */
+  petSkillVisual: import("@/hooks/battle/player/pets/petSkill/types").PetSkillVisual | null;
   charProgress: CharactersProgress[CharacterId];
   missingXp: number;
   xpReward: number;

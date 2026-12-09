@@ -23,6 +23,7 @@ import { SpecialProjectile } from "./Projectiles/SpecialProjectile";
 import { EnergyProjectile } from "./Projectiles/EnergyProjectile";
 import { FishingNet } from "./Babidi/FishingNet";
 import { LaricellEffects } from "./Laricell";
+import { PetSkillEffects } from "./PetSkillEffects";
 import { BabidiClone } from "./Babidi/Clone";
 import { MissileProjectile } from "./Projectiles/MissileProjectile";
 import { LootBag } from "./LootBag";
@@ -84,6 +85,7 @@ export function BattleEntities({
   babidiMissileProjectiles = [],
   fishingNet = null,
   laricellVisual = null,
+  petSkillVisual = null,
   babidiClones = [],
   babidiBombDrop = null,
   babidiAttackVariant,
@@ -278,6 +280,14 @@ export function BattleEntities({
         player={player}
         battleScaleX={battleScaleX}
         battleScaleY={battleScaleY}
+      />
+
+      <PetSkillEffects
+        visual={petSkillVisual}
+        player={player}
+        battleScaleX={battleScaleX}
+        battleScaleY={battleScaleY}
+        TILE_SIZE={TILE_SIZE}
       />
 
       {babidiClones.map((clone) => (

@@ -57,6 +57,13 @@ import {
 import { runPetSkill } from "@/gameRules/battle/petSkill/petSkill";
 import { usePetProgress } from "@/contexts/PetProgressContext";
 import { getPetAffinityMultiplier } from "@/gameRules/pets/affinity";
+import {
+  ONE_THOUSAND_FIVE_HUNDRED_MS,
+  ONE_THOUSAND_MS,
+  TWO_THOUSAND_MS,
+} from "@/data/ms";
+import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
+import type { PetSkillVisualEvent } from "@/gameRules/battle/petSkill/types";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 
@@ -438,6 +445,37 @@ export function useBattleCombat({
     equippedPetInfo ? getPetAffinity(equippedPetInfo.id).value : 0,
   );
 
+  // Visual da habilidade do pet: a regra só emite o evento, a cena desenha.
+  // O timer limpa o estado sozinho e é cancelado no unmount (nada de sprite
+  // fantasma atravessando para a próxima batalha).
+  const [petSkillVisual, setPetSkillVisual] = useState<PetSkillVisual | null>(
+    null,
+  );
+  const petVisualTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const petVisualNonceRef = useRef(0);
+
+  const showPetSkillVisual = useCallback((event: PetSkillVisualEvent) => {
+    petVisualNonceRef.current += 1;
+    setPetSkillVisual({ ...event, nonce: petVisualNonceRef.current });
+    if (petVisualTimerRef.current) clearTimeout(petVisualTimerRef.current);
+    const duration =
+      event.kind === "cat"
+        ? ONE_THOUSAND_MS
+        : event.kind === "tornado"
+          ? TWO_THOUSAND_MS
+          : ONE_THOUSAND_FIVE_HUNDRED_MS;
+    petVisualTimerRef.current = setTimeout(() => {
+      setPetSkillVisual(null);
+      petVisualTimerRef.current = null;
+    }, duration);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (petVisualTimerRef.current) clearTimeout(petVisualTimerRef.current);
+    };
+  }, []);
+
   executePetSkillRef.current = () => {
     if (!petSkillDef || battle.isEnding.current) return;
     runPetSkill(petSkillDef, {
@@ -469,6 +507,7 @@ export function useBattleCombat({
       npcStaggerRef: refs.npcStaggerRef,
       npcPetBlindRef: battle.npcPetBlindRef,
       summonsPetBlindRef: battle.summonsPetBlindRef,
+      onVisual: showPetSkillVisual,
     });
   };
 
@@ -1462,6 +1501,7 @@ export function useBattleCombat({
 
   return {
     ...natsukiSpheres,
+    petSkillVisual,
     babidiBombDrop: bombDrop.visual,
     babidiBombDropPress: bombDrop.press,
     babidiBombDropUsable: bombDrop.usable,
