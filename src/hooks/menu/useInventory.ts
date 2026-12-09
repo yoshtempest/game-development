@@ -234,5 +234,7 @@ export function useInventoryMenu(
     selectedIndex,
     filterFocused,
     setFilterFocused,
+    /** Seleção por clique/toque no grid (o confirmar continua via camada). */
+    selectIndex: setSelectedIndex,
   };
 }

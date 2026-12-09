@@ -53,6 +53,30 @@ export function useContainer({
     onCloseRef.current?.();
   }, [onCloseRef]);
 
+  /**
+   * Pega o item do slot do índice recebido. Teclado e clique compartilham,
+   * então o clique no slot se comporta exatamente como confirmar nele.
+   */
+  const pickAt = useCallback(
+    (index: number) => {
+      setSelectedIndex(index);
+      const slot = slotsRef.current[index] ?? null;
+      if (!slot) return;
+
+      const handled = onPickupRef.current?.(index, slot) ?? true;
+      if (!handled) return;
+
+      setSlots((prev) => prev.map((s, i) => (i === index ? null : s)));
+      playSelectRef.current();
+
+      // Se este é o slot de respawn, registra o tempo do pickup
+      if (respawnRef.current && index === respawnRef.current.slot) {
+        lastPickupTimeRef.current = Date.now();
+      }
+    },
+    [onPickupRef, playSelectRef, respawnRef, setSlots, slotsRef],
+  );
+
   // Respawn logic: se configurado, verifica periodicamente se o item deve reaparecer
   useEffect(() => {
     if (!respawnRef.current) return;
@@ -132,20 +156,7 @@ export function useContainer({
       },
 
       onConfirm: () => {
-        const index = selectedIndexRef.current;
-        const slot = slotsRef.current[index] ?? null;
-        if (!slot) return true;
-
-        const handled = onPickupRef.current?.(index, slot) ?? true;
-        if (handled) {
-          setSlots((prev) => prev.map((s, i) => (i === index ? null : s)));
-          playSelectRef.current();
-
-          // Se este é o slot de respawn, registra o tempo do pickup
-          if (respawnRef.current && index === respawnRef.current.slot) {
-            lastPickupTimeRef.current = Date.now();
-          }
-        }
+        pickAt(selectedIndexRef.current);
         return true;
       },
 
@@ -167,6 +178,7 @@ export function useContainer({
     setSlots,
     colsRef,
     onPickupRef,
+    pickAt,
     playCloseRef,
     playMoveRef,
     playSelectRef,
@@ -183,5 +195,6 @@ export function useContainer({
     slots,
     setSlots,
     selectedIndex,
+    pickAt,
   };
 }

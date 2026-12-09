@@ -12,6 +12,8 @@ type Props = {
   isTierOwned: (index: number) => boolean;
   highestOwned: number;
   listRef: RefObject<HTMLDivElement | null>;
+  /** Clique/toque numa tier. */
+  onSelect: (index: number) => void;
 };
 
 export function TierList({
@@ -20,6 +22,7 @@ export function TierList({
   isTierOwned,
   highestOwned,
   listRef,
+  onSelect,
 }: Props) {
   return (
     <div className={styles.tierList} ref={listRef}>
@@ -31,6 +34,7 @@ export function TierList({
           selected={index === selectedIndex}
           owned={isTierOwned(index)}
           maxOwned={index <= highestOwned}
+          onSelect={() => onSelect(index)}
         />
       ))}
     </div>

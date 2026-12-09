@@ -68,48 +68,49 @@ export function useConfigActions({
   onContentConfirmRef,
   setScreen,
 }: UseConfigActionsParams) {
-  const handleConfirm = useCallback((): boolean => {
-    if (screenRef.current !== "menu") return true;
-    if (isOnTabRef.current) return true;
+  /**
+   * Executa a ação de uma célula pelos índices recebidos. O teclado passa os
+   * refs; o clique/toque passa o alvo direto, sem esperar o próximo render.
+   */
+  const confirmAt = useCallback(
+    (col: number, idx: number): boolean => {
+      if (screenRef.current !== "menu") return true;
 
-    playSelectRef.current();
+      playSelectRef.current();
 
-    const col = selectedColumnRef.current;
-    const idx = selectedIndexRef.current;
+      if (activeTabRef.current === "geral") {
+        if (col === 2) {
+          if (idx === 0) {
+            setShowQuestIndicatorRef.current(!showQuestIndicator);
+          }
 
-    if (activeTabRef.current === "geral") {
-      if (col === 2) {
-        if (idx === 0) {
-          setShowQuestIndicatorRef.current(!showQuestIndicator);
-        }
+          if (idx === 1) {
+            setSharedXpRef.current(!sharedXp);
+          }
 
-        if (idx === 1) {
-          setSharedXpRef.current(!sharedXp);
-        }
+          if (idx === 2) {
+            setScreen("tutorial");
+          }
 
-        if (idx === 2) {
-          setScreen("tutorial");
-        }
+          if (idx === 3) {
+            checkForUpdateRef.current();
+          }
 
-        if (idx === 3) {
-          checkForUpdateRef.current();
-        }
+          if (idx === 4) {
+            if (isInstalledRef.current) {
+              setShowInstalledMessageRef.current(true);
+            } else if (methodRef.current === "native") {
+              void installRef.current();
+            } else {
+              setShowInstructionsRef.current(true);
+            }
+          }
 
-        if (idx === 4) {
-          if (isInstalledRef.current) {
-            setShowInstalledMessageRef.current(true);
-          } else if (methodRef.current === "native") {
-            void installRef.current();
-          } else {
-            setShowInstructionsRef.current(true);
+          if (idx === 5) {
+            setLanguageRef.current(language === "pt" ? "en" : "pt");
           }
         }
-
-        if (idx === 5) {
-          setLanguageRef.current(language === "pt" ? "en" : "pt");
-        }
       }
-    }
 
     if (activeTabRef.current === "batalha") {
       if (idx === 0) {
@@ -144,10 +145,7 @@ export function useConfigActions({
     showAbilityIntro,
     language,
     screenRef,
-    isOnTabRef,
     activeTabRef,
-    selectedColumnRef,
-    selectedIndexRef,
     playSelectRef,
     setShowQuestIndicatorRef,
     setSharedXpRef,
@@ -167,6 +165,12 @@ export function useConfigActions({
     onContentConfirmRef,
   ]);
 
+  const handleConfirm = useCallback((): boolean => {
+    if (screenRef.current !== "menu") return true;
+    if (isOnTabRef.current) return true;
+    return confirmAt(selectedColumnRef.current, selectedIndexRef.current);
+  }, [confirmAt, screenRef, isOnTabRef, selectedColumnRef, selectedIndexRef]);
+
   const handleCancel = useCallback((): boolean => {
     if (modeRef.current === "battle") return true;
     playCloseRef.current();
@@ -178,5 +182,5 @@ export function useConfigActions({
     return false;
   }, [modeRef, playCloseRef, screenRef, setScreen]);
 
-  return { handleConfirm, handleCancel };
+  return { handleConfirm, handleCancel, confirmAt };
 }

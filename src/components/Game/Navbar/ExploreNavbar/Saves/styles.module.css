@@ -25,6 +25,7 @@
   transition:
     border-color 0.2s,
     background 0.2s;
+  cursor: pointer;
 }
 
 .slotCard.selected {

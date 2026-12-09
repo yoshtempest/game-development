@@ -16,6 +16,8 @@ type CharacterCardProps = {
   character: CharacterOption;
   isSelected: boolean;
   progress: CharacterProgress;
+  /** Seleciona e equipa o personagem (clique/toque direto no card). */
+  onSelect?: () => void;
   /** Abre o Status deste personagem. */
   onShowStatus?: (characterId: CharacterId) => void;
 };
@@ -24,6 +26,7 @@ export function CharacterCard({
   character,
   isSelected,
   progress,
+  onSelect,
   onShowStatus,
 }: CharacterCardProps) {
   const { player } = usePlayer();
@@ -35,6 +38,7 @@ export function CharacterCard({
       className={`${styles.character} ${
         !character.selectable ? styles.characterDisabled : ""
       } ${isSelected ? styles.selected : ""}`}
+      onClick={character.selectable ? onSelect : undefined}
     >
       {isSelected && <span className={`cursor ${styles.cursor}`}>▼</span>}
 
@@ -94,7 +98,16 @@ export function CharacterCard({
         </p>
         {isEquipped && <p className={styles.inUse}>Em uso</p>}
         {onShowStatus && character.selectable && (
-          <button onClick={() => onShowStatus(character.image)}><img src={navbarIconPath("status.svg")}/>Status</button>
+          <button
+            onClick={(event) => {
+              // O card equipa o personagem ao clique; o Status só inspeciona.
+              event.stopPropagation();
+              onShowStatus(character.image);
+            }}
+          >
+            <img src={navbarIconPath("status.svg")} />
+            Status
+          </button>
         )}
       </div>
     </div>

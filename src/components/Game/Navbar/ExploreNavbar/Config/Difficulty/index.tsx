@@ -9,6 +9,8 @@ type Props = {
   activeDifficulty: NpcDifficulty;
   onPrev: () => void;
   onNext: () => void;
+  /** Clique/toque no card: só seleciona (os triângulos ciclam). */
+  onSelect?: () => void;
 };
 
 export function DifficultySection({
@@ -17,6 +19,7 @@ export function DifficultySection({
   activeDifficulty,
   onPrev,
   onNext,
+  onSelect,
 }: Props) {
   const isSelected = selectedColumn === 0 && selectedIndex === 0;
 
@@ -42,6 +45,7 @@ export function DifficultySection({
 
         <div
           className={`${styles.item} ${styles.active} ${isSelected ? styles.selected : ""}`}
+          onClick={onSelect}
         >
           <h2>
             {(

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { circularNext, circularPrev } from "@/gameRules/menu/navigation";
+import { getSelected } from "@/gameRules/menu/selection";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 
@@ -27,6 +28,21 @@ export function useGameModeMenu() {
   const playMoveRef = useLatestRef(playMove);
   const playSelectRef = useLatestRef(playSelect);
   const pushControlsRef = useLatestRef(pushControls);
+  const navigateRef = useLatestRef(navigate);
+
+  /** Abre o modo de jogo do índice recebido. Teclado e clique compartilham. */
+  const openIndex = (index: number) => {
+    playSelectRef.current();
+    const selected = getSelected(GAME_MODE_OPTIONS, index);
+    void navigateRef.current(selected.route);
+  };
+  const openIndexRef = useLatestRef(openIndex);
+
+  /** Clique/toque num modo: seleciona e navega no mesmo frame. */
+  const activateIndex = (index: number) => {
+    setSelectedIndex(index);
+    openIndexRef.current(index);
+  };
 
   useEffect(() => {
     const controls = {
@@ -45,10 +61,7 @@ export function useGameModeMenu() {
       },
 
       onConfirm: () => {
-        playSelectRef.current();
-        const selected = GAME_MODE_OPTIONS[selectedIndexRef.current]!;
-
-        void navigate(selected.route);
+        openIndexRef.current(selectedIndexRef.current);
         return true;
       },
 
@@ -60,10 +73,11 @@ export function useGameModeMenu() {
 
     const remove = pushControlsRef.current(controls);
     return () => remove();
-  }, [navigate, playMoveRef, playSelectRef, pushControlsRef]);
+  }, [playMoveRef, playSelectRef, pushControlsRef, openIndexRef]);
 
   return {
     selectedIndex,
     options: GAME_MODE_OPTIONS,
+    activateIndex,
   };
 }

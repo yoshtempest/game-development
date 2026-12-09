@@ -14,6 +14,8 @@ type Props = {
   size: number;
   slots: ContainerSlot[];
   selectedIndex: number;
+  onPickupSlot: (index: number) => void;
+  onClose: () => void;
 };
 
 function SlotContent({ slot }: { slot: ContainerSlot }) {
@@ -43,6 +45,8 @@ export function Container({
   size,
   slots,
   selectedIndex,
+  onPickupSlot,
+  onClose,
 }: Props) {
   const { items } = useInventory();
 
@@ -65,7 +69,8 @@ export function Container({
             {renderedSlots.map((slot, i) => (
               <div
                 key={i}
-                className={`${styles.slot} ${i === selectedIndex ? styles.slotSelected : ""}`}
+                className={`${styles.slot} ${i === selectedIndex ? styles.slotSelected : ""} ${slot ? styles.slotClickable : ""}`}
+                onClick={slot ? () => onPickupSlot(i) : undefined}
               >
                 <SlotContent slot={slot} />
               </div>
@@ -89,6 +94,9 @@ export function Container({
           </div>
 
           <div className="hint">[L] Pegar · [B] Fechar</div>
+          <button type="button" className={styles.closeButton} onClick={onClose}>
+            Fechar
+          </button>
         </div>
       </div>
     </div>

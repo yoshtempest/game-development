@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
@@ -28,31 +28,47 @@ export function useDropControls({ isOpen, maxQty, onDrop, onClose }: Params) {
     setQty(1);
   }, [isOpen]);
 
+  const increase = useCallback(() => {
+    playMoveRef.current();
+    setQty((prev) => Math.min(prev + 1, maxQtyRef.current));
+  }, [maxQtyRef, playMoveRef]);
+
+  const decrease = useCallback(() => {
+    playMoveRef.current();
+    setQty((prev) => Math.max(prev - 1, 1));
+  }, [playMoveRef]);
+
+  const confirmDrop = useCallback(() => {
+    playSelectRef.current();
+    onDropRef.current(qtyRef.current);
+  }, [onDropRef, playSelectRef, qtyRef]);
+
+  const cancel = useCallback(() => {
+    playCloseRef.current();
+    onCloseRef.current();
+  }, [onCloseRef, playCloseRef]);
+
   useEffect(() => {
     if (!isOpen) return;
 
     const controls = {
       onUp: () => {
-        playMoveRef.current();
-        setQty((prev) => Math.min(prev + 1, maxQtyRef.current));
+        increase();
         return true;
       },
 
       onDown: () => {
-        playMoveRef.current();
-        setQty((prev) => Math.max(prev - 1, 1));
+        decrease();
         return true;
       },
 
       onConfirm: () => {
-        playSelectRef.current();
-        onDropRef.current(qtyRef.current);
+        confirmDrop();
         return true;
       },
 
       onCancel: () => {
-        playCloseRef.current();
-        onCloseRef.current();
+        cancel();
         return true;
       },
 
@@ -64,14 +80,11 @@ export function useDropControls({ isOpen, maxQty, onDrop, onClose }: Params) {
   }, [
     isOpen,
     pushControls,
-    maxQtyRef,
-    onDropRef,
-    onCloseRef,
-    playMoveRef,
-    playSelectRef,
-    playCloseRef,
-    qtyRef,
+    increase,
+    decrease,
+    confirmDrop,
+    cancel,
   ]);
 
-  return { qty, setQty };
+  return { qty, setQty, increase, decrease, confirmDrop, cancel };
 }

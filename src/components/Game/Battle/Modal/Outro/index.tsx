@@ -43,6 +43,16 @@ export function BattleOutro({
   const skipRef = useLatestRef(skip);
   const onNextRef = useLatestRef(onNext);
 
+  /** Avança: completa o texto ou, se já completo, segue. Clique e L usam isto. */
+  const handleAdvance = () => {
+    if (!isCompleteRef.current) {
+      skipRef.current();
+      return;
+    }
+    onNextRef.current?.();
+  };
+  const handleAdvanceRef = useLatestRef(handleAdvance);
+
   useEffect(() => {
     const remove = pushControls({
       onUp: () => true,
@@ -50,23 +60,16 @@ export function BattleOutro({
       onLeft: () => true,
       onRight: () => true,
       onConfirm: () => {
-        if (!isCompleteRef.current) {
-          skipRef.current();
-          return true;
-        }
-        if (onNextRef.current) {
-          onNextRef.current();
-          return true;
-        }
-        return;
+        handleAdvanceRef.current();
+        return true;
       },
     });
     return remove;
-  }, [pushControls, isCompleteRef, onNextRef, skipRef]);
+  }, [pushControls, handleAdvanceRef]);
 
   return (
     <div className="overlay">
-      <div className="talkingContainer">
+      <div className="talkingContainer" onClick={handleAdvance}>
         <div className="talking">
           <h1>{title}</h1>
           <h2>{displayedText}</h2>

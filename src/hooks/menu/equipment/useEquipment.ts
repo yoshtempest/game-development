@@ -206,6 +206,19 @@ export function useEquipmentMenu(
   handleUseItemRef.current = handleUseItem;
   const navigateRef = useLatestRef(navigate);
 
+  /**
+   * Clique/toque: seleciona o índice clicado e executa a ação na hora. A ação
+   * já recebe o índice, então não depende do `selectedIndexRef` defasado.
+   */
+  const activateIndex = useCallback(
+    (index: number) => {
+      playMoveRef.current();
+      setSelectedIndex(index);
+      handleUseItemRef.current(index);
+    },
+    [playMoveRef],
+  );
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -247,5 +260,6 @@ export function useEquipmentMenu(
     filteredItems,
     filter,
     allCollected,
+    activateIndex,
   };
 }

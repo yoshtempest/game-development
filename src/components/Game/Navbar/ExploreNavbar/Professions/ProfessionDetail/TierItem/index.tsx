@@ -8,15 +8,25 @@ type Props = {
   selected: boolean;
   owned: boolean;
   maxOwned: boolean;
+  /** Clique/toque: seleciona esta tier. */
+  onSelect?: () => void;
 };
 
-export function TierItem({ tier, baseName, selected, owned, maxOwned }: Props) {
+export function TierItem({
+  tier,
+  baseName,
+  selected,
+  owned,
+  maxOwned,
+  onSelect,
+}: Props) {
   const color = RANK_COLORS[tier.rank];
 
   return (
     <div
       className={`${styles.tierItem} ${selected ? styles.tierSelected : ""}`}
       style={{ borderLeftColor: maxOwned ? color : "transparent" }}
+      onClick={onSelect}
     >
       <div
         className={styles.tierDot}

@@ -38,6 +38,7 @@ export function CharacterStatus({ initialView }: Props) {
     selectableCharacters,
     selectedIndex,
     statusFor,
+    chooseIndex,
     openStatus,
     closeStatus,
   } = useCharacterMenu(view === "grid", listRef);
@@ -91,6 +92,11 @@ export function CharacterStatus({ initialView }: Props) {
               character={char}
               isSelected={isSelected}
               progress={charProgress}
+              onSelect={
+                selectableIndex >= 0
+                  ? () => chooseIndex(selectableIndex)
+                  : undefined
+              }
               onShowStatus={(id) => {
                 openStatus(id);
                 setView("status");

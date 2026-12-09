@@ -12,9 +12,11 @@ const REWARD_ICON: Partial<Record<QuestRewardsType, string>> = {
 type Props = {
   quest: Quest;
   selected: boolean;
+  /** Clique/toque: seleciona e resgata a recompensa quando disponível. */
+  onClick?: () => void;
 };
 
-export function QuestCard({ quest, selected }: Props) {
+export function QuestCard({ quest, selected, onClick }: Props) {
   const isActive = quest.completed && !quest.claimed;
   const icon = quest.rewardsType ? REWARD_ICON[quest.rewardsType] : null;
 
@@ -26,6 +28,7 @@ export function QuestCard({ quest, selected }: Props) {
         opacity: isActive ? 0.8 : 1,
       }}
       className={styles.container}
+      onClick={onClick}
     >
       <div className={styles.row}>
         <img

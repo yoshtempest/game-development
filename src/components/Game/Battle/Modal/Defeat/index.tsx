@@ -35,25 +35,35 @@ export function DefeatModal({
   const setModeRef = useLatestRef(setMode);
   const playMoveRef = useLatestRef(playMove);
 
+  const execute = useCallback(
+    (selection: DefeatMenuSelection) => {
+      if (selection === "retry" && showRetry) {
+        playSound("tryAgain");
+        onContinueRef.current();
+      } else {
+        playSound("run");
+        onBackRef.current();
+        setModeRef.current("explore");
+      }
+    },
+    [playSound, showRetry, onBackRef, onContinueRef, setModeRef],
+  );
+
   const executeSelected = useCallback(() => {
-    if (menuSelection === "retry" && showRetry) {
-      playSound("tryAgain");
-      onContinueRef.current();
-    } else {
-      playSound("run");
-      onBackRef.current();
-      setModeRef.current("explore");
-    }
-  }, [
-    menuSelection,
-    playSound,
-    showRetry,
-    onBackRef,
-    onContinueRef,
-    setModeRef,
-  ]);
+    execute(menuSelection);
+  }, [execute, menuSelection]);
 
   const executeSelectedRef = useLatestRef(executeSelected);
+  const executeRef = useLatestRef(execute);
+
+  /** Clique/toque: seleciona o botão e executa essa ação, sem depender do estado. */
+  const handleButtonClick = useCallback(
+    (selection: DefeatMenuSelection) => {
+      setMenuSelection(selection);
+      executeRef.current(selection);
+    },
+    [executeRef],
+  );
 
   useEffect(() => {
     if (isOpen && !hasPlayedRef.current) {
@@ -133,13 +143,16 @@ export function DefeatModal({
         <ActivePotionDisplay />
         <div className={styles.buttonContainer}>
           {showRetry && (
-            <button className={menuBtnClass("retry")} onClick={executeSelected}>
+            <button
+              className={menuBtnClass("retry")}
+              onClick={() => handleButtonClick("retry")}
+            >
               Tentar novamente
             </button>
           )}
 
           <FleeButton
-            onClick={executeSelected}
+            onClick={() => handleButtonClick("flee")}
             isSelected={menuSelection === "flee"}
           />
         </div>

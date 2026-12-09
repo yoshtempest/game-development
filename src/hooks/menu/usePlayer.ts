@@ -35,6 +35,19 @@ export function usePlayerMenu(
   const playSelectRef = useLatestRef(playSelect);
   const pushControlsRef = useLatestRef(pushControls);
 
+  /** Clique/toque num personagem (0 = resumo): seleciona direto. */
+  const selectIndex = (index: number) => {
+    playMoveRef.current();
+    setSelectedIndex(index);
+  };
+
+  /** Clique/toque em "Recompensas": abre a subtela. */
+  const openRewards = () => {
+    playSelectRef.current();
+    setSelectedRewardIndex(0);
+    setSubView("rewards");
+  };
+
   const doScroll = useRef((dy: number) => {
     scrollRef?.current?.scrollBy({ top: dy, behavior: "smooth" });
   });
@@ -139,5 +152,7 @@ export function usePlayerMenu(
     setSubView,
     selectedRewardIndex,
     setSelectedRewardIndex,
+    selectIndex,
+    openRewards,
   };
 }

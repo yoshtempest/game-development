@@ -32,6 +32,7 @@
   border-radius: var(--size-2);
   overflow-wrap: break-word;
   position: relative;
+  cursor: pointer;
 }
 
 .talking h1 {

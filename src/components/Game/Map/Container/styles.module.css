@@ -47,6 +47,14 @@
   border-color: var(--gold);
 }
 
+.slotClickable {
+  cursor: pointer;
+}
+
+.slotClickable:hover {
+  border-color: var(--gold);
+}
+
 .slotContent {
   display: flex;
   flex-direction: column;
@@ -87,4 +95,20 @@
   font-size: var(--fs-11);
   color: var(--text-muted);
   text-align: center;
+}
+
+.closeButton {
+  display: block;
+  margin: var(--smaller) auto 0;
+  padding: var(--fs-6) var(--small);
+  border-radius: var(--size-4);
+  border: var(--size-1) solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  border-color: var(--gold);
 }

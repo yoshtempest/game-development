@@ -9,6 +9,8 @@ type Props = {
   activeSpeed: DialogueSpeed;
   onPrev: () => void;
   onNext: () => void;
+  /** Clique/toque no card: só seleciona (os triângulos ciclam). */
+  onSelect?: () => void;
 };
 
 export function DialogueSpeedSection({
@@ -17,6 +19,7 @@ export function DialogueSpeedSection({
   activeSpeed,
   onPrev,
   onNext,
+  onSelect,
 }: Props) {
   const isSelected = selectedColumn === 1 && selectedIndex === 0;
 
@@ -41,6 +44,7 @@ export function DialogueSpeedSection({
 
         <div
           className={`${styles.item} ${styles.active} ${isSelected ? styles.selected : ""}`}
+          onClick={onSelect}
         >
           <h2>{SPEED_LABEL[activeSpeed].toUpperCase()}</h2>
         </div>

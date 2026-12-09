@@ -36,7 +36,7 @@ export function RewardsView({
         otherChestAvailable={false}
         selectedIndex={rewardOptionIndex}
         onSelect={onSelect}
-        onConfirm={onCloseDaily}
+        onConfirm={() => onCloseDaily()}
       />
     );
   }
@@ -49,8 +49,8 @@ export function RewardsView({
         otherChestAvailable={hasOtherChest}
         selectedIndex={rewardOptionIndex}
         onSelect={onSelect}
-        onConfirm={() => {
-          if (rewardOptionCount > 1 && rewardOptionIndex === 0) {
+        onConfirm={(index) => {
+          if (rewardOptionCount > 1 && index === 0) {
             onOpenNextChest(lastOpened?.chestId);
           } else {
             onCloseChest();

@@ -7,3 +7,7 @@
   background-color: var(--primary-color);
   border: var(--size-2) solid var(--background-color);
 }
+
+.option {
+  cursor: pointer;
+}

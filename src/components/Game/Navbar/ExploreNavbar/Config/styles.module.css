@@ -99,6 +99,7 @@
   justify-content: center;
   padding: var(--fs-8) var(--small);
   min-width: var(--size-77);
+  cursor: pointer;
   background: linear-gradient(
     90deg,
     var(--nav-panel-line),
@@ -213,6 +214,7 @@
   padding: var(--fs-8) var(--smaller);
   border-radius: var(--size-5);
   text-align: center;
+  cursor: pointer;
   color: var(--text-color);
   background: linear-gradient(
     180deg,

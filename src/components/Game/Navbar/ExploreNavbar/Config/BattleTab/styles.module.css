@@ -25,6 +25,7 @@
   align-self: center;
   border: var(--size-2) solid var(--primary-color);
   text-wrap: nowrap;
+  cursor: pointer;
 }
 
 .toggleItem.selected {

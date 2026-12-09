@@ -26,7 +26,7 @@ export function LootBagModal({
   onCollectOne,
   onClose,
 }: Props) {
-  const { selectedIndex } = useLootBagControls({
+  const { selectedIndex, activateIndex } = useLootBagControls({
     isOpen,
     onCollectAll,
     onCollectOne,
@@ -69,6 +69,7 @@ export function LootBagModal({
             <div
               key={opt.key}
               className={`${styles.option} ${i === selectedIndex ? styles.optionSelected : ""}`}
+              onClick={() => activateIndex(i)}
             >
               <span className={styles.optionLabel}>
                 [{opt.key}] {opt.label}

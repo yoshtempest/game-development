@@ -157,7 +157,24 @@ export function useConfigSelection(
     [activeSpeedRef, setDialogueSpeedRef, playMoveRef],
   );
 
-  const { handleConfirm, handleCancel } = useConfigActions({
+  /** Clique/toque numa aba do topo. */
+  const selectTab = useCallback(
+    (tab: ConfigTab) => {
+      playMoveRef.current();
+      setActiveTab(tab);
+      setIsOnTab(true);
+    },
+    [playMoveRef],
+  );
+
+  /** Clique/toque numa célula: só move a seleção (setas/cards). */
+  const selectCell = useCallback((column: number, index: number) => {
+    setSelectedColumn(column);
+    setSelectedIndex(index);
+    setIsOnTab(false);
+  }, []);
+
+  const { handleConfirm, handleCancel, confirmAt } = useConfigActions({
     showQuestIndicator,
     sharedXp,
     showComboAction,
@@ -189,6 +206,21 @@ export function useConfigSelection(
     onContentConfirmRef,
     setScreen,
   });
+
+  /**
+   * Clique/toque que já executa a ação da célula. Seleciona primeiro para o
+   * destaque acompanhar e reusa `confirmAt` — o clique e o botão de confirmar
+   * não podem divergir.
+   */
+  const activateCell = useCallback(
+    (column: number, index: number) => {
+      setSelectedColumn(column);
+      setSelectedIndex(index);
+      setIsOnTab(false);
+      confirmAt(column, index);
+    },
+    [confirmAt],
+  );
 
   useEffect(() => {
     if (!isActive) return;
@@ -395,5 +427,9 @@ export function useConfigSelection(
     isOnTab,
     cycleDifficulty,
     cycleDialogueSpeed,
+    confirmAt,
+    selectTab,
+    selectCell,
+    activateCell,
   };
 }

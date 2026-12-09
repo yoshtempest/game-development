@@ -59,13 +59,16 @@ export function PcRoomScene({ sceneId }: Props) {
   );
 
   // ✅ sistema de seleção de classe
-  const { classes, selectedIndex } = useClassSelection(showClassModal, () => {
-    setShowClassModal(false);
-    setMode("explore");
-    void navigate("/pcroom/two", {
-      state: { from: location.pathname },
-    });
-  });
+  const { classes, selectedIndex, activateIndex } = useClassSelection(
+    showClassModal,
+    () => {
+      setShowClassModal(false);
+      setMode("explore");
+      void navigate("/pcroom/two", {
+        state: { from: location.pathname },
+      });
+    },
+  );
 
   const setModeRef = useLatestRef(setMode);
 
@@ -183,6 +186,7 @@ export function PcRoomScene({ sceneId }: Props) {
                 className={`${styles.classItem} ${
                   index === selectedIndex ? styles.selected : ""
                 }`}
+                onClick={() => activateIndex(index)}
               >
                 {index === selectedIndex && <span className="cursor">▼</span>}
 

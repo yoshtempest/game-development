@@ -21,6 +21,8 @@ type Props = {
   isTierOwned: (index: number) => boolean;
   canCraftTier: (index: number) => boolean;
   items: InventoryItem[];
+  /** Clique/toque em "Craftar/Evoluir". */
+  onCraft?: (index: number) => void;
 };
 
 export function RankDetails({
@@ -30,6 +32,7 @@ export function RankDetails({
   isTierOwned,
   canCraftTier,
   items,
+  onCraft,
 }: Props) {
   const selectedTier = PROFESSION_WEAPON_TIERS[selectedIndex]!;
   const weaponId = getProfessionWeaponId(config, selectedTier.id);
@@ -108,7 +111,11 @@ export function RankDetails({
         />
       </div>
 
-      <div className={styles.actionRow}>
+      <div
+        className={styles.actionRow}
+        onClick={!owned && craftable ? () => onCraft?.(selectedIndex) : undefined}
+        style={!owned && craftable ? { cursor: "pointer" } : undefined}
+      >
         {owned ? (
           <span className={styles.statusOwned}>★ Obtida</span>
         ) : craftable ? (

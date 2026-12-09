@@ -114,6 +114,14 @@ export function Pets() {
     openPet,
   ]);
 
+  // Clique/toque abre a ficha do pet; o teclado continua usando a camada.
+  const openPetAt = (index: number) => {
+    if (!pets[index]) return;
+    setSelectedIndex(index);
+    setOpenPet(index);
+    playSelect();
+  };
+
   if (openPet !== null) {
     const entry = pets[openPet];
     if (!entry) {
@@ -139,6 +147,7 @@ export function Pets() {
             className={`${styles.pet} ${!entry.owned ? styles.petLocked : ""} ${
               isEquipped ? styles.equipped : ""
             } ${isSelected ? styles.selected : ""}`}
+            onClick={() => openPetAt(index)}
           >
             {isSelected && <span className={`cursor ${styles.cursor}`}>▼</span>}
             {entry.owned && stats && (

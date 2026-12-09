@@ -10,9 +10,11 @@ type Props = {
   item: InventoryItem;
   isSelected: boolean;
   rejected: boolean;
+  /** Clique/toque na célula: seleciona e usa o item. */
+  onClick?: () => void;
 };
 
-export function ListItem({ item, isSelected, rejected }: Props) {
+export function ListItem({ item, isSelected, rejected, onClick }: Props) {
   const itemData = ITEMS[item.id];
   const cardNpcType = getCardNpcType(item.id);
 
@@ -21,6 +23,7 @@ export function ListItem({ item, isSelected, rejected }: Props) {
       className={`InventoryItem ${styles.cell} ${isSelected ? "active" : ""} ${
         rejected ? styles.rejected : ""
       }`}
+      onClick={onClick}
     >
       {itemData && (
         <div className={styles.itemCell}>

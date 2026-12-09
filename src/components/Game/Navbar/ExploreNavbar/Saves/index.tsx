@@ -21,6 +21,8 @@ export function Saves() {
     activeSlot,
     activeTab,
     isOnTab,
+    activateIndex,
+    selectTab,
   } = useSaveMenu(listRef);
   if (confirmDelete !== "none") {
     const confirmItems = ["Sim, excluir", "Não, voltar"];
@@ -32,6 +34,7 @@ export function Saves() {
             <div
               key={label}
               className={`${styles.action} ${selectedIndex === i ? styles.selected : ""} ${i === 0 ? styles.actionDanger : ""}`}
+              onClick={() => activateIndex(i)}
             >
               {label}
             </div>
@@ -47,7 +50,9 @@ export function Saves() {
         {SAVE_TABS.map((tab) => (
           <button
             key={tab}
+            type="button"
             className={`${"tab"} ${activeTab === tab ? "tabActive" : ""} ${isOnTab && activeTab === tab ? "tabSelected" : ""}`}
+            onClick={() => selectTab(tab)}
           >
             {SAVE_TAB_LABELS[tab]}
           </button>
@@ -77,6 +82,7 @@ export function Saves() {
                 <div
                   key={item.key}
                   className={`${styles.slotCard} ${isSelected ? styles.selected : ""} ${isActive ? styles.active : ""}`}
+                  onClick={() => activateIndex(i)}
                 >
                   <img
                     loading="lazy"
@@ -111,6 +117,7 @@ export function Saves() {
               <div
                 key={item.key}
                 className={`${styles.action} ${isSelected ? styles.selected : ""} ${item.danger ? styles.actionDanger : ""} ${item.key === "back" ? styles.backAction : ""}`}
+                onClick={() => activateIndex(i)}
               >
                 {item.label}
               </div>

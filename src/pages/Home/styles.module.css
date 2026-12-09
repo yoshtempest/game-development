@@ -22,6 +22,7 @@
   animation: pulse 2s ease-in-out infinite;
   position: relative;
   z-index: 1;
+  cursor: pointer;
 }
 
 .multiplayerButton {

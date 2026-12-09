@@ -28,6 +28,27 @@ export function useLootBagControls({
   const playSelectRef = useLatestRef(playSelect);
   const playCloseRef = useLatestRef(playClose);
 
+  /** Executa a opção do índice recebido. Teclado e clique compartilham. */
+  function executeAt(idx: number) {
+    if (idx === 0) {
+      playSelectRef.current();
+      onCollectAllRef.current();
+    } else if (idx === 1) {
+      playSelectRef.current();
+      onCollectOneRef.current();
+    } else {
+      playCloseRef.current();
+      onCloseRef.current();
+    }
+  }
+  const executeAtRef = useLatestRef(executeAt);
+
+  /** Clique/toque numa opção: seleciona e executa no mesmo frame. */
+  function activateIndex(idx: number) {
+    setSelectedIndex(idx);
+    executeAtRef.current(idx);
+  }
+
   useEffect(() => {
     setSelectedIndex(0);
   }, [isOpen]);
@@ -47,17 +68,7 @@ export function useLootBagControls({
       },
 
       onConfirm: () => {
-        const idx = selectedIndexRef.current;
-        if (idx === 0) {
-          playSelectRef.current();
-          onCollectAllRef.current();
-        } else if (idx === 1) {
-          playSelectRef.current();
-          onCollectOneRef.current();
-        } else {
-          playCloseRef.current();
-          onCloseRef.current();
-        }
+        executeAtRef.current(selectedIndexRef.current);
         return true;
       },
 
@@ -76,12 +87,10 @@ export function useLootBagControls({
     isOpen,
     pushControls,
     selectedIndexRef,
-    onCollectAllRef,
-    onCollectOneRef,
+    executeAtRef,
     onCloseRef,
-    playSelectRef,
     playCloseRef,
   ]);
 
-  return { selectedIndex };
+  return { selectedIndex, activateIndex };
 }

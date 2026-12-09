@@ -30,6 +30,28 @@ export function useClassSelection(isActive: boolean, onConfirm?: () => void) {
   const setFlagRef = useLatestRef(setFlag);
   const onConfirmRef = useLatestRef(onConfirm);
 
+  /** Confirma a classe do índice recebido (teclado e clique compartilham). */
+  const confirmAt = (index: number) => {
+    playSelectRef.current();
+    const selected = getSelected(CLASSES, index);
+    if (selected === "amostradinho") {
+      const audio = new Audio(
+        soundEffectPath("player/ifClassIsAmostradinho.mp3"),
+      );
+      audio.play().catch(() => {});
+    }
+    chooseClassRef.current(selected);
+    setFlagRef.current("chose_class");
+    onConfirmRef.current?.();
+  };
+  const confirmAtRef = useLatestRef(confirmAt);
+
+  /** Clique/toque numa classe: seleciona e confirma no mesmo frame. */
+  const activateIndex = (index: number) => {
+    setSelectedIndex(index);
+    confirmAtRef.current(index);
+  };
+
   useEffect(() => {
     if (!isActive) return;
 
@@ -45,17 +67,7 @@ export function useClassSelection(isActive: boolean, onConfirm?: () => void) {
       },
 
       onConfirm: () => {
-        playSelectRef.current();
-        const selected = getSelected(CLASSES, selectedIndexRef.current);
-        if (selected === "amostradinho") {
-          const audio = new Audio(
-            soundEffectPath("player/ifClassIsAmostradinho.mp3"),
-          );
-          audio.play().catch(() => {});
-        }
-        chooseClassRef.current(selected);
-        setFlagRef.current("chose_class");
-        onConfirmRef.current?.(); // 👈 aqui está a mágica
+        confirmAtRef.current(selectedIndexRef.current);
         return true;
       },
 
@@ -66,16 +78,14 @@ export function useClassSelection(isActive: boolean, onConfirm?: () => void) {
     return () => remove();
   }, [
     isActive,
-    chooseClassRef,
-    onConfirmRef,
+    confirmAtRef,
     playMoveRef,
-    playSelectRef,
     pushControlsRef,
-    setFlagRef,
   ]);
 
   return {
     classes: CLASSES,
     selectedIndex,
+    activateIndex,
   };
 }

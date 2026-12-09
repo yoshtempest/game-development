@@ -24,6 +24,7 @@ export function Mission() {
     weeklyQuests,
     visibleQuests,
     switchTab,
+    activateIndex,
   } = useQuestMenu(true, quests, listRef);
 
   const [dailyTimer, setDailyTimer] = useState(getTimeUntilMidnight());
@@ -91,6 +92,7 @@ export function Mission() {
               key={q.id}
               quest={q}
               selected={index === selectedIndex - TAB_KEYS.length}
+              onClick={() => activateIndex(TAB_KEYS.length + index)}
             />
           ))}
         </ul>

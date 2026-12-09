@@ -68,6 +68,19 @@ export function useCharacterMenu(
   const pushControlsRef = useLatestRef(pushControls);
   const selectableCharactersRef = useLatestRef(selectableCharacters);
 
+  /**
+   * Clique/toque num card: seleciona pelo índice e já equipa. Recebe o índice
+   * de fora para não depender do ref de seleção (que só atualiza no próximo
+   * render) — o mesmo motivo que fez o confirmar físico usar refs.
+   */
+  const chooseIndex = useStableCallback((index: number) => {
+    const selected = selectableCharactersRef.current[index];
+    if (!selected) return;
+    setSelectedIndex(index);
+    playSelectRef.current();
+    handleChooseCharacterRef.current(selected.image);
+  });
+
   // 🎮 CONTROLES
   useEffect(() => {
     // Com o Status aberto quem responde por up/down é a tela de pontos — as
@@ -145,6 +158,7 @@ export function useCharacterMenu(
     selectableCharacters,
     selectedIndex,
     statusFor,
+    chooseIndex,
     openStatus: setStatusFor,
     closeStatus,
   };

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useTitles } from "@/contexts/TitleContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
@@ -36,6 +36,23 @@ export function useTitleMenu(
   const playSelectRef = useLatestRef(playSelect);
   const pushControlsRef = useLatestRef(pushControls);
   const equipTitleRef = useLatestRef(equipTitle);
+
+  /**
+   * Clique/toque: seleciona o card e equipa se o título já estiver liberado.
+   * O índice vem do clique, então não depende do ref de seleção.
+   */
+  const activateIndex = useCallback(
+    (index: number) => {
+      setSelectedIndex(index);
+      const id = TITLE_IDS[index];
+      if (!id) return;
+      const prog = titlesData.progress[id];
+      if (!prog || prog.level === 0) return;
+      playSelectRef.current();
+      equipTitleRef.current(id);
+    },
+    [titlesData.progress, equipTitleRef, playSelectRef],
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -94,5 +111,6 @@ export function useTitleMenu(
     selectedIndex,
     titleIds: TITLE_IDS,
     equippedId: titlesData.equippedId,
+    activateIndex,
   };
 }

@@ -139,6 +139,7 @@ export function ReplayPlayer({ replay, onClose }: Props) {
           isPlaying={playback.playing}
           speed={playback.speed}
           selectedIndex={selectedIndex}
+          onSelect={setSelectedIndex}
           onRestart={onRestart}
           onStepBack={() => playback.step(-5)}
           onTogglePlay={playback.togglePlay}

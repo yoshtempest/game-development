@@ -96,6 +96,17 @@ export function Characters() {
     selectedElement?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [selectedIndex]);
 
+  // Clique/toque equipa direto: seleciona pelo índice recebido e evita o ref
+  // de seleção, que ainda aponta para o card anterior no mesmo frame.
+  const selectCharacter = (index: number) => {
+    const selected = selectableCharactersRef.current[index];
+    if (!selected) return;
+    setSelectedIndex(index);
+    playSelectRef.current();
+    setCharacterRef.current(selected.image);
+    playVoiceRef.current(selected.image);
+  };
+
   return (
     <div
       ref={listRef}
@@ -111,6 +122,7 @@ export function Characters() {
             character={char}
             isSelected={isSelected}
             progress={charProgress}
+            onSelect={() => selectCharacter(index)}
           />
         );
       })}

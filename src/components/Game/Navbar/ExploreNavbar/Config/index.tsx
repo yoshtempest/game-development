@@ -37,6 +37,9 @@ export function Config() {
     isOnTab,
     cycleDifficulty,
     cycleDialogueSpeed,
+    selectTab,
+    selectCell,
+    activateCell,
   } = useConfigSelection(true, undefined, handleContentConfirm);
   const content = useContentPacks(activeTab === "conteudo");
 
@@ -66,8 +69,10 @@ export function Config() {
           return (
             <button
               key={tab}
+              type="button"
               className={`${"tab"} ${activeTab === tab ? "tabActive" : ""}
               ${isOnTab && activeTab === tab ? "tabSelected" : ""}`}
+              onClick={() => selectTab(tab)}
             >
               <Icon size={19} strokeWidth={2.2} />
 
@@ -86,6 +91,7 @@ export function Config() {
               activeDifficulty={difficulty}
               onPrev={() => cycleDifficulty(-1)}
               onNext={() => cycleDifficulty(1)}
+              onSelect={() => selectCell(0, 0)}
             />
 
             <DialogueSpeedSection
@@ -94,6 +100,7 @@ export function Config() {
               activeSpeed={dialogueSpeed}
               onPrev={() => cycleDialogueSpeed(-1)}
               onNext={() => cycleDialogueSpeed(1)}
+              onSelect={() => selectCell(1, 0)}
             />
           </div>
 
@@ -103,6 +110,7 @@ export function Config() {
             showQuestIndicator={showQuestIndicator}
             sharedXp={sharedXp}
             language={language}
+            onActivate={(index) => activateCell(2, index)}
           />
 
           <VolumeSection
@@ -123,6 +131,7 @@ export function Config() {
           showHighlight={showHighlight}
           showAbilityIntro={showAbilityIntro}
           selectedIndex={selectedIndex}
+          onActivate={(index) => activateCell(0, index)}
         />
       )}
 

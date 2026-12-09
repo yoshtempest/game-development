@@ -21,7 +21,7 @@ export function DropItem({ isOpen, item, onDrop, onClose }: Props) {
   const cardNpcType = getCardNpcType(item.id);
   const maxQty = item.qty ?? 1;
 
-  const { qty } = useDropControls({
+  const { qty, increase, decrease, confirmDrop, cancel } = useDropControls({
     isOpen,
     maxQty,
     onDrop,
@@ -55,9 +55,42 @@ export function DropItem({ isOpen, item, onDrop, onClose }: Props) {
         </div>
 
         <div className={styles.qtyRow}>
+          <button
+            type="button"
+            className={styles.qtyButton}
+            onClick={decrease}
+            aria-label="Diminuir quantidade"
+          >
+            −
+          </button>
           <span className={styles.qtyLabel}>Quantidade:</span>
           <span className={styles.qtyValue}>{qty}</span>
           <span className={styles.qtyMax}>/ {maxQty}</span>
+          <button
+            type="button"
+            className={styles.qtyButton}
+            onClick={increase}
+            aria-label="Aumentar quantidade"
+          >
+            +
+          </button>
+        </div>
+
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.dropButton}
+            onClick={confirmDrop}
+          >
+            Largar
+          </button>
+          <button
+            type="button"
+            className={styles.cancelButton}
+            onClick={cancel}
+          >
+            Cancelar
+          </button>
         </div>
 
         <div className="hint">[W/S] Quantidade · [L] Largar · [B] Cancelar</div>

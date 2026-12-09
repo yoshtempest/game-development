@@ -8,7 +8,10 @@ import { STAT_LABEL } from "@/data/titles/statLabel";
 export function TitlesScreen() {
   const { titlesData } = useTitles();
   const listRef = useRef<HTMLDivElement | null>(null);
-  const { titleIds, selectedIndex, equippedId } = useTitleMenu(true, listRef);
+  const { titleIds, selectedIndex, equippedId, activateIndex } = useTitleMenu(
+    true,
+    listRef,
+  );
 
   return (
     <div className="containerOfNavbar">
@@ -46,6 +49,7 @@ export function TitlesScreen() {
                     : styles.titleCardUnlocked
                   : styles.titleCardLocked
               }`}
+              onClick={() => activateIndex(index)}
             >
               <div className={styles.iconBox}>
                 <img

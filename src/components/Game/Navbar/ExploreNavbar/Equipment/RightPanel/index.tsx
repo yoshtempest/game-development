@@ -28,12 +28,8 @@ export function RightPanel({ isActive, onFocusTabs }: Props) {
   const { player } = usePlayer();
   const character = player.character;
   const rightItemsRef = useRef<HTMLDivElement | null>(null);
-  const { selectedIndex, filteredItems, filter } = useEquipmentMenu(
-    isActive,
-    character,
-    rightItemsRef,
-    onFocusTabs,
-  );
+  const { selectedIndex, filteredItems, filter, activateIndex } =
+    useEquipmentMenu(isActive, character, rightItemsRef, onFocusTabs);
 
   return (
     <div className={styles.rightPanel}>
@@ -47,6 +43,7 @@ export function RightPanel({ isActive, onFocusTabs }: Props) {
             <div
               key={tab}
               className={`${styles.filterTab} ${isActive ? styles.filterTabActive : ""} ${isSelected ? "EquipmentSelected" : ""}`}
+              onClick={() => activateIndex(globalIndex)}
             >
               <img
                 loading="lazy"
@@ -75,6 +72,7 @@ export function RightPanel({ isActive, onFocusTabs }: Props) {
             <div
               key={`collected-${entry.item.id}+${entry.enhance}`}
               className={`${styles.collectedCard} ${isSelected ? "EquipmentSelected" : ""}`}
+              onClick={() => activateIndex(globalIndex)}
             >
               <div className="EquipmentItemRow">
                 <img

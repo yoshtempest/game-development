@@ -11,6 +11,8 @@ type Props = {
   showQuestIndicator: boolean;
   sharedXp: boolean;
   language: GameLanguage;
+  /** Clique/toque numa linha: executa a mesma ação do confirmar. */
+  onActivate?: (index: number) => void;
 };
 
 export function HelpSection({
@@ -19,6 +21,7 @@ export function HelpSection({
   showQuestIndicator,
   sharedXp,
   language,
+  onActivate,
 }: Props) {
   return (
     <div className={styles.flexColumn}>
@@ -30,6 +33,7 @@ export function HelpSection({
         className={`${styles.tutorialButton} ${
           selectedColumn === 2 && selectedIndex === 0 ? styles.selected : ""
         }`}
+        onClick={() => onActivate?.(0)}
       >
         {selectedColumn === 2 && selectedIndex === 0 && (
           <span className={styles.cursor}>▼</span>
@@ -43,6 +47,7 @@ export function HelpSection({
         className={`${styles.tutorialButton} ${
           selectedColumn === 2 && selectedIndex === 1 ? styles.selected : ""
         }`}
+        onClick={() => onActivate?.(1)}
       >
         {selectedColumn === 2 && selectedIndex === 1 && (
           <span className={styles.cursor}>▼</span>
@@ -57,6 +62,7 @@ export function HelpSection({
         className={`${styles.tutorialButton} ${
           selectedColumn === 2 && selectedIndex === 2 ? styles.selected : ""
         }`}
+        onClick={() => onActivate?.(2)}
       >
         {selectedColumn === 2 && selectedIndex === 2 && (
           <span className={styles.cursor}>▼</span>
@@ -82,6 +88,7 @@ export function HelpSection({
         className={`${styles.tutorialButton} ${
           selectedColumn === 2 && selectedIndex === 4 ? styles.selected : ""
         }`}
+        onClick={() => onActivate?.(4)}
       >
         {selectedColumn === 2 && selectedIndex === 4 && (
           <span className={styles.cursor}>▼</span>
@@ -93,6 +100,7 @@ export function HelpSection({
         className={`${styles.tutorialButton} ${
           selectedColumn === 2 && selectedIndex === 5 ? styles.selected : ""
         }`}
+        onClick={() => onActivate?.(5)}
       >
         {selectedColumn === 2 && selectedIndex === 5 && (
           <span className={styles.cursor}>▼</span>

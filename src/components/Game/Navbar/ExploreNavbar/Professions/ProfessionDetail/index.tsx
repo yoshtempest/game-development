@@ -26,6 +26,8 @@ export function ProfessionDetail({
     isTierOwned,
     getHighestOwnedTierIndex,
     canCraftTier,
+    selectTier,
+    craftAt,
   } = useProfessionDetail({ profession, config, onClose });
 
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -55,6 +57,7 @@ export function ProfessionDetail({
             isTierOwned={isTierOwned}
             highestOwned={highestOwned}
             listRef={listRef}
+            onSelect={selectTier}
           />
         </div>
 
@@ -65,6 +68,7 @@ export function ProfessionDetail({
           isTierOwned={isTierOwned}
           canCraftTier={canCraftTier}
           items={items}
+          onCraft={craftAt}
         />
       </div>
 

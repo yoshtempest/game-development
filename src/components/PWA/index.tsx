@@ -42,7 +42,13 @@ export default function InstallButton() {
         <h2>Instalar app</h2>
       </div>
       {showInstalledMessage && (
-        <div className="overlay" onClick={() => setShowInstalledMessage(false)}>
+        <div
+          className="overlay"
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowInstalledMessage(false);
+          }}
+        >
           <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
             <p>Você já tem o app Jomásio Adventures instalado.</p>
             <button
@@ -58,7 +64,10 @@ export default function InstallButton() {
       {showInstructions && (
         <div
           className={styles.overlay}
-          onClick={() => setShowInstructions(false)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setShowInstructions(false);
+          }}
         >
           <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
             <p>{instructions}</p>

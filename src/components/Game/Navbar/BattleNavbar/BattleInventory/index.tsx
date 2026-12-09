@@ -82,6 +82,21 @@ export function BattleInventory() {
     return itemData?.image ? itemData.image : itemPath(`${item.id}.svg`);
   }
 
+  // Clique/toque usa o item direto do índice clicado: não passa pela seleção
+  // da camada, que ainda estaria no item anterior neste mesmo frame.
+  const activateItemAt = (index: number) => {
+    const item = battleItems[index];
+    if (!item) return;
+    setSelectedIndex(index);
+    const used = consumeItemRef.current(item.id);
+    if (used) {
+      playSelectRef.current();
+      return;
+    }
+    setRejectedIndex(index);
+    setTimeout(() => setRejectedIndex(null), 1500);
+  };
+
   return (
     <div className="containerOfNavbar">
       <h2>Inventário de Batalha</h2>
@@ -97,6 +112,7 @@ export function BattleInventory() {
                 className={`${styles.itemRow} ${
                   index === selectedIndex ? styles.selected : ""
                 } ${index === rejectedIndex ? styles.rejected : ""}`}
+                onClick={() => activateItemAt(index)}
               >
                 <img
                   loading="lazy"

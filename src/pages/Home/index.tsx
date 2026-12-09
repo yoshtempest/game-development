@@ -87,7 +87,14 @@ export default function Home() {
         alt="logo"
         className={styles.logo}
       />
-      <p className={styles.continue}>Faça o L para continuar</p>
+      <p
+        className={styles.continue}
+        onClick={handleConfirm}
+        role="button"
+        tabIndex={0}
+      >
+        Faça o L para continuar
+      </p>
       <button
         className={styles.multiplayerButton}
         onClick={() => setOnlineOpen(true)}

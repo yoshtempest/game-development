@@ -151,6 +151,15 @@ export function ReplayList({ isOnTab }: Props) {
             <div
               key={r.id}
               className={`${styles.card} ${isSelected ? styles.selected : ""}`}
+              onClick={() => {
+                if (isSelected) {
+                  playSelect();
+                  watchReplay(r.id);
+                } else {
+                  playMove();
+                  setSelectedIndex(i);
+                }
+              }}
             >
               <div className={styles.cardSprites}>
                 <img
@@ -183,7 +192,10 @@ export function ReplayList({ isOnTab }: Props) {
                 </span>
               </div>
               {isSelected && (
-                <div className={styles.cardActions}>
+                <div
+                  className={styles.cardActions}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <button
                     className={styles.actionBtn}
                     onClick={() => {

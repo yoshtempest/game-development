@@ -14,6 +14,13 @@ export function ChoiceBox({ prompt, options, onSelect }: Props) {
   const { pushControls } = useGameControls();
   const onSelectRef = useLatestRef(onSelect);
 
+  // Clique/toque escolhe a opção na hora. Não passa pela seleção intermediária
+  // porque o mouse não tem estado de cursor: um clique é intenção final.
+  const handleOptionClick = (index: number) => {
+    setSelected(index);
+    onSelectRef.current(index);
+  };
+
   useEffect(() => {
     const controls = {
       onUp: () => {
@@ -45,6 +52,7 @@ export function ChoiceBox({ prompt, options, onSelect }: Props) {
             <li
               key={opt}
               className={`${styles.option} ${i === selected ? styles.optionSelected : ""}`}
+              onClick={() => handleOptionClick(i)}
             >
               {i === selected ? "▶ " : "  "}
               {opt}

@@ -7,6 +7,8 @@ type PlayerRewardsProps = {
   rewards: RewardProgress[];
   selectedRewardIndex: number;
   onClaim: (rewardId: string) => void;
+  /** Clique/toque numa linha: seleciona a recompensa. */
+  onSelectIndex?: (index: number) => void;
 };
 
 function charLabel(char: string): string {
@@ -18,6 +20,7 @@ export function PlayerRewards({
   rewards,
   selectedRewardIndex,
   onClaim,
+  onSelectIndex,
 }: PlayerRewardsProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLDivElement>(null);
@@ -45,9 +48,10 @@ export function PlayerRewards({
           <div
             key={r.id}
             ref={idx === selectedRewardIndex ? selectedRef : undefined}
-            className={`${styles.questRow} ${
+            className={`${styles.questRow} ${styles.rewardRow} ${
               idx === selectedRewardIndex ? styles.rewardRowSelected : ""
             }`}
+            onClick={() => onSelectIndex?.(idx)}
           >
             <div className={styles.questInfo}>
               <span className={styles.questLabel}>{r.label}</span>
@@ -92,11 +96,12 @@ export function PlayerRewards({
                   ref={
                     globalIdx === selectedRewardIndex ? selectedRef : undefined
                   }
-                  className={`${styles.questRow} ${
+                  className={`${styles.questRow} ${styles.rewardRow} ${
                     globalIdx === selectedRewardIndex
                       ? styles.rewardRowSelected
                       : ""
                   }`}
+                  onClick={() => onSelectIndex?.(globalIdx)}
                 >
                   <div className={styles.questInfo}>
                     <span className={styles.questLabel}>{r.label}</span>

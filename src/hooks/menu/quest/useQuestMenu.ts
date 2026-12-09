@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useQuests } from "@/contexts/QuestContext";
 import { gridMove } from "@/gameRules/menu/navigation";
@@ -118,6 +118,19 @@ export function useQuestMenu(
   const handleUseItemRef = useRef<(index: number) => boolean>(() => false);
   handleUseItemRef.current = handleUseItem;
 
+  /**
+   * Clique/toque: seleciona e confirma pelo índice clicado. A ação não lê o
+   * ref de seleção — recebe o índice — então funciona no mesmo frame.
+   */
+  const activateIndex = useCallback(
+    (index: number) => {
+      playMoveRef.current();
+      setSelectedIndex(index);
+      handleUseItemRef.current(index);
+    },
+    [playMoveRef],
+  );
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -195,5 +208,6 @@ export function useQuestMenu(
     weeklyQuests,
     visibleQuests,
     switchTab,
+    activateIndex,
   };
 }

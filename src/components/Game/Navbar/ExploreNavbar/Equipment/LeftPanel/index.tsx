@@ -29,7 +29,7 @@ export function LeftPanel({ isActive, onFocusTabs }: Props) {
   const character = player.character;
   const leftPanelRef = useRef<HTMLDivElement | null>(null);
   const rightItemsRef = useRef<HTMLDivElement | null>(null);
-  const { selectedIndex, equippedItems } = useEquipmentMenu(
+  const { selectedIndex, equippedItems, activateIndex } = useEquipmentMenu(
     isActive,
     character,
     rightItemsRef,
@@ -91,6 +91,7 @@ export function LeftPanel({ isActive, onFocusTabs }: Props) {
             <div
               key={key}
               className={`${styles.equippedCard} ${isSelected ? "EquipmentSelected" : ""}`}
+              onClick={() => activateIndex(index)}
             >
               <img
                 loading="lazy"

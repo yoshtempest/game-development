@@ -1,6 +1,7 @@
 import { chestPath } from "@/utils/paths";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useInventory } from "@/contexts/InventoryContext";
+import { useGameControls } from "@/contexts/GameControlsContext";
 import { useInventoryMenu } from "@/hooks/menu/useInventory";
 import type { FilterConfig } from "@/utils/types/inventory/filterConfig";
 import {
@@ -107,14 +108,41 @@ export function InventoryTab({
     [filterType, filteredItems],
   );
 
-  const { selectedIndex, filterFocused } = useInventoryMenu(
-    isActive,
-    listRef,
-    filterConfig,
-    chestReady,
-    onFocusChest,
-    onFocusTabs,
+  const { selectedIndex, filterFocused, setFilterFocused, selectIndex } =
+    useInventoryMenu(
+      isActive,
+      listRef,
+      filterConfig,
+      chestReady,
+      onFocusChest,
+      onFocusTabs,
+    );
+
+  const { activeControls } = useGameControls();
+
+  // Clique/toque: o confirmar físico lê a seleção via ref, que só muda no
+  // próximo render. Guardamos o índice e disparamos a camada quando a seleção
+  // nova já estiver commitada — evita usar o item anterior por um frame.
+  const pendingActivateRef = useRef<number | null>(null);
+
+  const handleItemClick = useCallback(
+    (index: number) => {
+      if (index === selectedIndex) {
+        activeControls.onConfirm?.();
+        return;
+      }
+      pendingActivateRef.current = index;
+      setFilterFocused(false);
+      selectIndex(index);
+    },
+    [activeControls, selectedIndex, selectIndex, setFilterFocused],
   );
+
+  useEffect(() => {
+    if (pendingActivateRef.current !== selectedIndex) return;
+    pendingActivateRef.current = null;
+    activeControls.onConfirm?.();
+  }, [activeControls, selectedIndex]);
 
   const {
     openPlayerChest,
@@ -306,6 +334,7 @@ export function InventoryTab({
               item={item}
               isSelected={index === selectedIndex}
               rejected={index === rejectedIndex}
+              onClick={() => handleItemClick(index)}
             />
           ) : (
             <li key={index} className={`InventoryItem ${styles.cell}`} />

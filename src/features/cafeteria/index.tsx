@@ -212,6 +212,8 @@ export function CafeteriaScene({ sceneId }: Props) {
         size={CAFETERIA_FRIDGE.size}
         slots={fridge.slots}
         selectedIndex={fridge.selectedIndex}
+        onPickupSlot={fridge.pickAt}
+        onClose={fridge.close}
       />
 
       <Container
@@ -221,6 +223,8 @@ export function CafeteriaScene({ sceneId }: Props) {
         size={CAFETERIA_STOVE.size}
         slots={stove.slots}
         selectedIndex={stove.selectedIndex}
+        onPickupSlot={stove.pickAt}
+        onClose={stove.close}
       />
     </>
   );

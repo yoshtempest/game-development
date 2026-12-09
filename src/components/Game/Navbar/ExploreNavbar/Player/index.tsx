@@ -55,8 +55,15 @@ export function Player() {
   const { bestiary } = useBestiary();
   const { titlesData } = useTitles();
   const { flags } = useFlags();
-  const { selectedChar, isSummaryView, subView, selectedRewardIndex } =
-    usePlayerMenu(true, scrollRef, claimRewardRef, rewardsCountRef);
+  const {
+    selectedChar,
+    isSummaryView,
+    subView,
+    selectedRewardIndex,
+    setSelectedRewardIndex,
+    selectIndex,
+    openRewards,
+  } = usePlayerMenu(true, scrollRef, claimRewardRef, rewardsCountRef);
   const { rewards, claim } = useRewards();
   const {
     canClaim: dailyCanClaim,
@@ -191,6 +198,7 @@ export function Player() {
           rewards={rewards}
           selectedRewardIndex={selectedRewardIndex}
           onClaim={claim}
+          onSelectIndex={setSelectedRewardIndex}
         />
       ) : (
         <div ref={scrollRef} className={`${styles.container} hideScrollbar`}>
@@ -201,8 +209,9 @@ export function Player() {
               src={itemFilterPath("all.svg")}
               alt="Todos"
               className={` ${styles.charFace} ${isSummaryView ? styles.charBtnActive : ""}`}
+              onClick={() => selectIndex(0)}
             />
-            {CHARACTERS.map((char) => (
+            {CHARACTERS.map((char, index) => (
               <span
                 key={char}
                 className={`${styles.charBtn} ${
@@ -210,6 +219,7 @@ export function Player() {
                     ? styles.charBtnActive
                     : ""
                 }`}
+                onClick={() => selectIndex(index + 1)}
               >
                 <img
                   loading="lazy"
@@ -266,7 +276,9 @@ export function Player() {
             ))}
           </div>
 
-          <button className={styles.rewardsButton}>Recompensas</button>
+          <button className={styles.rewardsButton} onClick={openRewards}>
+            Recompensas
+          </button>
 
           <DailyRewardSection
             canClaim={dailyCanClaim}

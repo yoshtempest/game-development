@@ -5,7 +5,7 @@ import { rootAssetPath } from "@/utils/paths";
 import { useGameModeMenu } from "@/hooks/menu/useGameMode";
 
 export default function Intro() {
-  const { selectedIndex, options } = useGameModeMenu();
+  const { selectedIndex, options, activateIndex } = useGameModeMenu();
 
   useBackgroundAudio(undertale);
 
@@ -26,6 +26,7 @@ export default function Intro() {
             className={`${styles.option} ${
               selectedIndex === index ? styles.selected : ""
             }`}
+            onClick={() => activateIndex(index)}
           >
             {option.label}
           </div>

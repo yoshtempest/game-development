@@ -36,6 +36,7 @@
   width: var(--size-70);
   height: var(--size-70);
   margin-left: 5%;
+  cursor: pointer;
 }
 
 .chainLeft,
@@ -55,6 +56,7 @@
 }
 
 .lockedCard {
+  cursor: default;
   opacity: 0.4;
   filter: grayscale(0.8);
   border-color: var(--border-medium);

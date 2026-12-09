@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useNavbar } from "@/contexts/NavbarContext";
 import { usePlayerActions } from "@/contexts/PlayerContext";
@@ -117,6 +117,104 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
   const confirmDeleteRef = useLatestRef(confirmDelete);
   const itemsRef = useLatestRef(items);
 
+  /**
+   * Confirma pelo índice. O teclado lê o índice do ref; o clique entrega o
+   * índice do alvo direto — as duas entradas compartilham esta função para
+   * não divergirem em troca de slot/exclusão.
+   */
+  function confirmAt(idx: number): boolean {
+    if (confirmDelete !== "none") {
+      if (idx === 0) {
+        playSelectRef.current();
+        const deletedSlot = confirmDelete.slot;
+        const deletedWasActive = deletedSlot === getActiveSlot();
+        clearSlot(deletedSlot);
+        const remaining = getUsedSlots();
+
+        if (remaining.length === 0) {
+          closeNavbarRef.current();
+          setModeRef.current("explore");
+          sessionStorage.setItem("saveSwitchTarget", "/tutorial");
+          window.location.replace(import.meta.env.BASE_URL);
+          return false;
+        }
+
+        if (deletedWasActive) {
+          setActiveSlot(remaining[0]!);
+          const target = resumeRouteForSlot(remaining[0]!);
+          if (target) sessionStorage.setItem("saveSwitchTarget", target);
+          closeNavbarRef.current();
+          setModeRef.current("explore");
+          window.location.replace(import.meta.env.BASE_URL);
+          return false;
+        }
+
+        setConfirmDelete("none");
+        refreshRef.current();
+      } else {
+        playMoveRef.current();
+        setConfirmDelete("none");
+        setSelectedIndex(0);
+      }
+      return false;
+    }
+
+    const item = items[idx];
+    if (!item) return false;
+
+    playSelectRef.current();
+
+    if (activeTab === "replays") return true;
+
+    if (item.key.startsWith("slot-") && item.slot !== undefined) {
+      const slot = item.slot;
+      if (!isSlotUsed(slot)) return false;
+      if (slot === getActiveSlot()) return false;
+      setActiveSlot(slot);
+      const target = resumeRouteForSlot(slot);
+      if (target) sessionStorage.setItem("saveSwitchTarget", target);
+      closeNavbarRef.current();
+      setModeRef.current("explore");
+      window.location.replace(import.meta.env.BASE_URL);
+    } else if (item.key.startsWith("delete-") && item.slot !== undefined) {
+      if (!isSlotUsed(item.slot)) return false;
+      setConfirmDelete({ slot: item.slot });
+      setSelectedIndex(0);
+    } else if (item.key === "newGame") {
+      const free = getAvailableSlots()[0];
+      if (free === undefined) return false;
+      setActiveSlot(free);
+      clearSlot(free);
+      sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
+      window.location.replace(import.meta.env.BASE_URL);
+    } else if (item.key === "back") {
+      closeNavbarRef.current();
+      setModeRef.current("explore");
+    }
+    return false;
+  }
+
+  const confirmAtRef = useRef<(index: number) => boolean>(() => false);
+  confirmAtRef.current = confirmAt;
+
+  /** Clique/toque num slot/ação: seleciona e executa no mesmo frame. */
+  const activateIndex = useCallback((index: number) => {
+    setIsOnTab(false);
+    setSelectedIndex(index);
+    confirmAtRef.current(index);
+  }, []);
+
+  /** Clique/toque numa aba do topo. */
+  const selectTab = useCallback(
+    (tab: SaveTab) => {
+      playMoveRef.current();
+      setActiveTab(tab);
+      setSelectedIndex(0);
+      setIsOnTab(true);
+    },
+    [playMoveRef],
+  );
+
   useEffect(() => {
     if (selectedIndex >= items.length) setSelectedIndex(0);
   }, [items, selectedIndex]);
@@ -178,77 +276,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
       },
       onConfirm: (): boolean => {
         if (isOnTabRef.current) return true;
-
-        const idx = selectedIndexRef.current;
-        if (confirmDeleteRef.current !== "none") {
-          if (idx === 0) {
-            playSelectRef.current();
-            const deletedSlot = confirmDeleteRef.current.slot;
-            const deletedWasActive = deletedSlot === getActiveSlot();
-            clearSlot(deletedSlot);
-            const remaining = getUsedSlots();
-
-            if (remaining.length === 0) {
-              closeNavbarRef.current();
-              setModeRef.current("explore");
-              sessionStorage.setItem("saveSwitchTarget", "/tutorial");
-              window.location.replace(import.meta.env.BASE_URL);
-              return false;
-            }
-
-            if (deletedWasActive) {
-              setActiveSlot(remaining[0]!);
-              const target = resumeRouteForSlot(remaining[0]!);
-              if (target) sessionStorage.setItem("saveSwitchTarget", target);
-              closeNavbarRef.current();
-              setModeRef.current("explore");
-              window.location.replace(import.meta.env.BASE_URL);
-              return false;
-            }
-
-            setConfirmDelete("none");
-            refreshRef.current();
-          } else {
-            playMoveRef.current();
-            setConfirmDelete("none");
-            setSelectedIndex(0);
-          }
-          return false;
-        }
-
-        const item = itemsRef.current[idx];
-        if (!item) return false;
-
-        playSelectRef.current();
-
-        if (activeTabRef.current === "replays") return true;
-
-        if (item.key.startsWith("slot-") && item.slot !== undefined) {
-          const slot = item.slot;
-          if (!isSlotUsed(slot)) return false;
-          if (slot === getActiveSlot()) return false;
-          setActiveSlot(slot);
-          const target = resumeRouteForSlot(slot);
-          if (target) sessionStorage.setItem("saveSwitchTarget", target);
-          closeNavbarRef.current();
-          setModeRef.current("explore");
-          window.location.replace(import.meta.env.BASE_URL);
-        } else if (item.key.startsWith("delete-") && item.slot !== undefined) {
-          if (!isSlotUsed(item.slot)) return false;
-          setConfirmDelete({ slot: item.slot });
-          setSelectedIndex(0);
-        } else if (item.key === "newGame") {
-          const free = getAvailableSlots()[0];
-          if (free === undefined) return false;
-          setActiveSlot(free);
-          clearSlot(free);
-          sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
-          window.location.replace(import.meta.env.BASE_URL);
-        } else if (item.key === "back") {
-          closeNavbarRef.current();
-          setModeRef.current("explore");
-        }
-        return false;
+        return confirmAtRef.current(selectedIndexRef.current);
       },
       onCancel: (): boolean => {
         if (confirmDeleteRef.current !== "none") {
@@ -291,5 +319,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     activeSlot,
     activeTab,
     isOnTab,
+    activateIndex,
+    selectTab,
   };
 }

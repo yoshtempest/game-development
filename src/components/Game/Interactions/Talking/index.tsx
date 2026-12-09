@@ -49,7 +49,7 @@ export default function Talking({
     message,
     dialogueSpeedMs,
   );
-  const { pushControls } = useGameControls();
+  const { pushControls, activeControls } = useGameControls();
 
   const resolvedSrc = useMemo(() => (src ? resolveAsset(src) : ""), [src]);
   const fallbackSrc = useMemo(
@@ -84,28 +84,40 @@ export default function Talking({
   const onNextRef = useLatestRef(onNext);
   const onSoundEndRef = useLatestRef(onSoundEnd);
 
+  // Mesma ordem do confirmar físico: primeiro completa a digitação, depois
+  // avança. Devolve se a linha foi tratada aqui — quando não há `onNext` quem
+  // avança é a camada de baixo (diálogo da cena/cutscene), então não pode
+  // consumir o confirm e travar a conversa.
+  const advance = () => {
+    if (!isCompleteRef.current) {
+      skipRef.current();
+      return true;
+    }
+    if (!onNextRef.current) return false;
+    onNextRef.current();
+    return true;
+  };
+  const advanceRef = useLatestRef(advance);
+  const activeControlsRef = useLatestRef(activeControls);
+
   useEffect(() => {
     const controls = {
       onUp: () => true,
       onDown: () => true,
       onLeft: () => true,
       onRight: () => true,
-      onConfirm: () => {
-        if (!isCompleteRef.current) {
-          skipRef.current();
-          return true;
-        }
-        if (onNextRef.current) {
-          onNextRef.current();
-          return true;
-        }
-        return;
-      },
+      onConfirm: () => advanceRef.current(),
     };
 
     const remove = pushControls(controls);
     return remove;
-  }, [pushControls, isCompleteRef, onNextRef, skipRef]);
+  }, [pushControls, advanceRef]);
+
+  // Clique/toque reproduz o L: passa pela pilha de controles para respeitar o
+  // que cada tela sabe fazer (diálogo, cutscene, popup) sem duplicar a regra.
+  const handleAdvanceClick = () => {
+    activeControlsRef.current.onConfirm?.();
+  };
 
   useEffect(() => {
     if (!soundSrc) return;
@@ -130,6 +142,7 @@ export default function Talking({
     <div
       className={`talkingContainer${animate ? " talkingContainer--animate" : ""}`}
       onAnimationEnd={handleAnimationEnd}
+      onClick={handleAdvanceClick}
     >
       <div className="talking">
         <h1>{name}</h1>

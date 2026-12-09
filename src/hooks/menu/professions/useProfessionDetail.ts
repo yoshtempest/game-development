@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useEquipment } from "@/contexts/EquipmentContext";
@@ -145,6 +145,23 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
 
   const craftTierRef = useLatestRef(craftTier);
   const playMoveRef = useLatestRef(playMove);
+
+  /** Clique/toque numa tier: seleciona. */
+  const selectTier = useCallback(
+    (index: number) => {
+      playMoveRef.current();
+      setSelectedIndex(index);
+    },
+    [playMoveRef],
+  );
+
+  /** Clique/toque em "Craftar/Evoluir": executa a tier clicada/selecionada. */
+  const craftAt = useCallback(
+    (index: number) => {
+      craftTierRef.current(index);
+    },
+    [craftTierRef],
+  );
   const playCloseRef = useLatestRef(playClose);
   const pushControlsRef = useLatestRef(pushControls);
 
@@ -193,5 +210,7 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
     isTierOwned,
     getHighestOwnedTierIndex,
     canCraftTier,
+    selectTier,
+    craftAt,
   };
 }

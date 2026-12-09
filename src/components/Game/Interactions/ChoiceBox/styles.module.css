@@ -29,10 +29,15 @@
 .option {
   padding: var(--fs-8) var(--small);
   margin: var(--size-025r) 0;
-  cursor: default;
+  cursor: pointer;
   font-size: var(--small);
   border-radius: var(--size-2);
   transition: background 0.15s;
+}
+
+/* Feedback de ponteiro: o botão físico não tem hover, o mouse precisa. */
+.option:hover {
+  background: color-mix(in srgb, var(--accent-color, var(--border-medium)) 45%, transparent);
 }
 
 .optionSelected {

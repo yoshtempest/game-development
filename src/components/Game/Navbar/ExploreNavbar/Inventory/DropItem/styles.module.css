@@ -56,6 +56,48 @@
   color: var(--text-muted);
 }
 
+.qtyButton {
+  width: var(--size-24);
+  height: var(--size-24);
+  border-radius: var(--size-4);
+  border: var(--size-1) solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: var(--fs-14);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qtyButton:hover {
+  border-color: var(--gold);
+}
+
+.actions {
+  display: flex;
+  gap: var(--smaller);
+}
+
+.dropButton,
+.cancelButton {
+  padding: var(--fs-6) var(--small);
+  border-radius: var(--size-4);
+  border: var(--size-1) solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+
+.dropButton {
+  border-color: var(--gold-deep);
+  color: var(--gold);
+}
+
+.cancelButton:hover,
+.dropButton:hover {
+  border-color: var(--gold);
+}
+
 .hint {
   font-size: var(--fs-11);
   color: var(--text-muted);

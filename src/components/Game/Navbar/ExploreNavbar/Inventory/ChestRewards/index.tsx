@@ -18,7 +18,11 @@ type Props = {
   otherChestAvailable: boolean;
   selectedIndex: number;
   onSelect: (index: number) => void;
-  onConfirm: () => void;
+  /**
+   * Recebe o índice escolhido porque o clique troca a seleção e confirma no
+   * mesmo frame — ler o estado do índice ainda daria o valor do render anterior.
+   */
+  onConfirm: (index: number) => void;
 };
 
 export function ChestRewards({
@@ -116,7 +120,7 @@ export function ChestRewards({
       {options.length === 1 ? (
         <button
           className={isDaily ? "dailyButton" : "InventoryButton"}
-          onClick={onConfirm}
+          onClick={() => onConfirm(0)}
         >
           {options[0]}
         </button>
@@ -130,7 +134,7 @@ export function ChestRewards({
               }`}
               onClick={() => {
                 onSelect(i);
-                onConfirm();
+                onConfirm(i);
               }}
             >
               {opt}
