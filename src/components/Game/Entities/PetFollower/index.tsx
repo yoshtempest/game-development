@@ -1,5 +1,6 @@
 import { memo, useState } from "react";
 
+import { useVerticalStepFlip } from "@/hooks/useVerticalStepFlip";
 import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
 
@@ -46,6 +47,13 @@ export const PetFollower = memo(function PetFollower({
 }: Props) {
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
 
+  // Mesmo passo alternado do player: o pet também espelha a cada tile vertical.
+  const verticalFlip = useVerticalStepFlip(
+    gridX,
+    gridY,
+    direction === "up" || direction === "down",
+  );
+
   const candidates = [
     petFollowSpritePath(npcType, direction, moving),
     petFallbackImagePath(npcType),
@@ -55,7 +63,7 @@ export const PetFollower = memo(function PetFollower({
 
   const size = PLAYER_SIZE * PET_FOLLOWER_SIZE_RATIO;
   const starStyle = petStarStyle(stars);
-  const mirror = direction === "left" ? -1 : 1;
+  const mirror = direction === "left" ? -1 : verticalFlip;
 
   return (
     <div

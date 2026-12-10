@@ -47,6 +47,7 @@ export function CafeteriaScene({ sceneId }: Props) {
           gridX: foodPlateEncounter.raparigaPos.gridX,
           gridY: foodPlateEncounter.raparigaPos.gridY,
           flipX: foodPlateEncounter.raparigaFlipX,
+          direction: foodPlateEncounter.raparigaFacing,
           size: 1.7,
           interaction: (dialogueSystem: DialogueSystem) => {
             if (foodPlateEncounter.raparigaState === "eating") {

@@ -31,6 +31,11 @@ export type SceneNPCData = {
    * que é o comportamento de todo NPC parado.
    */
   flipX?: boolean;
+  /**
+   * Direção atual do NPC. Só importa para o passo alternado de up/down (o NPC
+   * espelha o sprite a cada tile, como o player); NPC parado pode omitir.
+   */
+  direction?: Direction;
   moveMs?: number;
 };
 

@@ -12,6 +12,7 @@ export type NpcCreateOptions = {
   hidden?: boolean;
   id?: string;
   flipX?: boolean;
+  direction?: Direction;
   moveMs?: number;
 };
 
@@ -64,6 +65,7 @@ export const createNpc = (
     if (options.hidden !== undefined) result.hidden = options.hidden;
     if (options.id !== undefined) result.id = options.id;
     if (options.flipX !== undefined) result.flipX = options.flipX;
+    if (options.direction !== undefined) result.direction = options.direction;
     if (options.moveMs !== undefined) result.moveMs = options.moveMs;
   }
 

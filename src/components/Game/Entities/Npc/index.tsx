@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useVerticalStepFlip } from "@/hooks/useVerticalStepFlip";
 import { resolveAsset } from "@/utils/paths";
 import { getEntityZIndex } from "@/utils/entityDepth";
 import { MAP_GRID_COLS, MAP_GRID_ROWS } from "@/data/grid";
@@ -15,6 +16,11 @@ type Props = {
   hidden?: boolean;
   /** Espelha o sprite horizontalmente (para andar para a direita). */
   flipX?: boolean;
+  /**
+   * Direção atual, usada só para o passo alternado em up/down. Sem ela (NPC
+   * parado) o sprite nunca ganha o flip vertical.
+   */
+  direction?: Direction;
   /** Duração do deslize entre tiles; sem ela a posição troca de uma vez. */
   moveMs?: number;
 };
@@ -34,6 +40,7 @@ export const NPC = memo(function NPC({
   className,
   hidden,
   flipX,
+  direction,
   moveMs,
 }: Props) {
   const mapWidth = TILE_SIZE * MAP_GRID_COLS;
@@ -46,6 +53,15 @@ export const NPC = memo(function NPC({
   );
 
   const spriteSize = TILE_SIZE * (size ?? 1.7);
+
+  // Passo alternado em up/down, igual ao player e ao pet. O `flipX` continua
+  // valendo para left/right; o vertical flip só entra na fase vertical.
+  const verticalFlip = useVerticalStepFlip(
+    gridX,
+    gridY,
+    direction === "up" || direction === "down",
+  );
+  const flipSign = (flipX ? -1 : 1) * verticalFlip;
 
   return (
     <>
@@ -66,7 +82,7 @@ export const NPC = memo(function NPC({
           // Preserva a proporção do WebP: a caixa define o limite, a imagem não.
           objectFit: "contain",
           objectPosition: "bottom center",
-          transform: `${flipX ? "scaleX(-1) " : ""}translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
+          transform: `scaleX(${flipSign}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
           transformOrigin: "bottom center",
           pointerEvents: "none",
           transition: moveMs
@@ -94,7 +110,7 @@ export const NPC = memo(function NPC({
           // Preserva a proporção do WebP dentro da caixa do tile.
           objectFit: "contain",
           objectPosition: "bottom center",
-          transform: flipX ? "scaleX(-1)" : undefined,
+          transform: flipSign === -1 ? "scaleX(-1)" : undefined,
           // O mesmo deslize do jogador (`Entities/Player`): quem anda só troca o
           // tile no estado e deixa o CSS andar os pixels. NPC parado não muda de
           // posição, então a transition só entra quando `moveMs` vem preenchido.

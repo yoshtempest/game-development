@@ -1,4 +1,6 @@
 import { memo, useState } from "react";
+
+import { useVerticalStepFlip } from "@/hooks/useVerticalStepFlip";
 import { playerPath } from "@/utils/paths";
 import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
@@ -33,36 +35,15 @@ export const Player = memo(function Player({
   const [missingEmoteSrc, setMissingEmoteSrc] = useState<string | null>(null);
 
   /**
-   * Espelhamento alternado dos passos verticais: andando para cima/baixo o
-   * sprite troca `scaleX(1)` por `scaleX(-1)` a cada tile (passo 1 → 1,
-   * passo 2 → -1, passo 3 → 1 …), o que dá a leitura de passo sem arte de
-   * caminhada própria para up/down. Fica em estado local porque é puramente
-   * visual. Ajustar o estado durante o render é o padrão do React para derivar
-   * de prop e evita um frame com o flip atrasado em relação ao tile novo. Só
-   * conta passos verticais: mover em left/right não mexe na fase do up/down.
+   * Espelhamento alternado dos passos verticais (up/down): o sprite troca
+   * `scaleX(1)` por `scaleX(-1)` a cada tile, dando a leitura de passo sem arte
+   * de caminhada própria. Left/right seguem com o espelhamento de sempre.
    */
-  const [stepFlipState, setStepFlipState] = useState({
+  const verticalFlip = useVerticalStepFlip(
     gridX,
     gridY,
-    verticalSteps: 0,
-  });
-
-  const isVerticalStep = direction === "up" || direction === "down";
-
-  if (stepFlipState.gridX !== gridX || stepFlipState.gridY !== gridY) {
-    setStepFlipState({
-      gridX,
-      gridY,
-      verticalSteps: stepFlipState.verticalSteps + (isVerticalStep ? 1 : 0),
-    });
-  }
-
-  const verticalFlip =
-    isVerticalStep && stepFlipState.verticalSteps > 0
-      ? stepFlipState.verticalSteps % 2 === 1
-        ? 1
-        : -1
-      : 1;
+    direction === "up" || direction === "down",
+  );
 
   const spriteDirection = direction === "left" ? "right" : direction;
   const spriteName = moving

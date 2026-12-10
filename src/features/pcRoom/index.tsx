@@ -111,6 +111,7 @@ export function PcRoomScene({ sceneId }: Props) {
     src: jandersonSrc,
     gridX: jandersonX,
     gridY: jandersonY,
+    direction: jandersonDirection,
     moveMs: jandersonMoveMs,
   } = useJandersonExit(showClassModal && isClassScene);
 
@@ -128,6 +129,7 @@ export function PcRoomScene({ sceneId }: Props) {
               src: jandersonSrc,
               gridX: jandersonX,
               gridY: jandersonY,
+              direction: jandersonDirection,
               moveMs: jandersonMoveMs,
             }
           : npc,
@@ -140,6 +142,7 @@ export function PcRoomScene({ sceneId }: Props) {
     jandersonSrc,
     jandersonX,
     jandersonY,
+    jandersonDirection,
     jandersonMoveMs,
   ]);
 

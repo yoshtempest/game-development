@@ -40,6 +40,8 @@ type JandersonPose = {
   src: string;
   gridX: number;
   gridY: number;
+  /** Direção da pose, para o passo alternado em up/down. */
+  direction: Direction;
   /** Quanto tempo a pose fica na tela antes do próximo passo. */
   ms: number;
 };
@@ -52,6 +54,8 @@ const IDLE_POSE: JandersonPose = {
   src: JANDERSON_IDLE_SPRITE,
   gridX: START.gridX,
   gridY: START.gridY,
+  // O `default.webp` é o mesmo desenho do `up.webp`.
+  direction: "up",
   ms: 0,
 };
 
@@ -61,7 +65,9 @@ function pose(
   gridY: number,
   ms: number,
 ): JandersonPose {
-  return { src: npcPath(`/janderson/${sprite}.webp`), gridX, gridY, ms };
+  const direction: Direction =
+    sprite === "up" || sprite === "movingUp" ? "up" : "left";
+  return { src: npcPath(`/janderson/${sprite}.webp`), gridX, gridY, direction, ms };
 }
 
 /**
@@ -99,6 +105,7 @@ export type JandersonExit = {
   src: string;
   gridX: number;
   gridY: number;
+  direction: Direction;
   /** O NPC desliza de um tile ao outro neste intervalo, como o jogador. */
   moveMs: number;
 };
@@ -138,6 +145,7 @@ export function useJandersonExit(active: boolean): JandersonExit {
     src: current.src,
     gridX: current.gridX,
     gridY: current.gridY,
+    direction: current.direction,
     moveMs: STEP_MS,
   };
 }
