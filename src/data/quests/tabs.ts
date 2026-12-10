@@ -3,10 +3,10 @@ import { questIconPath } from "@/utils/paths";
 import type { QuestTab } from "@/utils/types/player/quest";
 
 export const TAB_ICONS: Record<QuestTab, string> = {
-  active: questIconPath("inProgress.svg"),
-  completed: questIconPath("conclued.svg"),
-  daily: questIconPath("daily.svg"),
-  weekly: questIconPath("weekly.svg"),
+  active: questIconPath("inProgress.webp"),
+  completed: questIconPath("conclued.webp"),
+  daily: questIconPath("daily.webp"),
+  weekly: questIconPath("weekly.webp"),
 };
 
 export const TAB_KEYS: QuestTab[] = ["active", "completed", "daily", "weekly"];

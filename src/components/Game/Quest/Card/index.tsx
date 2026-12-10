@@ -3,10 +3,10 @@ import { statusIconPath, itemPath, coinPath } from "@/utils/paths";
 import { FREQ_LABEL } from "@/data/quests/frequencies";
 
 const REWARD_ICON: Partial<Record<QuestRewardsType, string>> = {
-  xp: statusIconPath("xp.svg"),
-  item: itemPath("all.svg"),
-  coin: coinPath("kwanzas.svg"),
-  hyperCoin: coinPath("hypercoins.svg"),
+  xp: statusIconPath("xp.webp"),
+  item: itemPath("all.webp"),
+  coin: coinPath("kwanzas.webp"),
+  hyperCoin: coinPath("hypercoins.webp"),
 };
 
 type Props = {

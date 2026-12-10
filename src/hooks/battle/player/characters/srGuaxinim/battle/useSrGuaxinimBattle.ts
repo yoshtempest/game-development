@@ -36,7 +36,7 @@ export function useSrGuaxinimBattle({
   });
 
   const extraPunchSprite = playerPath(
-    "/srGuaxinim/inFight/attacks/extraPunch.svg",
+    "/srGuaxinim/inFight/attacks/extraPunch.webp",
   );
 
   const {

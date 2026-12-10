@@ -58,7 +58,7 @@ export function MugetsuTargetDisintegration({
   const yOffset = getNpcSpriteYOffset(target.npcType);
   const w = TILE_SIZE * sizeMultiplier;
 
-  /** Sprite ausente na fase do NPC cai no idle.svg (mesma regra da cena). */
+  /** Sprite ausente na fase do NPC cai no idle.webp (mesma regra da cena). */
   function handleSpriteError() {
     if (idleTriedRef.current) return;
     idleTriedRef.current = true;

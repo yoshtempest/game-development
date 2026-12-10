@@ -6,7 +6,7 @@ export function useSrGuaxinimSeeingSound(src: string) {
   const { playSound } = useSoundEffects();
   const prePalmPlayedRef = useRef(false);
   const SR_GUAXINIM_SEEING_SRC = playerPathSrGuaxinimHabilities(
-    "/bitesTheDust/srGuaxinimSeeing.svg",
+    "/bitesTheDust/srGuaxinimSeeing.webp",
   );
 
   useEffect(() => {

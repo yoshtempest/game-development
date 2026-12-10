@@ -1,4 +1,4 @@
-/* Preenchimento de domínio: o expansion.svg da Expansão de Domínio cobre o
+/* Preenchimento de domínio: o expansion.webp da Expansão de Domínio cobre o
    fundo da batalha por cima (sem trocar a imagem de fundo), surgindo sendo
    "renderizado" de baixo para cima — o clip começa 100% do topo (nada visível)
    e o topo encolhe até 0, revelando a imagem do chão para o teto.
@@ -50,7 +50,7 @@
   animation-play-state: paused;
 }
 
-/* Um pedaço do vidro: carrega o expansion.svg inteiro e recorta só a sua fatia
+/* Um pedaço do vidro: carrega o expansion.webp inteiro e recorta só a sua fatia
    (clip-path vem inline). Voam para fora do centro no estilhaço. */
 .shard {
   position: absolute;

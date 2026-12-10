@@ -42,8 +42,8 @@ export const CHAPTER_ORDER: readonly ChapterId[] = ["one"];
  * Nome do arquivo de fundo da Home por capítulo, dentro de
  * `public/assets/cenarios/home/`. Guarda só o nome porque a pasta é resolvida
  * pelo helper `cenariosPath`. Capítulo sem entrada usa o fundo padrão da Home;
- * capítulo novo entra aqui junto com o `ChapterId` (ex.: `two: "chapter2.svg"`).
+ * capítulo novo entra aqui junto com o `ChapterId` (ex.: `two: "chapter2.webp"`).
  */
 export const HOME_BACKGROUND_FILES: Partial<Record<ChapterId, string>> = {
-  one: "chapter1.svg",
+  one: "chapter1.webp",
 };

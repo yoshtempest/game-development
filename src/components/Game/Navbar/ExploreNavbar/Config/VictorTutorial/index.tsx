@@ -30,11 +30,11 @@ const TELEPORT_PHASE_MS: Record<TeleportEffectPhase, number> = {
   in: 320,
 };
 
-/** Arte de cada fase — o feixe é o próprio `teleport.svg` do Victor. */
+/** Arte de cada fase — o feixe é o próprio `teleport.webp` do Victor. */
 const TELEPORT_PHASE_SRC: Record<TeleportEffectPhase, string> = {
-  out: npcPath("/victor/lyingDown.svg"),
-  beam: npcPath("/victor/teleport.svg"),
-  in: npcPath("/victor/talking.svg"),
+  out: npcPath("/victor/lyingDown.webp"),
+  beam: npcPath("/victor/teleport.webp"),
+  in: npcPath("/victor/talking.webp"),
 };
 
 const NEXT_TELEPORT_PHASE: Record<TeleportEffectPhase, TeleportPhase> = {
@@ -97,7 +97,7 @@ export function VictorTutorial() {
   }, [teleportPhase, dialogueSystemRef]);
 
   // O som entra junto com o feixe: `beam` é a única fase em que o retrato é o
-  // `teleport.svg`, então basta entrar nela para o `blink` casar com a arte.
+  // `teleport.webp`, então basta entrar nela para o `blink` casar com a arte.
   useEffect(() => {
     if (teleportPhase === "beam") {
       playSound("blink");

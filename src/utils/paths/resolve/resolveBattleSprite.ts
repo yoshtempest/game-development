@@ -35,43 +35,43 @@ export function resolveBattleSprite(
   sigiloPhase?: string,
 ): string {
   if (character === "drika" && sigiloPhase === "biting") {
-    return playerPath("/drika/inFight/habilities/sigilo/bitingFinger.svg");
+    return playerPath("/drika/inFight/habilities/sigilo/bitingFinger.webp");
   }
   if (character === "drika" && sigiloPhase === "risking") {
-    return playerPath("/drika/inFight/habilities/sigilo/riskingGround.svg");
+    return playerPath("/drika/inFight/habilities/sigilo/riskingGround.webp");
   }
   if (character === "drika" && sigiloPhase === "getting") {
-    return playerPath("/drika/inFight/habilities/sigilo/getArm.svg");
+    return playerPath("/drika/inFight/habilities/sigilo/getArm.webp");
   }
   if (character === "babidi" && state === "babidiPortalAttack") {
-    return playerPath("/babidi/inFight/habilities/portals/upAttack.svg");
+    return playerPath("/babidi/inFight/habilities/portals/upAttack.webp");
   }
   if (
     character === "babidi" &&
     (state === "preAbility" || state === "ability")
   ) {
-    return playerPath("/babidi/inFight/habilities/fishingNet/pointing.svg");
+    return playerPath("/babidi/inFight/habilities/fishingNet/pointing.webp");
   }
   if (character === "srGuaxinim" && ALL_PREDICATES.isAbilityTrigger(state)) {
-    return playerPathSrGuaxinimHabilities(`/bitesTheDust/srGuaxinimSeeing.svg`);
+    return playerPathSrGuaxinimHabilities(`/bitesTheDust/srGuaxinimSeeing.webp`);
   }
   if (state === "mostHonored" && character === "natsuki") {
-    return playerPath(`/natsuki/inFight/mostHonored.svg`);
+    return playerPath(`/natsuki/inFight/mostHonored.webp`);
   }
   // Esferas do natsuki (blue/red): a sequência de Setup vive em
   // `inFight/habilities/Setup/` (one/two/three), fora do `STATE_FOLDER`.
   if (character === "natsuki") {
     // A fusão das esferas (purple) tem sprite próprio: `habilities/purple/
-    // junction.svg` — não é um dos frames do Setup (one/two/three).
+    // junction.webp` — não é um dos frames do Setup (one/two/three).
     if (state === "purpleJunction") {
-      return playerPathNatsukiHabilities(`/purple/junction.svg`);
+      return playerPathNatsukiHabilities(`/purple/junction.webp`);
     }
-    // Expansão de Domínio (Muryōkūsho): a pose `rioiki.svg` acompanha o domínio
+    // Expansão de Domínio (Muryōkūsho): a pose `rioiki.webp` acompanha o domínio
     // inteiro (5s) e não é um frame do Setup.
     if (state === "rioiki") {
-      return playerPathNatsukiHabilities(`/domainExpansion/rioiki.svg`);
+      return playerPathNatsukiHabilities(`/domainExpansion/rioiki.webp`);
     }
-    // Cura (Conversão de Energia): `heal.svg` para cura fraca e `heal2.svg`
+    // Cura (Conversão de Energia): `heal.webp` para cura fraca e `heal2.webp`
     // para cura >= 5% da vida máxima. As duas poses vivem em `habilities/heal/`.
     if (state === "heal" || state === "heal2") {
       return playerPathNatsukiHabilities(`/heal/${state}.svg`);
@@ -87,11 +87,11 @@ export function resolveBattleSprite(
       return playerPath(`/natsuki/inFight/attacks/${attackSprite}.svg`);
     }
   }
-  // Genki Dama do ematron: a fase de subida usa o sprite `falling.svg` (não
+  // Genki Dama do ematron: a fase de subida usa o sprite `falling.webp` (não
   // existe `genkiDamaRising.svg`). O sprite está em `inFight/jump/`, não
   // em `inFight/movement/jump/`.
   if (state === "genkiDamaRising" && character === "ematron") {
-    return playerPath(`/ematron/inFight/jump/falling.svg`);
+    return playerPath(`/ematron/inFight/jump/falling.webp`);
   }
   // Habilidades do ematron: os sprites ficam em `inFight/habilities/<ability>/`.
   if (character === "ematron") {
@@ -117,16 +117,16 @@ export function resolveBattleSprite(
       );
     }
   }
-  // Babidi não tem `blocked.svg`: o bloqueio dele é o overlay `shield.svg`
+  // Babidi não tem `blocked.webp`: o bloqueio dele é o overlay `shield.webp`
   // (renderizado pelo `PlayerBattle`). O corpo fica parado no idle enquanto o
   // shield cobre o lado atacado — sem isso a imagem cairia em 404.
   if (state === "blocked" && character === "babidi") {
-    return playerPath(`/babidi/inFight/${getBabidiAttackMode()}/idle/idle.svg`);
+    return playerPath(`/babidi/inFight/${getBabidiAttackMode()}/idle/idle.webp`);
   }
   // Habilidades do marshadow: os sprites da sequência ficam em pastas próprias
   // (`habilities/atomic/`, `habilities/domainExpansion/`,
   // `habilities/granReyCero/`) — não existe `default/preparingAtomic.svg` nem
-  // `default/preMugetsu.svg`.
+  // `default/preMugetsu.webp`.
   if (character === "marshadow") {
     const spriteMappings = [
       {
@@ -169,7 +169,7 @@ export function resolveBattleSprite(
       babidiAttackVariant,
     );
   }
-  // Nenhum personagem tem `inFight/<pasta>/movement/dash.svg` hoje: o estado
+  // Nenhum personagem tem `inFight/<pasta>/movement/dash.webp` hoje: o estado
   // de dash sempre caiu em imagem quebrada. Reaproveita o `run` do MESMO
   // conjunto de pastas (arma e forma incluídas) como fallback universal. Se
   // algum personagem ganhar arte própria de dash, o mapeamento precisa deixar

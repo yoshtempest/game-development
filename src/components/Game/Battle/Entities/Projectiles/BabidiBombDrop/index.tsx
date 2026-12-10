@@ -41,7 +41,7 @@ export function BabidiBombDrop({ visual, battleScaleX, battleScaleY }: Props) {
           <img
             loading="lazy"
             decoding="async"
-            src={playerAbilityPath("babidi", "portals", "airPortal.svg")}
+            src={playerAbilityPath("babidi", "portals", "airPortal.webp")}
             alt=""
           />
         </div>
@@ -52,7 +52,7 @@ export function BabidiBombDrop({ visual, battleScaleX, battleScaleY }: Props) {
           loading="lazy"
           decoding="async"
           className={styles.bomb}
-          src={playerProjectilePath("/babidiBomb.svg")}
+          src={playerProjectilePath("/babidiBomb.webp")}
           alt=""
           style={
             {
@@ -71,7 +71,7 @@ export function BabidiBombDrop({ visual, battleScaleX, battleScaleY }: Props) {
           loading="lazy"
           decoding="async"
           className={styles.explosion}
-          src={npcPathProjectile("/explosion.svg")}
+          src={npcPathProjectile("/explosion.webp")}
           alt=""
           style={{
             ...sizes,

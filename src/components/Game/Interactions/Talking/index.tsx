@@ -10,16 +10,16 @@ import { resolveAsset } from "@/utils/paths";
 /**
  * Expressão de player: /assets/player/<char>/expressions/<expr>.svg.
  * Como alguns personagens não possuem a pasta expressions/, o fallback
- * precisa cair no default.svg da raiz do personagem, não em expressions/.
+ * precisa cair no default.webp da raiz do personagem, não em expressions/.
  */
 const PLAYER_EXPRESSION_RE = /(\/assets\/player\/[^/]+)\/expressions\/[^/]+$/;
 
 function resolveFallbackPath(resolvedSrc: string): string {
   const expression = resolvedSrc.match(PLAYER_EXPRESSION_RE);
   if (expression) {
-    return `${expression[1]}/default.svg`;
+    return `${expression[1]}/default.webp`;
   }
-  return resolvedSrc.replace(/[^/]*$/, "default.svg");
+  return resolvedSrc.replace(/[^/]*$/, "default.webp");
 }
 
 interface Props {

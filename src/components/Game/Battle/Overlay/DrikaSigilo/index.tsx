@@ -79,7 +79,7 @@ export function DrikaSigiloOverlay({
 
       {showPentagram && (
         <img
-          src={playerPath("/drika/inFight/habilities/sigilo/pentagram.svg")}
+          src={playerPath("/drika/inFight/habilities/sigilo/pentagram.webp")}
           alt="pentagram"
           style={{
             position: "absolute",

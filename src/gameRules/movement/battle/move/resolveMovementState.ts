@@ -4,7 +4,7 @@ export function resolveMovementState(
   state: PlayerState,
   canRun: boolean,
 ): PlayerState {
-  // Sono zerado: só andar — nunca evolui para preRun/run (run.svg).
+  // Sono zerado: só andar — nunca evolui para preRun/run (run.webp).
   if (!canRun && ALL_STATES.MOVE_STATES.has(state)) return "walk";
   if (state === "jump") return "jump";
   if (ALL_STATES.MOVE_STATES.has(state)) return state;

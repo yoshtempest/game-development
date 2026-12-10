@@ -255,7 +255,7 @@ export function Settings() {
             <div className={styles.battleEntities}>
               <BattleCard
                 spriteSrc={playerPath(
-                  `/${player.character}/expressions/default.svg`,
+                  `/${player.character}/expressions/default.webp`,
                 )}
                 name={playerName}
                 level={playerLevel}
@@ -264,7 +264,7 @@ export function Settings() {
               />
               <h2>VS</h2>
               <BattleCard
-                spriteSrc={npcPath(`/${battleInfo.npcType}/right.svg`)}
+                spriteSrc={npcPath(`/${battleInfo.npcType}/right.webp`)}
                 name={getNpcDisplayName(battleInfo.npcType)}
                 subtitle={
                   <span className={styles.npcClassLabel}>

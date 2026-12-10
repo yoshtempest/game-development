@@ -14,7 +14,7 @@ import {
   FIVE_HUNDRED_MS,
 } from "@/data/ms";
 
-/** Tempo que o papel grudado fica mostrando explosion.svg antes de sumir (fade-out). */
+/** Tempo que o papel grudado fica mostrando explosion.webp antes de sumir (fade-out). */
 export const STUCK_EXPLOSION_DISAPPEAR_MS = 300;
 
 export const PRE_MOVE_DURATION = THREE_HUNDRED_MS;
@@ -63,7 +63,7 @@ export const PAPER_MIN_DISTANCE = 50;
 
 export const PAPER_EXPLOSION_DURATION = FIVE_HUNDRED_MS;
 
-/** Tempo que o papel pisado pisca antes de virar explosion.svg e causar dano. */
+/** Tempo que o papel pisado pisca antes de virar explosion.webp e causar dano. */
 export const PAPER_BLINK_DURATION = TWO_THOUSAND_MS;
 
 export const PAPER_STEP_RADIUS = 30;

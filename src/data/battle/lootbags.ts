@@ -42,13 +42,13 @@ export const HYPERCOIN_AMOUNT: Record<NPCClass, readonly [number, number]> = {
 export const LOTBAG_COIN_SHARE = 0.2;
 
 export const LOOTBAG_SPRITES: Record<NPCClass, string> = {
-  common: lootBagPath("common.svg"),
-  rare: lootBagPath("rare.svg"),
-  epic: lootBagPath("epic.svg"),
-  boss: lootBagPath("boss.svg"),
-  legendary: lootBagPath("legendary.svg"),
-  supreme: lootBagPath("supreme.svg"),
-  omega: lootBagPath("omega.svg"),
+  common: lootBagPath("common.webp"),
+  rare: lootBagPath("rare.webp"),
+  epic: lootBagPath("epic.webp"),
+  boss: lootBagPath("boss.webp"),
+  legendary: lootBagPath("legendary.webp"),
+  supreme: lootBagPath("supreme.webp"),
+  omega: lootBagPath("omega.webp"),
 };
 
 export function rollLootBagCount(npcClass: NPCClass): number {

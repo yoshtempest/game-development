@@ -31,9 +31,9 @@ import type {
 } from "@/utils/types/battle/mugetsu";
 
 /**
- * Expansão de Domínio do marshadow: o jogador troca para preMugetsu.svg, dá um
+ * Expansão de Domínio do marshadow: o jogador troca para preMugetsu.webp, dá um
  * blink visual e se teletransporta para a ponta mais próxima do mapa; no pico
- * (mugetsu.svg) uma nova instância (mugetsuEffect.svg) cobre toda a altura do
+ * (mugetsu.webp) uma nova instância (mugetsuEffect.webp) cobre toda a altura do
  * mapa e varre de uma ponta à outra, matando instantaneamente (100% da vida
  * máxima) tudo que toca. A batalha só encerra quando a varredura chega na
  * outra ponta (via onNpcKilled) — por isso o isEnding é setado no spawn do
@@ -215,7 +215,7 @@ export function useMugetsuExpansion({
   }, [mainNpcIsBossRef, mainNpcPhaseRef]);
 
   /**
-   * Fim normal da varredura: se sobrou um boss de fase 2, o `expansion.svg`
+   * Fim normal da varredura: se sobrou um boss de fase 2, o `expansion.webp`
    * estilhaça e desce (`DOMAIN_SHATTER_MS`) antes de sair de cena; sem
    * sobrevivente, encerra direto (a vitória vem pelo `finish`).
    *
@@ -238,7 +238,7 @@ export function useMugetsuExpansion({
     }
     // A quebra do vidro é SÓ visual: o personagem já recupera o controle no
     // instante em que ela começa (`DOMAIN_SHATTER_MS` é só o tempo do
-    // expansion.svg caindo de cena). Antes ele ficava travado os 1,5s da queda,
+    // expansion.webp caindo de cena). Antes ele ficava travado os 1,5s da queda,
     // abrindo uma janela para ser atacado sem reagir.
     freezeActionsUntilRef.current = Date.now();
     setPlayer((p) =>
@@ -528,7 +528,7 @@ export function useMugetsuExpansion({
       setMugetsuBlink(null);
     }, DOMAIN_EXPANSION_BLINK_OUT_MS + DOMAIN_EXPANSION_BLINK_IN_MS);
 
-    // Pico: sprite mugetsu.svg + som dedicado.
+    // Pico: sprite mugetsu.webp + som dedicado.
     timers.schedule(() => {
       if (shouldCancelRef.current()) {
         cleanupRef.current();
@@ -541,7 +541,7 @@ export function useMugetsuExpansion({
     }, mugetsuAt);
 
     // Criação do mugetsuEffect: a partir daqui a câmera segue a varredura,
-    // o jogador volta ao preMugetsu.svg e o isEnding bloqueia o lifecycle.
+    // o jogador volta ao preMugetsu.webp e o isEnding bloqueia o lifecycle.
     timers.schedule(() => {
       if (shouldCancelRef.current()) {
         cleanupRef.current();

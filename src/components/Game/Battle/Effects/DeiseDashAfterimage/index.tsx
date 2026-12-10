@@ -21,7 +21,7 @@ type Props = {
 };
 
 /**
- * Instância do `divergent/four.svg` que surge sobre a Deise durante o dash da
+ * Instância do `divergent/four.webp` que surge sobre a Deise durante o dash da
  * fase 2, posicionada no lado para o qual ela está direcionada (esquerda por
  * padrão; espelhada para a direita). Usa a sprite compartilhada em
  * `assets/effects/divergent/`.
@@ -50,7 +50,7 @@ export function DeiseDashAfterimage({
     <img
       loading="lazy"
       decoding="async"
-      src={effectsPath("/divergent/four.svg")}
+      src={effectsPath("/divergent/four.webp")}
       className={styles.afterimage}
       draggable={false}
       style={{

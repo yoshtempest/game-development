@@ -190,7 +190,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           <img
             loading="lazy"
             decoding="async"
-            src={rootAssetPath("logo.svg")}
+            src={rootAssetPath("logo.webp")}
             alt=""
             className={styles.logo}
             style={{

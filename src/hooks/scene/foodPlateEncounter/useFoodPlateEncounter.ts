@@ -85,7 +85,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     if (!step) return;
 
     setRaparigaPos({ gridX: step.gridX, gridY: step.gridY });
-    setRaparigaSprite(npcPath("/rapariga/movingLeft.svg"));
+    setRaparigaSprite(npcPath("/rapariga/movingLeft.webp"));
     setRaparigaFacing("left");
 
     stepIndexRef.current++;
@@ -121,8 +121,8 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   }, [walkLeaveRoute]);
 
   const onReachedPlate = useCallback(() => {
-    // Troca para good.svg
-    setRaparigaSprite(npcPath("/rapariga/good.svg"));
+    // Troca para good.webp
+    setRaparigaSprite(npcPath("/rapariga/good.webp"));
     setRaparigaFlipX(false);
     setRaparigaState("eating");
     setCameraTarget(null);
@@ -197,7 +197,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
       const startY = 12.5;
 
       setRaparigaPos({ gridX: startX, gridY: startY });
-      setRaparigaSprite(npcPath("/rapariga/default.svg"));
+      setRaparigaSprite(npcPath("/rapariga/default.webp"));
       setRaparigaFacing("down");
       setRaparigaState("walking");
       setCameraTarget({ x: startX, y: startY });
@@ -486,7 +486,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
         } else {
           // Toast: não tem comida
           showToast({
-            icon: "/assets/items/foodPlate.svg",
+            icon: "/assets/items/foodPlate.webp",
             text: "Você não possui o prato de comida para dar denovo",
           });
           shouldUnlockRef.current = false;

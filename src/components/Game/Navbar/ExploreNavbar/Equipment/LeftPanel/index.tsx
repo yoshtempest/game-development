@@ -41,7 +41,7 @@ export function LeftPanel({ isActive, onFocusTabs }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={playerPath(`/${character}/face.svg`)}
+        src={playerPath(`/${character}/face.webp`)}
         alt={character}
         className={styles.portrait}
       />

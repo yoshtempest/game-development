@@ -34,7 +34,7 @@ function dashToEnd(direction: "left" | "right"): number {
  * Fase 2 da Deise: em vez de arremessar lanças, ela arranca em direção ao
  * jogador (dash) e atravessa a arena até a ponta oposta ao longo de
  * `DASH_DURATION_MS` (6s), usando a sprite `walk`. Enquanto corre surge uma
- * instância do efeito `four.svg` sobre ela, no lado para o qual está virada
+ * instância do efeito `four.webp` sobre ela, no lado para o qual está virada
  * (ver `DeiseDashAfterimage`). Em contato com o jogador ela causa dano a cada
  * `DASH_DAMAGE_INTERVAL_MS` e empurra/arrasta o jogador na frente dela pelo
  * caminho. O parry (block/attack 0-50ms antes do contato) evita o arrasto sem

@@ -5,7 +5,7 @@ export function AtomicHalo() {
     <img
       loading="lazy"
       decoding="async"
-      src={playerPathMarshadowHabilities("/atomic/halo.svg")}
+      src={playerPathMarshadowHabilities("/atomic/halo.webp")}
       alt=""
       style={{
         position: "absolute",

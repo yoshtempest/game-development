@@ -37,8 +37,8 @@ export function StuckPapers({
             className={exploding ? "" : styles.blink}
             src={
               exploding
-                ? npcPathProjectile("/explosion.svg")
-                : npcPathProjectile("/paper.svg")
+                ? npcPathProjectile("/explosion.webp")
+                : npcPathProjectile("/paper.webp")
             }
             style={{
               position: "absolute",

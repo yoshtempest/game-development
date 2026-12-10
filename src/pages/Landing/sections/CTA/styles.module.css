@@ -2,7 +2,7 @@
   position: relative;
   padding: var(--size-120) var(--medium);
   text-align: center;
-  background-image: url("/assets/loading.svg");
+  background-image: url("/assets/loading.webp");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

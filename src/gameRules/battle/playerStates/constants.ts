@@ -27,8 +27,8 @@ export const READY_STATES = unionOf(
   EMOTE_STATES,
 );
 /**
- * Cura do natsuki: `heal` (cura fraca, sprite `heal.svg` + efeito no centro)
- * e `heal2` (cura >= 5% da vida máxima, sprite `heal2.svg` + efeito na cabeça).
+ * Cura do natsuki: `heal` (cura fraca, sprite `heal.webp` + efeito no centro)
+ * e `heal2` (cura >= 5% da vida máxima, sprite `heal2.webp` + efeito na cabeça).
  */
 export const HEAL_STATES = stateSet<PlayerHealState>("heal", "heal2");
 
@@ -122,7 +122,7 @@ export const DOMAIN_EXPANSION_STATES = stateSet<PlayerDomainExpansionState>(
   "preMugetsu",
   "mugetsu",
 );
-/** Expansão de Domínio do natsuki (Muryōkūsho) — pose `rioiki.svg` por 5s. */
+/** Expansão de Domínio do natsuki (Muryōkūsho) — pose `rioiki.webp` por 5s. */
 export const NATSUKI_DOMAIN_STATES =
   stateSet<PlayerNatsukiDomainState>("rioiki");
 /** Laser da Forma Vastolord (marshadow): carga (`preLaser`) e disparo (`laser`). */
@@ -133,8 +133,8 @@ export const GRAN_REY_CERO_STATES =
 
 /**
  * Kamehameha do ematron: fase de carga (`chargingKamehameha`, sprite
- * `chargingKamehameha.svg`) e fase de disparo (`kamehameha`, sprite
- * `kamehameha.svg` + efeito `kamehamehaEffect`).
+ * `chargingKamehameha.webp`) e fase de disparo (`kamehameha`, sprite
+ * `kamehameha.webp` + efeito `kamehamehaEffect`).
  */
 export const KAMEHAMEHA_STATES = stateSet<PlayerKamehamehaState>(
   "chargingKamehameha",

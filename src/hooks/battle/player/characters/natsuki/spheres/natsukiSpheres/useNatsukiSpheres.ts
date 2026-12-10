@@ -19,8 +19,8 @@ import type { SphereBattle } from "@/hooks/battle/player/characters/natsuki/sphe
 /**
  * Esferas do natsuki (habilidades "blue"/"red"/"purple").
  *
- * As três compartilham a sequência de Setup (`habilities/Setup/`): `one.svg`
- * (cast) → `two.svg` (deslocamento) → `three.svg` (entrada em campo). Durante o
+ * As três compartilham a sequência de Setup (`habilities/Setup/`): `one.webp`
+ * (cast) → `two.webp` (deslocamento) → `three.webp` (entrada em campo). Durante o
  * Setup o mundo congela (`freezeWorldSpec`) e o player fica travado; a esfera
  * surge na cabeça com blink e escala 0.1→1, desliza para a frente e então entra
  * em campo.

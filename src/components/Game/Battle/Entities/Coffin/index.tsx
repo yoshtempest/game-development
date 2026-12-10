@@ -19,8 +19,8 @@ export function Coffin({
       {coffins.map((c) => {
         const coffinSrc =
           c.phase === "closed"
-            ? npcPath("/hungryKing/coffin.svg")
-            : npcPath("/hungryKing/coffinOpen.svg");
+            ? npcPath("/hungryKing/coffin.webp")
+            : npcPath("/hungryKing/coffinOpen.webp");
 
         const sizeMultiplier = getBossSizeMultiplier(c.npcType);
 

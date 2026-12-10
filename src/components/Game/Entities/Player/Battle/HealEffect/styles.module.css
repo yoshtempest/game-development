@@ -9,13 +9,13 @@
   z-index: 1;
 }
 
-/* Cura forte (`heal2.svg`): efeito na cabeça, no topo do sprite. */
+/* Cura forte (`heal2.webp`): efeito na cabeça, no topo do sprite. */
 .head {
   top: 16%;
   height: 36%;
 }
 
-/* Cura fraca (`heal.svg`): efeito no centro do personagem. */
+/* Cura fraca (`heal.webp`): efeito no centro do personagem. */
 .center {
   top: 50%;
   height: 46%;

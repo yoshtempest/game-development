@@ -72,7 +72,7 @@ export function RewindResurrectionAnimation({
     return (
       <div key={phase} className={styles.layer} style={vars}>
         <img
-          src={npcPathProjectile("/explosion.svg")}
+          src={npcPathProjectile("/explosion.webp")}
           className={styles.explosion}
           style={{ left, top }}
           alt=""

@@ -10,7 +10,7 @@ type Props = {
 
 /**
  * Botão do Kamehameha do Ematron: press dispara a carga (2.8s no sprite
- * `chargingKamehameha.svg`) e o efeito (`kamehamehaEffect.svg`, 2s) dispara em
+ * `chargingKamehameha.webp`) e o efeito (`kamehamehaEffect.webp`, 2s) dispara em
  * direção da face. Enquanto a habilidade está em curso o player não pode agir.
  */
 const kamehamehaClasses: CustomAbilityClasses = {
@@ -27,7 +27,7 @@ export function EmatronKamehamehaButton({ disabled = false, onClick }: Props) {
       // label="KAMEHAMEHA"
       disabled={disabled}
       onClick={onClick}
-      image={playerPathEmatronHabilities("kamehameha/background.svg")}
+      image={playerPathEmatronHabilities("kamehameha/background.webp")}
       title="Kamehameha: carregue por 2.8s no sprite chargingKamehameha e o efeito dispara causando dano contínuo e empurrando o inimigo."
     />
   );

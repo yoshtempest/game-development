@@ -8,6 +8,6 @@ import { createNpc } from "@/scenes/shared/factories";
  * disparada pela própria porta (`jailsonOneTiles`).
  */
 export const jailsonOneNpcs = [
-  createNpc(npcPath("/jailson/default.svg"), 9, 1),
-  createNpc(npcPath("/vigiaJoao/default.svg"), 16, 8),
+  createNpc(npcPath("/jailson/default.webp"), 9, 1),
+  createNpc(npcPath("/vigiaJoao/default.webp"), 16, 8),
 ];

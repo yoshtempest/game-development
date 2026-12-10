@@ -64,7 +64,7 @@ export const TITLES = createTitles({
       const bonus = [0, 1, 2, 3, 5, 10][level] ?? 0;
       return `Aumenta chance de drop de pets em ${bonus}%`;
     },
-    icon: titleBadgePath("defeatNpcs.svg"),
+    icon: titleBadgePath("defeatNpcs.webp"),
     condition: { type: "petDrop" },
     levels: [
       { count: 1, bonus: [] },
@@ -80,7 +80,7 @@ export const TITLES = createTitles({
       const bonus = [0, 1, 2, 3, 5, 10][level] ?? 0;
       return `Aumenta chance de encontrar um alfa em ${bonus}%`;
     },
-    icon: titleBadgePath("huntBosses.svg"),
+    icon: titleBadgePath("huntBosses.webp"),
     condition: { type: "killAlfa" },
     levels: [
       { count: 1, bonus: [] },
@@ -94,7 +94,7 @@ export const TITLES = createTitles({
   mestreDosElementos: {
     name: "Mestre dos Elementos",
     description: "Elimine NPCs de todos os elementos",
-    icon: titleBadgePath("dragonSlayer.svg"),
+    icon: titleBadgePath("dragonSlayer.webp"),
     condition: { type: "killAllElements" },
     levels: [
       { count: 5, bonus: [{ stat: "percentAllStats", value: 1 }] },
@@ -107,7 +107,7 @@ export const TITLES = createTitles({
   matadorDeMortos: {
     name: "Matador de Mortos",
     description: "Elimine NPCs do tipo hungry",
-    icon: titleBadgePath("killHungrys.svg"),
+    icon: titleBadgePath("killHungrys.webp"),
     condition: { type: "killNpcType", npcTypePrefix: "hungry" },
     levels: [
       { count: 20, bonus: [{ stat: "damage", value: 2 }] },
@@ -120,7 +120,7 @@ export const TITLES = createTitles({
   invicto: {
     name: "Invicto",
     description: "Vença batalhas consecutivamente sem perder",
-    icon: titleBadgePath("invict.svg"),
+    icon: titleBadgePath("invict.webp"),
     condition: { type: "consecutiveWins" },
     levels: [
       { count: 20, bonus: [{ stat: "damage", value: 4 }] },
@@ -133,7 +133,7 @@ export const TITLES = createTitles({
   defensor: {
     name: "Defensor",
     description: "Bloqueie ataques",
-    icon: titleBadgePath("blockAttacks.svg"),
+    icon: titleBadgePath("blockAttacks.webp"),
     condition: { type: "blockCount" },
     levels: [
       { count: 25, bonus: [{ stat: "shield", value: 5 }] },
@@ -154,7 +154,7 @@ export const TITLES = createTitles({
   acertadorDeCabras: {
     name: "Caçador de bodes",
     description: "Elimine bodes",
-    icon: titleBadgePath("goat.svg"),
+    icon: titleBadgePath("goat.webp"),
     condition: { type: "killNpcType", npcTypePrefix: "goat" },
     levels: [
       { count: 10, bonus: [{ stat: "damage", value: 2 }] },
@@ -167,7 +167,7 @@ export const TITLES = createTitles({
   exterminadorDeFigurantes: {
     name: "Exterminador de Figurantes",
     description: "Elimine figurantes de cultos",
-    icon: titleBadgePath("slainFigurants.svg"),
+    icon: titleBadgePath("slainFigurants.webp"),
     condition: { type: "killNpcType", npcTypePrefix: "figurant" },
     levels: [
       { count: 10, bonus: [{ stat: "strength", value: 1 }] },
@@ -180,7 +180,7 @@ export const TITLES = createTitles({
   cacadorDeRaros: {
     name: "Caçador de Raros",
     description: "Elimine NPCs raros",
-    icon: titleBadgePath("huntRaresNpcs.svg"),
+    icon: titleBadgePath("huntRaresNpcs.webp"),
     condition: { type: "killNpcClass", npcClass: "rare" },
     levels: [
       { count: 5, bonus: [{ stat: "technique", value: 1 }] },
@@ -193,7 +193,7 @@ export const TITLES = createTitles({
   matadorDeChefes: {
     name: "Matador de Chefões",
     description: "Elimine chefes",
-    icon: titleBadgePath("huntBosses.svg"),
+    icon: titleBadgePath("huntBosses.webp"),
     condition: { type: "killNpcClass", npcClass: "boss" },
     levels: [
       { count: 2, bonus: [{ stat: "hp", value: 5 }] },
@@ -206,7 +206,7 @@ export const TITLES = createTitles({
   lendario: {
     name: "Lendário",
     description: "Elimine NPCs lendários",
-    icon: titleBadgePath("huntLegendaryNpcs.svg"),
+    icon: titleBadgePath("huntLegendaryNpcs.webp"),
     condition: { type: "killNpcClass", npcClass: "legendary" },
     levels: [
       {
@@ -254,7 +254,7 @@ export const TITLES = createTitles({
   batalhador: {
     name: "Batalhador",
     description: "Elimine NPCs no total",
-    icon: titleBadgePath("defeatNpcs.svg"),
+    icon: titleBadgePath("defeatNpcs.webp"),
     condition: { type: "killTotal" },
     levels: [
       { count: 50, bonus: [{ stat: "strength", value: 1 }] },
@@ -291,7 +291,7 @@ export const TITLES = createTitles({
   masoquista: {
     name: "Masoquista",
     description: "Receba dano em batalhas",
-    icon: titleBadgePath("masoquist.svg"),
+    icon: titleBadgePath("masoquist.webp"),
     condition: { type: "damageTaken" },
     levels: [
       { count: 500, bonus: [{ stat: "armor", value: 2 }] },
@@ -313,7 +313,7 @@ export const TITLES = createTitles({
   atacante: {
     name: "Atacante",
     description: "Cause dano em batalhas",
-    icon: titleBadgePath("causesDamage.svg"),
+    icon: titleBadgePath("causesDamage.webp"),
     condition: { type: "damageDealt" },
     levels: [
       { count: 500, bonus: [{ stat: "damage", value: 2 }] },
@@ -335,7 +335,7 @@ export const TITLES = createTitles({
   dragonSlayer: {
     name: "Dragon Slayer",
     description: "Derrote o Rei Dragão",
-    icon: titleBadgePath("dragonSlayer.svg"),
+    icon: titleBadgePath("dragonSlayer.webp"),
     condition: { type: "killNpcType", npcTypePrefix: "dragon" },
     levels: [
       { count: 1, bonus: [{ stat: "percentAllStats", value: 1 }] },
@@ -353,7 +353,7 @@ export const TITLES = createTitles({
   ghostPlayer: {
     name: "Ghost Player",
     description: "Evite ataques em batalhas",
-    icon: titleBadgePath("enemyMissAttacks.svg"),
+    icon: titleBadgePath("enemyMissAttacks.webp"),
     condition: { type: "dodgeCount" },
     levels: [
       { count: 50, bonus: [{ stat: "enemyMissChance", value: 1 }] },

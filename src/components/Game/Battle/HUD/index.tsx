@@ -69,7 +69,7 @@ export function BattleHUD({
           npcMaxHp={opponent.maxHp}
           npcElementTypes={getCharacterElementTypes(opponent.character)}
           displayName={opponent.name}
-          faceSrc={playerPath(`${opponent.character}/expressions/default.svg`)}
+          faceSrc={playerPath(`${opponent.character}/expressions/default.webp`)}
         />
       )}
 

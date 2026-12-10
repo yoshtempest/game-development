@@ -7,5 +7,5 @@ import { createNpc } from "@/scenes/shared/factories";
  * do chão andável: quem dispara a luta é o tile da porta (`hallThirdClassTiles`).
  */
 export const thirdClassNpcs = [
-  createNpc(npcPath("/vigiaJoaquim/default.svg"), 11, 2),
+  createNpc(npcPath("/vigiaJoaquim/default.webp"), 11, 2),
 ];

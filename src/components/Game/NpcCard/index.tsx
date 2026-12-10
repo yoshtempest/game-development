@@ -16,7 +16,7 @@ type Props = {
  * O giro é contínuo (um ciclo a cada 10s) porque a carta é um troféu — o
  * movimento lento a destaca dos outros itens sem roubar atenção (issues #497 e
  * #56). As duas faces mostram a mesma arte para o rosto nunca aparecer
- * espelhado no meio do giro. Se o NPC não tiver `face.svg`, cai na arte antiga
+ * espelhado no meio do giro. Se o NPC não tiver `face.webp`, cai na arte antiga
  * da carta; o fallback é guardado por `src` para que reaproveitar o componente
  * com outro NPC tente o rosto de novo. `className` dimensiona o cartão, como
  * faria num `<img>`.

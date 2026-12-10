@@ -3,9 +3,9 @@ import { playerAbilityPath } from "@/utils/paths/player/playerAbilityBackgroundP
 import type { BabidiPortalKind } from "@/legacy/babidiPortals/types";
 
 const PORTAL_FILE: Record<BabidiPortalKind, string> = {
-  ground: "groundPortal.svg",
-  default: "defaultPortal.svg",
-  air: "airPortal.svg",
+  ground: "groundPortal.webp",
+  default: "defaultPortal.webp",
+  air: "airPortal.webp",
 };
 
 /**

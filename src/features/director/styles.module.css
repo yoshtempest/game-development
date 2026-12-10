@@ -5,7 +5,7 @@
    de casar com o keyframe global.
 
    O feixe precisa de `object-fit: contain` porque a caixa do NPC é quadrada e o
-   `teleport.svg` é 2.6:1 — sem isso a arte estica numa coluna. Vale para os
+   `teleport.webp` é 2.6:1 — sem isso a arte estica numa coluna. Vale para os
    dois sentidos do feixe. */
 
 .beam,

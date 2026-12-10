@@ -55,7 +55,7 @@ export function MessageCard({
           loading="lazy"
           decoding="async"
           className={styles.cardImage}
-          src={resolveAsset(historyPath("messageCard.svg"))}
+          src={resolveAsset(historyPath("messageCard.webp"))}
           alt=""
         />
         <div className={styles.textOverlay}>

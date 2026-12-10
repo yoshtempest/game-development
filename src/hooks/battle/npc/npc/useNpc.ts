@@ -648,7 +648,7 @@ export function useNpcBattle({
 
   // Hit da burst do hungryKing (fase 2): 10% do dano base do NPC aplicado como
   // dano + empurra o jogador 50px em x (direção da burst) e 50px em y (a
-  // gravidade derruba com animação falling.svg). O dodge/agachamento já é
+  // gravidade derruba com animação falling.webp). O dodge/agachamento já é
   // tratado no projétil (useProjectile). O empurrão é decidido no updater
   // porque, quando a burst é o golpe letal, o gatilho do O Abençoado já
   // enfileirou `mostHonored` antes dele: sobrescrever com `falling` cancelava

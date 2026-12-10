@@ -39,7 +39,7 @@ export function GranReyCeroButton({
       remaining={remaining}
       disabled={disabled}
       onClick={onClick}
-      image={playerPathMarshadowHabilities("granReyCero/background.svg")}
+      image={playerPathMarshadowHabilities("granReyCero/background.webp")}
       title={`Gran Rey Cero: a lâmina corre 500px na direção de mira, parando para rastejar e cortar todo inimigo num raio de ${GRAN_REY_CERO_AOE_RADIUS}px. Cooldown de 20s.`}
     />
   );

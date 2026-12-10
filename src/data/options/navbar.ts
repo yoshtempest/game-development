@@ -1,38 +1,38 @@
 import { equipmentIconPath, navbarIconPath } from "@/utils/paths";
 
 export const NAVBAR_OPTIONS = [
-  { icon: navbarIconPath("player.svg"), label: "Jogador", screen: "player" },
+  { icon: navbarIconPath("player.webp"), label: "Jogador", screen: "player" },
   {
-    icon: navbarIconPath("character.svg"),
+    icon: navbarIconPath("character.webp"),
     label: "Personagem",
     screen: "character",
     confirmSfx: "chooseYourCharacter",
   },
   {
-    icon: navbarIconPath("backpack.svg"),
+    icon: navbarIconPath("backpack.webp"),
     label: "Mochila",
     screen: "inventory",
   },
-  { icon: navbarIconPath("quests.svg"), label: "Missões", screen: "missions" },
+  { icon: navbarIconPath("quests.webp"), label: "Missões", screen: "missions" },
   {
-    icon: navbarIconPath("deliciaDex.svg"),
+    icon: navbarIconPath("deliciaDex.webp"),
     label: "DelíciaDex",
     screen: "bestiary",
   },
   {
-    icon: navbarIconPath("professions.svg"),
+    icon: navbarIconPath("professions.webp"),
     label: "Profissões",
     screen: "professions",
   },
-  { icon: navbarIconPath("titles.svg"), label: "Títulos", screen: "titles" },
+  { icon: navbarIconPath("titles.webp"), label: "Títulos", screen: "titles" },
   {
-    icon: equipmentIconPath("pets.svg"),
+    icon: equipmentIconPath("pets.webp"),
     label: "Pets",
     screen: "pets",
   },
-  { icon: navbarIconPath("saves.svg"), label: "Saves", screen: "saves" },
+  { icon: navbarIconPath("saves.webp"), label: "Saves", screen: "saves" },
   {
-    icon: navbarIconPath("configs.svg"),
+    icon: navbarIconPath("configs.webp"),
     label: "Configurações",
     screen: "config",
   },

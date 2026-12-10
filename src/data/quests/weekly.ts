@@ -5,7 +5,7 @@ import type { QuestTemplate } from "@/utils/types/player/quest";
 export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   {
     name: "Exterminador",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Derrote 20 inimigos em batalha",
     type: "sidequest",
     counter: 20,
@@ -16,7 +16,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Caça aos Raros",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Derrote 5 inimigos raros",
     type: "sidequest",
     counter: 5,
@@ -27,7 +27,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Desafiante Épico",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Derrote 1 inimigo épico",
     type: "sidequest",
     counter: 1,
@@ -38,7 +38,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Guerreiro Incansável",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Vença 10 batalhas",
     type: "sidequest",
     counter: 10,
@@ -49,7 +49,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Fábrica de Itens",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Colete 10 materiais de crafting",
     type: "sidequest",
     counter: 10,
@@ -60,7 +60,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Matador de Chefões",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Derrote 1 chefão (boss)",
     type: "sidequest",
     counter: 1,
@@ -71,7 +71,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Coleta de Essência",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Colete 5 essências de morto",
     type: "sidequest",
     counter: 5,
@@ -83,7 +83,7 @@ export const WEEKLY_QUEST_POOL: QuestTemplate[] = [
   },
   {
     name: "Caça aos Chifres",
-    image: npcPath("/system/default.svg"),
+    image: npcPath("/system/default.webp"),
     description: "Colete 5 chifres de cabra",
     type: "sidequest",
     counter: 5,

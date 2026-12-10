@@ -25,7 +25,7 @@ export function PetIdentity({ entry }: Props) {
           loading="lazy"
           decoding="async"
           className={styles.rankIcon}
-          src={rankBadgePath(rank?.src ?? "wandering.svg")}
+          src={rankBadgePath(rank?.src ?? "wandering.webp")}
           alt={`Rank ${RANK_LABELS[entry.rank]}`}
         />
 

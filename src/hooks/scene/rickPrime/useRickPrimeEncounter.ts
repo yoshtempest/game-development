@@ -84,7 +84,7 @@ export function useRickPrimeEncounter({ gridX, gridY }: Props) {
       id: "rickPrime",
       gridX,
       gridY,
-      src: npcPath("/rickPrime/default.svg"),
+      src: npcPath("/rickPrime/default.webp"),
       interaction: talk,
     }),
     [gridX, gridY, talk],

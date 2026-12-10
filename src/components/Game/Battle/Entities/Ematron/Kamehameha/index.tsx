@@ -40,7 +40,7 @@ export function Kamehameha({ effect, battleScaleX, battleScaleY }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={playerPathEmatronHabilities("/kamehameha/kamehamehaEffect.svg")}
+        src={playerPathEmatronHabilities("/kamehameha/kamehamehaEffect.webp")}
         alt=""
         draggable={false}
         className={styles.beam}

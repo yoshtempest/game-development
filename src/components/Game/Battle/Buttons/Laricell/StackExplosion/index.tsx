@@ -23,7 +23,7 @@ export function StackExplosionButton({
       ready={ready}
       remaining={remaining}
       onClick={onClick}
-      image={npcPathProjectile("explosion.svg")}
+      image={npcPathProjectile("explosion.webp")}
       title={ability ? `${ability.name}: ${ability.description}` : undefined}
     />
   );

@@ -260,7 +260,7 @@ export function useSrGuaxinimKillerQueen({
       playerPathSrGuaxinimHabilities(
         `/bitesTheDust/${KILLER_QUEEN_SPRITE_FILE[sprite]}.svg`,
       ),
-    bombSprite: npcPathProjectile("/bomb.svg"),
-    explosionSprite: npcPathProjectile("/explosion.svg"),
+    bombSprite: npcPathProjectile("/bomb.webp"),
+    explosionSprite: npcPathProjectile("/explosion.webp"),
   };
 }

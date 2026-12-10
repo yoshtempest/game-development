@@ -10,7 +10,7 @@ type Shard = {
 
 /**
  * Os 9 pedaços da quebra (grade 3×3 com cortes irregulares). Cada pedaço é um
- * `<span>` que carrega o MESMO `expansion.svg` e só recorta a sua fatia — assim
+ * `<span>` que carrega o MESMO `expansion.webp` e só recorta a sua fatia — assim
  * o vidro estilhaça mostrando os pedaços da imagem inteira, e não um borrão por
  * peça. Os deslocamentos são para fora do centro (o miolo quase parado e as
  * bordas voando mais longe), com giro alternado para não parecer uma grade.
@@ -74,7 +74,7 @@ const SHARDS: Shard[] = [
 
 type Props = {
   active: boolean;
-  /** `expansion.svg` do personagem (só quem tem `hasBackgroundArt`). */
+  /** `expansion.webp` do personagem (só quem tem `hasBackgroundArt`). */
   src: string | undefined;
   /**
    * Fase de quebra: algum inimigo sobreviveu ao domínio, então o vidro
@@ -87,7 +87,7 @@ type Props = {
 };
 
 /**
- * Preenchimento de domínio: o `expansion.svg` cobre o fundo da batalha,
+ * Preenchimento de domínio: o `expansion.webp` cobre o fundo da batalha,
  * surgindo "renderizado" de baixo para cima. No fim do domínio, quando algum
  * inimigo sobrevive, a imagem estilhaça em pedaços de vidro e o conjunto desce
  * e sai de cena, devolvendo o background normal da batalha.

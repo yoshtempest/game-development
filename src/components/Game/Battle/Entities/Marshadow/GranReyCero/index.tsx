@@ -19,7 +19,7 @@ type Props = BattleEntityPositioning & {
 };
 
 /**
- * Lâmina do "Gran Rey Cero": instância `granReyCeroEffect.svg` (652x941)
+ * Lâmina do "Gran Rey Cero": instância `granReyCeroEffect.webp` (652x941)
  * ancorada pela PONTA DE CORTE — a aresta que realmente causa o dano. Mirando
  * para a direita, a ponta fica na borda esquerda do sprite e o corpo da lâmina
  * se estende para trás, de onde ela veio; para a esquerda, tudo espelhado.
@@ -49,7 +49,7 @@ export function GranReyCero({
     <img
       loading="lazy"
       decoding="async"
-      src={playerPathMarshadowHabilities("granReyCero/granReyCeroEffect.svg")}
+      src={playerPathMarshadowHabilities("granReyCero/granReyCeroEffect.webp")}
       alt=""
       draggable={false}
       className={fading ? styles.fading : styles.active}

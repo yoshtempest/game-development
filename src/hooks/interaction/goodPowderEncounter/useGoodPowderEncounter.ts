@@ -48,7 +48,7 @@ export function useGoodPowderEncounter({
 
     return goodPowderDialogue.map((line) =>
       line.src === "npc"
-        ? { ...line, name, src: npcPath(`/${encounter.npcType}/default.svg`) }
+        ? { ...line, name, src: npcPath(`/${encounter.npcType}/default.webp`) }
         : line,
     );
   }, [encounter]);
@@ -103,7 +103,7 @@ export function useGoodPowderEncounter({
     return {
       gridX: front.x,
       gridY: front.y,
-      src: npcPath(`/${encounter.npcType}/default.svg`),
+      src: npcPath(`/${encounter.npcType}/default.webp`),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [encounter, player.gridX, player.gridY, player.direction, map]);

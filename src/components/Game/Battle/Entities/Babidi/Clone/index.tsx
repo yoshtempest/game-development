@@ -26,7 +26,7 @@ export function BabidiClone({ clone, battleScaleX, battleScaleY }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={npcPathProjectile("/explosion.svg")}
+        src={npcPathProjectile("/explosion.webp")}
         alt="explosion"
         style={{
           position: "absolute",
@@ -44,8 +44,8 @@ export function BabidiClone({ clone, battleScaleX, battleScaleY }: Props) {
 
   const src =
     clone.state === "run"
-      ? playerAbilityPath("babidi", "passive", "cloneRun.svg")
-      : playerAbilityPath("babidi", "passive", "cloneIdle.svg");
+      ? playerAbilityPath("babidi", "passive", "cloneRun.webp")
+      : playerAbilityPath("babidi", "passive", "cloneIdle.webp");
 
   return (
     <>

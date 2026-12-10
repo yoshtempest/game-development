@@ -198,7 +198,7 @@ export function BattleAbilities({
           });
           return (
             <PetSkillButton
-              imageUrl={npcPath(`/${petSkill.definition.npcType}/face.svg`)}
+              imageUrl={npcPath(`/${petSkill.definition.npcType}/face.webp`)}
               skillName={petSkill.definition.skill.name}
               ready={petSkill.ready}
               remaining={petSkill.remaining}

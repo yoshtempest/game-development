@@ -63,7 +63,7 @@ export function NPCHUDPanel({
         <img
           loading="lazy"
           decoding="async"
-          src={faceSrc ?? npcPath(`/${npcType}/face.svg`)}
+          src={faceSrc ?? npcPath(`/${npcType}/face.webp`)}
           alt="Npc HUD"
           className="hudImage"
         />

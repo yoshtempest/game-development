@@ -1,7 +1,7 @@
 /**
  * Esferas do natsuki (habilidades "blue"/"red").
  *
- * A sequência de Setup (`habilities/Setup/one.svg` → `two.svg` → `three.svg`) e
+ * A sequência de Setup (`habilities/Setup/one.webp` → `two.webp` → `three.webp`) e
  * a física da esfera são conduzidas por `useNatsukiSpheres`; a cena só desenha
  * o frame atual. A blue é persistente e controlável (atrai inimigos); a red é
  * um arremesso que empurra quem estiver no caminho.
@@ -9,11 +9,11 @@
 export type NatsukiSphereVariant = "blue" | "red" | "purple";
 
 export type NatsukiSpherePhase =
-  /** purple: a blue e a red convergem até a cabeça e se fundem (junction.svg). */
+  /** purple: a blue e a red convergem até a cabeça e se fundem (junction.webp). */
   | "junction"
-  /** `one.svg`: surge na cabeça com blink (silhueta branca → forma normal). */
+  /** `one.webp`: surge na cabeça com blink (silhueta branca → forma normal). */
   | "spawning"
-  /** `two.svg`: desliza da cabeça para o centro-direita do personagem. */
+  /** `two.webp`: desliza da cabeça para o centro-direita do personagem. */
   | "moving"
   /** blue: conduzida pelo jogador (o personagem não anda). */
   | "controlled"

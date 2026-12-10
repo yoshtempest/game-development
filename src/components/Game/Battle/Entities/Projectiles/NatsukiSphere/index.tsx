@@ -12,11 +12,11 @@ type Props = {
 function sphereSrc(variant: NatsukiSphere["variant"]): string {
   switch (variant) {
     case "blue":
-      return playerProjectilePath("blueSphere.svg");
+      return playerProjectilePath("blueSphere.webp");
     case "red":
-      return playerProjectilePath("redSphere.svg");
+      return playerProjectilePath("redSphere.webp");
     case "purple":
-      return playerProjectilePath("purpleSphere.svg");
+      return playerProjectilePath("purpleSphere.webp");
   }
 }
 
@@ -28,8 +28,8 @@ export function NatsukiSphere({ sphere, battleScaleX, battleScaleY }: Props) {
   // conforme a mira); a esfera formada só aparece quando a fase vira
   // `spawning`.
   if (sphere.phase === "junction") {
-    const blueSprite = playerProjectilePath("blueSphere.svg");
-    const redSprite = playerProjectilePath("redSphere.svg");
+    const blueSprite = playerProjectilePath("blueSphere.webp");
+    const redSprite = playerProjectilePath("redSphere.webp");
     return (
       <>
         <img

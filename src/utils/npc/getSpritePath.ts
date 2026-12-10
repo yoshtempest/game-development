@@ -3,7 +3,7 @@ import { bossScales, npcSpriteYOffset } from "@/data/npc";
 
 /**
  * Estados emitidos pela batalha → sprites presentes na pasta `alfa/`.
- * Estados sem sprite no alfa (hit/default/attack...) caem em idle.svg, que é
+ * Estados sem sprite no alfa (hit/default/attack...) caem em idle.webp, que é
  * o fallback garantido de todo alfa.
  */
 const ALFA_SPRITE_STATES: Record<string, string> = {
@@ -41,8 +41,8 @@ export function getSpritePath(
   if (npcType === "deise") {
     if (npcPhase === 2) {
       // A transição de fase (usePhaseTransition) força o estado "pitch", mas
-      // a Deise não tem `phase2/pitch.svg` → resolvia para 404 e ela ficava
-      // invisível por um instante. Cai em idle.svg (sprite `pitch` inexistente).
+      // a Deise não tem `phase2/pitch.webp` → resolvia para 404 e ela ficava
+      // invisível por um instante. Cai em idle.webp (sprite `pitch` inexistente).
       const phase2State = state === "pitch" ? "idle" : state;
       return npcPath(`/deise/phase2/${phase2State}.svg`);
     }
@@ -51,10 +51,10 @@ export function getSpritePath(
 
   if (npcType === "slimita") {
     if (npcPhase === 2) {
-      // O estado "pitch" (transição de fase) não tem sprite → cai em idle.svg.
+      // O estado "pitch" (transição de fase) não tem sprite → cai em idle.webp.
       const phase2State = state === "pitch" ? "idle" : state;
       if (phase2State === "jumping") {
-        return npcPath("/slimita/phase2/air.svg");
+        return npcPath("/slimita/phase2/air.webp");
       }
       return npcPath(`/slimita/phase2/${phase2State}.svg`);
     }
@@ -62,12 +62,12 @@ export function getSpritePath(
   }
 
   if (npcType === "hungryKing" && npcPhase === 2 && state === "pitch") {
-    return npcPath("/hungryKing/invoking.svg");
+    return npcPath("/hungryKing/invoking.webp");
   }
 
   if (npcType === "maurao") {
     if (npcPhase === 2) {
-      // O estado "pitch" (transição de fase) não tem sprite → cai em idle.svg.
+      // O estado "pitch" (transição de fase) não tem sprite → cai em idle.webp.
       const phase2State = state === "pitch" ? "idle" : state;
       return npcPath(`/maurao/phase2/${phase2State}.svg`);
     }

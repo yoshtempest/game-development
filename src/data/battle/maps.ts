@@ -22,10 +22,10 @@ import type {
 const FLOOR_Y = 550;
 
 /** Arte de pedra já existente (a mesma das cenas de exploração). */
-const ROCK_SPRITE = "rock.svg";
+const ROCK_SPRITE = "rock.webp";
 
 /** Arte esperada para as plataformas — ainda não existe em `public/`. */
-const PLATFORM_SPRITE = "battle/platform.svg";
+const PLATFORM_SPRITE = "battle/platform.webp";
 
 const PLATFORM_THICKNESS = 16;
 

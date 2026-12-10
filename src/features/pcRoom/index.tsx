@@ -160,7 +160,7 @@ export function PcRoomScene({ sceneId }: Props) {
             y: 6.5,
             size: 0.5,
             visible: !gotKey,
-            image: itemPath("desired_gear.svg"),
+            image: itemPath("desired_gear.webp"),
           },
         ]}
         popup={popup}

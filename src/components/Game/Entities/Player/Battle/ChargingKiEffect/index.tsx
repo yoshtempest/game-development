@@ -11,7 +11,7 @@ export function ChargingKiEffect({ width, height }: ChargingKiEffectProps) {
     <img
       loading="lazy"
       decoding="async"
-      src={playerPathEmatronHabilities("/chargingKi/chargingKiEffect.svg")}
+      src={playerPathEmatronHabilities("/chargingKi/chargingKiEffect.webp")}
       className={styles.chargingKiEffect}
       style={{
         height,

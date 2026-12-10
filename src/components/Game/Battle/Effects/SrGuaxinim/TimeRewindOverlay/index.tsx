@@ -28,7 +28,7 @@ const POLICE_SLOTS = Array.from({ length: TIME_POLICE_COUNT }, (_, i) => i);
  * apenas observam, então entrar como `NpcType` obrigaria ataque, multiplicadores
  * e bestiário para uma entidade que nunca luta.
  *
- * As artes (`rewindTime/background.svg` e `timePolice/idle.svg`) ainda podem não
+ * As artes (`rewindTime/background.webp` e `timePolice/idle.webp`) ainda podem não
  * existir: o gradiente CSS segura o fundo e a silhueta CSS segura o policial
  * quando a imagem falha, para o efeito nunca aparecer como ícone quebrado.
  */

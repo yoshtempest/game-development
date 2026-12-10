@@ -77,7 +77,7 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
 
   // Conversão de energia amaldiçoada em cura do natsuki: `heal` (cura fraca)
   // e `heal2` (>= 5% da vida máxima) usam sprites próprios por 300ms e voltam
-  // para idle. O efeito `healEffect.svg` é overlay do `PlayerBattle`.
+  // para idle. O efeito `healEffect.webp` é overlay do `PlayerBattle`.
   heal: { next: "idle", duration: SIX_HUNDRED_MS },
   heal2: { next: "idle", duration: SIX_HUNDRED_MS },
 
@@ -101,7 +101,7 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // `useKamehameha`, que restaura o idle quando o efeito (2s) termina.
   kamehameha: null,
 
-  // Kamehameha do ematron: fase de carregamento (sprite `chargingKamehameha.svg`)
+  // Kamehameha do ematron: fase de carregamento (sprite `chargingKamehameha.webp`)
   // controlada pelo hook `useKamehameha` (2.8s), que troca para o disparo
   // (`kamehameha`) quando o carregamento termina.
   chargingKamehameha: null,
@@ -123,7 +123,7 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   hakai: null,
 
   // Expansão de Domínio do natsuki (Muryōkūsho): o hook
-  // (useNatsukiDomainExpansion) segura a pose `rioiki.svg` por 5s e restaura o
+  // (useNatsukiDomainExpansion) segura a pose `rioiki.webp` por 5s e restaura o
   // idle quando o domínio (e a quebra do vidro) termina.
   rioiki: null,
 

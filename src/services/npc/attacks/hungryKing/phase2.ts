@@ -70,7 +70,7 @@ export function hungryKingPhase2(
     return { x: npc.x, y: npc.y, state: "pitch" };
   }
 
-  // ── Windup da burst: segura o sprite attack.svg a distância. ────────────
+  // ── Windup da burst: segura o sprite attack.webp a distância. ────────────
   if (ai.burstState === "windup") {
     if (now - ai.burstStartTime < BURST_WINDUP_MS) {
       return { x: npc.x, y: npc.y, state: "attack" };

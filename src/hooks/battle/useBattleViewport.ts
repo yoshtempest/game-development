@@ -29,7 +29,7 @@ export function useBattleViewport({ background, cutsceneBackground }: Params) {
   const battleScaleY = screenHeight / ProjectileConstants.MAP_HEIGHT;
 
   // Expansão de Domínio: o fundo da batalha permanece o original — quem cobre
-  // a cena é o overlay `background.svg` (DomainExpansionBackground), surgindo
+  // a cena é o overlay `background.webp` (DomainExpansionBackground), surgindo
   // sendo renderizado de baixo para cima durante a habilidade inteira.
   const effectiveBackground = cutsceneBackground ?? background;
 

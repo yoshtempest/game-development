@@ -56,7 +56,7 @@ export function CantinaScene({ sceneId }: Props) {
       ...scene,
       npcs: (scene.npcs ?? []).map((npc) =>
         typeof npc.src === "string" &&
-        npc.src === npcPath("/jeso/default.svg") &&
+        npc.src === npcPath("/jeso/default.webp") &&
         sceneId === "two"
           ? {
               ...npc,
@@ -65,7 +65,7 @@ export function CantinaScene({ sceneId }: Props) {
                   const foods = giveFood();
                   for (const id of foods) {
                     // NPC Jeso entrega comida: usa npcGiveItem para mostrar toast com imagem do Jeso
-                    npcGiveItem(id as ItemId, "Jeso", "npc/jeso/right.svg");
+                    npcGiveItem(id as ItemId, "Jeso", "npc/jeso/right.webp");
                   }
                   dialogueSystem.start(cantinaJesoDialogue);
                 } else {
@@ -94,7 +94,7 @@ export function CantinaScene({ sceneId }: Props) {
             x: 16.8,
             y: 3.5,
             visible: !gotKey,
-            image: itemPath("orange_juice.svg"),
+            image: itemPath("orange_juice.webp"),
             size: 0.4,
           },
         ]}

@@ -81,7 +81,7 @@ export function LaricellEffects({
       {visual.wall && (
         <AbilitySprite
           ability="iceWall"
-          file="wall.svg"
+          file="wall.webp"
           className={styles.iceWall}
           style={at(visual.wall.x, player.y)}
         />
@@ -91,7 +91,7 @@ export function LaricellEffects({
           key={`${visual.earrings.id}-${visual.earrings.phase}`}
           ability="explodingEarrings"
           file={
-            visual.earrings.phase === "fuse" ? "earrings.svg" : "explosion.svg"
+            visual.earrings.phase === "fuse" ? "earrings.svg" : "explosion.webp"
           }
           className={
             visual.earrings.phase === "fuse"
@@ -104,7 +104,7 @@ export function LaricellEffects({
       {visual.smokeActive && (
         <AbilitySprite
           ability="smokeBomb"
-          file="smoke.svg"
+          file="smoke.webp"
           className={styles.smoke}
           style={at(npc.x, npc.y)}
         />
@@ -112,7 +112,7 @@ export function LaricellEffects({
       {visual.vampireActive && (
         <AbilitySprite
           ability="vampireForm"
-          file="aura.svg"
+          file="aura.webp"
           className={styles.vampireAura}
           style={at(player.x, player.y)}
         />

@@ -13,7 +13,7 @@ export type GroundPaper = {
 export type StuckPaper = {
   id: number;
   stuckAt: number;
-  /** Quando o papel começou a explodir (explosion.svg). undefined = ainda paper.svg. */
+  /** Quando o papel começou a explodir (explosion.webp). undefined = ainda paper.webp. */
   explodeAt?: number;
 };
 

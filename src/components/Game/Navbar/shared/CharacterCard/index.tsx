@@ -47,8 +47,8 @@ export function CharacterCard({
         decoding="async"
         src={
           isEquipped
-            ? playerPath(`/${character.image}/expressions/victory.svg`)
-            : playerPath(`/${character.image}/expressions/default.svg`)
+            ? playerPath(`/${character.image}/expressions/victory.webp`)
+            : playerPath(`/${character.image}/expressions/default.webp`)
         }
         className={styles.characterImage}
         alt={character.name}
@@ -105,7 +105,7 @@ export function CharacterCard({
               onShowStatus(character.image);
             }}
           >
-            <img src={navbarIconPath("status.svg")} />
+            <img src={navbarIconPath("status.webp")} />
             Status
           </button>
         )}

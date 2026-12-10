@@ -588,7 +588,7 @@ export function ExploreScene({
                 loading="lazy"
                 decoding="async"
                 key={`item-${tile.x}-${tile.y}`}
-                src={tile.image ?? chestPath("default.svg")}
+                src={tile.image ?? chestPath("default.webp")}
                 alt=""
                 style={{
                   position: "absolute",

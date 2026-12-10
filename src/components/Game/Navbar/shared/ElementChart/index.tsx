@@ -7,7 +7,7 @@ import { elementBadgePath } from "@/utils/paths/icons/elementBadgePath";
 /**
  * Ícone do elemento.
  *
- * O asset é minúsculo (`pyrus.svg`) e o `ElementType` é capitalizado
+ * O asset é minúsculo (`pyrus.webp`) e o `ElementType` é capitalizado
  * (`Pyrus`), então a baixa é feita aqui — toda tabela e todo badge que
  * resuelve elemento passa por este componente.
  */

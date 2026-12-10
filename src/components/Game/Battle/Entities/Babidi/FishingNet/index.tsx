@@ -18,7 +18,7 @@ type Props = {
  */
 export function FishingNet({ net, battleScaleX, battleScaleY }: Props) {
   if (!net) return null;
-  const src = playerAbilityPath("babidi", "fishingNet", "net.svg");
+  const src = playerAbilityPath("babidi", "fishingNet", "net.webp");
   const fallDistance = net.y * battleScaleY;
   return (
     <div

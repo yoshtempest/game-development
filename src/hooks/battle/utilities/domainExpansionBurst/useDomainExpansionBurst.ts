@@ -26,7 +26,7 @@ type DomainBurstApi = {
  * consome as 40 cargas da barra, trava o player por um instante, abre o
  * overlay do domínio e dispara `onBurst` (dano especial em todos os
  * inimigos da arena) imediatamente. Sem cutin/intro de propósito: os outros
- * 11 personagens não têm arte em `abilities/<skill>/background.svg`.
+ * 11 personagens não têm arte em `abilities/<skill>/background.webp`.
  */
 export function useDomainExpansionBurst({
   player,

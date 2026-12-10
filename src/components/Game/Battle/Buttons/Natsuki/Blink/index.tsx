@@ -29,7 +29,7 @@ export function BlinkButton({ disabled = false, onClick }: Props) {
       full={false}
       // valueText={Math.round(energy).toString()}
       // costText={`-{BLINK_ENERGY_COST}`}
-      image={playerPathNatsukiHabilities("blink/blink.svg")}
+      image={playerPathNatsukiHabilities("blink/blink.webp")}
       title={`Blink: teleporte curto à frente (custa ${BLINK_ENERGY_COST} de energia amaldiçoada)`}
     />
   );

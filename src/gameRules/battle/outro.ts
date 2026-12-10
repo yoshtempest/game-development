@@ -29,7 +29,7 @@ export function canHaveBattleOutro(
  *
  * A batalha guarda o resultado só do ponto de vista do player
  * (`showOutro`/`outroExpression`); o NPC precisa do inverso para escolher o
- * sprite (`victory.svg` quando derrotou o player) e o som do outro.
+ * sprite (`victory.webp` quando derrotou o player) e o som do outro.
  * Centralizar a inversão evita que a arena e o modal discordem sobre qual
  * lado venceu.
  */

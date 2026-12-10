@@ -9,7 +9,7 @@ import type { MarshadowBattleForm } from "@/utils/paths/characters/marshadow/typ
 export const IDLE_FRAME_MS = TWO_THOUSAND_MS;
 
 /**
- * Fallback da sequência: um único frame (o `idle.svg` base). Personagem/fora
+ * Fallback da sequência: um único frame (o `idle.webp` base). Personagem/fora
  * da tabela anima nada e continua exatamente como antes — o sprite parado.
  */
 const DEFAULT_IDLE_FRAMES: readonly string[] = ["idle"];
@@ -19,8 +19,8 @@ const MARSHADOW_IDLE_FRAMES: readonly string[] = ["idle", "idle2", "idle3"];
 
 /**
  * Sequência de frames do idle por personagem. O primeiro nome é o sprite base
- * que `resolveBattleSprite` já devolve (`.../idle/idle.svg`); os demais são
- * variantes na mesma pasta (`idle2.svg`, `idle3.svg`).
+ * que `resolveBattleSprite` já devolve (`.../idle/idle.webp`); os demais são
+ * variantes na mesma pasta (`idle2.webp`, `idle3.webp`).
  *
  * Só entra aqui quem realmente tem essas variantes no disco — cada entrada
  * a menos é uma animação a menos e um 404 a menos em batalha.
@@ -34,8 +34,8 @@ const IDLE_FRAMES_BY_CHARACTER: Partial<
 
 /**
  * Frames por forma quando a forma tem pasta de sprites própria e NÃO herda a
- * sequência do personagem base. A Forma Vastolord tem só `idle.svg` em
- * `vastolordForm/idle/`, então tentar `idle2.svg` ali geraria 404 a cada
+ * sequência do personagem base. A Forma Vastolord tem só `idle.webp` em
+ * `vastolordForm/idle/`, então tentar `idle2.webp` ali geraria 404 a cada
  * ciclo da batalha. Formas sem entrada aqui caem na tabela do personagem.
  */
 const IDLE_FRAMES_BY_FORM: Partial<

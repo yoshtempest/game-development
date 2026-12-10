@@ -69,7 +69,7 @@ export function MapOverlay({ currentRoute, character }: Props) {
                     loading="lazy"
                     decoding="async"
                     className={`${styles.face} ${cellHasQuest ? styles.faceShifted : ""}`}
-                    src={playerPath(`${character}/face.svg`)}
+                    src={playerPath(`${character}/face.webp`)}
                     alt="Jogador"
                   />
                 )}

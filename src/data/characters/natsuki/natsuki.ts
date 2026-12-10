@@ -11,16 +11,16 @@ import {
 } from "@/data/ms";
 
 // ── Esferas (blue/red) ─────────────────────────────────────
-// Sequência de Setup compartilhada: one.svg (surgimento com blink) → two.svg
-// (deslocamento/controle) → three.svg (arremesso da red).
+// Sequência de Setup compartilhada: one.webp (surgimento com blink) → two.webp
+// (deslocamento/controle) → three.webp (arremesso da red).
 
-/** Duração do `one.svg`: a esfera surge na cabeça com blink e escala 0.1→1. */
+/** Duração do `one.webp`: a esfera surge na cabeça com blink e escala 0.1→1. */
 export const SPHERE_SPAWN_MS = ONE_THOUSAND_FIVE_HUNDRED_MS;
 /** Duração do blink (silhueta branca → forma normal) no surgimento. */
 export const SPHERE_BLINK_MS = FOUR_HUNDRED_MS;
 /** Escala inicial da esfera no surgimento (cresce até 1). */
 export const SPHERE_SPAWN_SCALE = 0.1;
-/** Duração do `two.svg`: a esfera desliza até o centro-direita do personagem. */
+/** Duração do `two.webp`: a esfera desliza até o centro-direita do personagem. */
 export const SPHERE_MOVE_MS = FIVE_HUNDRED_MS;
 /** Fade-out/escala→0 do dismiss da blue. */
 export const SPHERE_DISMISS_MS = FIVE_HUNDRED_MS;
@@ -59,10 +59,10 @@ export const RED_SPHERE_MULTIPLIER = 1;
 // ── Purple (fusão blue + red) ──────────────────────────────
 // A fusão é disparada arrastando um botão de esfera sobre o outro. O Setup é o
 // mesmo (one/two/three), mas o personagem troca de sprite para a pose de fusão
-// (`purple/junction.svg`) antes de conjurar.
-/** Duração do `junction.svg`: a blue e a red convergem e se fundem na cabeça. */
+// (`purple/junction.webp`) antes de conjurar.
+/** Duração do `junction.webp`: a blue e a red convergem e se fundem na cabeça. */
 export const PURPLE_JUNCTION_MS = SIX_HUNDRED_MS;
-/** Duração do `one.svg` da purple: a esfera já formada se apresenta na cabeça. */
+/** Duração do `one.webp` da purple: a esfera já formada se apresenta na cabeça. */
 export const PURPLE_FORM_MS = FOUR_HUNDRED_MS;
 /** Duração do voo da purple (atravessa a arena até o limite). */
 export const PURPLE_FLY_MS = FIVE_HUNDRED_MS;
@@ -82,12 +82,12 @@ export const SPHERE_CAST_FREEZE_MS = SPHERE_SPAWN_MS + SPHERE_MOVE_MS + 1000;
 
 // ── Expansão de Domínio (Muryōkūsho) ───────────────────────
 // O domínio congela o mundo (regra de time) e segura o personagem na pose
-// `rioiki.svg` enquanto os inimigos drenam 0.2% da vida máxima a cada 50ms. Ao
-// fim, se algum inimigo sobreviveu, o `expansion.svg` estilhaça e desce.
+// `rioiki.webp` enquanto os inimigos drenam 0.2% da vida máxima a cada 50ms. Ao
+// fim, se algum inimigo sobreviveu, o `expansion.webp` estilhaça e desce.
 
 /** Id do efeito de time do domínio (congela o mundo pelos 5s). */
 export const NATSUKI_DOMAIN_TIME_ID = "natsuki:domainExpansion";
-/** Duração do domínio: a pose `rioiki.svg` + o dreno contínuo. */
+/** Duração do domínio: a pose `rioiki.webp` + o dreno contínuo. */
 export const NATSUKI_DOMAIN_MS = FIVE_THOUSAND_MS;
 /** Intervalo entre os ticks de dreno. */
 export const NATSUKI_DOMAIN_DRAIN_INTERVAL_MS = FIFTY_MS;

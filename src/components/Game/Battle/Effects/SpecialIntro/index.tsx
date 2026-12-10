@@ -5,7 +5,7 @@ import { AbilityOverlay } from "@/components/Game/Battle/Effects/Ability/Ability
 type Props = {
   active: boolean;
   character: string | null;
-  /** Habilidade com background próprio (ex: "atomic" → habilities/atomic/background.svg). */
+  /** Habilidade com background próprio (ex: "atomic" → habilities/atomic/background.webp). */
   ability?: string | null;
   /**
    * Forma do personagem no momento do intro. Só importa quando há `ability`:
@@ -28,7 +28,7 @@ export function SpecialIntro({
 
   const backgroundSrc = ability
     ? playerAbilityBackgroundPath(character, ability, form ?? undefined)
-    : playerPath(`/${character}/specialBackground.svg`);
+    : playerPath(`/${character}/specialBackground.webp`);
 
   return <AbilityOverlay active={active} src={backgroundSrc} paused={paused} />;
 }

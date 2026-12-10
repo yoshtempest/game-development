@@ -14,7 +14,7 @@ const BANKAI_ACCENT = "#b91c1c";
 
 /**
  * Botão da Bankai do marshadow. Nome, descrição e cooldown vêm do registro
- * (`getActiveAbility`). O fundo aponta para `habilities/bankai/background.svg`;
+ * (`getActiveAbility`). O fundo aponta para `habilities/bankai/background.webp`;
  * enquanto a arte não existir, o `background-image` simplesmente não carrega e
  * o botão fica com a cor do `accent` — sem quebrar o render.
  */
@@ -30,7 +30,7 @@ export function BankaiButton({
       abilityId="bankai"
       label="BANKAI"
       accent={BANKAI_ACCENT}
-      background={playerPathMarshadowHabilities("bankai/background.svg")}
+      background={playerPathMarshadowHabilities("bankai/background.webp")}
       ready={ready}
       remaining={remaining}
       disabled={disabled}

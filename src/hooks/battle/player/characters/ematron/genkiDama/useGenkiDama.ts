@@ -24,12 +24,12 @@ import type { GenkiDamaProps } from "./types";
 
 /**
  * Genki Dama do Ematron: segurar o botão faz o personagem flutuar 300px em y
- * (sprite falling.svg) em 2.5s. Ao chegar no topo troca para
- * `preparingGenkiDama.svg` e surge a instância `genkiDama.svg` pairando acima
+ * (sprite falling.webp) em 2.5s. Ao chegar no topo troca para
+ * `preparingGenkiDama.webp` e surge a instância `genkiDama.webp` pairando acima
  * dele, que cresce 1.2x por segundo enquanto o Ki é drenado (1 Ki a cada 200ms,
  * rampeando até 1 Ki a cada 40ms em 5s). Soltar durante a subida derruba o
  * jogador (falling → idleCrounched → idle). Soltar no preparing troca para
- * `throwGenkiDama.svg`, arremessa a Genki Dama ao inimigo principal num arco
+ * `throwGenkiDama.webp`, arremessa a Genki Dama ao inimigo principal num arco
  * com gravidade e resistência do ar (`genkiDamaFlight`) e aplica dano em área proporcional ao tamanho (máx 7x o dano do ataque básico).
  */
 export function useEmatronGenkiDama({

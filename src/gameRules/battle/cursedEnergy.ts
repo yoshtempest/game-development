@@ -12,8 +12,8 @@ export const CURSED_ENERGY_HEAL_RATIO = 5;
 
 /**
  * Fração da vida máxima a partir da qual a cura do natsuki é considerada
- * forte: ele usa o sprite `heal2.svg` e o efeito `healEffect.svg` na cabeça.
- * Abaixo disso usa `heal.svg` com o efeito no centro do personagem.
+ * forte: ele usa o sprite `heal2.webp` e o efeito `healEffect.webp` na cabeça.
+ * Abaixo disso usa `heal.webp` com o efeito no centro do personagem.
  */
 export const CURSED_ENERGY_STRONG_HEAL_RATIO = 0.05;
 
@@ -35,10 +35,10 @@ export const BLINK_AFTERIMAGE_MS = 300;
 /** Custo do Punho Divergente em energia amaldiçoada. */
 export const DIVERGENT_FIST_COST = 25;
 
-/** Atraso da segunda instância de dano do Punho Divergente, em ms. O inimigo é empurrado e recebe o dano quando o sprite `four.svg` da animação é atingido. */
+/** Atraso da segunda instância de dano do Punho Divergente, em ms. O inimigo é empurrado e recebe o dano quando o sprite `four.webp` da animação é atingido. */
 export const DIVERGENT_FIST_DELAY_MS = 200;
 
-/** Número de sprites da animação do Punho Divergente (one.svg → eight.svg). */
+/** Número de sprites da animação do Punho Divergente (one.webp → eight.webp). */
 export const DIVERGENT_FIST_SPRITE_COUNT = 8;
 
 /** Duração de exibição de cada sprite da animação do Punho Divergente, em ms. */

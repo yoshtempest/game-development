@@ -30,13 +30,13 @@ export function createDirector(deps: DirectorDeps) {
 
   return createInteractionMap(directorMessages, deps, {
     "11,3": createImageHandler({
-      src: historyPath("vandinhaInTiranosaur.svg"),
+      src: historyPath("vandinhaInTiranosaur.webp"),
       message:
         "Uma imagem de Vandinha montada em um Tiranossauro... Como conseguiram tirar essa foto?",
     }),
 
     "8,3": createImageHandler({
-      src: historyPath("chaves.svg"),
+      src: historyPath("chaves.webp"),
       message:
         "Chaves? Chaves! Aquele do barril, e pensar que teria uma foto aqui",
     }),

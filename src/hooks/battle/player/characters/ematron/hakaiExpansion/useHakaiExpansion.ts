@@ -105,7 +105,7 @@ export function useHakaiExpansion({
         durationMs: 4000,
       });
       playSoundRef.current("ematronTeleport");
-      // 2) Após 500ms, teleporta para a sombra e troca para hakai.svg; inicia dano.
+      // 2) Após 500ms, teleporta para a sombra e troca para hakai.webp; inicia dano.
       timers.schedule(() => {
         setCloneVisual(null);
 

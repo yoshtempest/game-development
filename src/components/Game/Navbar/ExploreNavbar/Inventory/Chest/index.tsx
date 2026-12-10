@@ -25,7 +25,7 @@ export function Chest({ isFocused, isReady, timeLeft, onOpen }: Props) {
         loading="lazy"
         decoding="async"
         className={styles.image}
-        src={chestPath("default.svg")}
+        src={chestPath("default.webp")}
         alt="Baú diário"
       />
       {isReady ? (

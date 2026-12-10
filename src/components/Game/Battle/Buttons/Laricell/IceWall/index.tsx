@@ -23,7 +23,7 @@ export function IceWallButton({
       ready={ready}
       remaining={remaining}
       onClick={onClick}
-      image={playerPathLaricellHabilities("iceWall/wall.svg")}
+      image={playerPathLaricellHabilities("iceWall/wall.webp")}
       title={ability ? `${ability.name}: ${ability.description}` : undefined}
     />
   );

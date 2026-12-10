@@ -17,7 +17,7 @@ import { clampX } from "@/gameRules/movement/clampX";
 import { SUMMON_SHOUTS } from "@/data/npc";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
 import { getPetBlindMissChance } from "@/gameRules/battle/petSkill/blind";
-/** Velocidade acima da qual o hungryDog é considerado correndo (usa run.svg). */
+/** Velocidade acima da qual o hungryDog é considerado correndo (usa run.webp). */
 const HUNGRY_DOG_RUN_SPEED = 1.5;
 
 export function useSummonAI({

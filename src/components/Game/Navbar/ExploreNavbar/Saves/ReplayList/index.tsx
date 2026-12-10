@@ -165,7 +165,7 @@ export function ReplayList({ isOnTab }: Props) {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={playerPath(`/${r.playerCharacter}/face.svg`)}
+                  src={playerPath(`/${r.playerCharacter}/face.webp`)}
                   alt=""
                   className={styles.sprite}
                 />
@@ -173,7 +173,7 @@ export function ReplayList({ isOnTab }: Props) {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={npcPath(`/${r.npcType}/face.svg`)}
+                  src={npcPath(`/${r.npcType}/face.webp`)}
                   alt=""
                   className={styles.sprite}
                 />

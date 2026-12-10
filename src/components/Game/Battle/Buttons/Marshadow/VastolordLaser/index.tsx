@@ -36,7 +36,7 @@ export function VastolordLaserButton({
       disabled={disabled}
       onClick={onClick}
       extraProps={{ charges }}
-      image={playerProjectilePath("vastolordLaser.svg")}
+      image={playerProjectilePath("vastolordLaser.webp")}
       title="Laser Vastolord: feixe que cruza o mapa por 3s causando 1% do dano base a cada 20ms de contato e empurrando o inimigo. Cada inimigo derrotado na forma concede +1 stack de laser."
     />
   );

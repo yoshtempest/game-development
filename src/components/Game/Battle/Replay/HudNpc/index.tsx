@@ -26,7 +26,7 @@ export function HudNpc({ npcType, npcLevel, nhp, nmaxhp }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={npcPath(`/${npcType}/face.svg`)}
+        src={npcPath(`/${npcType}/face.webp`)}
         alt="Npc HUD"
         className="hudImage"
       />

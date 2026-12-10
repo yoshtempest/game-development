@@ -5,7 +5,7 @@ import type { BabidiShieldSide } from "@/utils/types/character/babidi";
 /**
  * O block do babidi (Babidi Block) cobre os dois lados: segurando o bloqueio,
  * o golpe é absorvido mesmo quando ele não está virado para quem ataca. Sem
- * isso o `shield.svg` nunca apareceria em golpes vindos pelas costas.
+ * isso o `shield.webp` nunca apareceria em golpes vindos pelas costas.
  */
 export function blocksOmnidirectionally(character: CharacterId): boolean {
   return character === BABIDI_CHARACTER;

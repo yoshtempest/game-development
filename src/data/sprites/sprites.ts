@@ -144,20 +144,20 @@ export const STATE_FOLDER: Partial<Record<PlayerState, string | null>> = {
   stun: null,
   charging: null,
   // Carga de Ki do ematron: resolve para `inFight/habilities/chargingKi/`
-  // (sprite base `chargingKi.svg` e effect `chargingKiEffect.svg`).
+  // (sprite base `chargingKi.webp` e effect `chargingKiEffect.webp`).
   chargingKi: "attacks",
   fallen: null,
 
   // Combo do ematron: golpes resolvem para a pasta `attacks/` via
   // ATTACK_FOLDER_ALT (mesmo mecanismo do preAttack/attack padrão).
-  // blockAttack, fallingAttack e lowKick usam o mesmo arquivo (lowKick.svg) —
-  // os duplicados blockAttack.svg e fallingAttack.svg foram removidos.
+  // blockAttack, fallingAttack e lowKick usam o mesmo arquivo (lowKick.webp) —
+  // os duplicados blockAttack.webp e fallingAttack.webp foram removidos.
   punch: "attack",
   hook: "attack",
   lowKick: "attack",
   airGrab: "attack",
   airKick: "attack",
-  // Genki Dama do ematron: a fase de subida usa `falling.svg` de movement/jump;
+  // Genki Dama do ematron: a fase de subida usa `falling.webp` de movement/jump;
   // preparando e arremesso usam sprites dedicados em `habilities/genkiDama/`.
   genkiDamaRising: null, // sprite resolvido como falling (movement) em paths.ts
 };

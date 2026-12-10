@@ -42,7 +42,7 @@ export function VastolordLaser({
       <img
         loading="lazy"
         decoding="async"
-        src={playerProjectilePath("vastolordLaser.svg")}
+        src={playerProjectilePath("vastolordLaser.webp")}
         alt=""
         draggable={false}
         className={styles.beam}

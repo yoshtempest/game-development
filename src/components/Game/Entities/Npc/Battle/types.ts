@@ -91,16 +91,16 @@ export type Props = {
    */
   hp?: number;
   /**
-   * Total de knockbacks sofridos. Quando cresce, o sprite vira `pushed.svg`
+   * Total de knockbacks sofridos. Quando cresce, o sprite vira `pushed.webp`
    * por `NPC_PUSHED_SPRITE_MS` — só para NPCs em `NPC_PUSHED_SPRITES`; sem o
    * arquivo, mantém o sprite do estado atual (nunca imagem quebrada).
    */
   pushCount?: number;
   /**
    * Resultado da batalha do ponto de vista **deste NPC**. Com valor, o sprite
-   * troca para `victory.svg`/`defeat.svg` e fica assim até sair da batalha,
+   * troca para `victory.webp`/`defeat.webp` e fica assim até sair da batalha,
    * como o retrato do player faz com `outroExpression`. Sem o arquivo, a
-   * cadeia de fallback do `onError` cai no `default.svg`.
+   * cadeia de fallback do `onError` cai no `default.webp`.
    */
   outroResult?: BattleOutroResult | null;
 };

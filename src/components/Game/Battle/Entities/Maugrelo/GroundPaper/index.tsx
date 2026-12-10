@@ -39,7 +39,7 @@ export function GroundPaper({
   }, [papers, playSound]);
 
   useEffect(() => {
-    // paper virou explosion.svg -> explosion.mp3 (uma vez por paper)
+    // paper virou explosion.webp -> explosion.mp3 (uma vez por paper)
     for (const gp of papers) {
       if (
         gp.sprite === "explosion" &&
@@ -61,7 +61,7 @@ export function GroundPaper({
         <img
           loading="lazy"
           decoding="async"
-          src={npcPathProjectile("/paper.svg")}
+          src={npcPathProjectile("/paper.webp")}
           style={{
             position: "absolute",
             left: flyingPaper.x * battleScaleX,
@@ -83,8 +83,8 @@ export function GroundPaper({
           }
           src={
             gp.sprite === "explosion"
-              ? npcPathProjectile("/explosion.svg")
-              : npcPathProjectile("/paper.svg")
+              ? npcPathProjectile("/explosion.webp")
+              : npcPathProjectile("/paper.webp")
           }
           style={{
             position: "absolute",

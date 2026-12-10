@@ -17,7 +17,7 @@ export function ComboList({
         <img
           loading="lazy"
           decoding="async"
-          src={playerPath(`/${characterId}/face.svg`)}
+          src={playerPath(`/${characterId}/face.webp`)}
           className={styles.faceImage}
         />
         <p className="StatusTitle">Combos</p>

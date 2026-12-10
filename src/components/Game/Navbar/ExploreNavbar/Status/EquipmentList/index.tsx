@@ -35,7 +35,7 @@ export function EquipmentList({
           <img
             loading="lazy"
             decoding="async"
-            src={equipmentIconPath("all.svg")}
+            src={equipmentIconPath("all.webp")}
           />
           <h2 className="StatusTitle">Equipamentos</h2>
         </div>

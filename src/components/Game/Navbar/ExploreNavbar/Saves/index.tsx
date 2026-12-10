@@ -72,7 +72,7 @@ export function Saves() {
               const save = used ? loadGameForSlot(slot) : null;
               const sceneImage = save?.lastRoute
                 ? getSceneImage(save.lastRoute)
-                : rootAssetPath("logo.svg");
+                : rootAssetPath("logo.webp");
               const sceneLabel = save?.lastRoute
                 ? getSceneLabel(save.lastRoute)
                 : "Sem progresso";

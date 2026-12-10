@@ -10,9 +10,9 @@ export const BASIC_COMBO_WINDOW_MS = TWO_THOUSAND_MS;
 /**
  * Uma instância do combo básico de 3 golpes.
  *
- * - `sprite`: nome do arquivo (sem extensão) que substitui o `attack.svg` do
+ * - `sprite`: nome do arquivo (sem extensão) que substitui o `attack.webp` do
  *   personagem enquanto esta postura está em exibição. Enquanto o asset não
- *   existir, o sprite cai no `attack.svg` atual (ver `useBattleSprite`).
+ *   existir, o sprite cai no `attack.webp` atual (ver `useBattleSprite`).
  * - `multiplier`: aplicado sobre o dano básico pelo mesmo funil do `playerHit`.
  * - `critBonus`: pontos percentuais somados ao `critRate` do player só neste
  *   golpe (o `critRate` é em %, ver `CombatService.rollCrit`).

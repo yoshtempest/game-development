@@ -35,7 +35,7 @@ export function ReplayPet({ frame, tileSize }: Props) {
   if (petSrc == null) return null;
 
   const isPetArt =
-    isPetFollowSpritePath(petSrc) || petSrc.endsWith("/default.svg");
+    isPetFollowSpritePath(petSrc) || petSrc.endsWith("/default.webp");
   const flipX = isPetArt
     ? frame.petdir === "left"
       ? -1

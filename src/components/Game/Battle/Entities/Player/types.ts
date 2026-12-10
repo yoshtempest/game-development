@@ -14,7 +14,7 @@ export type Props = {
   /** Quadro da transformação do marshadow (0=screamOne … 3=transformated) ou null. */
   transformationFrame?: number | null;
   blinkVisual?: BlinkVisual | null;
-  /** Ematron segurando a instância: troca o sprite para teleport.svg. */
+  /** Ematron segurando a instância: troca o sprite para teleport.webp. */
   teleportSprite?: boolean;
   /** Durante o specialBackground: troca o sprite para preAtomic.svg. */
   preAtomic?: boolean;
@@ -22,7 +22,7 @@ export type Props = {
   outroExpression?: "victory" | "defeat" | null;
   /** Halo.svg acima do sprite durante preparing/finalizating do "I Am Atomic". */
   atomicHalo?: boolean;
-  /** Flash no sprite quando a explosion.svg da habilidade aparece. */
+  /** Flash no sprite quando a explosion.webp da habilidade aparece. */
   atomicFlash?: boolean;
   /** Blink do teleporte da Expansão de Domínio do marshadow. */
   mugetsuBlink?: "out" | "in" | null;

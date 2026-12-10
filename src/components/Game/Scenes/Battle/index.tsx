@@ -437,7 +437,7 @@ export function BattleScene(props: Props) {
     vastolordActive ? "vastolord" : null,
   );
   const domainExpansionArt = domainConfig.hasBackgroundArt
-    ? playerAbilityPath(player.character, "domainExpansion", "expansion.svg")
+    ? playerAbilityPath(player.character, "domainExpansion", "expansion.webp")
     : undefined;
 
   const domainClash = usePvpDomainClash({
@@ -500,12 +500,12 @@ export function BattleScene(props: Props) {
   // domainConfig/domainExpansionArt calculados acima (também usados pelo clash PvP).
 
   // Especial do alfa: enquanto ele usa a habilidade (ex: special dig do
-  // hungryDog, quando a gauge enche), o overlay `alfa/background.svg` aparece.
+  // hungryDog, quando a gauge enche), o overlay `alfa/background.webp` aparece.
   const alfaDigActive =
     isAlfa && npcType === "hungryDog" && npc.ai?.hungryDog?.phase === "dig";
 
   // Com o resultado definido, o sprite do jogador na arena troca para o mesmo
-  // retrato do BattleOutro (`expressions/victory|defeat.svg`) e permanece
+  // retrato do BattleOutro (`expressions/victory|defeat.webp`) e permanece
   // assim até o retry/ida embora — o modal do outro continua intacto. Fora
   // das lutas com direito ao outro (e no treino), o sprite permanece normal.
   const outroExpression: "victory" | "defeat" | null =

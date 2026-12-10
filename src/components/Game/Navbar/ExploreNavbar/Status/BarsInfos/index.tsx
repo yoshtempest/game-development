@@ -45,7 +45,7 @@ export function BarsInfos({ characterId }: { characterId: CharacterId }) {
             <img
               loading="lazy"
               decoding="async"
-              src={statusIconPath("xp.svg")}
+              src={statusIconPath("xp.webp")}
               alt="XP"
               className={styles.statusIcon}
             />

@@ -43,7 +43,7 @@ export function Deliciometro({ delicia, hitsToSpecial = 9 }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={rootAssetPath("deliciometro.svg")}
+        src={rootAssetPath("deliciometro.webp")}
         className={styles.image}
       />
       <div

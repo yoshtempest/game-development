@@ -21,7 +21,7 @@ export function KillerQueenButton({
       remaining={remaining}
       disabled={disabled}
       onClick={onClick}
-      image={npcPathProjectile("/explosion.svg")}
+      image={npcPathProjectile("/explosion.webp")}
     />
   );
 }

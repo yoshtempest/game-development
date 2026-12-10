@@ -28,7 +28,7 @@ function explosionSrc(phase: AtomicExplosion["phase"]): string {
 
 /**
  * Efeitos visuais da habilidade "I Am Atomic" do marshadow: a startingExplosion/
- * explosion.svg centrada no alvo (inimigo de maior vida máxima) e um
+ * explosion.webp centrada no alvo (inimigo de maior vida máxima) e um
  * CutInEnemie sobre cada inimigo atingido dentro do raio. Cada overlay é
  * ancorado no mesmo container do adversário (pés + offset de sprite).
  */

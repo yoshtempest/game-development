@@ -28,7 +28,7 @@ type Props = {
  * Pet equipado andando um tile atrás do jogador na exploração (#513/#475).
  *
  * A maioria dos pets ainda não tem sprite de andar: cada `src` que falha
- * entra em `failed` e o componente cai para o `default.svg` do pet; se até
+ * entra em `failed` e o componente cai para o `default.webp` do pet; se até
  * ele faltar, o pet some em vez de mostrar imagem quebrada. Guardar as falhas
  * (em vez de trocar o `src` no `onError`) evita re-tentar o arquivo ausente a
  * cada passo.

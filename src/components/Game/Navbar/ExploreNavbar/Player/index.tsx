@@ -206,7 +206,7 @@ export function Player() {
             <img
               loading="lazy"
               decoding="async"
-              src={itemFilterPath("all.svg")}
+              src={itemFilterPath("all.webp")}
               alt="Todos"
               className={` ${styles.charFace} ${isSummaryView ? styles.charBtnActive : ""}`}
               onClick={() => selectIndex(0)}
@@ -224,12 +224,12 @@ export function Player() {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={playerPath(`/${char}/face.svg`)}
+                  src={playerPath(`/${char}/face.webp`)}
                   alt={charLabel(char)}
                   className={styles.charFace}
                   onError={(e) => {
                     e.currentTarget.src = playerPath(
-                      `/${char}/expressions/default.svg`,
+                      `/${char}/expressions/default.webp`,
                     );
                   }}
                 />

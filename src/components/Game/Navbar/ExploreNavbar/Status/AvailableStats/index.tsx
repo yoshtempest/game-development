@@ -52,7 +52,7 @@ export function AvailableStats({
           <img
             loading="lazy"
             decoding="async"
-            src={statusIconPath("disponiblePoints.svg")}
+            src={statusIconPath("disponiblePoints.webp")}
           />
           <h2 className="StatusTitle">Pontos disponíveis: {stats.points}</h2>
         </div>

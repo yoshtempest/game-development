@@ -17,7 +17,7 @@ import {
 
 /**
  * Expansão de Domínio do natsuki (Muryōkūsho): o personagem trava na pose
- * `rioiki.svg`, o mundo inteiro congela (o player fica de fora do `TimeKind`;
+ * `rioiki.webp`, o mundo inteiro congela (o player fica de fora do `TimeKind`;
  * o lock dele é o `freezeActionsUntilRef`) e TODOS os inimigos — o NPC
  * principal e os summons — drenam `NATSUKI_DOMAIN_DRAIN_RATIO` (0,2%) da
  * própria vida MÁXIMA a cada `NATSUKI_DOMAIN_DRAIN_INTERVAL_MS` (50ms), por
@@ -30,7 +30,7 @@ import {
  * tempo (cada instância sobe a partir da própria origem), então o fluxo lê
  * como uma chuva de golpes em vez de um "5" fixo que não corresponde ao dano.
  *
- * No fim, se algum inimigo sobreviveu, o `expansion.svg` estilhaça como vidro
+ * No fim, se algum inimigo sobreviveu, o `expansion.webp` estilhaça como vidro
  * e desce para fora do campo de visão — a mesma quebra que a Expansão do
  * marshadow usa quando sobra alguém. Se ninguém sobreviveu, a batalha só segue
  * (vitória pelo lifecycle normal: o dreno pode zerar a vida e matar de verdade).
@@ -188,7 +188,7 @@ export function useMuryokushoExpansion({
 
   /**
    * Fim do dreno (5s): descongela o mundo na hora e, se sobrou inimigo,
-   * deixa o `expansion.svg` estilhaçar e descer antes de sair de cena; sem
+   * deixa o `expansion.webp` estilhaçar e descer antes de sair de cena; sem
    * sobrevivente, encerra direto (a vitória já veio pelo lifecycle).
    */
   const endDomain = useCallback(() => {
@@ -202,7 +202,7 @@ export function useMuryokushoExpansion({
 
     // A quebra do vidro é SÓ visual: o personagem já recupera o controle no
     // instante em que ela começa (`DOMAIN_SHATTER_MS` é só o tempo do
-    // expansion.svg caindo de cena). Antes ele ficava travado os 1,5s da queda,
+    // expansion.webp caindo de cena). Antes ele ficava travado os 1,5s da queda,
     // abrindo uma janela para ser atacado sem reagir.
     freezeActionsUntilRef.current = Date.now();
     setPlayer((p) =>
@@ -285,7 +285,7 @@ export function useMuryokushoExpansion({
     if (activeRef.current) return;
     if (!usableRef.current) return;
 
-    // Trava já no press: cobre a intro (background.svg) + o dreno. A quebra do
+    // Trava já no press: cobre a intro (background.webp) + o dreno. A quebra do
     // vidro, quando acontece, devolve o controle na hora (ver `endDomain`). O
     // CUSTO é cobrado no `startDomain`: a intro pode ser cancelada por uma
     // tomada de controle (O Abençoado) e o domínio não pode pagar por algo que
@@ -301,18 +301,18 @@ export function useMuryokushoExpansion({
     clearTimers();
     setShattering(false);
 
-    // Pose `rioiki.svg` imediata (mesmo com o intro ligado, ela fica embaixo).
+    // Pose `rioiki.webp` imediata (mesmo com o intro ligado, ela fica embaixo).
     timers.schedule(() => {
       if (shouldCancelRef.current()) return;
       setPlayer((p) => (p.mode !== "battle" ? p : { ...p, state: "rioiki" }));
     }, 0);
 
-    // SFX da abertura: sai junto com a intro `background.svg` entrando na
-    // tela (é o grito/pose do `rioiki.svg`). O som do domínio em si —
+    // SFX da abertura: sai junto com a intro `background.webp` entrando na
+    // tela (é o grito/pose do `rioiki.webp`). O som do domínio em si —
     // `natsukiOpenedDomain` — é o `startDomain`, que roda só no fim da intro.
     playSoundRef.current("natsukiRioiki");
 
-    // A intro `background.svg` abre o domínio; sem o intro (Config), o
+    // A intro `background.webp` abre o domínio; sem o intro (Config), o
     // `startDomain` roda na hora. Se já havia um intro em curso (o hook
     // devolve false sem chamar o callback), não deixa o domínio pendurado.
     const started = startIntroRef.current(

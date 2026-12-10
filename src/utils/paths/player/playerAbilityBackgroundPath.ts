@@ -31,7 +31,7 @@ const FLAT_ABILITY_FOLDER = new Set([
  * A forma entra no caminho porque as habilidades não vivem todas na pasta
  * `default/` — as liberadas na Forma Vastolord do marshadow (o laser) ficam em
  * `vastolordForm/`, igual aos sprites (veja `resolveBattleSprite`). O
- * `background.svg` é a intro (`SpecialIntro`); o `expansion.svg` é o
+ * `background.webp` é a intro (`SpecialIntro`); o `expansion.webp` é o
  * preenchimento do domínio (`DomainExpansionBackground`).
  */
 export function playerAbilityPath(
@@ -50,13 +50,13 @@ export function playerAbilityPath(
 
 /**
  * Background de abertura (`SpecialIntro`) de uma habilidade de personagem:
- * `inFight/<forma>/habilities/<ability>/background.svg` (ou
- * `inFight/habilities/<ability>/background.svg` para quem não tem forma).
+ * `inFight/<forma>/habilities/<ability>/background.webp` (ou
+ * `inFight/habilities/<ability>/background.webp` para quem não tem forma).
  */
 export function playerAbilityBackgroundPath(
   character: string,
   ability: string,
   form: MarshadowBattleForm = "default",
 ) {
-  return playerAbilityPath(character, ability, "background.svg", form);
+  return playerAbilityPath(character, ability, "background.webp", form);
 }

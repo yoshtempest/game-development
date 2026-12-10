@@ -1,7 +1,7 @@
 /* Fundo galáctico do Retrocesso Temporal: acima da SceneMap (z50, mesmo
    patamar do DomainBurstOverlay) e semitransparente, porque a reprodução
    reversa da batalha precisa continuar visível por baixo. O gradiente é o
-   fallback quando o background.svg ainda não existe. */
+   fallback quando o background.webp ainda não existe. */
 .overlay {
   position: absolute;
   inset: 0;

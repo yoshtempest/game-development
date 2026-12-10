@@ -36,7 +36,7 @@ export function DivergentFistButton({
       extraProps={{ active }}
       valueText={Math.round(energy).toString()}
       costText={`-{DIVERGENT_FIST_COST}`}
-      image={playerPathNatsukiHabilities("divergentFist/idle.svg")}
+      image={playerPathNatsukiHabilities("divergentFist/idle.webp")}
       title={`Punho Divergente: o próximo golpe é um soco com 100% de chance de causar 2 instâncias de dano (custa ${DIVERGENT_FIST_COST} de energia amaldiçoada)`}
     />
   );

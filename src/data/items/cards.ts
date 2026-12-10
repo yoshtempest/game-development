@@ -5,20 +5,20 @@ import { npcPath } from "@/utils/paths";
 /**
  * Arte da carta: o rosto do NPC (issue #497).
  *
- * Nem todo NPC tem `face.svg`; quem renderiza a carta deve cair em
+ * Nem todo NPC tem `face.webp`; quem renderiza a carta deve cair em
  * `cardFallbackImage` quando o rosto não carregar.
  */
 export function cardImage(npcType: string): string {
-  return npcPath(`/${npcType}/face.svg`);
+  return npcPath(`/${npcType}/face.webp`);
 }
 
 /**
  * Arte antiga da carta (sprite de lado), usada quando o NPC ainda não tem
- * `face.svg` — todo NPC lutável tem `right.svg`, então a carta nunca fica
+ * `face.webp` — todo NPC lutável tem `right.webp`, então a carta nunca fica
  * sem imagem.
  */
 export function cardFallbackImage(npcType: string): string {
-  return npcPath(`/${npcType}/right.svg`);
+  return npcPath(`/${npcType}/right.webp`);
 }
 
 function cardDescription(card: (typeof NPC_CARDS)[string]): string {

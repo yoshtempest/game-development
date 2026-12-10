@@ -4,7 +4,7 @@ import { ITEMS } from "@/data/items";
 
 import styles from "./styles.module.css";
 
-const LOOTBAG_SPRITE = lootBagPath("common.svg");
+const LOOTBAG_SPRITE = lootBagPath("common.webp");
 
 type Props = {
   gridX: number;

@@ -81,7 +81,7 @@ export function useTrueVandinhaCutscene({ npcType, apiRef }: Params) {
 
     timersRef.current.push(
       window.setTimeout(() => {
-        setBackground(npcPath("/trueVandinha/shenLong.svg"));
+        setBackground(npcPath("/trueVandinha/shenLong.webp"));
         npc.updateNpc({ state: "giveMeMyPower" });
         setCutsceneOpen(true);
         cutscene.start();

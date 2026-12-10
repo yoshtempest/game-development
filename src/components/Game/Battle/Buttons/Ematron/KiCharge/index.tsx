@@ -17,7 +17,7 @@ type Props = {
 
 /**
  * Botão de hold da carga de Ki do Ematron: segurar deixa o personagem parado
- * no sprite `chargingKi.svg` recarregando +1 de Ki a cada 100ms (sem poder
+ * no sprite `chargingKi.webp` recarregando +1 de Ki a cada 100ms (sem poder
  * agir); soltar volta ao normal. Usa pointer capture para garantir o release
  * mesmo soltando fora do botão.
  */
@@ -46,7 +46,7 @@ export function EmatronKiChargeButton({
       full={full}
       // valueText={Math.round(energy).toString()}
       // costText={`+${EMATRON_KI_CHARGE_PER_TICK}/100ms`}
-      image={playerPathEmatronHabilities("chargingKi/chargingKiEffect.svg")}
+      image={playerPathEmatronHabilities("chargingKi/chargingKiEffect.webp")}
       title={`Carga de Ki: segure para recarregar +${EMATRON_KI_CHARGE_PER_TICK} de Ki a cada ${EMATRON_KI_CHARGE_TICK_MS}ms (o personagem fica parado sem poder agir)`}
     />
   );

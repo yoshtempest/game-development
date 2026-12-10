@@ -12,7 +12,7 @@ import {
 /**
  * Notificação flutuante de recompensa: ícone à esquerda e texto centralizado.
  * `iconFallback` é a segunda tentativa de `src` quando o asset principal não
- * existe (rosto de personagem sem `face.svg`, por exemplo).
+ * existe (rosto de personagem sem `face.webp`, por exemplo).
  */
 export type ToastRequest = {
   icon: string;

@@ -46,9 +46,9 @@ export const REWIND_RESURRECTION_LAUNCH_HEIGHT = 220;
  */
 export const REWIND_RESURRECTION_ABILITY_FOLDER = "rewindPortal";
 export const REWIND_RESURRECTION_FILES = {
-  portal: "portal.svg",
-  galaxy: "galaxy.svg",
+  portal: "portal.webp",
+  galaxy: "galaxy.webp",
 } as const;
 
 /** Sprite do personagem durante a cinemática (`inFight/<file>`), já existente. */
-export const REWIND_RESURRECTION_PLAYER_SPRITE = "returningInTime.svg";
+export const REWIND_RESURRECTION_PLAYER_SPRITE = "returningInTime.webp";

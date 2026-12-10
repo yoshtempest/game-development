@@ -29,7 +29,7 @@ export function AllyHUDList({ allies }: Props) {
           <img
             loading="lazy"
             decoding="async"
-            src={npcPath(`/${a.npcType}/face.svg`)}
+            src={npcPath(`/${a.npcType}/face.webp`)}
             alt={`${a.npcType} HUD`}
             className={styles.image}
             onError={(e) => {

@@ -53,7 +53,7 @@ export const GRAN_REY_CERO_AOE_RADIUS = 50;
 export const GRAN_REY_CERO_CREEP_PX_PER_S = 5;
 
 // ── Renderização ───────────────────────────────────────────
-/** Dimensões reais do `granReyCeroEffect.svg`. */
+/** Dimensões reais do `granReyCeroEffect.webp`. */
 export const GRAN_REY_CERO_EFFECT_WIDTH = 130.4;
 export const GRAN_REY_CERO_EFFECT_HEIGHT = 192.2;
 /** Mesmo rótulo do laser: sprite do marshadow renderizado a 2.5x o tile. */

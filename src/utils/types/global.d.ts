@@ -435,15 +435,15 @@ declare global {
   /** Agachado — abaixa a hitbox, golpes altos passam por cima. */
   type PlayerCrouchState = "idleCrounched" | "walkCrounched";
   /**
-   * Cura do natsuki em duas poses: `heal` (cura fraca, `heal.svg`) e `heal2`
-   * (cura de pelo menos 5% da vida máxima, `heal2.svg` + efeito na cabeça).
+   * Cura do natsuki em duas poses: `heal` (cura fraca, `heal.webp`) e `heal2`
+   * (cura de pelo menos 5% da vida máxima, `heal2.webp` + efeito na cabeça).
    */
   type PlayerHealState = "heal" | "heal2";
   /** Espera / recuperação. */
   type PlayerIdleState = "idle" | PlayerHealState;
   /**
-   * Emote/taunt: ação sem dano que reaproveita os sprites `idle2.svg` e
-   * `idle3.svg` da pasta `idle/`. Fica em `PlayerCanActState` porque qualquer
+   * Emote/taunt: ação sem dano que reaproveita os sprites `idle2.webp` e
+   * `idle3.webp` da pasta `idle/`. Fica em `PlayerCanActState` porque qualquer
    * outra ação do jogador precisa interromper a pose na hora.
    */
   type PlayerEmoteState = "idle2" | "idle3";
@@ -469,23 +469,23 @@ declare global {
   /** Expansão de Domínio do marshadow. */
   type PlayerDomainExpansionState = "preMugetsu" | "mugetsu" | "hakai";
   /**
-   * Expansão de Domínio do natsuki (Muryōkūsho): a pose `rioiki.svg` segura o
+   * Expansão de Domínio do natsuki (Muryōkūsho): a pose `rioiki.webp` segura o
    * personagem durante os 5s do domínio, que congela o mundo e drena 0,2% da
    * vida máxima dos inimigos a cada 50ms.
    */
   type PlayerNatsukiDomainState = "rioiki";
   /**
    * Laser da Forma Vastolord do marshadow em duas poses: `preLaser` (sprite
-   * `preLaser.svg`) segura o personagem durante o intro/carga, e `laser`
-   * (sprite `laser.svg`) é a pose do disparo enquanto o feixe está ativo.
+   * `preLaser.webp`) segura o personagem durante o intro/carga, e `laser`
+   * (sprite `laser.webp`) é a pose do disparo enquanto o feixe está ativo.
    */
   type PlayerLaserState = "preLaser" | "laser";
   /** "Gran Rey Cero" do marshadow. */
   type PlayerGranReyCeroState = "granReyCero";
   /**
    * Kamehameha do ematron: fase de carga (`chargingKamehameha` — sprite
-   * `chargingKamehameha.svg`) e fase de disparo (`kamehameha` — sprite
-   * `kamehameha.svg` + o efeito `kamehamehaEffect`, que dura 2s).
+   * `chargingKamehameha.webp`) e fase de disparo (`kamehameha` — sprite
+   * `kamehameha.webp` + o efeito `kamehamehaEffect`, que dura 2s).
    */
   type PlayerKamehamehaState = "chargingKamehameha" | "kamehameha";
   /** Energia Dimensional do babidi: pose `upAttack` enquanto a bomba cai. */
@@ -493,9 +493,9 @@ declare global {
   /**
    * Esferas do natsuki (habilidades "blue"/"red") e a fusão delas na purple:
    * a sequência é conduzida pelo hook `useNatsukiSpheres`, não pelo
-   * `animationFlow`. `purpleJunction` é o sprite `purple/junction.svg`, o
-   * instante em que a blue e a red se fundem; o Setup (`one.svg` → `two.svg` →
-   * `three.svg`) usa os três estados seguintes.
+   * `animationFlow`. `purpleJunction` é o sprite `purple/junction.webp`, o
+   * instante em que a blue e a red se fundem; o Setup (`one.webp` → `two.webp` →
+   * `three.webp`) usa os três estados seguintes.
    */
   type PlayerSphereState =
     | "purpleJunction"
@@ -811,7 +811,7 @@ declare global {
      * não reduzir, e os golpes de área que varrem summons.
      */
     armor: DamageArmor;
-    /** Total de knockbacks sofridos; dispara `pushed.svg` (`usePushedPose`). */
+    /** Total de knockbacks sofridos; dispara `pushed.webp` (`usePushedPose`). */
     pushCount?: number;
     /**
      * Dano por tick do sangramento ativo neste summon. Fica no próprio summon

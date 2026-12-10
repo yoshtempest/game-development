@@ -100,12 +100,12 @@ export function useHonoredOne({
   /**
    * Passiva O Abençoado do natsuki: o primeiro golpe letal em uma batalha não
    * mata — o personagem sobrevive com 1 de vida. A batalha congela (NPCs,
-   * projéteis, controles e fluxo) e o sprite troca para mostHonored.svg com a
+   * projéteis, controles e fluxo) e o sprite troca para mostHonored.webp com a
    * seguinte coreografia:
    * 1. ~~5s: o natsuki sobe 400px em y girando ~90° enquanto os inimigos
    *    próximos recuam até ficarem a >=300px em x;
-   * 2. a rotação volta a 0° e ele cai do alto com falling.svg;
-   * 3. ao aterrissar vira idleCrounched.svg e só então a batalha volta ao
+   * 2. a rotação volta a 0° e ele cai do alto com falling.webp;
+   * 3. ao aterrissar vira idleCrounched.webp e só então a batalha volta ao
    *    normal — a energia amaldiçoada regenera 100%/1s e o botão de conversão
    *    vira o blink.
    *

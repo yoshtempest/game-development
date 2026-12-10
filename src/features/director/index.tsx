@@ -165,7 +165,7 @@ export function DirectorScene({ sceneId }: Props) {
             y: 5,
             height: 2,
             visible: !gotKey,
-            image: keyPath("director.svg"),
+            image: keyPath("director.webp"),
           },
         ]}
         popup={popup}

@@ -39,7 +39,7 @@ export function NetButton({
       disabled={disabled}
       onClick={onClick}
       title={`Rede que captura o inimigo`}
-      image={playerPathBabidiHabilities("fishingNet/net.svg")}
+      image={playerPathBabidiHabilities("fishingNet/net.webp")}
     />
   );
 }

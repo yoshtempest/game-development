@@ -53,7 +53,7 @@ export function BabidiMachineGama({ machineGama }: Props) {
             loading="lazy"
             decoding="async"
             key={i}
-            src={npcPathProjectile("/explosion.svg")}
+            src={npcPathProjectile("/explosion.webp")}
             style={{
               position: "absolute",
               left: machineGama.x + Math.cos((i / 8) * Math.PI * 2) * 60,

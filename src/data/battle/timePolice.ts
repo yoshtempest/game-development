@@ -21,10 +21,10 @@ export const TIME_POLICE_LEVEL = 99;
 export const TIME_POLICE_NAME = "Polícia do Tempo";
 
 /** Sprite esperado de cada policial, relativo a `public/assets/npcs/`. */
-export const TIME_POLICE_SPRITE = "timePolice/idle.svg";
+export const TIME_POLICE_SPRITE = "timePolice/idle.webp";
 
 /**
  * Fundo galáctico do retrocesso, relativo a
  * `public/assets/player/srGuaxinim/inFight/habilities/`.
  */
-export const REWIND_GALAXY_BACKGROUND = "rewindTime/background.svg";
+export const REWIND_GALAXY_BACKGROUND = "rewindTime/background.webp";

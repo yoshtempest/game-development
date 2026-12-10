@@ -8,7 +8,7 @@ type Props = {
 };
 
 /**
- * Efeito `healEffect.svg` da Conversão de Energia do natsuki.
+ * Efeito `healEffect.webp` da Conversão de Energia do natsuki.
  *
  * A posição acompanha a pose escolhida pela quantidade curada: `heal2` (cura
  * de pelo menos 5% da vida máxima) surge na cabeça e `heal` surge no centro do
@@ -23,7 +23,7 @@ export function HealEffect({ strong }: Props) {
     >
       <img
         className={styles.effect}
-        src={playerPathNatsukiHabilities("/heal/healEffect.svg")}
+        src={playerPathNatsukiHabilities("/heal/healEffect.webp")}
         alt=""
         draggable={false}
       />

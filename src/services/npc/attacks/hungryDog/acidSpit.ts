@@ -23,7 +23,7 @@ export const ACID_SPIT_POISON_CHANCE = 0.3;
 /** Altura da boca do cão em relação ao `npc.y` (o projétil nasce nela). */
 export const ACID_SPIT_MOUTH_OFFSET_Y = 60;
 
-/** Chave do `spriteMap` para `public/assets/npcs/projectiles/acid.svg`. */
+/** Chave do `spriteMap` para `public/assets/npcs/projectiles/acid.webp`. */
 const ACID_SPIT_SPRITE = "acid";
 
 /**

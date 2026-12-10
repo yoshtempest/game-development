@@ -27,11 +27,11 @@ export function createPcsRoom(deps: PickupDeps & MessageDeps & ImageDeps) {
         "Aprendi a usar a internet, mas aqui não tem internet, triste, não? Peguei esse hábito de escrever durante o tempo em que estive preso naquela cela, queria que alguem pudesse ler essas cartas, mas ninguem aqui sabe ler, deplorável, realmente deplorável HAHAHAHA.",
     }),
     "13,2": createImageHandler({
-      src: historyPath("healthlyTips.svg"),
+      src: historyPath("healthlyTips.webp"),
       message: "Dicas para manter-se saudável...",
     }),
     "13,4": createImageHandler({
-      src: historyPath("mosquitoOrchestra.svg"),
+      src: historyPath("mosquitoOrchestra.webp"),
       message: "Mosquito orquestra ao vivo",
       music: MUSICS.finoSenores,
     }),
@@ -43,7 +43,7 @@ export function createPcsRoom(deps: PickupDeps & MessageDeps & ImageDeps) {
     }),
 
     "15,2": createImageHandler({
-      src: historyPath("damnReincarnation.svg"),
+      src: historyPath("damnReincarnation.webp"),
       message: "Damn Reincarnation cap novo? MENTIRA!",
     }),
 

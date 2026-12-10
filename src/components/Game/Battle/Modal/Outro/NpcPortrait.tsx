@@ -13,15 +13,15 @@ type Props = {
 
 /**
  * Arquivos tentados, em ordem, para o retrato do NPC no outro. O sprite
- * dedicado (`victory.svg`/`defeat.svg`) ainda não existe para a maioria dos
- * NPCs, então cai no `face.svg` (o mesmo da lista de summons do HUD) e por fim no
- * `default.svg`, que todo NPC tem — o outro nunca mostra imagem quebrada.
+ * dedicado (`victory.webp`/`defeat.webp`) ainda não existe para a maioria dos
+ * NPCs, então cai no `face.webp` (o mesmo da lista de summons do HUD) e por fim no
+ * `default.webp`, que todo NPC tem — o outro nunca mostra imagem quebrada.
  */
 function getPortraitCandidates(
   npcType: string,
   result: BattleOutroResult,
 ): string[] {
-  return [`${result}.svg`, "face.svg", "default.svg"].map((file) =>
+  return [`${result}.svg`, "face.webp", "default.webp"].map((file) =>
     npcPath(`/${npcType}/${file}`),
   );
 }

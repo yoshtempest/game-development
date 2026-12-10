@@ -16,7 +16,7 @@ export const MARSHADOW_BLEED_DURATION_MS = FIVE_THOUSAND_MS;
 
 /** Sprite de strike do marshadow (forma padrão) sobrepondo o inimigo. */
 export const MARSHADOW_CUT_IN_ENEMIE_SRC = playerPath(
-  "/marshadow/inFight/default/attacks/cutInEnemie.svg",
+  "/marshadow/inFight/default/attacks/cutInEnemie.webp",
 );
 /** Ícone de sangrado exibido acima do NPC em status de sangramento. */
-export const BLOOD_ICON_SRC = statusIconPath("bloodIcon.svg");
+export const BLOOD_ICON_SRC = statusIconPath("bloodIcon.webp");

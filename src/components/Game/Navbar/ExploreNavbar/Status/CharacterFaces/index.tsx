@@ -22,7 +22,7 @@ export function CharacterFaces({ selectedCharacterId, onSelect }: Props) {
       {CHARACTERS.map((character) => {
         const isSelected = character.image === selectedCharacterId;
         const fallback = playerPath(
-          `/${character.image}/expressions/default.svg`,
+          `/${character.image}/expressions/default.webp`,
         );
 
         return (
@@ -40,10 +40,10 @@ export function CharacterFaces({ selectedCharacterId, onSelect }: Props) {
             <img
               loading="lazy"
               decoding="async"
-              src={playerPath(`/${character.image}/face.svg`)}
+              src={playerPath(`/${character.image}/face.webp`)}
               alt=""
               className={styles.face}
-              // Nem todo personagem tem `face.svg`; o retrato de expressão
+              // Nem todo personagem tem `face.webp`; o retrato de expressão
               // padrão já existe para todos e evita um quadrado quebrado.
               onError={(event) => {
                 if (!event.currentTarget.src.endsWith(fallback)) {

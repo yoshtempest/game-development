@@ -14,7 +14,7 @@ export default function Intro() {
       <img
         loading="lazy"
         decoding="async"
-        src={rootAssetPath("logo.svg")}
+        src={rootAssetPath("logo.webp")}
         alt="logo"
         className="logo"
       />

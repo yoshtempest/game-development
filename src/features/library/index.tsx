@@ -88,13 +88,13 @@ export function LibraryScene({ sceneId }: Props) {
             x: 15,
             y: 9,
             visible: !gotPackage,
-            image: itemPath("package_01.svg"),
+            image: itemPath("package_01.webp"),
           },
           {
             x: 3,
             y: 5,
             visible: !gotChest,
-            image: chestPath("rare.svg"),
+            image: chestPath("rare.webp"),
           },
         ]}
         popup={popup}

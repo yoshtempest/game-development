@@ -30,7 +30,7 @@ export function SummonHUDList({ summons, npcType }: Props) {
           <img
             loading="lazy"
             decoding="async"
-            src={npcPath(`/${s.npcType}/face.svg`)}
+            src={npcPath(`/${s.npcType}/face.webp`)}
             alt={`${s.npcType} HUD`}
             className="hudImage"
             onError={(e) => {
@@ -38,10 +38,10 @@ export function SummonHUDList({ summons, npcType }: Props) {
 
               if (img.dataset.fallback === "default") {
                 img.dataset.fallback = "right";
-                img.src = npcPath(`/${npcType}/right.svg`);
+                img.src = npcPath(`/${npcType}/right.webp`);
               } else if (img.dataset.fallback === "right") {
                 img.dataset.fallback = "walk";
-                img.src = npcPath(`/${npcType}/walk.svg`);
+                img.src = npcPath(`/${npcType}/walk.webp`);
               }
             }}
           />

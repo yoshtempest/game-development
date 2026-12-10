@@ -15,15 +15,15 @@ export const cantinaOneNpcs = [
         hasDirectorEscape &&
         !hasX1Jhowsimar
       ) {
-        if (ctx.dialogueIndex <= 1) return npcPath("/jhowsimar/sleeping.svg");
-        if (ctx.dialogueIndex === 2) return npcPath("/jhowsimar/wakingUp.svg");
-        return npcPath("/jhowsimar/right.svg");
+        if (ctx.dialogueIndex <= 1) return npcPath("/jhowsimar/sleeping.webp");
+        if (ctx.dialogueIndex === 2) return npcPath("/jhowsimar/wakingUp.webp");
+        return npcPath("/jhowsimar/right.webp");
       }
-      return npcPath("/jhowsimar/default.svg");
+      return npcPath("/jhowsimar/default.webp");
     },
     11,
     3,
-    (src) => (src.includes("right.svg") ? 1.3 : undefined),
+    (src) => (src.includes("right.webp") ? 1.3 : undefined),
   ),
-  createNpc(npcPath("/brothers/default.svg"), 19, 3),
+  createNpc(npcPath("/brothers/default.webp"), 19, 3),
 ];

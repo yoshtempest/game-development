@@ -1,7 +1,7 @@
 /**
  * Sprite de uma postura do combo básico (issue #376): mesmo diretório do
- * `attack.svg` já resolvido pelo `resolveBattleSprite`, trocando só o nome do
- * arquivo (`attack1.svg`, `attack2.svg`, `attack3.svg`).
+ * `attack.webp` já resolvido pelo `resolveBattleSprite`, trocando só o nome do
+ * arquivo (`attack1.webp`, `attack2.webp`, `attack3.webp`).
  *
  * Deriva do caminho do ataque em vez de montar um caminho novo porque cada
  * personagem guarda o golpe em pasta diferente (`attack/`, `attacks/`,

@@ -21,10 +21,10 @@ export const DRIKA_ARM_LABELS: Record<DrikaArm, string> = {
 
 /** Ícones dos braços (em `inFight/arms/`). */
 export const DRIKA_ARM_ICONS: Record<DrikaArm, string> = {
-  withAngelBlades: "blades.svg",
-  withKnife: "knife.svg",
-  withPistol: "pistol.svg",
-  withScythe: "scythe.svg",
+  withAngelBlades: "blades.webp",
+  withKnife: "knife.webp",
+  withPistol: "pistol.webp",
+  withScythe: "scythe.webp",
 };
 
 export function isDrikaArm(value: string): value is DrikaArm {

@@ -17,7 +17,7 @@ type Props = {
 };
 
 /**
- * Overlay do bloqueio do babidi: `shield.svg` surge no lado de quem ataca,
+ * Overlay do bloqueio do babidi: `shield.webp` surge no lado de quem ataca,
  * pisca em silhueta branca e some sozinho após `HOLD_MS` sem novos golpes.
  *
  * O componente é montado por `key={side + nonce}` no `PlayerBattle`: cada golpe
@@ -38,14 +38,14 @@ export function BabidiShield({ side, nonce, onEnd }: Props) {
     <img
       loading="lazy"
       decoding="async"
-      src={playerPath("/babidi/inFight/shield.svg")}
+      src={playerPath("/babidi/inFight/shield.webp")}
       alt=""
       className={styles.shield}
       style={
         {
           // A metade do corpo coberta: o sprite é largo (o dobro da barra), então
           // o shield cobre a metade esquerda/direita a partir do centro. O lado
-          // esquerdo espelha (`scaleX(-1)`) porque o `shield.svg` nasce virado
+          // esquerdo espelha (`scaleX(-1)`) porque o `shield.webp` nasce virado
           // para a direita.
           transform:
             side === "left" ? "translateX(-100%) scaleX(-1)" : "translateX(0)",

@@ -34,7 +34,7 @@ const DOOR_TILE = { gridX: 3.2, gridY: 0 };
 export const JANDERSON_ID = "janderson";
 
 /** Sprite parado — o mesmo que a cena declara para o NPC. */
-export const JANDERSON_IDLE_SPRITE = npcPath("/janderson/default.svg");
+export const JANDERSON_IDLE_SPRITE = npcPath("/janderson/default.webp");
 
 type JandersonPose = {
   src: string;
@@ -46,7 +46,7 @@ type JandersonPose = {
 
 /**
  * Pose de espera: o que a cena mostra antes do passeio começar, e o que volta
- * se o modal fechar no meio. `default.svg` é o mesmo desenho de `up.svg`.
+ * se o modal fechar no meio. `default.webp` é o mesmo desenho de `up.webp`.
  */
 const IDLE_POSE: JandersonPose = {
   src: JANDERSON_IDLE_SPRITE,

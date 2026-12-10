@@ -41,7 +41,7 @@ export function useSrGuaxinimOraPunch({
   multiplierRef.current = getMultiplier;
 
   // Enquanto o botão de ataque estiver pressionado, re-arma o timer para o
-  // personagem continuar em attack.svg; ao soltar, sai 300ms depois.
+  // personagem continuar em attack.webp; ao soltar, sai 300ms depois.
   const armFinalizeRef = useRef<() => void>(() => {});
   const armFinalize = useCallback(() => {
     if (finalizeTimerRef.current) clearTimeout(finalizeTimerRef.current);

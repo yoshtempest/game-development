@@ -76,7 +76,7 @@ export function NPCBattle({
   }, [isHungryDeathRunning]);
 
   useEffect(() => {
-    // Troca para o sprite explosion.svg -> explosion.mp3 (uma vez por transição)
+    // Troca para o sprite explosion.webp -> explosion.mp3 (uma vez por transição)
     if (isExploding && !prevIsExplodingRef.current) {
       playSound("explosion");
     }
@@ -114,26 +114,26 @@ export function NPCBattle({
     );
 
   const src = isExploding
-    ? npcPathProjectile("/explosion.svg")
+    ? npcPathProjectile("/explosion.webp")
     : isHungryDeathRunning
       ? npcPath(`/hungryDeath/run${runFrame + 1}.svg`)
       : outroResult
         ? npcPath(`/${npcType}/${outroResult}.svg`)
         : `${basePath}`;
 
-  // Alguns bosses não possuem o sprite resolvido (ex.: idle.svg na 2ª fase).
-  // Fazemos fallback em runtime: idle.svg → default.svg → walk.svg.
+  // Alguns bosses não possuem o sprite resolvido (ex.: idle.webp na 2ª fase).
+  // Fazemos fallback em runtime: idle.webp → default.webp → walk.webp.
   const [resolvedSrc, setResolvedSrc] = useState(src);
   useEffect(() => {
     setResolvedSrc(src);
   }, [src]);
 
-  // Arte de `follow/`/`default.svg` do pet é desenhada virada para a direita;
+  // Arte de `follow/`/`default.webp` do pet é desenhada virada para a direita;
   // a arte de NPC é desenhada virada para a esquerda. O espelhamento segue a
   // origem do arquivo que está na tela, inclusive depois de um fallback.
   const isPetArt =
     isPetFollowSpritePath(resolvedSrc) ||
-    (isPet && resolvedSrc.endsWith("/default.svg"));
+    (isPet && resolvedSrc.endsWith("/default.webp"));
   const flipX = isPetArt
     ? direction === "left"
       ? -1
@@ -156,12 +156,12 @@ export function NPCBattle({
       return;
     }
     setResolvedSrc((prev) => {
-      // Fallback genérico: qualquer sprite ausente → default.svg → walk.svg.
-      if (prev.endsWith("/walk.svg")) return prev;
-      if (prev.endsWith("/default.svg")) {
-        return prev.replace(/default\.svg$/, "walk.svg");
+      // Fallback genérico: qualquer sprite ausente → default.webp → walk.webp.
+      if (prev.endsWith("/walk.webp")) return prev;
+      if (prev.endsWith("/default.webp")) {
+        return prev.replace(/default\.svg$/, "walk.webp");
       }
-      return prev.replace(/[^/]+$/, "default.svg");
+      return prev.replace(/[^/]+$/, "default.webp");
     });
   };
 
@@ -266,7 +266,7 @@ export function NPCBattle({
             loading="lazy"
             decoding="async"
             key={p.id}
-            src={npcPathProjectile("/piercing.svg")}
+            src={npcPathProjectile("/piercing.webp")}
             style={{
               position: "absolute",
               width: TILE_SIZE * 0.4,

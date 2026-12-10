@@ -7,16 +7,16 @@ type Props = {
 };
 
 /**
- * Habilidade do alfa: mostra `alfa/background.svg` enquanto o alfa usa a
+ * Habilidade do alfa: mostra `alfa/background.webp` enquanto o alfa usa a
  * habilidade dele (ex: special dig do hungryDog). Mesma exibição do
  * SpecialIntro do jogador. Mesmo que a imagem falte, o caminho continua
- * sendo `<npcType>/alfa/background.svg`.
+ * sendo `<npcType>/alfa/background.webp`.
  */
 export function AlfaAbility({ active, npcType }: Props) {
   return (
     <AbilityOverlay
       active={active}
-      src={npcPath(`/${npcType}/alfa/background.svg`)}
+      src={npcPath(`/${npcType}/alfa/background.webp`)}
     />
   );
 }

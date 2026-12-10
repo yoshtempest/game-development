@@ -19,8 +19,8 @@ type Props = {
   TILE_SIZE: number;
 };
 
-const TORNADO_SRC = npcPathPets("turkey/tornado.svg");
-const TSUNAMI_SRC = npcPathPets("leviathan/tsunami.svg");
+const TORNADO_SRC = npcPathPets("turkey/tornado.webp");
+const TSUNAMI_SRC = npcPathPets("leviathan/tsunami.webp");
 
 type CatSpriteProps = {
   catId: Extract<PetSkillVisual, { kind: "cat" }>["catId"];

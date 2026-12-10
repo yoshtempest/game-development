@@ -67,7 +67,7 @@ export function useFootballCourtDogs() {
       spots.map((spot) => ({
         gridX: spot.x,
         gridY: spot.y,
-        src: npcPath("/hungryDog/default.svg"),
+        src: npcPath("/hungryDog/default.webp"),
         size: spot.alfa ? DOG_ALFA_SIZE : undefined,
         interaction: () => {
           prepareTombstoneSpawn({

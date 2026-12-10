@@ -6,7 +6,7 @@ import { defineDialogue } from "@/data/dialogues/defineDialogue";
  * unlock — repetir a cena a cada prato extra banalizaria o momento.
  *
  * Os gatos "saem de debaixo das mesas" só pela fala: cada um tem retrato
- * esperado em `public/assets/npc/cats/<gato>/default.svg` (ver `SPEAKERS`).
+ * esperado em `public/assets/npc/cats/<gato>/default.webp` (ver `SPEAKERS`).
  * Enquanto o sprite não existir, o balão aparece sem retrato.
  */
 export const raparigaAdoptionCutscene = defineDialogue([

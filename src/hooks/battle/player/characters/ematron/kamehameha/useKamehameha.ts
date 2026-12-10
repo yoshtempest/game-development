@@ -36,8 +36,8 @@ import {
 
 /**
  * Kamehameha do Ematron: press dispara a carga — o personagem troca para o
- * sprite `chargingKamehameha.svg` e fica travado (2.8s); ao fim da carga ele
- * troca para o sprite `kamehameha.svg` e o `kamehamehaEffect` (2s) parte em
+ * sprite `chargingKamehameha.webp` e fica travado (2.8s); ao fim da carga ele
+ * troca para o sprite `kamehameha.webp` e o `kamehamehaEffect` (2s) parte em
  * direção da face, causando 1% do dano base a cada 20ms e empurrando o inimigo,
  * com animação constante. Enquanto está no sprite de carga/disparo o player não
  * pode agir (freeze) e o efeito termina devolvendo o estado ao idle.
@@ -361,8 +361,8 @@ export function useKamehameha({
     onUsedRef.current?.();
     activeRef.current = true;
     // O lock segura o personagem antes do disparo: o player fica imóvel no
-    // sprite `chargingKamehameha.svg` pelos 2.8s da carga e travado no sprite
-    // `kamehameha.svg` pelos 2s do efeito.
+    // sprite `chargingKamehameha.webp` pelos 2.8s da carga e travado no sprite
+    // `kamehameha.webp` pelos 2s do efeito.
     freezeActionsUntilRef.current = Infinity;
 
     setPlayerRef.current((p) =>

@@ -25,11 +25,11 @@ import type { AtomicCut, AtomicExplosion } from "@/utils/types/battle/atomic";
 
 /** Raio da explosão (px lógicos) a partir do inimigo com maior vida máxima. */
 export const ATOMIC_RADIUS = 300;
-/** Fase "starting" (sprite starting.svg via preAtomic): 100ms. */
+/** Fase "starting" (sprite starting.webp via preAtomic): 100ms. */
 export const ATOMIC_STARTING_MS = ONE_HUNDRED_MS;
-/** Fase "preparing" (sprite preparing.svg + halo): 450ms. */
+/** Fase "preparing" (sprite preparing.webp + halo): 450ms. */
 export const ATOMIC_PREPARING_MS = FOUR_HUNDRED_FIFTY_MS;
-/** Tempo após o finalizating.svg até a explosion.svg explodir: 100ms. */
+/** Tempo após o finalizating.webp até a explosion.webp explodir: 100ms. */
 export const ATOMIC_EXPLOSION_DELAY_MS = ONE_HUNDRED_MS;
 /** Duração do CutInEnemie sobre os inimigos atingidos. */
 export const ATOMIC_CUT_DURATION_MS = TWO_HUNDRED_MS;
@@ -41,10 +41,10 @@ export const ATOMIC_TARGET_MULTIPLIER = 2;
 export const ATOMIC_AREA_MULTIPLIER = 1;
 
 /**
- * "I Am Atomic" do marshadow: o jogador dispara a sequência starting.svg →
- * preparing.svg → finalizating.svg (todas sob o background do specialIntro e
- * com o halo acima do sprite), centra a explosion.svg no inimigo com maior
- * vida máxima e, 100ms depois da troca para finalizating.svg, causa dano em
+ * "I Am Atomic" do marshadow: o jogador dispara a sequência starting.webp →
+ * preparing.webp → finalizating.webp (todas sob o background do specialIntro e
+ * com o halo acima do sprite), centra a explosion.webp no inimigo com maior
+ * vida máxima e, 100ms depois da troca para finalizating.webp, causa dano em
  * TODOS os inimigos em um raio de 300px (2x no alvo, 1x nos demais) junto com
  * um CutInEnemie (chance de sangrar no NPC principal). Cooldown de 20s.
  *

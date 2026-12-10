@@ -10,7 +10,7 @@ import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSk
 
 /**
  * Carga de Ki do Ematron: segurar o botão deixa o personagem parado no sprite
- * `chargingKi.svg` e restaura +1 de Ki a cada 100ms. Enquanto segurado, todas
+ * `chargingKi.webp` e restaura +1 de Ki a cada 100ms. Enquanto segurado, todas
  * as ações ficam congeladas (freezeActionsUntilRef = Infinity). Ao soltar,
  * volta para idle e o congelamento termina.
  */

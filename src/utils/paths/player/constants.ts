@@ -55,8 +55,8 @@ export const MARSHADOW_VASTOLORD_SPRITES: Partial<Record<PlayerState, string>> =
   };
 
 /**
- * "I Am Atomic": os arquivos da sequência são `preparing.svg` /
- * `finalizating.svg`, em `habilities/atomic/`.
+ * "I Am Atomic": os arquivos da sequência são `preparing.webp` /
+ * `finalizating.webp`, em `habilities/atomic/`.
  */
 export const ATOMIC_SPRITES: Partial<Record<PlayerAtomicState, string>> = {
   preparingAtomic: "preparing",
@@ -71,7 +71,7 @@ export const DOMAIN_EXPANSION_SPRITES: Partial<
   mugetsu: "mugetsu",
 };
 
-/** "Gran Rey Cero": `habilities/granReyCero/granReyCero.svg`. */
+/** "Gran Rey Cero": `habilities/granReyCero/granReyCero.webp`. */
 export const GRAN_REY_CERO_SPRITES: Partial<
   Record<PlayerGranReyCeroState, string>
 > = {
@@ -104,7 +104,7 @@ export const NATSUKI_ATTACK_SPRITES = {
  * Só entram aqui os estados que têm arquivo na pasta — os demais (jump,
  * falling, blocked, stun…) continuam resolvendo normalmente em `inFight/`,
  * que é o fallback pedido para estado sem arte própria. Os nomes divergem do
- * básico: o windup é `prePunch.svg` e o golpe é `punch.svg`.
+ * básico: o windup é `prePunch.webp` e o golpe é `punch.webp`.
  */
 export const DIVERGENT_FIST_SPRITES: Partial<Record<PlayerState, string>> = {
   idle: "idle",
@@ -130,8 +130,8 @@ export const MARSHADOW_ATTACK_SPRITES = {
 
 /**
  * Sequência de Setup das esferas do natsuki (blue/red), em `habilities/Setup/`:
- * `one.svg` é o surgimento com blink, `two.svg` o deslocamento/controle e
- * `three.svg` o arremesso da red.
+ * `one.webp` é o surgimento com blink, `two.webp` o deslocamento/controle e
+ * `three.webp` o arremesso da red.
  */
 export const NATSUKI_SPHERE_SETUP_SPRITES: Partial<
   Record<PlayerSphereState, string>

@@ -141,7 +141,7 @@ export function SocialOverlay() {
         <div className={styles.guildOverlay}>
           <img
             src={playerPath(
-              `${guildMate.character ?? "drika"}/expressions/default.svg`,
+              `${guildMate.character ?? "drika"}/expressions/default.webp`,
             )}
             alt={guildMate.name}
             width={32}

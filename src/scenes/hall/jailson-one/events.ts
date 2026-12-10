@@ -26,7 +26,7 @@ export const jailsonOneEvents: SceneEvent[] = [
         type: "npcGiveItem",
         itemId: "jorjao_map",
         npcName: "Jailson",
-        npcImage: "npc/jailson/right.svg",
+        npcImage: "npc/jailson/right.webp",
       },
       { type: "progressQuest", id: "create_map", value: 1 },
     ],

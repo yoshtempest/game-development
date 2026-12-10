@@ -30,7 +30,7 @@ const MISSING_TOXIC_SPRITES = new Set<string>();
 
 /**
  * Sprites do Punho Divergente que já deram 404 nesta sessão. A pasta do
- * natsuki não cobre todo estado (não tem `jump.svg`, por exemplo), e um arquivo
+ * natsuki não cobre todo estado (não tem `jump.webp`, por exemplo), e um arquivo
  * removido depois do mapeamento não pode piscar a imagem quebrada a cada frame.
  * Guardar a falha evita repetir o 404; o fallback é o sprite normal do estado.
  */
@@ -39,7 +39,7 @@ const MISSING_DIVERGENT_FIST_SPRITES = new Set<string>();
 /**
  * Estados do básico que continuam usando `divergentFist/` depois que o golpe
  * conectou. O dano sendo aplicado no próprio press (e não no fim da animação)
- * faz `divergentFistActive` cair antes do `punch.svg` aparecer; sem esta trava a
+ * faz `divergentFistActive` cair antes do `punch.webp` aparecer; sem esta trava a
  * sequência `prePunch` → `punch` seria interrompida pelo sprite normal.
  */
 const DIVERGENT_FIST_ATTACK_STATES: ReadonlySet<PlayerState> = new Set([
@@ -55,7 +55,7 @@ const DIVERGENT_FIST_ATTACK_STATES: ReadonlySet<PlayerState> = new Set([
 
 /**
  * Caminho esperado do sprite do Modo Tóxico: a mesma árvore de `inFight/`
- * (`withGun/`, `withMissile/`, `landing.svg`…) espelhada sob
+ * (`withGun/`, `withMissile/`, `landing.webp`…) espelhada sob
  * `inFight/toxicForm/`, para a arte nova entrar sem mudar código.
  */
 function toBabidiToxicSprite(src: string): string | null {
@@ -161,26 +161,26 @@ export function useBattleSprite({
     const mgState = resolvedState;
     const file =
       mgState === "idleCrounched"
-        ? "idleCrounched.svg"
+        ? "idleCrounched.webp"
         : mgState === "walkCrounched"
-          ? "walkCrounched.svg"
+          ? "walkCrounched.webp"
           : mgState === "walk"
-            ? "walk.svg"
+            ? "walk.webp"
             : mgState === "run" || mgState === "preRun"
-              ? "run.svg"
+              ? "run.webp"
               : mgState === "preJump"
-                ? "preJump.svg"
+                ? "preJump.webp"
                 : mgState === "jump"
-                  ? "jump.svg"
+                  ? "jump.webp"
                   : mgState === "falling"
-                    ? "falling.svg"
+                    ? "falling.webp"
                     : mgState === "preAttack"
-                      ? "preAttack.svg"
+                      ? "preAttack.webp"
                       : mgState === "attack" ||
                           mgState === "ability" ||
                           mgState === "preAbility"
-                        ? "attack.svg"
-                        : "idle.svg";
+                        ? "attack.webp"
+                        : "idle.webp";
     baseSrc = playerAbilityPath(
       "babidi",
       "domainExpansion",
@@ -217,7 +217,7 @@ export function useBattleSprite({
   // Sequência idle do personagem (e forma):1 frame = parado, >1 = animado.
   const idleFrames = getIdleFrames(character, form);
 
-  // O `divergentFist/` só tem `idle.svg` (sem idle2/idle3): animar a sequência
+  // O `divergentFist/` só tem `idle.webp` (sem idle2/idle3): animar a sequência
   // do personagem ali geraria 404 a cada ciclo. No sprite normal a animação
   // continua como antes.
   const animateIdle =
@@ -254,7 +254,7 @@ export function useBattleSprite({
     if (divergentCandidate !== null && baseSrc === divergentCandidate) {
       MISSING_DIVERGENT_FIST_SPRITES.add(divergentCandidate);
       // Volta exatamente ao sprite do estado atual — por exemplo `jump` cai em
-      // `inFight/jump/jump.svg`, não no idle genérico.
+      // `inFight/jump/jump.webp`, não no idle genérico.
       setErrorSrc(plainSrc);
       return;
     }
@@ -279,7 +279,7 @@ export function useBattleSprite({
       return;
     }
 
-    // Personagens sem `expressions/victory|defeat.svg` quebrariam a imagem na
+    // Personagens sem `expressions/victory|defeat.webp` quebrariam a imagem na
     // arena; nesse caso volta para o sprite normal da batalha (o BattleOutro
     // segue inalterado, com o mesmo retrato que falhar nele).
     if (outroExpression) {

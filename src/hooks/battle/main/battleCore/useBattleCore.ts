@@ -41,7 +41,7 @@ import type { BattleCombatProps } from "./types";
  * Rosto do Sistema nas falas que interrompem a batalha. É o mesmo sprite que
  * as quests semanais usam para o Sistema, para o jogador reconhecer a voz.
  */
-const SYSTEM_TOAST_ICON = npcPath("/system/default.svg");
+const SYSTEM_TOAST_ICON = npcPath("/system/default.webp");
 
 /**
  * Núcleo da batalha (`useBattleCore`): a base sobre a qual o restante do

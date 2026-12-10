@@ -31,15 +31,15 @@ export const FILTER_TABS = [
 export type EquipmentFilter = (typeof FILTER_TABS)[number];
 
 export const FILTER_LABELS: Record<EquipmentFilter, string> = {
-  all: equipmentIconPath("all.svg"),
-  weapon: equipmentIconPath("weapons.svg"),
-  helmet: equipmentIconPath("helmet.svg"),
-  chestplate: equipmentIconPath("chestplate.svg"),
-  pants: equipmentIconPath("pants.svg"),
-  boots: equipmentIconPath("boots.svg"),
-  accessory: equipmentIconPath("acessorys.svg"),
-  bag: equipmentIconPath("bags.svg"),
-  pet: equipmentIconPath("pets.svg"),
+  all: equipmentIconPath("all.webp"),
+  weapon: equipmentIconPath("weapons.webp"),
+  helmet: equipmentIconPath("helmet.webp"),
+  chestplate: equipmentIconPath("chestplate.webp"),
+  pants: equipmentIconPath("pants.webp"),
+  boots: equipmentIconPath("boots.webp"),
+  accessory: equipmentIconPath("acessorys.webp"),
+  bag: equipmentIconPath("bags.webp"),
+  pet: equipmentIconPath("pets.webp"),
 };
 
 /** Ícone do slot de equipamento (não do item em si). */

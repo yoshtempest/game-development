@@ -62,7 +62,7 @@ export function DamageNumbers({
                 <img
                   loading="lazy"
                   decoding="async"
-                  src={titleBadgePath("blockAttacks.svg")}
+                  src={titleBadgePath("blockAttacks.webp")}
                   className={styles.image}
                 />
                 +1

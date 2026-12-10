@@ -34,15 +34,15 @@ export const EMATRON_CLONE_COLLISION_H = 50;
 export const EMATRON_KI_CHARGE_TICK_MS = 100;
 /** Quantidade de Ki restaurada por tick da carga. */
 export const EMATRON_KI_CHARGE_PER_TICK = 1;
-/** Tamanho base do effect `chargingKiEffect.svg` em relação ao personagem (1.2x). */
+/** Tamanho base do effect `chargingKiEffect.webp` em relação ao personagem (1.2x). */
 export const EMATRON_KI_CHARGE_EFFECT_SIZE_MULTIPLIER = 1.2;
-/** Proporção altura/largura do sprite `chargingKiEffect.svg` (600x508). */
+/** Proporção altura/largura do sprite `chargingKiEffect.webp` (600x508). */
 export const EMATRON_KI_CHARGE_EFFECT_ASPECT = 508 / 600;
 
 // ── Habilidade Kamehameha ───────────────────────────────────────────────────
-/** Duração total do efeito `kamehamehaEffect.svg` (2s) — o Ematron fica no sprite `kamehameha.svg`. */
+/** Duração total do efeito `kamehamehaEffect.webp` (2s) — o Ematron fica no sprite `kamehameha.webp`. */
 export const EMATRON_KAMEHAMEHA_DURATION_MS = TWO_THOUSAND_MS;
-/** Duração da carga no sprite `chargingKamehameha.svg` antes do disparo (2.8s). */
+/** Duração da carga no sprite `chargingKamehameha.webp` antes do disparo (2.8s). */
 export const EMATRON_KAMEHAMEHA_CHARGING_MS = TWO_THOUSAND_EIGHT_HUNDRED_MS;
 /** Duração da animação de entrada do efeito (cresce do centro). */
 export const EMATRON_KAMEHAMEHA_STARTUP_MS = FIVE_HUNDRED_MS;
@@ -54,7 +54,7 @@ export const EMATRON_KAMEHAMEHA_TICK_MS = 2;
 export const EMATRON_KAMEHAMEHA_DAMAGE_RATIO = 0.01;
 /** Distância (px no plano lógico) que o Kamehameha empurra o inimigo por tick. */
 export const EMATRON_KAMEHAMEHA_PUSH_PX = 1;
-/** Altura renderizada do sprite do efeito `kamehamehaEffect.svg` (500x178) em px lógicos. */
+/** Altura renderizada do sprite do efeito `kamehamehaEffect.webp` (500x178) em px lógicos. */
 export const EMATRON_KAMEHAMEHA_BEAM_HEIGHT = 166;
 
 // ── Habilidade Genki Dama ────────────────────────────────────────────────────
@@ -96,11 +96,11 @@ export const GENKI_DAMA_LAND_CROUCH_MS = 150;
 export const GENKI_DAMA_BASE_SIZE = 44;
 /** Altura da Genki Dama acima do personagem durante o preparing. */
 export const GENKI_DAMA_HOVER_OFFSET = 70;
-/** Proporção altura/largura do sprite `genkiDama.svg` (761x642). */
+/** Proporção altura/largura do sprite `genkiDama.webp` (761x642). */
 export const GENKI_DAMA_SPRITE_ASPECT = 642 / 761;
 /** Multiplicador de tamanho do chargeEffect em relação à Genki Dama (sempre maior). */
 export const GENKI_DAMA_CHARGE_EFFECT_SIZE_MULTIPLIER = 1.6;
-/** Proporção altura/largura do sprite `chargeEffect.svg` (1000x667). */
+/** Proporção altura/largura do sprite `chargeEffect.webp` (1000x667). */
 export const GENKI_DAMA_CHARGE_EFFECT_ASPECT = 667 / 1000;
 
 export type EmatronComboStep = {

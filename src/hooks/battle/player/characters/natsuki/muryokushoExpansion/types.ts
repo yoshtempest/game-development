@@ -41,7 +41,7 @@ export type Props = {
   isMenuOpen: boolean;
   battleEndedRef: RefObject<boolean>;
   disabledRef: RefObject<boolean>;
-  /** specialIntro: abre o `habilities/domainExpansion/background.svg`. */
+  /** specialIntro: abre o `habilities/domainExpansion/background.webp`. */
   startSpecialIntro: (
     character: string,
     onActivate: () => void,
@@ -58,7 +58,7 @@ export type Props = {
 };
 
 export type NatsukiDomainApi = {
-  /** O `expansion.svg` está em cena (intro + dreno + quebra). */
+  /** O `expansion.webp` está em cena (intro + dreno + quebra). */
   active: boolean;
   /** Fase de estilhaço: algum inimigo sobreviveu e o vidro quebra e desce. */
   shattering: boolean;

@@ -61,8 +61,8 @@ export function PlayerHUDPanel({
           decoding="async"
           src={
             playerForm === "vastolordForm"
-              ? playerPath(`/${character}/inFight/vastolordForm/face.svg`)
-              : playerPath(`/${character}/face.svg`)
+              ? playerPath(`/${character}/inFight/vastolordForm/face.webp`)
+              : playerPath(`/${character}/face.webp`)
           }
           alt="Player HUD"
           className="hudImage"

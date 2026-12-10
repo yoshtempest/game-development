@@ -32,7 +32,7 @@ export function CursedEnergyButton({
       onClick={onClick}
       title="Converte energia amaldiçoada em vida (5 energia = 1 HP)"
       // renderExtra={{ beforeLabel }}
-      image={playerPathNatsukiHabilities("heal/healEffect.svg")}
+      image={playerPathNatsukiHabilities("heal/healEffect.webp")}
     />
   );
 }

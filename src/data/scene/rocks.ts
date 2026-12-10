@@ -34,4 +34,4 @@ export const ROCK_CLASSES: Record<RockSize, RockClass> = {
   large: { height: 3, scale: 1.8, climbable: false },
 };
 
-export const ROCK_IMAGE = mapAssetPath("rock.svg");
+export const ROCK_IMAGE = mapAssetPath("rock.webp");

@@ -7,7 +7,7 @@ export type HungryKingAI = {
   lastJump: number;
   landingTime: number;
   summonEndTime: number;
-  /** Estado do ataque burst a distância (windup = sprite attack.svg). */
+  /** Estado do ataque burst a distância (windup = sprite attack.webp). */
   burstState: "idle" | "windup";
   burstStartTime: number;
   lastBurst: number;
@@ -38,7 +38,7 @@ export const INVOCATION_MS = TWO_THOUSAND_MS;
 
 /** Distância mínima (px) para o rei lançar a burst em vez de atacar de perto. */
 export const BURST_MIN_RANGE = 100;
-/** Windup do burst: o rei segura o sprite `attack.svg` antes de disparar. */
+/** Windup do burst: o rei segura o sprite `attack.webp` antes de disparar. */
 export const BURST_WINDUP_MS = SIX_HUNDRED_MS;
 /** Intervalo entre dois bursts (inclui o perseguir o jogador no meio). */
 export const BURST_COOLDOWN = FOUR_THOUSAND_MS;

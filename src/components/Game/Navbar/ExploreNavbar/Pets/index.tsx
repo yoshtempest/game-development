@@ -241,7 +241,7 @@ export function Pets() {
                 className={styles.rankIcon}
                 src={rankBadgePath(
                   RANKS.find((rank) => rank.id === entry.rank)?.src ??
-                    "wandering.svg",
+                    "wandering.webp",
                 )}
               />
 

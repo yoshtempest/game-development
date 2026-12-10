@@ -1159,7 +1159,7 @@ export function useBattleCombat({
   // Expansão de Domínio (burst) dos demais 11 personagens ---------------------
   // O uso consome as 40 cargas e causa dano especial em TODOS os inimigos da
   // arena de uma vez. Sem cutin de intro de propósito: a arte em
-  // `habilities/<skill>/background.svg` só existe para o marshadow.
+  // `habilities/<skill>/background.webp` só existe para o marshadow.
   // Na Forma Vastolord o marshadow troca o Mugetsu pelo domínio da forma
   // (#498), que roda pelo burst com fatores próprios.
   const domainConfig = getDomainExpansion(
@@ -1219,9 +1219,9 @@ export function useBattleCombat({
   }, [battleManaRef, onAbilityUsed, openBladeWorksSelector, switchWeapon]);
 
   // Expansão de Domínio do natsuki (Muryōkūsho) ------------------------------
-  // Domínio próprio: congela o mundo, segura a pose `rioiki.svg` por 5s e
+  // Domínio próprio: congela o mundo, segura a pose `rioiki.webp` por 5s e
   // drena 0,2% da vida MÁXIMA de todos os inimigos a cada 50ms. No fim, se
-  // alguém sobreviveu, o `expansion.svg` estilhaça e desce.
+  // alguém sobreviveu, o `expansion.webp` estilhaça e desce.
   const {
     active: natsukiDomainActive,
     shattering: natsukiDomainShattering,
@@ -1350,7 +1350,7 @@ export function useBattleCombat({
     return () => clearInterval(interval);
   }, [babidiDomainActive, player]);
 
-  // Preenchimento (`expansion.svg`) e quebra do vidro são um só para toda
+  // Preenchimento (`expansion.webp`) e quebra do vidro são um só para toda
   // Expansão de Domínio: o marshadow mostra durante a varredura, o natsuki
   // durante os 5s do dreno.
   const domainBackgroundActive =

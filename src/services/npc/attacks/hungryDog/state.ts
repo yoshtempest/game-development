@@ -10,14 +10,14 @@ import {
 /**
  * Máquina de estados do Alfa Cão-hambúrguer (hungryDog alfa).
  *
- * - `intro`: animação de invocação (`invoking.svg`) por 2s com a câmera
+ * - `intro`: animação de invocação (`invoking.webp`) por 2s com a câmera
  *   focada no alfa e o jogador travado; os aliados entram correndo pela
  *   direita (fora da vista).
  * - `chase`: comportamento padrão (perseguir + melee).
- * - `dig`: special — cava (`dig.svg` → `entering.svg` → `entered.svg`) e
+ * - `dig`: special — cava (`dig.webp` → `entering.webp` → `entered.webp`) e
  *   desaparece.
  * - `underground`: 3s oculto (fade-out), depois surge atrás do jogador.
- * - `emerge`: pulo (`jump.svg`) até o jogador; se ele não der parry, o alfa
+ * - `emerge`: pulo (`jump.webp`) até o jogador; se ele não der parry, o alfa
  *   arrasta o jogador em x e y durante o pulo, causando dano.
  * - `flee`: foge do jogador recarregando o special a 1% a cada 100ms.
  */
@@ -53,7 +53,7 @@ export const INTRO_SUMMON_COUNT = 2;
 /** Duração da animação de invocação (câmera foca no alfa, jogador travado). */
 export const INTRO_MS = TWO_THOUSAND_MS;
 
-/** Sub-fases do special `dig.svg` → `entering.svg` → `entered.svg`. */
+/** Sub-fases do special `dig.webp` → `entering.webp` → `entered.webp`. */
 export const DIG_DIG_MS = FOUR_HUNDRED_MS;
 export const DIG_ENTERING_MS = FOUR_HUNDRED_MS;
 export const DIG_ENTERED_MS = FOUR_HUNDRED_MS;

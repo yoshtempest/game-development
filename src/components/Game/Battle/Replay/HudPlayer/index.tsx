@@ -33,7 +33,7 @@ export function HudPlayer({
         <img
           loading="lazy"
           decoding="async"
-          src={playerPath(`/${pchar}/face.svg`)}
+          src={playerPath(`/${pchar}/face.webp`)}
           alt="Player HUD"
           className="hudImage"
         />

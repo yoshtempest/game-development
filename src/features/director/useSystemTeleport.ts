@@ -33,8 +33,8 @@ const STEPS: Record<SystemState, { next: SystemState; ms: number } | null> = {
 /** Os dois estados em que o feixe está aceso — o `blink` entra junto com eles. */
 const BEAM_STATES: readonly SystemState[] = ["appearBeam", "leaveBeam"];
 
-export const SISTEMA_SPRITE = npcPath("/system/default.svg");
-const SISTEMA_BEAM = npcPath("/system/teleport.svg");
+export const SISTEMA_SPRITE = npcPath("/system/default.webp");
+const SISTEMA_BEAM = npcPath("/system/teleport.webp");
 
 /**
  * Classe de animação por estado. A parte global (`teleportSpawn`,
@@ -82,7 +82,7 @@ export function useSystemTeleport(): SystemTeleport {
   const isBeam = BEAM_STATES.includes(state);
 
   // O som entra junto com o feixe: os dois passos de feixe trocam o sprite
-  // pelo `teleport.svg`, então o `blink` casa com a arte sem listener extra.
+  // pelo `teleport.webp`, então o `blink` casa com a arte sem listener extra.
   useEffect(() => {
     if (isBeam) {
       playSound("blink");

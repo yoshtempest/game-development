@@ -21,7 +21,7 @@ export function Bomb({
   const explodedBombIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    // bomba virou explosion.svg -> explosion.mp3 (uma vez por bomba)
+    // bomba virou explosion.webp -> explosion.mp3 (uma vez por bomba)
     for (const b of bombTargets) {
       if (b.phase === "explosion" && !explodedBombIdsRef.current.has(b.id)) {
         explodedBombIdsRef.current.add(b.id);

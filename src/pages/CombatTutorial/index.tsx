@@ -91,7 +91,7 @@ function CombatTutorialTasks() {
             loading="lazy"
             decoding="async"
             className={styles.image}
-            src={npcPath("/surica/default.svg")}
+            src={npcPath("/surica/default.webp")}
           />
           <p className={styles.taskText}>{instruction.text}</p>
         </div>

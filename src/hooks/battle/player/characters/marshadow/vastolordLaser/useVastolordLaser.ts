@@ -42,8 +42,8 @@ const MAIN_TARGET_KEY = "main-npc";
  * Laser da Forma Vastolord do marshadow (uma vez por forma): o `press` consome o
  * stack e abre o `SpecialIntro` (background `vastolordForm/habilities/laser/`
  * por 1s em slow-motion, com o personagem travado na pose de carga — estado
- * `preLaser`, sprite `preLaser.svg`); ao fim do intro o personagem troca para
- * o sprite de disparo (`laser`, `laser.svg`) e um feixe (`vastolordLaser.svg`)
+ * `preLaser`, sprite `preLaser.webp`); ao fim do intro o personagem troca para
+ * o sprite de disparo (`laser`, `laser.webp`) e um feixe (`vastolordLaser.webp`)
  * sai até a ponta do mapa na direção que ele mira, por 3s, centralizado na
  * imagem do personagem (centro do feixe alinhado ao centro vertical do sprite
  * renderizado). A cada 20ms, todo inimigo dentro da faixa do feixe sofre 1% do

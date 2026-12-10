@@ -4,37 +4,37 @@ import { createPotions } from "@/utils/items/createItem";
 
 export const POTIONS = createPotions({
   xp_potion_common: {
-    image: xpPotionPath("common.svg"),
+    image: xpPotionPath("common.webp"),
     name: "Danonão Comum",
     description: "Multiplica o XP ganho em 1.5x por 5 minutos.",
     type: "consumable",
   },
   xp_potion_rare: {
-    image: xpPotionPath("rare.svg"),
+    image: xpPotionPath("rare.webp"),
     name: "Danonão Raro",
     description: "Multiplica o XP ganho em 1.75x por 10 minutos.",
     type: "consumable",
   },
   xp_potion_epic: {
-    image: xpPotionPath("epic.svg"),
+    image: xpPotionPath("epic.webp"),
     name: "Danonão Normal",
     description: "Multiplica o XP ganho em 2x por 15 minutos.",
     type: "consumable",
   },
   xp_potion_boss: {
-    image: xpPotionPath("boss.svg"),
+    image: xpPotionPath("boss.webp"),
     name: "Danonão Forte",
     description: "Multiplica o XP ganho em 2.5x por 20 minutos.",
     type: "consumable",
   },
   xp_potion_legendary: {
-    image: xpPotionPath("legendary.svg"),
+    image: xpPotionPath("legendary.webp"),
     name: "Danonão Grosso",
     description: "Multiplica o XP ganho em 3x por 30 minutos.",
     type: "consumable",
   },
   mana_potion_small: {
-    image: manaPotionPath("small.svg"),
+    image: manaPotionPath("small.webp"),
     name: "Poção de Mana",
     description: "Poção azul restauradora. Recupera 50 de mana em batalha.",
     type: "consumable",

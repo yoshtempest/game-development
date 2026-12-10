@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * Esfera da Genki Dama do Ematron: rende o projétil `genkiDama.svg` no formato
+ * Esfera da Genki Dama do Ematron: rende o projétil `genkiDama.webp` no formato
  * atual (pairando sobre o jogador enquanto prepara, ou voando até o inimigo).
  * O tamanho base cresce pelo multiplicador de escala (1.2x por segundo).
  */

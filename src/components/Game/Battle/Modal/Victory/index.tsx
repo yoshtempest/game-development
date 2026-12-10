@@ -50,7 +50,7 @@ export function VictoryModal({
           <img
             loading="lazy"
             decoding="async"
-            src={playerPath(`/${character}/expressions/default.svg`)}
+            src={playerPath(`/${character}/expressions/default.webp`)}
             alt={character}
             className={styles.characterImage}
           />

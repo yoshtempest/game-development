@@ -39,7 +39,7 @@ export function BombButton({
       disabled={disabled}
       onClick={onClick}
       title={`Bomba que recai sobre o inimigo`}
-      image={playerProjectilePath("/babidiBomb.svg")}
+      image={playerProjectilePath("/babidiBomb.webp")}
     />
   );
 }

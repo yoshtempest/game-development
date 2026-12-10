@@ -42,8 +42,8 @@ export function StatusToasts() {
     // Trocar de personagem não é progresso do novo: reancora sem notificar.
     if (prev.character !== character) return;
 
-    const icon = playerPath(`/${character}/face.svg`);
-    const iconFallback = playerPath(`/${character}/expressions/default.svg`);
+    const icon = playerPath(`/${character}/face.webp`);
+    const iconFallback = playerPath(`/${character}/expressions/default.webp`);
     const name = getCharacterName(character);
 
     if (charProgress.level > prev.level) {

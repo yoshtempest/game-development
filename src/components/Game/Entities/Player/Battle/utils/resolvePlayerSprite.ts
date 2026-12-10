@@ -37,13 +37,13 @@ export function resolvePlayerSprite({
   const resolvedState = resolveSpriteState(state);
 
   // Fim da batalha: o sprite na arena vira o mesmo retrato que o BattleOutro
-  // exibe (`expressions/victory|defeat.svg`). Vence qualquer outro override
+  // exibe (`expressions/victory|defeat.webp`). Vence qualquer outro override
   // porque, com o resultado definido, nada mais está em andamento.
   if (outroExpression) {
     return playerPath(`/${character}/expressions/${outroExpression}.svg`);
   }
 
-  // Não trocar o sprite do Marshadow para `starting.svg` quando qualquer habilidade
+  // Não trocar o sprite do Marshadow para `starting.webp` quando qualquer habilidade
   // é "preparada": o cliente pediu para manter o sprite base do personagem.
 
   if (form === "vastolordForm" && transformationFrame != null) {
@@ -56,10 +56,10 @@ export function resolvePlayerSprite({
 
   if (character === "ematron") {
     if (teleportSprite) {
-      return playerPathEmatronHabilities(`/teleport/teleport.svg`);
+      return playerPathEmatronHabilities(`/teleport/teleport.webp`);
     }
     if (hakai) {
-      return playerPathEmatronHabilities("/domainExpansion/hakai.svg");
+      return playerPathEmatronHabilities("/domainExpansion/hakai.webp");
     }
   }
 

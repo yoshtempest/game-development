@@ -44,7 +44,7 @@ export function MissileProjectile({
                   src={playerAbilityPath(
                     "babidi",
                     "portals",
-                    "defaultPortal.svg",
+                    "defaultPortal.webp",
                   )}
                   className={styles.portalFlip}
                 />
@@ -54,7 +54,7 @@ export function MissileProjectile({
               <img
                 loading="lazy"
                 decoding="async"
-                src={playerProjectilePath("/missile.svg")}
+                src={playerProjectilePath("/missile.webp")}
                 className={styles.missile}
                 style={{
                   left: p.x * battleScaleX,
@@ -68,7 +68,7 @@ export function MissileProjectile({
               <img
                 loading="lazy"
                 decoding="async"
-                src={npcPathProjectile("/explosion.svg")}
+                src={npcPathProjectile("/explosion.webp")}
                 className={styles.explosion}
                 style={{
                   left: p.x * battleScaleX,

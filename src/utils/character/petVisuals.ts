@@ -73,7 +73,7 @@ export function petImagePath(petNpc: string, stars = 1): string {
 }
 
 export function petFallbackImagePath(petNpc: string): string {
-  return npcPath(`/${petNpc}/default.svg`);
+  return npcPath(`/${petNpc}/default.webp`);
 }
 
 /** Estados de batalha que não representam deslocamento (usam o sprite parado). */

@@ -13,7 +13,7 @@ const MELEE_VISUAL_DURATION = THREE_HUNDRED_MS;
 
 /**
  * Sr. Guaxinim: persegue e dá melee como qualquer NPC default, mas troca o
- * sprite para `attack.svg` durante a janela de ataque (`MELEE_VISUAL_DURATION`
+ * sprite para `attack.webp` durante a janela de ataque (`MELEE_VISUAL_DURATION`
  * após o último hit), igual aos demais NPCs com ataque custom.
  */
 export class SrGuaxinimAttack extends NpcAttack {

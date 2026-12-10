@@ -18,7 +18,7 @@ export function Animations() {
         onClick={() => setIsOpen((prev) => !prev)}
         className={styles.animationButton}
       >
-        <img src={navbarIconPath("animations.svg")} alt="Animações" />
+        <img src={navbarIconPath("animations.webp")} alt="Animações" />
       </button>
 
       {isOpen && (

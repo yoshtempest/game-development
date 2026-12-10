@@ -20,6 +20,6 @@ export type ExploreEmoteOption = {
 export const EXPLORE_EMOTES: readonly ExploreEmoteOption[] = [
   {
     id: "sitting",
-    icon: navbarIconPath("sitting.svg"),
+    icon: navbarIconPath("sitting.webp"),
   },
 ];

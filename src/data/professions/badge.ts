@@ -10,15 +10,15 @@ import type { ProfessionId } from "@/utils/types/player/profession";
  * por template a partir do id.
  */
 export const PROFESSION_BADGES: Record<ProfessionId, string> = {
-  alchemist: professionBadgePath("alchemist.svg"),
-  farmer: professionBadgePath("farmer.svg"),
-  fisher: professionBadgePath("fisher.svg"),
-  butcher: professionBadgePath("butcher.svg"),
-  lumberjack: professionBadgePath("farmer.svg"),
-  chef: professionBadgePath("chef.svg"),
-  bodyBuilder: professionBadgePath("bodyBuilder.svg"),
-  mechanic: professionBadgePath("mechanic.svg"),
-  miner: professionBadgePath("miner.svg"),
+  alchemist: professionBadgePath("alchemist.webp"),
+  farmer: professionBadgePath("farmer.webp"),
+  fisher: professionBadgePath("fisher.webp"),
+  butcher: professionBadgePath("butcher.webp"),
+  lumberjack: professionBadgePath("farmer.webp"),
+  chef: professionBadgePath("chef.webp"),
+  bodyBuilder: professionBadgePath("bodyBuilder.webp"),
+  mechanic: professionBadgePath("mechanic.webp"),
+  miner: professionBadgePath("miner.webp"),
 };
 
 export function getProfessionBadge(profession: ProfessionId): string {

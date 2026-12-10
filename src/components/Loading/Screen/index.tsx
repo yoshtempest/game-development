@@ -15,7 +15,7 @@ export function LoadingScreen() {
         loading="lazy"
         decoding="async"
         className="loading-logo"
-        src={rootAssetPath("logo.svg")}
+        src={rootAssetPath("logo.webp")}
       />
     </div>
   );

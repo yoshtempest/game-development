@@ -55,11 +55,11 @@ export type Props = {
 export type AtomicApi = {
   /** Halo acima do jogador durante preparing e finalizating. */
   halo: boolean;
-  /** Explosão centrada no alvo (startingExplosion.svg → explosion.svg). */
+  /** Explosão centrada no alvo (startingExplosion.webp → explosion.webp). */
   explosion: AtomicExplosion | null;
   /** CutInEnemie sobre cada inimigo atingido dentro do raio. */
   cuts: AtomicCut[];
-  /** Flash no sprite do jogador quando a explosion.svg aparece. */
+  /** Flash no sprite do jogador quando a explosion.webp aparece. */
   flash: boolean;
   press: () => void;
   usable: boolean;

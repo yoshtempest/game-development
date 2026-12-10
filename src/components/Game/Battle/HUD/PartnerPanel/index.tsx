@@ -17,7 +17,7 @@ export function PartnerHUDPanel({ partner }: Props) {
       <img
         loading="lazy"
         decoding="async"
-        src={playerPath(`${partner.character}/expressions/default.svg`)}
+        src={playerPath(`${partner.character}/expressions/default.webp`)}
         alt={partner.name}
         className={styles.face}
       />

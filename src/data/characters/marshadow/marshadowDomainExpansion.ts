@@ -12,7 +12,7 @@ import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 export const DOMAIN_EXPANSION_TIME_ID = "marshadow:domainExpansion";
 /** Fase preMugetsu (blink visual + teleporte para a ponta mais próxima): 600ms. */
 export const DOMAIN_EXPANSION_PRE_MS = 600;
-/** Fase mugetsu (sprite mugetsu.svg) antes da varredura: 700ms. */
+/** Fase mugetsu (sprite mugetsu.webp) antes da varredura: 700ms. */
 export const DOMAIN_EXPANSION_MUGETSU_MS = 700;
 /** Alguns dos 600ms de preMugetsu: some (preto veio do blink). */
 export const DOMAIN_EXPANSION_BLINK_OUT_MS = 300;

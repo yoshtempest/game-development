@@ -1,10 +1,10 @@
 /**
  * Aplica o frame atual da animação idle sobre o sprite base resolvido.
  *
- * Troca o sufixo `idle.svg` pelo nome do frame (ex.: `idle2.svg`) e devolve o
+ * Troca o sufixo `idle.webp` pelo nome do frame (ex.: `idle2.webp`) e devolve o
  * caminho inalterado quando não há o que trocar: frame 0, sequência de um só
- * frame, ou caminho que não termina em `idle.svg` (crouch usa
- * `idleCrounched.svg` e a sequência de habilidades usa `starting.svg`).
+ * frame, ou caminho que não termina em `idle.webp` (crouch usa
+ * `idleCrounched.webp` e a sequência de habilidades usa `starting.webp`).
  */
 export function idleFrameSprite(
   baseSrc: string,
@@ -17,7 +17,7 @@ export function idleFrameSprite(
     return baseSrc;
   }
 
-  const IDLE_SUFFIX = "idle.svg";
+  const IDLE_SUFFIX = "idle.webp";
   if (!baseSrc.endsWith(IDLE_SUFFIX)) {
     return baseSrc;
   }

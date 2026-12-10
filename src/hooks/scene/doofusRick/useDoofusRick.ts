@@ -36,7 +36,7 @@ export function useDoofusRick(spots: readonly DoofusRickSpot[]) {
             id: "doofusRick",
             gridX: spot.gridX,
             gridY: spot.gridY,
-            src: npcPath("/doofusRick/default.svg"),
+            src: npcPath("/doofusRick/default.webp"),
             interaction: talk,
           }
         : null,

@@ -10,12 +10,12 @@ import type { CharacterId } from "@/data/characters/list";
 import styles from "./styles.module.css";
 
 /**
- * Ordem de tentativa da arte da carta. `unlockment.svg` é a ilustração
+ * Ordem de tentativa da arte da carta. `unlockment.webp` é a ilustração
  * dedicada (estilo carta de Yu-Gi-Oh); enquanto ela não existir para o
- * personagem, a carta cai no `face.svg` — que todo personagem jogável tem —
+ * personagem, a carta cai no `face.webp` — que todo personagem jogável tem —
  * em vez de mostrar uma moldura vazia.
  */
-const ART_FILES = ["unlockment.svg", "face.svg"] as const;
+const ART_FILES = ["unlockment.webp", "face.webp"] as const;
 
 /**
  * Tempo da animação de virada (ms). Antes disso o "Continuar" fica bloqueado

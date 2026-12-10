@@ -7,7 +7,7 @@ import {
 
 /**
  * Fecha o ciclo do papel armado: terminada a piscada, o papel vira
- * explosion.svg. O dano só sai se o jogador ainda estiver em cima do papel no
+ * explosion.webp. O dano só sai se o jogador ainda estiver em cima do papel no
  * instante da explosão — sair de perto é a segunda forma de escapar, ao lado
  * de desarmar o papel com um ataque. Papel desarmado a tempo já está com
  * `sprite === "explosion"` e não chega aqui.

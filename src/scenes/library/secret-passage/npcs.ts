@@ -7,5 +7,5 @@ import { createNpc } from "@/scenes/shared/factories";
  * chão andável: quem dispara a luta é o tile da saída (`secretPassageTiles`).
  */
 export const secretPassageNpcs = [
-  createNpc(npcPath("/vigiaLando/default.svg"), 9, 2),
+  createNpc(npcPath("/vigiaLando/default.webp"), 9, 2),
 ];

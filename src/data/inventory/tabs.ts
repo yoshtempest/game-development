@@ -21,6 +21,6 @@ export const INVENTORY_SECTION_LABELS: Record<InventorySection, string> = {
 };
 
 export const INVENTORY_SECTION_ICONS = {
-  inventario: navbarIconPath("backpack.svg"),
-  equipamentos: navbarIconPath("equipments.svg"),
+  inventario: navbarIconPath("backpack.webp"),
+  equipamentos: navbarIconPath("equipments.webp"),
 };

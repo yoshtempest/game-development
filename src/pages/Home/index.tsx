@@ -83,7 +83,7 @@ export default function Home() {
       <img
         loading="lazy"
         decoding="async"
-        src={rootAssetPath("logo.svg")}
+        src={rootAssetPath("logo.webp")}
         alt="logo"
         className={styles.logo}
       />

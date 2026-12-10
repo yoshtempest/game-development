@@ -50,7 +50,7 @@ export const RAPARIGA_CATS = {
     name: "Gato de Schrödinger",
     description:
       "Está vivo e morto ao mesmo tempo: 50% de chance de um golpe devastador, 50% de não fazer nada.",
-    sprite: "schrodinger.svg",
+    sprite: "schrodinger.webp",
     effect: {
       kind: "gamble",
       chance: 0.5,
@@ -61,50 +61,50 @@ export const RAPARIGA_CATS = {
   boots: {
     name: "Gato de Botas",
     description: "Pequeno e teimoso: concede um escudo de 7 pontos.",
-    sprite: "boots.svg",
+    sprite: "boots.webp",
     effect: { kind: "shield", amount: 7 },
   },
   garfield: {
     name: "Garfield",
     description: "Divide a lasanha: recupera 30 de vida.",
-    sprite: "garfield.svg",
+    sprite: "garfield.webp",
     effect: { kind: "heal", amount: 30 },
   },
   tom: {
     name: "Tom",
     description:
       "Persegue o inimigo como se fosse o Jerry: golpe físico forte.",
-    sprite: "tom.svg",
+    sprite: "tom.webp",
     effect: { kind: "damage", multiplier: 1.4 },
   },
   meowth: {
     name: "Meowth",
     description: "Dia de Pagamento: arremessa moedas com dano mágico.",
-    sprite: "meowth.svg",
+    sprite: "meowth.webp",
     effect: { kind: "damage", multiplier: 1.2, damageType: "magical" },
   },
   helloKitty: {
     name: "Hello Kitty",
     description: "Fofura cura: recupera 15% da vida máxima.",
-    sprite: "helloKitty.svg",
+    sprite: "helloKitty.webp",
     effect: { kind: "healPercent", percent: 15 },
   },
   nyanCat: {
     name: "Nyan Cat",
     description: "Atravessa o inimigo num arco-íris: dano mágico alto.",
-    sprite: "nyanCat.svg",
+    sprite: "nyanCat.webp",
     effect: { kind: "damage", multiplier: 1.6, damageType: "magical" },
   },
   manekiNeko: {
     name: "Maneki-Neko",
     description: "Gato da sorte: concede um escudo de 20 pontos.",
-    sprite: "manekiNeko.svg",
+    sprite: "manekiNeko.webp",
     effect: { kind: "shield", amount: 20 },
   },
   witchCat: {
     name: "Gato Preto de Bruxo",
     description: "Lança uma maldição: dano mágico e sangramento por 3s.",
-    sprite: "witchCat.svg",
+    sprite: "witchCat.webp",
     effect: {
       kind: "damage",
       multiplier: 1,

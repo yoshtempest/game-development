@@ -13,53 +13,53 @@ type SceneInfo = {
 const routeSceneMap: Record<string, SceneInfo> = {
   "/jomasioEntrance": {
     label: "Entrada do Jomásio",
-    image: jomasioPath("/jomasioEntrance.svg"),
+    image: jomasioPath("/jomasioEntrance.webp"),
   },
   "/tutorial": {
     label: "Tutorial",
-    image: jomasioPath("/tutorial.svg"),
+    image: jomasioPath("/tutorial.webp"),
   },
   "/combatTutorial": {
     label: "Tutorial de Combate",
-    image: jomasioPath("/tutorial.svg"),
+    image: jomasioPath("/tutorial.webp"),
   },
   "/hall": {
     label: "Hall Jomasio",
-    image: jomasioPath("/hall/center.svg"),
+    image: jomasioPath("/hall/center.webp"),
   },
   "/cantina": {
     label: "Cantina",
-    image: jomasioPath("/cantina.svg"),
+    image: jomasioPath("/cantina.webp"),
   },
   "/library": {
     label: "Biblioteca",
-    image: jomasioPath("/library/default.svg"),
+    image: jomasioPath("/library/default.webp"),
   },
-  "/home": { label: "Tela Inicial", image: rootAssetPath("logo.svg") },
-  "/battle": { label: "Batalha", image: rootAssetPath("mainGame.svg") },
+  "/home": { label: "Tela Inicial", image: rootAssetPath("logo.webp") },
+  "/battle": { label: "Batalha", image: rootAssetPath("mainGame.webp") },
   "/technoblade": {
     label: "Sala Technoblade",
-    image: cenariosPath("technoblade.svg"),
+    image: cenariosPath("technoblade.webp"),
   },
   "/director": {
     label: "Sala do Diretor",
-    image: jomasioPath("/director.svg"),
+    image: jomasioPath("/director.webp"),
   },
   "/hell": {
     label: "Sala do Inferno",
-    image: jomasioPath("/hellRoom.svg"),
+    image: jomasioPath("/hellRoom.webp"),
   },
   "/pcsRoom": {
     label: "Sala dos PCS",
-    image: jomasioPath("/pcsRoom.svg"),
+    image: jomasioPath("/pcsRoom.webp"),
   },
   "/footballCourt": {
     label: "Quadra",
-    image: jomasioPath("/footballCourt.svg"),
+    image: jomasioPath("/footballCourt.webp"),
   },
   "/brodiClass": {
     label: "Sala Brodi",
-    image: jomasioPath("/brodiClass.svg"),
+    image: jomasioPath("/brodiClass.webp"),
   },
   "/pandemony": {
     label: "Pandemônio",
@@ -67,15 +67,15 @@ const routeSceneMap: Record<string, SceneInfo> = {
   },
   "/cafeteria": {
     label: "Cafeteria",
-    image: jomasioPath("/cafeteria.svg"),
+    image: jomasioPath("/cafeteria.webp"),
   },
   "/professorsRoom": {
     label: "Sala dos Professores",
-    image: jomasioPath("/professorsRoom.svg"),
+    image: jomasioPath("/professorsRoom.webp"),
   },
   "/timButscher": {
     label: "Tim Butscher",
-    image: jomasioPath("/timButscher.svg"),
+    image: jomasioPath("/timButscher.webp"),
   },
 };
 
@@ -84,7 +84,7 @@ export function getSceneInfo(route: string): SceneInfo {
   const match = routeSceneMap[route] ?? routeSceneMap[base];
   if (match) return match;
 
-  return { label: route, image: rootAssetPath("logo.svg") };
+  return { label: route, image: rootAssetPath("logo.webp") };
 }
 
 export function getSceneImage(route: string): string {

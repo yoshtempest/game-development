@@ -33,7 +33,7 @@ export function AtomicButton({
       remaining={remaining}
       disabled={disabled}
       onClick={onClick}
-      image={playerPathMarshadowHabilities("atomic/background.svg")}
+      image={playerPathMarshadowHabilities("atomic/background.webp")}
       title="I Am Atomic: explosão centrada no inimigo com maior vida máxima, causando dano especial em todos os inimigos num raio de 300px (2x no alvo). Cooldown de 20s."
     />
   );

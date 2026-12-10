@@ -17,7 +17,7 @@ type Props = {
 /**
  * Botão da Expansão de Domínio: presente para TODOS os personagens, porque a
  * barra de cargas é universal. O marshadow roda o mugetsu bespoke (com a arte
- * `habilities/domainExpansion/background.svg`); os demais rodam o burst
+ * `habilities/domainExpansion/background.webp`); os demais rodam o burst
  * universal (`kind: "burst"`), todos com nome/cor de `DOMAIN_EXPANSIONS`.
  */
 const domainClasses: CustomAbilityClasses = {

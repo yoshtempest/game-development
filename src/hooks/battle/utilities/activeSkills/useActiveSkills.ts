@@ -43,8 +43,8 @@ export function useActiveSkills({
     battle.setDelicia((d) => gainAbilityCharge(d, battle.hitsToSpecial));
     playSound("reversalRed");
     if (player.character === "natsuki") {
-      // Cura >= 5% da vida máxima usa a pose forte (`heal2.svg`); abaixo
-      // disso usa `heal.svg`. O efeito visual acompanha a pose escolhida.
+      // Cura >= 5% da vida máxima usa a pose forte (`heal2.webp`); abaixo
+      // disso usa `heal.webp`. O efeito visual acompanha a pose escolhida.
       const strongHeal =
         heal >= battle.playerMaxHp * CURSED_ENERGY_STRONG_HEAL_RATIO;
       setPlayer((p) => ({ ...p, state: strongHeal ? "heal2" : "heal" }));

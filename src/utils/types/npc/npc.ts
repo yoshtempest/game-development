@@ -64,7 +64,7 @@ export type NPCBattleState = {
   hidden?: boolean;
   /**
    * Quantos knockbacks o NPC já sofreu. Só cresce; o renderer compara com o
-   * valor anterior para mostrar `pushed.svg` (`usePushedPose`).
+   * valor anterior para mostrar `pushed.webp` (`usePushedPose`).
    */
   pushCount?: number;
 

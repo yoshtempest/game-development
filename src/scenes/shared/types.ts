@@ -223,11 +223,11 @@ export type BattleSceneApi = {
   /** Overlay ativo do burst da Expansão (marshadow usa `domainExpansionActive`). */
   domainBurstActive: boolean;
   /**
-   * Preenchimento `expansion.svg` em cena (marshadow na varredura, natsuki nos
+   * Preenchimento `expansion.webp` em cena (marshadow na varredura, natsuki nos
    * 5s da Muryōkūsho).
    */
   domainBackgroundActive: boolean;
-  /** Quebra do vidro: algum inimigo sobreviveu e o `expansion.svg` estilhaça. */
+  /** Quebra do vidro: algum inimigo sobreviveu e o `expansion.webp` estilhaça. */
   domainShattering: boolean;
   granReyCeroEffect: ReturnType<typeof useGranReyCero>["effect"];
   granReyCeroPress: () => void;

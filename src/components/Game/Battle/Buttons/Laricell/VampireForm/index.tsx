@@ -23,7 +23,7 @@ export function VampireFormButton({
       ready={ready}
       remaining={remaining}
       onClick={onClick}
-      image={playerPathLaricellHabilities("vampireForm/aura.svg")}
+      image={playerPathLaricellHabilities("vampireForm/aura.webp")}
       title={ability ? `${ability.name}: ${ability.description}` : undefined}
     />
   );

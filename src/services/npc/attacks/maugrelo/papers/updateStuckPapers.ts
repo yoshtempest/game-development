@@ -33,7 +33,7 @@ export function updateStuckPapers(
   ai.stuckPapers = ai.stuckPapers.filter((sp) => {
     if (!sp.explodeAt) {
       if (now - sp.stuckAt >= STUCK_PAPER_DURATION) {
-        // começa a explodir agora → troca para explosion.svg
+        // começa a explodir agora → troca para explosion.webp
         sp.explodeAt = now;
         exploded = true;
       }

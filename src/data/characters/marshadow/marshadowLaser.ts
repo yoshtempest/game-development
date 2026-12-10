@@ -8,7 +8,7 @@
 
 import { THREE_THOUSAND_MS, FIVE_HUNDRED_MS } from "@/data/ms";
 
-/** Duração total do feixe (3s) — o marshadow fica travado no sprite laser.svg. */
+/** Duração total do feixe (3s) — o marshadow fica travado no sprite laser.webp. */
 export const VASTOLORD_LASER_DURATION_MS = THREE_THOUSAND_MS;
 /** Duração da animação de entrada do feixe (cresce do centro). */
 export const VASTOLORD_LASER_STARTUP_MS = FIVE_HUNDRED_MS;
@@ -28,7 +28,7 @@ export const VASTOLORD_LASER_TICK_MS = 1;
 export const VASTOLORD_LASER_DAMAGE_RATIO = 0.01;
 /** Distância (px no plano lógico) que o feixe empurra o inimigo por tick. */
 export const VASTOLORD_LASER_PUSH_PX = 10;
-/** Altura do sprite vastolordLaser.svg (1000x243) em px lógicos. */
+/** Altura do sprite vastolordLaser.webp (1000x243) em px lógicos. */
 export const VASTOLORD_LASER_BEAM_HEIGHT = 243;
 /**
  * Stacks iniciais de Laser ao entrar na Forma Vastolord: cada inimigo

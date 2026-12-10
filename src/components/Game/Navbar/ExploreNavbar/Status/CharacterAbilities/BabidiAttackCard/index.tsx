@@ -5,16 +5,16 @@ import { playerPath, playerProjectilePath } from "@/utils/paths";
 export const BABIDI_ATTACK_OPTIONS = [
   {
     id: "withGun",
-    image: "/babidi/inFight/withGun/attacks/leftHandAttack.svg",
+    image: "/babidi/inFight/withGun/attacks/leftHandAttack.webp",
     label: "Pistola",
-    projectile: "/yellowDog.svg",
+    projectile: "/yellowDog.webp",
     description: "Dispara cachorros pescoçudos e coloridos.",
   },
   {
     id: "withMissile",
-    image: "/babidi/inFight/withMissile/attacks/attack.svg",
+    image: "/babidi/inFight/withMissile/attacks/attack.webp",
     label: "Míssil",
-    projectile: "/missile.svg",
+    projectile: "/missile.webp",
     description: "Lança mísseis explosivos contra o inimigo.",
   },
 ] as const;

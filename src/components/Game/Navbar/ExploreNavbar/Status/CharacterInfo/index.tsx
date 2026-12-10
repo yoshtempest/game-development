@@ -88,8 +88,8 @@ export function CharacterInfo({ characterId }: { characterId: CharacterId }) {
             key={flashKey}
             src={playerPath(
               isHungry
-                ? `/${characterId}/expressions/hungry.svg`
-                : `/${characterId}/expressions/default.svg`,
+                ? `/${characterId}/expressions/hungry.webp`
+                : `/${characterId}/expressions/default.webp`,
             )}
             className={`${styles.characterImage}${
               flashKey > 0 ? ` ${styles.flash}` : ""
@@ -101,7 +101,7 @@ export function CharacterInfo({ characterId }: { characterId: CharacterId }) {
           <img
             loading="lazy"
             decoding="async"
-            src={npcPath(`/${petNpcType}/default.svg`)}
+            src={npcPath(`/${petNpcType}/default.webp`)}
             className={styles.petImage}
           />
         )}

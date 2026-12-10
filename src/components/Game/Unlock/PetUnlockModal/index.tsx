@@ -20,13 +20,13 @@ import styles from "./styles.module.css";
 
 /**
  * Ordem de tentativa da imagem: a arte dedicada de unlock (mesma convenção do
- * `unlockment.svg` dos personagens) e, sem ela, o sprite padrão do pet — que
+ * `unlockment.webp` dos personagens) e, sem ela, o sprite padrão do pet — que
  * todo pet já tem — para o modal nunca abrir vazio enquanto a arte não chega.
  */
 type ImageStage = "unlockment" | "fallback" | "none";
 
 function getImageSrc(npcType: string, stage: ImageStage): string | null {
-  if (stage === "unlockment") return npcPath(`/${npcType}/unlockment.svg`);
+  if (stage === "unlockment") return npcPath(`/${npcType}/unlockment.webp`);
   if (stage === "fallback") return petFallbackImagePath(npcType);
   return null;
 }

@@ -35,7 +35,7 @@ export function DomainExpansionEffects({
     <img
       loading="lazy"
       decoding="async"
-      src={playerPathMarshadowHabilities("/domainExpansion/mugetsuEffect.svg")}
+      src={playerPathMarshadowHabilities("/domainExpansion/mugetsuEffect.webp")}
       alt=""
       draggable={false}
       style={{

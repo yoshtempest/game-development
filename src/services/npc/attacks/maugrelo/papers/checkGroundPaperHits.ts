@@ -7,7 +7,7 @@ import {
 /**
  * Pisar num papel **arma** o papel em vez de explodi-lo: ele fica piscando por
  * `PAPER_BLINK_DURATION` e só então `updateArmedPapers` troca para
- * explosion.svg e aplica o dano. É essa janela que permite ao jogador desarmar
+ * explosion.webp e aplica o dano. É essa janela que permite ao jogador desarmar
  * o papel com um ataque (`checkPaperAttackHits`) antes de levar dano.
  */
 export function checkGroundPaperHits(

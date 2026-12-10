@@ -35,7 +35,7 @@ export const BabidiEnergyConstants = {
 } as const;
 
 /**
- * Shield de bloqueio do babidi (`inFight/shield.svg`): substitui o sprite de
+ * Shield de bloqueio do babidi (`inFight/shield.webp`): substitui o sprite de
  * bloqueio do personagem. Surge no lado de quem ataca, pisca em silhueta branca
  * e some sozinho quando o personagem fica um tempo sem ser atacado.
  */

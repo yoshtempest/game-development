@@ -23,7 +23,7 @@ export function SmokeBombButton({
       remaining={remaining}
       disabled={disabled}
       onClick={onClick}
-      image={playerPathLaricellHabilities("smokeBomb/smoke.svg")}
+      image={playerPathLaricellHabilities("smokeBomb/smoke.webp")}
       title={ability ? `${ability.name}: ${ability.description}` : undefined}
     />
   );

@@ -82,7 +82,7 @@ export default function Loading() {
   return (
     <div
       className={styles.screen}
-      style={{ backgroundImage: `url(${rootAssetPath("loading.svg")})` }}
+      style={{ backgroundImage: `url(${rootAssetPath("loading.webp")})` }}
     >
       <div className={styles.barTrack}>
         <div

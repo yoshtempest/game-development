@@ -100,7 +100,7 @@ export function BattleIntro({
         <img
           loading="lazy"
           decoding="async"
-          src={playerPath(`/${playerCharacter}/expressions/default.svg`)}
+          src={playerPath(`/${playerCharacter}/expressions/default.webp`)}
           alt=""
         />
       </div>
@@ -115,17 +115,17 @@ export function BattleIntro({
         <img
           loading="lazy"
           decoding="async"
-          src={npcPath(`/${npcType}/right.svg`)}
+          src={npcPath(`/${npcType}/right.webp`)}
           alt=""
           onError={(e) => {
             const img = e.currentTarget;
 
             if (img.dataset.fallback === "default") {
               img.dataset.fallback = "walk";
-              img.src = npcPath(`/${npcType}/walk.svg`);
+              img.src = npcPath(`/${npcType}/walk.webp`);
             } else if (img.dataset.fallback === "walk") {
               img.dataset.fallback = "right";
-              img.src = npcPath(`/${npcType}/right.svg`);
+              img.src = npcPath(`/${npcType}/right.webp`);
             }
           }}
           data-fallback="default"

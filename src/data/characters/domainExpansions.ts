@@ -11,7 +11,7 @@ import { ONE_THOUSAND_FIVE_HUNDRED_MS } from "@/data/ms";
  * - `mugetsu`: o execute bespoke do marshadow (varre o mapa, 100% da vida
  *   máxima) — ver `useDomainExpansion`.
  * - `muryokusho`: o domínio bespoke do natsuki — congela o mundo, segura a
- *   pose `rioiki.svg` por 5s e drena 0,2% da vida MÁXIMA dos inimigos a cada
+ *   pose `rioiki.webp` por 5s e drena 0,2% da vida MÁXIMA dos inimigos a cada
  *   50ms — ver `useNatsukiDomainExpansion`.
  * - `unlimitedBladeWorks`: o domínio do yvel — abre uma janela em que a troca
  *   de arma vira escolha (qualquer arma, a qualquer momento, sem custo de
@@ -36,7 +36,7 @@ export type DomainExpansionDefinition = {
     | "unlimitedBladeWorks";
   /**
    * Tem a arte do domínio em `abilities/domainExpansion/`: a intro
-   * (`background.svg`) no `SpecialIntro` e o preenchimento (`expansion.svg`)
+   * (`background.webp`) no `SpecialIntro` e o preenchimento (`expansion.webp`)
    * no `DomainExpansionBackground`. Os demais ficam com a cor do `accent`.
    */
   hasBackgroundArt?: boolean;
@@ -59,7 +59,7 @@ export type DomainExpansionDefinition = {
 export type DomainExpansionForm = "vastolord";
 
 /**
- * Duração da saída do `expansion.svg` quando algum inimigo sobrevive ao
+ * Duração da saída do `expansion.webp` quando algum inimigo sobrevive ao
  * domínio: o vidro estilhaça, depois desce e sai do campo de visão (o
  * `DomainExpansionBackground` roda a mesma duração em CSS). Vale para TODAS
  * as Expansões de Domínio.

@@ -14,7 +14,7 @@ export function Hero() {
         <img
           loading="lazy"
           decoding="async"
-          src={rootAssetPath("logo.svg")}
+          src={rootAssetPath("logo.webp")}
           alt="Jomasio Adventures"
           className={styles.logo}
         />

@@ -11,7 +11,7 @@ import type {
 const NO_SHIELD: BabidiShieldSides = { left: 0, right: 0 };
 
 /**
- * Estado dos shields de bloqueio do babidi (`inFight/shield.svg`).
+ * Estado dos shields de bloqueio do babidi (`inFight/shield.webp`).
  *
  * O valor de cada lado é um nonce: `0` = inativo, `> 0` = ativo. Cada golpe
  * bloqueado incrementa o nonce do lado atacado, o que remonta o `BabidiShield`
