@@ -1,6 +1,6 @@
 import { cutscenePath } from "@/utils/paths";
 
-const portrait = (name: string) => cutscenePath(`firstCutscene/${name}.svg`);
+const portrait = (name: string) => cutscenePath(`firstCutscene/${name}.webp`);
 
 export const firstCutsceneDialogue = [
   {

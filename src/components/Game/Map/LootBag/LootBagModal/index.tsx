@@ -51,7 +51,7 @@ export function LootBagModal({
                     loading="lazy"
                     decoding="async"
                     className={styles.slotIcon}
-                    src={itemData.image ?? itemPath(`${item.id}.svg`)}
+                    src={itemData.image ?? itemPath(`${item.id}.webp`)}
                     alt={itemData.name}
                   />
                   <span className={styles.slotName}>{itemData.name}</span>

@@ -20,7 +20,7 @@ export interface PlayerBattleProps {
   blinkSilhouette?: "black" | "white" | null;
   teleportSprite?: boolean;
   preAtomic?: boolean;
-  /** Vitória/derrota: sprite na arena vira expressions/<tipo>.svg. */
+  /** Vitória/derrota: sprite na arena vira expressions/<tipo>.webp. */
   outroExpression?: "victory" | "defeat" | null;
   atomicHalo?: boolean;
   atomicFlash?: boolean;

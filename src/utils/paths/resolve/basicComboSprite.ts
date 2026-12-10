@@ -10,6 +10,6 @@
 export function basicComboSpritePath(attackSrc: string, file: string): string {
   const slash = attackSrc.lastIndexOf("/");
   const dot = attackSrc.lastIndexOf(".");
-  const extension = dot > slash ? attackSrc.slice(dot) : ".svg";
+  const extension = dot > slash ? attackSrc.slice(dot) : ".webp";
   return `${attackSrc.slice(0, slash + 1)}${file}${extension}`;
 }

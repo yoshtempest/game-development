@@ -28,7 +28,7 @@ type Props = {
   remoteName?: string;
   /**
    * Pose de exploração. Sprite esperado em
-   * `player/<personagem>/movement/<emote>.svg`; enquanto o arquivo não existir
+   * `player/<personagem>/movement/<emote>.webp`; enquanto o arquivo não existir
    * o `onError` cai no sprite parado, então a mecânica funciona sem o asset.
    */
   emote?: ExploreEmote;
@@ -60,12 +60,12 @@ export const Player = memo(function Player({
     : spriteDirection;
 
   const spritePath = hasPeru
-    ? `/${character}/movement/withPeru/${spriteName}.svg`
-    : `/${character}/movement/${spriteName}.svg`;
+    ? `/${character}/movement/withPeru/${spriteName}.webp`
+    : `/${character}/movement/${spriteName}.webp`;
 
   const idleSrc = playerPath(spritePath);
   const emoteSrc =
-    emote && !moving ? playerPath(`/${character}/movement/${emote}.svg`) : null;
+    emote && !moving ? playerPath(`/${character}/movement/${emote}.webp`) : null;
   const src = emoteSrc && emoteSrc !== missingEmoteSrc ? emoteSrc : idleSrc;
 
   function handleSpriteError() {

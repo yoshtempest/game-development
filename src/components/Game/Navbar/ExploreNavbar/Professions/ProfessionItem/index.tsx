@@ -37,7 +37,7 @@ export function ProfessionItem({
       <img
         loading="lazy"
         decoding="async"
-        src={npcPath(`/professionals/${profession.id}.svg`)}
+        src={npcPath(`/professionals/${profession.id}.webp`)}
         className={styles.image}
       />
       <div className={styles.info}>
@@ -46,7 +46,7 @@ export function ProfessionItem({
           <img
             loading="lazy"
             decoding="async"
-            src={professionBadgePath(`/${profession.id}.svg`)}
+            src={professionBadgePath(`/${profession.id}.webp`)}
             alt=""
             className={styles.toolIcon}
           />

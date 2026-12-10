@@ -27,7 +27,7 @@ export function WeaponSwitchButton({
   if (!weapon) return null;
 
   const label = YVEL_WEAPON_LABELS[weapon];
-  const imageUrl = playerPath(`/yvel/${weapon}.svg`);
+  const imageUrl = playerPath(`/yvel/${weapon}.webp`);
 
   return (
     <AbilityButton

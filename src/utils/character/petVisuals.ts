@@ -69,7 +69,7 @@ export function petNpcType(entry: {
 }
 
 export function petImagePath(petNpc: string, stars = 1): string {
-  return npcPath(`/${petNpc}/default-${stars}.svg`);
+  return npcPath(`/${petNpc}/default-${stars}.webp`);
 }
 
 export function petFallbackImagePath(petNpc: string): string {
@@ -93,7 +93,7 @@ export function petFollowSpritePath(
   const name = moving
     ? `moving${spriteDirection.charAt(0).toUpperCase()}${spriteDirection.slice(1)}`
     : spriteDirection;
-  return npcPath(`/${npcType}/follow/${name}.svg`);
+  return npcPath(`/${npcType}/follow/${name}.webp`);
 }
 
 /**

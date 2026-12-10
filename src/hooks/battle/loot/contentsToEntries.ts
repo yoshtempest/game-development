@@ -31,7 +31,7 @@ export function contentsToEntries(
   for (const drop of contents.itemDrops) {
     const itemData = ITEMS[drop.id];
     entries.push({
-      icon: drop.image ?? itemData?.image ?? itemPath(`${drop.id}.svg`),
+      icon: drop.image ?? itemData?.image ?? itemPath(`${drop.id}.webp`),
       qty: drop.qty,
       name: drop.name,
     });
@@ -48,7 +48,7 @@ export function contentsToEntries(
   if (contents.chestDrop) {
     const chestData = ITEMS[contents.chestDrop.id];
     entries.push({
-      icon: chestData?.image ?? itemPath(`${contents.chestDrop.id}.svg`),
+      icon: chestData?.image ?? itemPath(`${contents.chestDrop.id}.webp`),
       qty: 1,
       name: contents.chestDrop.name,
     });
@@ -57,7 +57,7 @@ export function contentsToEntries(
   if (contents.keyDrop) {
     const keyData = ITEMS[contents.keyDrop.id];
     entries.push({
-      icon: keyData?.image ?? itemPath(`${contents.keyDrop.id}.svg`),
+      icon: keyData?.image ?? itemPath(`${contents.keyDrop.id}.webp`),
       qty: 1,
       name: contents.keyDrop.name,
     });

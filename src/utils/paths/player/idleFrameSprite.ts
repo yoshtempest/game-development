@@ -22,5 +22,5 @@ export function idleFrameSprite(
     return baseSrc;
   }
 
-  return `${baseSrc.slice(0, -IDLE_SUFFIX.length)}${frameName}.svg`;
+  return `${baseSrc.slice(0, -IDLE_SUFFIX.length)}${frameName}.webp`;
 }

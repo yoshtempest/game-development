@@ -16,7 +16,7 @@ function ElementBadge({ element }: { element: ElementType }) {
     <img
       loading="lazy"
       decoding="async"
-      src={elementBadgePath(`${element.toLowerCase()}.svg`)}
+      src={elementBadgePath(`${element.toLowerCase()}.webp`)}
       alt={element}
       title={element}
       className={styles.icon}

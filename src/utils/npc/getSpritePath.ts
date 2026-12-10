@@ -35,7 +35,7 @@ export function getSpritePath(
 ): string {
   if (isAlfa) {
     const sprite = ALFA_SPRITE_STATES[state] ?? "idle";
-    return npcPath(`/${npcType}/alfa/${sprite}.svg`);
+    return npcPath(`/${npcType}/alfa/${sprite}.webp`);
   }
 
   if (npcType === "deise") {
@@ -44,9 +44,9 @@ export function getSpritePath(
       // a Deise não tem `phase2/pitch.webp` → resolvia para 404 e ela ficava
       // invisível por um instante. Cai em idle.webp (sprite `pitch` inexistente).
       const phase2State = state === "pitch" ? "idle" : state;
-      return npcPath(`/deise/phase2/${phase2State}.svg`);
+      return npcPath(`/deise/phase2/${phase2State}.webp`);
     }
-    return npcPath(`/deise/${state}.svg`);
+    return npcPath(`/deise/${state}.webp`);
   }
 
   if (npcType === "slimita") {
@@ -56,9 +56,9 @@ export function getSpritePath(
       if (phase2State === "jumping") {
         return npcPath("/slimita/phase2/air.webp");
       }
-      return npcPath(`/slimita/phase2/${phase2State}.svg`);
+      return npcPath(`/slimita/phase2/${phase2State}.webp`);
     }
-    return npcPath(`/slimita/${state}.svg`);
+    return npcPath(`/slimita/${state}.webp`);
   }
 
   if (npcType === "hungryKing" && npcPhase === 2 && state === "pitch") {
@@ -69,25 +69,25 @@ export function getSpritePath(
     if (npcPhase === 2) {
       // O estado "pitch" (transição de fase) não tem sprite → cai em idle.webp.
       const phase2State = state === "pitch" ? "idle" : state;
-      return npcPath(`/maurao/phase2/${phase2State}.svg`);
+      return npcPath(`/maurao/phase2/${phase2State}.webp`);
     }
-    return npcPath(`/maurao/${state}.svg`);
+    return npcPath(`/maurao/${state}.webp`);
   }
 
   if (npcType === "trueVandinha") {
     if (npcPhase === 2) {
       const phase2State = state === "pitch" ? "idle" : state;
-      return npcPath(`/trueVandinha/phase2/${phase2State}.svg`);
+      return npcPath(`/trueVandinha/phase2/${phase2State}.webp`);
     }
-    return npcPath(`/trueVandinha/${state}.svg`);
+    return npcPath(`/trueVandinha/${state}.webp`);
   }
 
   if (npcType === "evilMorty") {
     const phaseState = state === "pitch" ? "idle" : state;
-    return npcPath(`/evilMorty/phase${npcPhase}/${phaseState}.svg`);
+    return npcPath(`/evilMorty/phase${npcPhase}/${phaseState}.webp`);
   }
 
-  return npcPath(`/${npcType}/${state}.svg`);
+  return npcPath(`/${npcType}/${state}.webp`);
 }
 
 export function getBossSizeMultiplier(

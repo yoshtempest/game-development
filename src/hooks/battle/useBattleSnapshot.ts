@@ -49,7 +49,8 @@ export function useBattleSnapshot({
 
   useEffect(() => {
     if (!isHost) return;
-    // 50 ms: projéteis andam rápido e a 10 Hz o guest via o tiro "pulando".
+    // 20 Hz: projéteis andam rápido. O guest interpola entre snapshots; enviar
+    // mais rápido que isso só gasta banda sem ganho visual perceptível.
     const id = setInterval(() => {
       send({ type: "battleSnapshot", ...(getStateRef.current() as object) });
     }, 50);

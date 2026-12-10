@@ -36,6 +36,36 @@ function step(current: Point | undefined, target: Point, t: number): Point {
   return { x: lerp(cx, target.x, t), y: lerp(cy, target.y, t) };
 }
 
+function samePoint(a: Point | undefined, b: Point | undefined): boolean {
+  if (!a || !b) return a === b;
+  return (
+    Math.abs(a.x - b.x) <= RENDER_EPSILON &&
+    Math.abs(a.y - b.y) <= RENDER_EPSILON
+  );
+}
+
+/**
+ * Comparação barata do que o guest desenha. Projéteis entram pela quantidade:
+ * são listas novas a cada pacote e, enquanto vazias, não justificam render.
+ */
+function sameSnapshot(a: BattleSnapshot | null, b: BattleSnapshot): boolean {
+  if (!a) return false;
+  return (
+    samePoint(a.player, b.player) &&
+    a.player?.hp === b.player?.hp &&
+    a.player?.state === b.player?.state &&
+    a.player?.direction === b.player?.direction &&
+    a.player?.character === b.player?.character &&
+    samePoint(a.npc, b.npc) &&
+    a.npc?.hp === b.npc?.hp &&
+    a.npc?.state === b.npc?.state &&
+    a.npc?.direction === b.npc?.direction &&
+    a.npc?.hidden === b.npc?.hidden &&
+    a.npc?.phase === b.npc?.phase &&
+    (a.npc?.projectiles?.length ?? 0) === (b.npc?.projectiles?.length ?? 0)
+  );
+}
+
 /**
  * Interpola o snapshot autoritativo do líder no cliente guest.
  *
@@ -157,9 +187,20 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
         : undefined,
     };
     currentRef.current = merged;
-    setInterp(merged);
+    if (!sameSnapshot(current, merged)) setInterp(merged);
 
-    if (!rafRef.current) {
+    // Só liga o RAF se há deslocamento a perseguir; mudança só de HP/estado já
+    // foi aplicada acima e não precisa de frames.
+    const playerMotion =
+      snapshot.player != null &&
+      merged.player != null &&
+      distance(merged.player, snapshot.player) > SETTLE_DISTANCE;
+    const npcMotion =
+      snapshot.npc != null &&
+      merged.npc != null &&
+      distance(merged.npc, snapshot.npc) > SETTLE_DISTANCE;
+
+    if ((playerMotion || npcMotion) && !rafRef.current) {
       lastTickRef.current = performance.now();
       rafRef.current = requestAnimationFrame(tick);
     }

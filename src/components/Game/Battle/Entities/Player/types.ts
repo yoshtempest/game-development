@@ -16,11 +16,11 @@ export type Props = {
   blinkVisual?: BlinkVisual | null;
   /** Ematron segurando a instância: troca o sprite para teleport.webp. */
   teleportSprite?: boolean;
-  /** Durante o specialBackground: troca o sprite para preAtomic.svg. */
+  /** Durante o specialBackground: troca o sprite para preAtomic.webp. */
   preAtomic?: boolean;
-  /** Vitória/derrota: troca o sprite para expressions/<tipo>.svg (battleOutro). */
+  /** Vitória/derrota: troca o sprite para expressions/<tipo>.webp (battleOutro). */
   outroExpression?: "victory" | "defeat" | null;
-  /** Halo.svg acima do sprite durante preparing/finalizating do "I Am Atomic". */
+  /** Halo.webp acima do sprite durante preparing/finalizating do "I Am Atomic". */
   atomicHalo?: boolean;
   /** Flash no sprite quando a explosion.webp da habilidade aparece. */
   atomicFlash?: boolean;

@@ -8,7 +8,7 @@ import { useAudio } from "@/hooks/audio/useAudio";
 import { resolveAsset } from "@/utils/paths";
 
 /**
- * Expressão de player: /assets/player/<char>/expressions/<expr>.svg.
+ * Expressão de player: /assets/player/<char>/expressions/<expr>.webp.
  * Como alguns personagens não possuem a pasta expressions/, o fallback
  * precisa cair no default.webp da raiz do personagem, não em expressions/.
  */

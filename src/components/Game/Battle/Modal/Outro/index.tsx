@@ -78,7 +78,7 @@ export function BattleOutro({
           loading="lazy"
           decoding="async"
           className="talkingImage"
-          src={playerPath(`/${character}/expressions/${type}.svg`)}
+          src={playerPath(`/${character}/expressions/${type}.webp`)}
           alt={character}
         />
         {npcType && (

@@ -45,7 +45,7 @@ export function ChestRewards({
   const materialImage = (id: string) =>
     MATERIALS[id as keyof typeof MATERIALS]?.image ??
     ITEMS[id as keyof typeof ITEMS]?.image ??
-    itemPath(`${id}.svg`);
+    itemPath(`${id}.webp`);
 
   return (
     <div className={styles.chestRewardsContainer}>

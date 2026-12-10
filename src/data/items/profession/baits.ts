@@ -8,7 +8,7 @@ import { createMaterials } from "@/utils/items/createMaterial";
  * (natureza e qualidade) vive em `data/professions/baits.ts`, para que a
  * tabela de itens continue só com apresentação.
  *
- * Sprites esperados em `public/assets/items/baits/<id>.svg`.
+ * Sprites esperados em `public/assets/items/baits/<id>.webp`.
  */
 export const BAITS = createMaterials("baits", {
   bait_worm: {

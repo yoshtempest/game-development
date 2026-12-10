@@ -105,16 +105,16 @@ export type Props = {
   cutInEnemie?: CutInEnemieOverlay | null;
   /** NPC em sangramento (bloodIcon acima da imagem). */
   npcBleeding?: boolean;
-  /** Durante o specialBackground: jogador troca para o sprite preAtomic.svg. */
+  /** Durante o specialBackground: jogador troca para o sprite preAtomic.webp. */
   preAtomic?: boolean;
-  /** Vitória/derrota: jogador troca para expressions/<tipo>.svg (battleOutro). */
+  /** Vitória/derrota: jogador troca para expressions/<tipo>.webp (battleOutro). */
   outroExpression?: "victory" | "defeat" | null;
   /**
    * Esconde o sprite do player local: a cinemática do "Retrocesso Temporal"
    * (#284) desenha a própria cópia dele saindo pelo portal.
    */
   hidePlayer?: boolean;
-  /** Halo.svg acima do jogador durante preparing/finalizating do "I Am Atomic". */
+  /** Halo.webp acima do jogador durante preparing/finalizating do "I Am Atomic". */
   atomicHalo?: boolean;
   /** Flash no sprite do jogador na explosão do "I Am Atomic". */
   atomicFlash?: boolean;

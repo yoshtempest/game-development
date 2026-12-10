@@ -258,7 +258,7 @@ export function useSrGuaxinimKillerQueen({
     bombTargets: liveBombTargets,
     killerQueenSprite: (sprite: KillerQueenOverlay["sprite"]) =>
       playerPathSrGuaxinimHabilities(
-        `/bitesTheDust/${KILLER_QUEEN_SPRITE_FILE[sprite]}.svg`,
+        `/bitesTheDust/${KILLER_QUEEN_SPRITE_FILE[sprite]}.webp`,
       ),
     bombSprite: npcPathProjectile("/bomb.webp"),
     explosionSprite: npcPathProjectile("/explosion.webp"),

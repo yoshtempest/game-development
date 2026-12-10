@@ -79,7 +79,7 @@ export function BattleInventory() {
 
   function getItemImage(item: InventoryItem) {
     const itemData = ITEMS[item.id];
-    return itemData?.image ? itemData.image : itemPath(`${item.id}.svg`);
+    return itemData?.image ? itemData.image : itemPath(`${item.id}.webp`);
   }
 
   // Clique/toque usa o item direto do índice clicado: não passa pela seleção

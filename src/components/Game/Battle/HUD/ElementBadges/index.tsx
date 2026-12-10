@@ -14,7 +14,7 @@ export function ElementBadges({ types }: Props) {
           loading="lazy"
           decoding="async"
           key={type}
-          src={elementBadgePath(`${type.toLowerCase()}.svg`)}
+          src={elementBadgePath(`${type.toLowerCase()}.webp`)}
           alt={type}
           title={type}
           className={styles.badge}

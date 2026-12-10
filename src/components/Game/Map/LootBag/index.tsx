@@ -25,7 +25,7 @@ export const LootBag = memo(function LootBag({
     const itemId = items[0]!.id;
     if (itemId === "foodPlate" || itemId === "spoiledFoodPlate") {
       const itemData = ITEMS[itemId];
-      const src = itemData?.image ?? itemPath(`${itemId}.svg`);
+      const src = itemData?.image ?? itemPath(`${itemId}.webp`);
       return (
         <img
           loading="lazy"

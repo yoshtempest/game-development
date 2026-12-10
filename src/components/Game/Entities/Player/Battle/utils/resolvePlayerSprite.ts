@@ -40,7 +40,7 @@ export function resolvePlayerSprite({
   // exibe (`expressions/victory|defeat.webp`). Vence qualquer outro override
   // porque, com o resultado definido, nada mais está em andamento.
   if (outroExpression) {
-    return playerPath(`/${character}/expressions/${outroExpression}.svg`);
+    return playerPath(`/${character}/expressions/${outroExpression}.webp`);
   }
 
   // Não trocar o sprite do Marshadow para `starting.webp` quando qualquer habilidade
@@ -50,7 +50,7 @@ export function resolvePlayerSprite({
     const frame = TRANSFORMATION_FRAMES[transformationFrame] ?? "screamOne";
 
     return playerPath(
-      `/marshadow/inFight/vastolordForm/transformating/${frame}.svg`,
+      `/marshadow/inFight/vastolordForm/transformating/${frame}.webp`,
     );
   }
 

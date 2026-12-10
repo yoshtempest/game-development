@@ -138,7 +138,7 @@ exportados e plugged em `scene.ts`:
 | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `scene.ts`    | `SceneConfig`: `id`, `background`, `map`, `tiles`, `npcs`, `events`, `dialogueData`, `initialPosition`, `audio`, `scaleFix` |
 | `tiles.ts`    | `createDoorTile` / `createConditionalTile(x, y, getRoute)`                                                                  |
-| `npcs.ts`     | `createNpc(npcPath("/x/default.svg"), gridX, gridY, size?)`                                                                 |
+| `npcs.ts`     | `createNpc(npcPath("/x/default.webp"), gridX, gridY, size?)`                                                                 |
 | `position.ts` | `initialPosition: ExplorePosition` ou `(lastPage) => …`                                                                     |
 | `dialogue.ts` | `get<Scene>Dialogue(context): Dialogue[]`                                                                                   |
 | `events.ts`   | `SceneEvent[]` declarativo                                                                                                  |
@@ -177,7 +177,7 @@ export const d = defineDialogue([
 ```
 
 - `SPEAKERS[id]` = `{ name, base?, pose?, kind?, isPlayer? }`; `base` gera
-  `npcPath(base/pose.svg)` ou `playerPath(...)` quando `kind: "player"`.
+  `npcPath(base/pose.webp)` ou `playerPath(...)` quando `kind: "player"`.
 - `DialogueExpression` é union global (valores existentes em
   `public/assets/player/<char>/expressions/`). `useDialogue` resolve o nome do
   player de `localStorage.playerName` e o sprite pela expressão atual.
@@ -493,7 +493,7 @@ não-battle.
 registry → `statusMultipliers.ts` (obrigatório: os quatro multiplicadores de
 status do NPC — dano/vida/armadura física e mágica, padrão 1) → (opcional)
 `data/npc/levels.ts`, `bossScales.ts`, `NPC_TYPINGS` em
-`data/types/npcElementTypes.ts` → sprites em `public/assets/npc/<type>/<state>.svg`
+`data/types/npcElementTypes.ts` → sprites em `public/assets/npc/<type>/<state>.webp`
 e `NPC_CATEGORY` em `data/sprites/sprites.ts` → `BATTLE_CONFIGS` + rota se for
 lutável → `data/npc/cards.ts`/`displayNames` para bestiary.
 

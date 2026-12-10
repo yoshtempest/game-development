@@ -63,7 +63,7 @@ const routeSceneMap: Record<string, SceneInfo> = {
   },
   "/pandemony": {
     label: "Pandemônio",
-    image: jomasioPath("/pandemonyRoom.svg"),
+    image: jomasioPath("/pandemonyRoom.webp"),
   },
   "/cafeteria": {
     label: "Cafeteria",

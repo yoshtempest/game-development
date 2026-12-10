@@ -105,7 +105,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
         if (itemData) {
           const qty = item.qty ?? 1;
           showToast({
-            icon: itemData.image ?? itemPath(`${item.id}.svg`),
+            icon: itemData.image ?? itemPath(`${item.id}.webp`),
             text: `Você pegou ${itemData.name}${qty > 1 ? ` x${qty}` : ""}!`,
           });
         }
@@ -140,7 +140,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
       commit(result.items, result.sound);
       if (result.removed && itemData) {
         showToast({
-          icon: itemData.image ?? itemPath(`${id}.svg`),
+          icon: itemData.image ?? itemPath(`${id}.webp`),
           text: `Você entregou ${itemData.name} para ${npcName}.`,
         });
       }
@@ -158,7 +158,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
       commit(result.items, result.sound);
       if (result.added && itemData) {
         showToast({
-          icon: npcImage ?? itemData.image ?? itemPath(`${itemId}.svg`),
+          icon: npcImage ?? itemData.image ?? itemPath(`${itemId}.webp`),
           text: `${npcName} lhe entregou ${itemData.name}.`,
         });
       }

@@ -116,9 +116,9 @@ export function NPCBattle({
   const src = isExploding
     ? npcPathProjectile("/explosion.webp")
     : isHungryDeathRunning
-      ? npcPath(`/hungryDeath/run${runFrame + 1}.svg`)
+      ? npcPath(`/hungryDeath/run${runFrame + 1}.webp`)
       : outroResult
-        ? npcPath(`/${npcType}/${outroResult}.svg`)
+        ? npcPath(`/${npcType}/${outroResult}.webp`)
         : `${basePath}`;
 
   // Alguns bosses não possuem o sprite resolvido (ex.: idle.webp na 2ª fase).
@@ -159,7 +159,7 @@ export function NPCBattle({
       // Fallback genérico: qualquer sprite ausente → default.webp → walk.webp.
       if (prev.endsWith("/walk.webp")) return prev;
       if (prev.endsWith("/default.webp")) {
-        return prev.replace(/default\.svg$/, "walk.webp");
+        return prev.replace(/default\.webp$/, "walk.webp");
       }
       return prev.replace(/[^/]+$/, "default.webp");
     });

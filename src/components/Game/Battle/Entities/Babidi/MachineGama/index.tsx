@@ -28,7 +28,7 @@ export function BabidiMachineGama({ machineGama }: Props) {
         src={playerAbilityPath(
           "babidi",
           "domainExpansion",
-          `machineGama/${machineGama.state}.svg`,
+          `machineGama/${machineGama.state}.webp`,
         )}
         style={{
           position: "absolute",

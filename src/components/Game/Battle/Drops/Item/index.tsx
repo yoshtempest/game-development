@@ -31,7 +31,7 @@ export function ItemDrops({ itemDrops }: Props) {
                   loading="lazy"
                   decoding="async"
                   className="dropIcon"
-                  src={item.image ?? itemPath(`${item.id}.svg`)}
+                  src={item.image ?? itemPath(`${item.id}.webp`)}
                   alt={item.name}
                 />
               )}

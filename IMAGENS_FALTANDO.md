@@ -10,216 +10,216 @@ Origem: issue #230, conferida arquivo por arquivo — 145 ainda faltam.
 
 ### `/assets/cenarios/`
 
-- [ ] `/assets/cenarios/jomasio/battle/brodiClass.svg`
-- [ ] `/assets/cenarios/jomasio/timButscher.svg`
-- [ ] `/assets/cenarios/jomasio/tutorial.svg`
+- [ ] `/assets/cenarios/jomasio/battle/brodiClass.webp`
+- [ ] `/assets/cenarios/jomasio/timButscher.webp`
+- [ ] `/assets/cenarios/jomasio/tutorial.webp`
 
 ### `/assets/items/`
 
-- [ ] `/assets/items/alchemy_flask.svg`
-- [ ] `/assets/items/manaPotion/great.svg`
-- [ ] `/assets/items/manaPotion/small.svg`
-- [ ] `/assets/items/prof_mat_bodyBuilder.svg`
-- [ ] `/assets/items/prof_mat_butcher.svg`
-- [ ] `/assets/items/prof_mat_farmer.svg`
-- [ ] `/assets/items/prof_mat_fisher.svg`
-- [ ] `/assets/items/prof_mat_lumberjack.svg`
-- [ ] `/assets/items/prof_mat_mechanic.svg`
-- [ ] `/assets/items/prof_mat_miner.svg`
-- [ ] `/assets/items/prof_mat_painter.svg`
-- [ ] `/assets/items/prof_mat_pastryChef.svg`
-- [ ] `/assets/items/secret_ingredient.svg`
-- [ ] `/assets/items/skool.svg`
+- [ ] `/assets/items/alchemy_flask.webp`
+- [ ] `/assets/items/manaPotion/great.webp`
+- [ ] `/assets/items/manaPotion/small.webp`
+- [ ] `/assets/items/prof_mat_bodyBuilder.webp`
+- [ ] `/assets/items/prof_mat_butcher.webp`
+- [ ] `/assets/items/prof_mat_farmer.webp`
+- [ ] `/assets/items/prof_mat_fisher.webp`
+- [ ] `/assets/items/prof_mat_lumberjack.webp`
+- [ ] `/assets/items/prof_mat_mechanic.webp`
+- [ ] `/assets/items/prof_mat_miner.webp`
+- [ ] `/assets/items/prof_mat_painter.webp`
+- [ ] `/assets/items/prof_mat_pastryChef.webp`
+- [ ] `/assets/items/secret_ingredient.webp`
+- [ ] `/assets/items/skool.webp`
 
 ### `/assets/npcs/ally/`
 
-- [ ] `/assets/npcs/ally/tim/default.svg`
-- [ ] `/assets/npcs/ally/tim/walk.svg`
+- [ ] `/assets/npcs/ally/tim/default.webp`
+- [ ] `/assets/npcs/ally/tim/walk.webp`
 
 ### `/assets/npcs/enemies/`
 
-- [ ] `/assets/npcs/enemies/ains/face.svg`
-- [ ] `/assets/npcs/enemies/ains/right.svg`
-- [ ] `/assets/npcs/enemies/ains/walk.svg`
-- [ ] `/assets/npcs/enemies/baal/face.svg`
-- [ ] `/assets/npcs/enemies/baal/right.svg`
-- [ ] `/assets/npcs/enemies/baal/walk.svg`
-- [ ] `/assets/npcs/enemies/baiano/default.svg`
-- [ ] `/assets/npcs/enemies/baiano/walk.svg`
-- [ ] `/assets/npcs/enemies/denis/face.svg`
-- [ ] `/assets/npcs/enemies/denis/right.svg`
-- [ ] `/assets/npcs/enemies/denis/walk.svg`
-- [ ] `/assets/npcs/enemies/dragonKing/face.svg`
-- [ ] `/assets/npcs/enemies/dragonKing/right.svg`
-- [ ] `/assets/npcs/enemies/dragonKing/walk.svg`
-- [ ] `/assets/npcs/enemies/dummy/default.svg`
-- [ ] `/assets/npcs/enemies/dummy/walk.svg`
-- [ ] `/assets/npcs/enemies/elitCrocodile/face.svg`
-- [ ] `/assets/npcs/enemies/elitCrocodile/right.svg`
-- [ ] `/assets/npcs/enemies/elitCrocodile/walk.svg`
-- [ ] `/assets/npcs/enemies/figurantOfBaalCult/default.svg`
-- [ ] `/assets/npcs/enemies/figurantOfBaalCult/face.svg`
-- [ ] `/assets/npcs/enemies/figurantOfBaalCult/right.svg`
-- [ ] `/assets/npcs/enemies/figurantOfBaalCult/walk.svg`
-- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/default.svg`
-- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/face.svg`
-- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/right.svg`
-- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/walk.svg`
-- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/default.svg`
-- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/face.svg`
-- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/right.svg`
-- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/walk.svg`
-- [ ] `/assets/npcs/enemies/fischer/face.svg`
-- [ ] `/assets/npcs/enemies/fischer/right.svg`
-- [ ] `/assets/npcs/enemies/fischer/walk.svg`
-- [ ] `/assets/npcs/enemies/hungryCow/default.svg`
-- [ ] `/assets/npcs/enemies/hungryCow/right.svg`
-- [ ] `/assets/npcs/enemies/hungryDog/right.svg`
-- [ ] `/assets/npcs/enemies/hungryFish/default.svg`
-- [ ] `/assets/npcs/enemies/hungryFish/right.svg`
-- [ ] `/assets/npcs/enemies/hungryPig/default.svg`
-- [ ] `/assets/npcs/enemies/hungryPig/right.svg`
-- [ ] `/assets/npcs/enemies/manim/default.svg`
-- [ ] `/assets/npcs/enemies/manim/face.svg`
-- [ ] `/assets/npcs/enemies/manim/walk.svg`
-- [ ] `/assets/npcs/enemies/maugrelo/default.svg`
-- [ ] `/assets/npcs/enemies/mobyDick/default.svg`
-- [ ] `/assets/npcs/enemies/mobyDick/right.svg`
-- [ ] `/assets/npcs/enemies/muyMacho/face.svg`
-- [ ] `/assets/npcs/enemies/muyMacho/right.svg`
-- [ ] `/assets/npcs/enemies/muyMacho/walk.svg`
-- [ ] `/assets/npcs/enemies/neimito/default.svg`
-- [ ] `/assets/npcs/enemies/neimito/walk.svg`
-- [ ] `/assets/npcs/enemies/planetarySisters/right.svg`
-- [ ] `/assets/npcs/enemies/planetarySisters/walk.svg`
-- [ ] `/assets/npcs/enemies/rice/default.svg`
-- [ ] `/assets/npcs/enemies/rice/right.svg`
-- [ ] `/assets/npcs/enemies/slimita/face.svg`
-- [ ] `/assets/npcs/enemies/spiritMotocycler/default.svg`
-- [ ] `/assets/npcs/enemies/spiritMotocycler/right.svg`
-- [ ] `/assets/npcs/enemies/srGuaxinim/default.svg`
-- [ ] `/assets/npcs/enemies/srGuaxinim/face.svg`
-- [ ] `/assets/npcs/enemies/srGuaxinim/right.svg`
-- [ ] `/assets/npcs/enemies/srGuaxinim/walk.svg`
-- [ ] `/assets/npcs/enemies/technoblade/default.svg`
-- [ ] `/assets/npcs/enemies/technoblade/walk.svg`
-- [ ] `/assets/npcs/enemies/yangKai/face.svg`
-- [ ] `/assets/npcs/enemies/yangKai/right.svg`
-- [ ] `/assets/npcs/enemies/yangKai/walk.svg`
+- [ ] `/assets/npcs/enemies/ains/face.webp`
+- [ ] `/assets/npcs/enemies/ains/right.webp`
+- [ ] `/assets/npcs/enemies/ains/walk.webp`
+- [ ] `/assets/npcs/enemies/baal/face.webp`
+- [ ] `/assets/npcs/enemies/baal/right.webp`
+- [ ] `/assets/npcs/enemies/baal/walk.webp`
+- [ ] `/assets/npcs/enemies/baiano/default.webp`
+- [ ] `/assets/npcs/enemies/baiano/walk.webp`
+- [ ] `/assets/npcs/enemies/denis/face.webp`
+- [ ] `/assets/npcs/enemies/denis/right.webp`
+- [ ] `/assets/npcs/enemies/denis/walk.webp`
+- [ ] `/assets/npcs/enemies/dragonKing/face.webp`
+- [ ] `/assets/npcs/enemies/dragonKing/right.webp`
+- [ ] `/assets/npcs/enemies/dragonKing/walk.webp`
+- [ ] `/assets/npcs/enemies/dummy/default.webp`
+- [ ] `/assets/npcs/enemies/dummy/walk.webp`
+- [ ] `/assets/npcs/enemies/elitCrocodile/face.webp`
+- [ ] `/assets/npcs/enemies/elitCrocodile/right.webp`
+- [ ] `/assets/npcs/enemies/elitCrocodile/walk.webp`
+- [ ] `/assets/npcs/enemies/figurantOfBaalCult/default.webp`
+- [ ] `/assets/npcs/enemies/figurantOfBaalCult/face.webp`
+- [ ] `/assets/npcs/enemies/figurantOfBaalCult/right.webp`
+- [ ] `/assets/npcs/enemies/figurantOfBaalCult/walk.webp`
+- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/default.webp`
+- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/face.webp`
+- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/right.webp`
+- [ ] `/assets/npcs/enemies/figurantOfDragonKingCult/walk.webp`
+- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/default.webp`
+- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/face.webp`
+- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/right.webp`
+- [ ] `/assets/npcs/enemies/figurantOfMobyDickCult/walk.webp`
+- [ ] `/assets/npcs/enemies/fischer/face.webp`
+- [ ] `/assets/npcs/enemies/fischer/right.webp`
+- [ ] `/assets/npcs/enemies/fischer/walk.webp`
+- [ ] `/assets/npcs/enemies/hungryCow/default.webp`
+- [ ] `/assets/npcs/enemies/hungryCow/right.webp`
+- [ ] `/assets/npcs/enemies/hungryDog/right.webp`
+- [ ] `/assets/npcs/enemies/hungryFish/default.webp`
+- [ ] `/assets/npcs/enemies/hungryFish/right.webp`
+- [ ] `/assets/npcs/enemies/hungryPig/default.webp`
+- [ ] `/assets/npcs/enemies/hungryPig/right.webp`
+- [ ] `/assets/npcs/enemies/manim/default.webp`
+- [ ] `/assets/npcs/enemies/manim/face.webp`
+- [ ] `/assets/npcs/enemies/manim/walk.webp`
+- [ ] `/assets/npcs/enemies/maugrelo/default.webp`
+- [ ] `/assets/npcs/enemies/mobyDick/default.webp`
+- [ ] `/assets/npcs/enemies/mobyDick/right.webp`
+- [ ] `/assets/npcs/enemies/muyMacho/face.webp`
+- [ ] `/assets/npcs/enemies/muyMacho/right.webp`
+- [ ] `/assets/npcs/enemies/muyMacho/walk.webp`
+- [ ] `/assets/npcs/enemies/neimito/default.webp`
+- [ ] `/assets/npcs/enemies/neimito/walk.webp`
+- [ ] `/assets/npcs/enemies/planetarySisters/right.webp`
+- [ ] `/assets/npcs/enemies/planetarySisters/walk.webp`
+- [ ] `/assets/npcs/enemies/rice/default.webp`
+- [ ] `/assets/npcs/enemies/rice/right.webp`
+- [ ] `/assets/npcs/enemies/slimita/face.webp`
+- [ ] `/assets/npcs/enemies/spiritMotocycler/default.webp`
+- [ ] `/assets/npcs/enemies/spiritMotocycler/right.webp`
+- [ ] `/assets/npcs/enemies/srGuaxinim/default.webp`
+- [ ] `/assets/npcs/enemies/srGuaxinim/face.webp`
+- [ ] `/assets/npcs/enemies/srGuaxinim/right.webp`
+- [ ] `/assets/npcs/enemies/srGuaxinim/walk.webp`
+- [ ] `/assets/npcs/enemies/technoblade/default.webp`
+- [ ] `/assets/npcs/enemies/technoblade/walk.webp`
+- [ ] `/assets/npcs/enemies/yangKai/face.webp`
+- [ ] `/assets/npcs/enemies/yangKai/right.webp`
+- [ ] `/assets/npcs/enemies/yangKai/walk.webp`
 
 ### `/assets/npcs/pets/`
 
-- [ ] `/assets/npcs/pets/crocodile/face.svg`
-- [ ] `/assets/npcs/pets/crocodile/right.svg`
-- [ ] `/assets/npcs/pets/crocodile/walk.svg`
-- [ ] `/assets/npcs/pets/duque/face.svg`
-- [ ] `/assets/npcs/pets/duque/right.svg`
-- [ ] `/assets/npcs/pets/duque/walk.svg`
-- [ ] `/assets/npcs/pets/hungryKing/right.svg`
-- [ ] `/assets/npcs/pets/leviathan/right.svg`
-- [ ] `/assets/npcs/pets/lupita/face.svg`
-- [ ] `/assets/npcs/pets/lupita/right.svg`
-- [ ] `/assets/npcs/pets/lupita/walk.svg`
-- [ ] `/assets/npcs/pets/madame/face.svg`
-- [ ] `/assets/npcs/pets/madame/right.svg`
-- [ ] `/assets/npcs/pets/madame/walk.svg`
+- [ ] `/assets/npcs/pets/crocodile/face.webp`
+- [ ] `/assets/npcs/pets/crocodile/right.webp`
+- [ ] `/assets/npcs/pets/crocodile/walk.webp`
+- [ ] `/assets/npcs/pets/duque/face.webp`
+- [ ] `/assets/npcs/pets/duque/right.webp`
+- [ ] `/assets/npcs/pets/duque/walk.webp`
+- [ ] `/assets/npcs/pets/hungryKing/right.webp`
+- [ ] `/assets/npcs/pets/leviathan/right.webp`
+- [ ] `/assets/npcs/pets/lupita/face.webp`
+- [ ] `/assets/npcs/pets/lupita/right.webp`
+- [ ] `/assets/npcs/pets/lupita/walk.webp`
+- [ ] `/assets/npcs/pets/madame/face.webp`
+- [ ] `/assets/npcs/pets/madame/right.webp`
+- [ ] `/assets/npcs/pets/madame/walk.webp`
 
 ### `/assets/player/`
 
-- [ ] `/assets/player/artur/specialBackground.svg`
-- [ ] `/assets/player/camilly/face.svg`
-- [ ] `/assets/player/camilly/specialBackground.svg`
-- [ ] `/assets/player/eduarda/specialBackground.svg`
-- [ ] `/assets/player/emanuel/movement/left.svg`
-- [ ] `/assets/player/emanuel/specialBackground.svg`
-- [ ] `/assets/player/larissa/specialBackground.svg`
-- [ ] `/assets/player/levi/specialBackground.svg`
-- [ ] `/assets/player/lucas/weapon_adjustable_wrench.svg`
-- [ ] `/assets/player/lucas/weapon_arco_preciso.svg`
-- [ ] `/assets/player/lucas/weapon_axe.svg`
-- [ ] `/assets/player/lucas/weapon_bengala_juju.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_aprendiz.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_arcano.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_arquimago.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_mago.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_mago_mestre.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_real_arquimago.svg`
-- [ ] `/assets/player/lucas/weapon_cajado_runas.svg`
-- [ ] `/assets/player/lucas/weapon_caneta_azul.svg`
-- [ ] `/assets/player/lucas/weapon_cauldron.svg`
-- [ ] `/assets/player/lucas/weapon_cetro_real.svg`
-- [ ] `/assets/player/lucas/weapon_cleaver.svg`
-- [ ] `/assets/player/lucas/weapon_dumbbell.svg`
-- [ ] `/assets/player/lucas/weapon_espada_ferro.svg`
-- [ ] `/assets/player/lucas/weapon_espada_rei.svg`
-- [ ] `/assets/player/lucas/weapon_espadao_artur.svg`
-- [ ] `/assets/player/lucas/weapon_faca_osso.svg`
-- [ ] `/assets/player/lucas/weapon_fishing_rod.svg`
-- [ ] `/assets/player/lucas/weapon_hoe.svg`
-- [ ] `/assets/player/lucas/weapon_lamina_arcana.svg`
-- [ ] `/assets/player/lucas/weapon_livro_mestre.svg`
-- [ ] `/assets/player/lucas/weapon_martelo_guerra.svg`
-- [ ] `/assets/player/lucas/weapon_paint.svg`
-- [ ] `/assets/player/lucas/weapon_pan.svg`
-- [ ] `/assets/player/lucas/weapon_pickaxe.svg`
-- [ ] `/assets/player/lucas/weapon_rolling_pin.svg`
-- [ ] `/assets/player/lucaua/specialBackground.svg`
-- [ ] `/assets/player/marcelo/specialBackground.svg`
-- [ ] `/assets/player/mayra/face.svg`
-- [ ] `/assets/player/mayra/specialBackground.svg`
-- [ ] `/assets/player/riquelme/specialBackground.svg`
-- [ ] `/assets/player/samuel/face.svg`
-- [ ] `/assets/player/samuel/specialBackground.svg`
+- [ ] `/assets/player/artur/specialBackground.webp`
+- [ ] `/assets/player/camilly/face.webp`
+- [ ] `/assets/player/camilly/specialBackground.webp`
+- [ ] `/assets/player/eduarda/specialBackground.webp`
+- [ ] `/assets/player/emanuel/movement/left.webp`
+- [ ] `/assets/player/emanuel/specialBackground.webp`
+- [ ] `/assets/player/larissa/specialBackground.webp`
+- [ ] `/assets/player/levi/specialBackground.webp`
+- [ ] `/assets/player/lucas/weapon_adjustable_wrench.webp`
+- [ ] `/assets/player/lucas/weapon_arco_preciso.webp`
+- [ ] `/assets/player/lucas/weapon_axe.webp`
+- [ ] `/assets/player/lucas/weapon_bengala_juju.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_aprendiz.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_arcano.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_arquimago.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_mago.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_mago_mestre.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_real_arquimago.webp`
+- [ ] `/assets/player/lucas/weapon_cajado_runas.webp`
+- [ ] `/assets/player/lucas/weapon_caneta_azul.webp`
+- [ ] `/assets/player/lucas/weapon_cauldron.webp`
+- [ ] `/assets/player/lucas/weapon_cetro_real.webp`
+- [ ] `/assets/player/lucas/weapon_cleaver.webp`
+- [ ] `/assets/player/lucas/weapon_dumbbell.webp`
+- [ ] `/assets/player/lucas/weapon_espada_ferro.webp`
+- [ ] `/assets/player/lucas/weapon_espada_rei.webp`
+- [ ] `/assets/player/lucas/weapon_espadao_artur.webp`
+- [ ] `/assets/player/lucas/weapon_faca_osso.webp`
+- [ ] `/assets/player/lucas/weapon_fishing_rod.webp`
+- [ ] `/assets/player/lucas/weapon_hoe.webp`
+- [ ] `/assets/player/lucas/weapon_lamina_arcana.webp`
+- [ ] `/assets/player/lucas/weapon_livro_mestre.webp`
+- [ ] `/assets/player/lucas/weapon_martelo_guerra.webp`
+- [ ] `/assets/player/lucas/weapon_paint.webp`
+- [ ] `/assets/player/lucas/weapon_pan.webp`
+- [ ] `/assets/player/lucas/weapon_pickaxe.webp`
+- [ ] `/assets/player/lucas/weapon_rolling_pin.webp`
+- [ ] `/assets/player/lucaua/specialBackground.webp`
+- [ ] `/assets/player/marcelo/specialBackground.webp`
+- [ ] `/assets/player/mayra/face.webp`
+- [ ] `/assets/player/mayra/specialBackground.webp`
+- [ ] `/assets/player/riquelme/specialBackground.webp`
+- [ ] `/assets/player/samuel/face.webp`
+- [ ] `/assets/player/samuel/specialBackground.webp`
 
 ## 2. Esperadas pelas mecânicas novas (criadas nesta rodada)
 
 | Caminho                                                                                                                                                                                                                                                                                         | Para quê                                                                                                                                                                                                                                                      | Modelo de formato                                                                       |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |                                                                                                                                                                                                                                          
-| `/assets/cenarios/home/chapter1.svg`                                                                                                                                                                                                                                                            | #29 (PR #561) — fundo da Home no capítulo 1; capítulos novos entram em `HOME_BACKGROUND_FILES` (`src/data/chapters/index.ts`)                                                                                                                                 | mesmas proporções de `/assets/mainGame.svg`                                             |
-| `/assets/items/healingPotion.svg`                                                                                                                                                                                                                                                               | #50 — poção de cura (ou uma por tier, como `xpPotion/`)                                                                                                                                                                                                       | itens de `public/assets/items/`                                                         |
-| `/assets/items/assopra.svg`                                                                                                                                                                                                                                                                     | #48 — resistência a queimadura                                                                                                                                                                                                                                | idem                                                                                    |
-| `/assets/items/chaCamomila.svg`                                                                                                                                                                                                                                                                 | #48 — resistência a veneno                                                                                                                                                                                                                                    | idem                                                                                    |
-| `/assets/items/beterraba.svg`                                                                                                                                                                                                                                                                   | #48 — resistência a sangramento                                                                                                                                                                                                                               | idem                                                                                    |
-| `/assets/items/cafeina.svg`                                                                                                                                                                                                                                                                     | #48 — sono (status ainda não existe no jogo)                                                                                                                                                                                                                  | idem                                                                                    |
-| `/assets/items/freezeResistance.svg`                                                                                                                                                                                                                                                            | #48 — resistência a congelamento                                                                                                                                                                                                                              | idem                                                                                    |
-| `/assets/items/paralyzeResistance.svg`                                                                                                                                                                                                                                                          | #48 — resistência a paralisia                                                                                                                                                                                                                                 | idem                                                                                    |
-| `/assets/items/allResistance.svg`                                                                                                                                                                                                                                                               | #48 — resistência a todos os status                                                                                                                                                                                                                           | idem                                                                                    |
-| `/assets/npcs/<categoria>/<npc>/pushed.svg`                                                                                                                                                                                                                                                     | #244 (PR #562) — NPC empurrado; bosses com fase 2 usam `<npc>/phase2/pushed.svg`. Depois de criar, adicione o `npcType` em `NPC_PUSHED_SPRITES` (`src/data/npc/pushedSprites.ts`)                                                                             | `default.svg` do NPC                                                                    |
-| `/assets/npcs/enemies/hungryDog/spit.svg`                                                                                                                                                                                                                                                       | #282 — pose de cuspe do hungryDog comum (opcional)                                                                                                                                                                                                            | `hungryDog/alfa/spit.svg`                                                               |
-| `/assets/player/<char>/inFight/idle/idle2.svg` e `idle3.svg`                                                                                                                                                                                                                                    | #383 — liberar o emote para levi, srGuaxinim, camyKaze, laricell, ematron, firstPrototype                                                                                                                                                                     | `natsuki/inFight/idle/idle2.svg` (602×458)                                              |
-| `/assets/player/<char>/inFight/<arma>/idle/idle2.svg` e `idle3.svg`                                                                                                                                                                                                                             | #383 — yvel, drika, babidi, samurion (uma dupla por arma)                                                                                                                                                                                                     | idem                                                                                    |
-| `/assets/player/marshadow/inFight/vastolordForm/idle/idle2.svg` e `idle3.svg`                                                                                                                                                                                                                   | #383 — emote na Forma Vastolord                                                                                                                                                                                                                                                                                                                                                                                                              | idem                                                                                    |
+| `/assets/cenarios/home/chapter1.webp`                                                                                                                                                                                                                                                            | #29 (PR #561) — fundo da Home no capítulo 1; capítulos novos entram em `HOME_BACKGROUND_FILES` (`src/data/chapters/index.ts`)                                                                                                                                 | mesmas proporções de `/assets/mainGame.webp`                                             |
+| `/assets/items/healingPotion.webp`                                                                                                                                                                                                                                                               | #50 — poção de cura (ou uma por tier, como `xpPotion/`)                                                                                                                                                                                                       | itens de `public/assets/items/`                                                         |
+| `/assets/items/assopra.webp`                                                                                                                                                                                                                                                                     | #48 — resistência a queimadura                                                                                                                                                                                                                                | idem                                                                                    |
+| `/assets/items/chaCamomila.webp`                                                                                                                                                                                                                                                                 | #48 — resistência a veneno                                                                                                                                                                                                                                    | idem                                                                                    |
+| `/assets/items/beterraba.webp`                                                                                                                                                                                                                                                                   | #48 — resistência a sangramento                                                                                                                                                                                                                               | idem                                                                                    |
+| `/assets/items/cafeina.webp`                                                                                                                                                                                                                                                                     | #48 — sono (status ainda não existe no jogo)                                                                                                                                                                                                                  | idem                                                                                    |
+| `/assets/items/freezeResistance.webp`                                                                                                                                                                                                                                                            | #48 — resistência a congelamento                                                                                                                                                                                                                              | idem                                                                                    |
+| `/assets/items/paralyzeResistance.webp`                                                                                                                                                                                                                                                          | #48 — resistência a paralisia                                                                                                                                                                                                                                 | idem                                                                                    |
+| `/assets/items/allResistance.webp`                                                                                                                                                                                                                                                               | #48 — resistência a todos os status                                                                                                                                                                                                                           | idem                                                                                    |
+| `/assets/npcs/<categoria>/<npc>/pushed.webp`                                                                                                                                                                                                                                                     | #244 (PR #562) — NPC empurrado; bosses com fase 2 usam `<npc>/phase2/pushed.webp`. Depois de criar, adicione o `npcType` em `NPC_PUSHED_SPRITES` (`src/data/npc/pushedSprites.ts`)                                                                             | `default.webp` do NPC                                                                    |
+| `/assets/npcs/enemies/hungryDog/spit.webp`                                                                                                                                                                                                                                                       | #282 — pose de cuspe do hungryDog comum (opcional)                                                                                                                                                                                                            | `hungryDog/alfa/spit.webp`                                                               |
+| `/assets/player/<char>/inFight/idle/idle2.webp` e `idle3.webp`                                                                                                                                                                                                                                    | #383 — liberar o emote para levi, srGuaxinim, camyKaze, laricell, ematron, firstPrototype                                                                                                                                                                     | `natsuki/inFight/idle/idle2.webp` (602×458)                                              |
+| `/assets/player/<char>/inFight/<arma>/idle/idle2.webp` e `idle3.webp`                                                                                                                                                                                                                             | #383 — yvel, drika, babidi, samurion (uma dupla por arma)                                                                                                                                                                                                     | idem                                                                                    |
+| `/assets/player/marshadow/inFight/vastolordForm/idle/idle2.webp` e `idle3.webp`                                                                                                                                                                                                                   | #383 — emote na Forma Vastolord                                                                                                                                                                                                                                                                                                                                                                                                              | idem                                                                                    |
 | sprite de batalha do Peru em `/assets/npcs/pets/turkey/`                                                                                                                                                                                                                                        | #180 (PR #565) — hoje usa o do `goat`; depois inclua `"turkey"` na lista de sprites de batalha em `petSkills/helpers.ts`                                                                                                                                      | sprites de batalha de outros pets                                                       |
-| `/assets/npcs/pets/rapariga/cats/<gato>.svg`                                                                                                                                                                                                                                                                                                                                                                                                 | NPCs de diálogo                                                                         |
-| `/assets/npc/<pet>/unlockment.svg`                                                                                                                                                                                                                                                              | #480 (PR #572) — arte do modal de desbloqueio de cada pet (cai no `default.svg` do pet sem ela)                                                                                                                                                               | `unlockment` dos personagens                                                            |
+| `/assets/npcs/pets/rapariga/cats/<gato>.webp`                                                                                                                                                                                                                                                                                                                                                                                                 | NPCs de diálogo                                                                         |
+| `/assets/npc/<pet>/unlockment.webp`                                                                                                                                                                                                                                                              | #480 (PR #572) — arte do modal de desbloqueio de cada pet (cai no `default.webp` do pet sem ela)                                                                                                                                                               | `unlockment` dos personagens                                                            |
                                                                   |
 | `/assets/songs/soundEffects/player/receiveOrUnlock/petUnlocked.mp3`                                                                                                                                                                                                                             | #480 (PR #572) — som de desbloqueio de pet (áudio, não imagem)                                                                                                                                                                                                | sons de `receiveOrUnlock/`                                                              |
-| `/assets/npcs/<categoria>/<npc>/victory.svg` e `defeat.svg`                                                                                                                                                                                                                                     | #450 (PR #574) — NPC no BattleOutro e na arena ao fim da luta, para todo NPC lutável (cai em `face`/`default`)                                                                                                                                                | `default.svg` do NPC                                                                    |
+| `/assets/npcs/<categoria>/<npc>/victory.webp` e `defeat.webp`                                                                                                                                                                                                                                     | #450 (PR #574) — NPC no BattleOutro e na arena ao fim da luta, para todo NPC lutável (cai em `face`/`default`)                                                                                                                                                | `default.webp` do NPC                                                                    |
 | `/assets/songs/soundEffects/npc/<npc>/victory.mp3` e `defeat.mp3`                                                                                                                                                                                                                               | #216 (PR #574) — fala do NPC no fim da luta (áudio)                                                                                                                                                                                                           | sons de NPC                                                                             |
 | `/assets/songs/soundEffects/player/characters/{drika,laricell,samurion,yvel}/victory.mp3` e `defeat.mp3`                                                                                                                                                                                        | #216 (PR #574) — fala do personagem no fim da luta (áudio); hoje usam o do srGuaxinim                                                                                                                                                                         | sons dos outros personagens                                                             |
-| `/assets/player/<personagem>/movement/sitting.svg`                                                                                                                                                                                                                                              | #52 (PR #575) — pose sentado na exploração (cura 1 HP/s)                                                                                                                                                                                                      | `movement/right.svg`                                                                    |
-| `/assets/navbar/animations.svg` e `/assets/navbar/sitting.svg`                                                                                                                                                                                                                                  | #52 (PR #575) — ícones do menu Animações e da opção Sentar                                                                                                                                                                                                    | ícones da navbar                                                                        |
-| `/assets/npcs/pets/<pet>/follow/{down,movingDown,right,movingRight,up,movingUp}.svg`                                                                                                                                                                                                            | #513 (PR #577) — pet seguindo o jogador na exploração (esquerda = direita espelhada; sem eles usa o `default.svg` do pet)                                                                                                                                     | sprites de movimento do jogador                                                         |
+| `/assets/player/<personagem>/movement/sitting.webp`                                                                                                                                                                                                                                              | #52 (PR #575) — pose sentado na exploração (cura 1 HP/s)                                                                                                                                                                                                      | `movement/right.webp`                                                                    |
+| `/assets/navbar/animations.webp` e `/assets/navbar/sitting.webp`                                                                                                                                                                                                                                  | #52 (PR #575) — ícones do menu Animações e da opção Sentar                                                                                                                                                                                                    | ícones da navbar                                                                        |
+| `/assets/npcs/pets/<pet>/follow/{down,movingDown,right,movingRight,up,movingUp}.webp`                                                                                                                                                                                                            | #513 (PR #577) — pet seguindo o jogador na exploração (esquerda = direita espelhada; sem eles usa o `default.webp` do pet)                                                                                                                                     | sprites de movimento do jogador                                                         |
 | `/assets/player/samurion/withHammer/`, `withSword/`, `withAxe/`                                                                                                                                                                                                                                 | #329 (PR #576) — sprites do Samuel por arma do grimório (hoje o sprite não muda)                                                                                                                                                                              | pastas por arma do yvel/drika                                                           |
 | animação de invocação do grimório por arma                                                                                                                                                                                                                                                      | #341 (PR #576) — batida no ar (martelo), corte (espada), corte (machado), ~500ms                                                                                                                                                                              | —                                                                                       |
 | fundo do botão `grimoire` do samurion                                                                                                                                                                                                                                                           | #329 (PR #576) — `playerAbilityBackgroundPath("samurion", "grimoire")`                                                                                                                                                                                        | fundos de habilidade existentes                                                         |
 | pet recebendo carinho                                                                                                                                                                                                                                                                           | #74 (PR #578) — animação ou sprite ao fazer carinho                                                                                                                                                                                                           | —                                                                                       |
-| `/assets/player/babidi/inFight/toxicForm/{withGun,withMissile}/...` (+ `landing.svg`, `shield.svg` opcionais)                                                                                                                                                                                   | #438 (PR #579) — Modo Tóxico do Babidi, mesma árvore de `inFight/` (sem eles: sprite normal com tint verde)                                                                                                                                                   | `babidi/inFight/`                                                                       |
+| `/assets/player/babidi/inFight/toxicForm/{withGun,withMissile}/...` (+ `landing.webp`, `shield.webp` opcionais)                                                                                                                                                                                   | #438 (PR #579) — Modo Tóxico do Babidi, mesma árvore de `inFight/` (sem eles: sprite normal com tint verde)                                                                                                                                                   | `babidi/inFight/`                                                                       |
 proporção ~1:2 (hoje silhueta CSS)                                                                                                                                                                      | NPCs                                                                                    |
-| `attack1.svg`, `attack2.svg`, `attack3.svg` ao lado de cada `attack.svg`                                                                                                                                                                                                                        | #376/#380 (PR #582) — combo básico de 3 golpes: marshadow (+`vastolordForm/`), drika e yvel (por arma), samurion, yra, laricell, camyKaze, levi                                                                                                               | `attack.svg` da mesma pasta                                                             |
-| `/assets/player/marshadow/habilities/bankai/background.svg` + pasta de sprites `bankai/`                                                                                                                                                                                                        | #424 (PR #581) — botão e forma Bankai (troca de sprite ainda não ligada)                                                                                                                                                                                      | `vastolordForm/`                                                                        |
+| `attack1.webp`, `attack2.webp`, `attack3.webp` ao lado de cada `attack.webp`                                                                                                                                                                                                                        | #376/#380 (PR #582) — combo básico de 3 golpes: marshadow (+`vastolordForm/`), drika e yvel (por arma), samurion, yra, laricell, camyKaze, levi                                                                                                               | `attack.webp` da mesma pasta                                                             |
+| `/assets/player/marshadow/habilities/bankai/background.webp` + pasta de sprites `bankai/`                                                                                                                                                                                                        | #424 (PR #581) — botão e forma Bankai (troca de sprite ainda não ligada)                                                                                                                                                                                      | `vastolordForm/`                                                                        |
 | `/assets/npcs/enemies/{vigiaJoao,vigiaJoaquim,vigiaLando}/` — `default`, `walk`, `meleeAttack` + `attack` (João), `rangedAttack` (Joaquim), `startDash`/`inDash` (Landô)                                                                                                                        | #333 (PR #583) — vigias das salas                                                                                                                                                                                                                             | sprites de NPC inimigo                                                                  |
-| `/assets/cenarios/jomasio/professorsRoom.svg` + sprites da Izelândia                                                                                                                                                                                                                            | #417 (sem PR) — sala dos professores                                                                                                                                                                                                                          | cenários de `jomasio/`                                                                  |
-| `/assets/npcs/enemies/manim/` — `default`, `walk`, `run`, `meleeAttack`, `kick`, `compress`, `combine`, `throw`, `problem`, `taBom`, `nuke` + `/assets/npcs/projectiles/manimPotion.svg`                                                                                                        | #292 (PR #585) — batalha do Manim                                                                                                                                                                                                                             | `manim/right.svg`                                                                       |
-| `/assets/npc/denis/` — `invoking`, `rangedAttack`, `meleeAttack`, `charging` (+ `walk`, `idle`) · `/assets/npc/projectiles/denisLead.svg`, `denisLeadExplosion.svg` · `/assets/cenarios/jomasio/battle/directorOnFire.svg`                                                                      | #301 (PR #584) — batalha do Denis na diretoria em chamas                                                                                                                                                                                                      | sprites de boss                                                                         |
-| `/assets/npcs/enemies/neimito/` — `debuff`, `invoking`, `rangedAttack`, `walk`, `idle`, `meleeAttack`, `hit` · `/assets/npcs/projectiles/neimitoRock.svg`                                                                                                                                       | #289 (PR #586) — batalha do Neimito                                                                                                                                                                                                                           | `neimito/right.svg`      
+| `/assets/cenarios/jomasio/professorsRoom.webp` + sprites da Izelândia                                                                                                                                                                                                                            | #417 (sem PR) — sala dos professores                                                                                                                                                                                                                          | cenários de `jomasio/`                                                                  |
+| `/assets/npcs/enemies/manim/` — `default`, `walk`, `run`, `meleeAttack`, `kick`, `compress`, `combine`, `throw`, `problem`, `taBom`, `nuke` + `/assets/npcs/projectiles/manimPotion.webp`                                                                                                        | #292 (PR #585) — batalha do Manim                                                                                                                                                                                                                             | `manim/right.webp`                                                                       |
+| `/assets/npc/denis/` — `invoking`, `rangedAttack`, `meleeAttack`, `charging` (+ `walk`, `idle`) · `/assets/npc/projectiles/denisLead.webp`, `denisLeadExplosion.webp` · `/assets/cenarios/jomasio/battle/directorOnFire.webp`                                                                      | #301 (PR #584) — batalha do Denis na diretoria em chamas                                                                                                                                                                                                      | sprites de boss                                                                         |
+| `/assets/npcs/enemies/neimito/` — `debuff`, `invoking`, `rangedAttack`, `walk`, `idle`, `meleeAttack`, `hit` · `/assets/npcs/projectiles/neimitoRock.webp`                                                                                                                                       | #289 (PR #586) — batalha do Neimito                                                                                                                                                                                                                           | `neimito/right.webp`      
                                                            |
-| `/assets/npcs/enemies/rickToxico/` — `default`, `walk`, `rangedAttack`, `hit`, `fall` · `/assets/npcs/projectiles/pinkFlask.svg`, `yellowFlask.svg` · `/assets/cenarios/toxicWorld/battle.svg` · sprite da nuvem de fumaça                                                                      | #458 (PR #588) — batalha do Rick Tóxico                                                                                                                                                                                                                                                              |
-| `/assets/player/<char>/unlockment.svg` (marshadow, drika, samurion, yra, babidi, natsuki, laricell, camyKaze, ematron, levi)                                                                                                                                                                    | #143 (PR #593) — arte da carta de desbloqueio, proporção ~59:86; yvel e srGuaxinim já têm                                                                                                                                                                     | `yvel/unlockment.svg`                                                                   |
+| `/assets/npcs/enemies/rickToxico/` — `default`, `walk`, `rangedAttack`, `hit`, `fall` · `/assets/npcs/projectiles/pinkFlask.webp`, `yellowFlask.webp` · `/assets/cenarios/toxicWorld/battle.webp` · sprite da nuvem de fumaça                                                                      | #458 (PR #588) — batalha do Rick Tóxico                                                                                                                                                                                                                                                              |
+| `/assets/player/<char>/unlockment.webp` (marshadow, drika, samurion, yra, babidi, natsuki, laricell, camyKaze, ematron, levi)                                                                                                                                                                    | #143 (PR #593) — arte da carta de desbloqueio, proporção ~59:86; yvel e srGuaxinim já têm                                                                                                                                                                     | `yvel/unlockment.webp`                                                                   |
 | `/assets/songs/soundEffects/player/characters/<char>/select.mp3` (12 personagens)                                                                                                                                                                                                               | #54 (PR #593) — fala ao selecionar o personagem (áudio)                                                                                                                                                                                                       | —                                                                                       |
-| `/assets/player/laricell/inFight/default/habilities/` — `iceWall/wall.svg` (~64×220), `explodingEarrings/earrings.svg` (~28×28) e `explosion.svg` (~340×340), `smokeBomb/smoke.svg` (~260×260), `vampireForm/aura.svg` (~180×240), `vampireBite/bite.svg` (~120×120) + sprites da forma vampira | #517 (PR #592) — habilidades da Larissa                                                                                                                                                                                                                       | habilidades de outros personagens                                                       |                                                                                                                                                                                                                                                           |                                                                                                                                               | `/assets/map/rock.svg`                                                                  |
-| `/assets/npcs/enemies/evilMorty/phase{1,2,3}/{idle,run,jump,landing,charging,laser,invoking,airAttack,block,hit}.svg` · `/assets/npcs/projectiles/evilMorty/laserShot.svg`, `rocket.svg`                                                                                                        | #225 (PR #596) — Evil Morty, 3 fases                                                                                                                                                                                                                          | sprites de boss por fase (`deise/phase2/`)                                              |
-| `/assets/player/yvel/inFight/habilities/chargeLightning.svg`                                                                                                                                                                                                                                    | #217/#413 (PR #597) — raios em volta do yvel durante a carga (~1,5× o sprite)                                                                                                                                                                                 | overlays de habilidade                                                                  |                                                                                                                                                                                                                                                                                                                | NPCs de diálogo/inimigos                                                                |
+| `/assets/player/laricell/inFight/default/habilities/` — `iceWall/wall.webp` (~64×220), `explodingEarrings/earrings.webp` (~28×28) e `explosion.webp` (~340×340), `smokeBomb/smoke.webp` (~260×260), `vampireForm/aura.webp` (~180×240), `vampireBite/bite.webp` (~120×120) + sprites da forma vampira | #517 (PR #592) — habilidades da Larissa                                                                                                                                                                                                                       | habilidades de outros personagens                                                       |                                                                                                                                                                                                                                                           |                                                                                                                                               | `/assets/map/rock.webp`                                                                  |
+| `/assets/npcs/enemies/evilMorty/phase{1,2,3}/{idle,run,jump,landing,charging,laser,invoking,airAttack,block,hit}.webp` · `/assets/npcs/projectiles/evilMorty/laserShot.webp`, `rocket.webp`                                                                                                        | #225 (PR #596) — Evil Morty, 3 fases                                                                                                                                                                                                                          | sprites de boss por fase (`deise/phase2/`)                                              |
+| `/assets/player/yvel/inFight/habilities/chargeLightning.webp`                                                                                                                                                                                                                                    | #217/#413 (PR #597) — raios em volta do yvel durante a carga (~1,5× o sprite)                                                                                                                                                                                 | overlays de habilidade                                                                  |                                                                                                                                                                                                                                                                                                                | NPCs de diálogo/inimigos                                                                |
 | `/assets/npcs/enemies/planetarySisters/` — `idle`, `walk`, `meleeAttack`, `jumping`, `inJump`, `jumpAttack`, `preAttack`, `attack`, `fall`, `startSpin`, `inSpin`, `finishSpin` · `/assets/npcs/enemies/netali/` — `default`, `face`, `idle`, `walk`, `debuff`                                  | #298 (PR #599) — Marquesa e Netali                                                                                                                                                                                                                            | sprites de NPC inimigo                                                                  |
 
 Depois de criar um sprite do emote, registre o personagem em `EMOTE_CHARACTERS` (`src/data/characters/emotes.ts`).
@@ -236,13 +236,13 @@ Depois de criar um sprite do emote, registre o personagem em `EMOTE_CHARACTERS` 
 | #323        | Animação de cada personagem na BattleIntro (hoje é imagem estática)                                               |
 | #466        | Animação do Punho Divergente                                                                                      |
 | #413        | Raios azuis ao redor do Lucas (yvel) trocando de arma                                                             |
-| #448        | ver seção 2 (`preLaser.svg`)                                                                                      |
+| #448        | ver seção 2 (`preLaser.webp`)                                                                                      |
 | #513 / #475 | Pet andando e personagem sentado (pet seguindo o jogador, montaria)                                               |
 | #481        | Rapariga andando (melhorar animação)                                                                              |
 | #480        | Animação de desbloqueio de pet (imagem com flash)                                                                 |
 | #488        | Visual humano do Rei Piu                                                                                          |
 | #367        | Larissa (laricell) no estilo Vladimir: roupa vermelha e manto                                                     |
-| #365        | `Spirit.svg`, `Technique.svg` e `Energy.svg` do menu de Status                                                    |
+| #365        | `Spirit.webp`, `Technique.webp` e `Energy.webp` do menu de Status                                                    |
 | #280 / #101 | `FaceFront` e `imageFace` dos personagens, imagens de movimento                                                   |
 | #287        | Imagens das habilidades dos personagens                                                                           |
 | #291        | Imagens das habilidades dos bosses                                                                                |

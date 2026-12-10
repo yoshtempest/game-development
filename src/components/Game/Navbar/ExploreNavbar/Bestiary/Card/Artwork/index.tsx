@@ -30,7 +30,7 @@ export function BestiaryArtwork({
     : `/${npcType}`;
 
   const spriteSrc = (sprite: string) =>
-    npcPath(`${spritePath}/${sprite}.svg`);
+    npcPath(`${spritePath}/${sprite}.webp`);
 
   const isDetail = variant === "detail";
 

@@ -14,7 +14,7 @@ export const IDLE_FRAME_MS = TWO_THOUSAND_MS;
  */
 const DEFAULT_IDLE_FRAMES: readonly string[] = ["idle"];
 
-/** Frames do marshadow no formulário default (`default/idle/idle{,2,3}.svg`). */
+/** Frames do marshadow no formulário default (`default/idle/idle{,2,3}.webp`). */
 const MARSHADOW_IDLE_FRAMES: readonly string[] = ["idle", "idle2", "idle3"];
 
 /**

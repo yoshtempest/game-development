@@ -65,13 +65,13 @@ export const MATERIALS = createItems({
     type: "material",
   },
   alchemy_flask: {
-    image: itemPath("alchemy_flask.svg"),
+    image: itemPath("alchemy_flask.webp"),
     name: "Frasco de Alquimia",
     description: "Essência alquímica para evoluir o Caldeirão.",
     type: "material",
   },
   secret_ingredient: {
-    image: itemPath("secret_ingredient.svg"),
+    image: itemPath("secret_ingredient.webp"),
     name: "Tempero Secreto",
     description: "Tempero raro usado para evoluir a Panela.",
     type: "material",

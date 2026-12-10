@@ -271,7 +271,7 @@ export function InventoryTab({
   if (openingChestTier) {
     return (
       <ChestOpeningAnimation
-        closedSrc={chestPath(`${openingChestTier}.svg`)}
+        closedSrc={chestPath(`${openingChestTier}.webp`)}
         openedSrc={CHEST_OPENED_SPRITES[openingChestTier]}
         onComplete={() => setOpeningChestTier(null)}
       />

@@ -32,7 +32,7 @@ export function useDialogue(dialogues: Dialogue[], onFinish?: () => void) {
       if (line.isPlayer) {
         const src = line.expression
           ? playerPath(
-              `/${player.character}/expressions/${line.expression}.svg`,
+              `/${player.character}/expressions/${line.expression}.webp`,
             )
           : characterSprites[player.character];
         return {

@@ -91,7 +91,7 @@ export function LaricellEffects({
           key={`${visual.earrings.id}-${visual.earrings.phase}`}
           ability="explodingEarrings"
           file={
-            visual.earrings.phase === "fuse" ? "earrings.svg" : "explosion.webp"
+            visual.earrings.phase === "fuse" ? "earrings.webp" : "explosion.webp"
           }
           className={
             visual.earrings.phase === "fuse"
@@ -120,7 +120,7 @@ export function LaricellEffects({
       {visual.bite && (
         <AbilitySprite
           ability="vampireBite"
-          file="bite.svg"
+          file="bite.webp"
           className={styles.bite}
           style={at(visual.bite.x, visual.bite.y)}
         />

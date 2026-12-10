@@ -23,7 +23,7 @@ type Props = {
 
 function explosionSrc(phase: AtomicExplosion["phase"]): string {
   const file = phase === "starting" ? "startingExplosion" : "explosion";
-  return playerPathMarshadowHabilities(`/atomic/${file}.svg`);
+  return playerPathMarshadowHabilities(`/atomic/${file}.webp`);
 }
 
 /**

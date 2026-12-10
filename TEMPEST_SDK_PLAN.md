@@ -63,7 +63,7 @@ workbox-strategies       (dep)
 
 Nada a adicionar: `react-router@7.9.5` já satisfaz o peer, e `vite` + `@vitejs/plugin-react` (peers opcionais do subpath `/vite`) já estão instalados.
 
-**Não usar `tempestPwaIcons()`** — ele rasteriza um `icon.svg` com `sharp`; o jogo já tem os 4 PNGs prontos em `public/`. Adicionar `sharp` seria dependência nova sem ganho.
+**Não usar `tempestPwaIcons()`** — ele rasteriza um `icon.webp` com `sharp`; o jogo já tem os 4 PNGs prontos em `public/`. Adicionar `sharp` seria dependência nova sem ganho.
 
 ### 1.2 Web app manifest passa a ser um arquivo versionado
 

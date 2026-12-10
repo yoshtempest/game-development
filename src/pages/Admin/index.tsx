@@ -397,7 +397,7 @@ export default function Admin() {
                   ) : (
                     <img
                       className={styles.itemImage}
-                      src={item.image ?? itemPath(`${item.id}.svg`)}
+                      src={item.image ?? itemPath(`${item.id}.webp`)}
                       alt=""
                       loading="lazy"
                       decoding="async"

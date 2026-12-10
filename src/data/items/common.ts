@@ -54,7 +54,7 @@ export const COMMON = createItems({
     type: "none",
   },
   skool: {
-    image: itemPath("skool.svg"),
+    image: itemPath("skool.webp"),
     name: "Latinha de Cerveja",
     description: "Uma Skool gelada. Não é a melhor, mas quebra o galho.",
     type: "none",

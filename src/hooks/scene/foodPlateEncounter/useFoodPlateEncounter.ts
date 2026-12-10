@@ -170,7 +170,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
         : isMoving
           ? "movingUp"
           : "up";
-    setRaparigaSprite(npcPath(`/rapariga/${spriteBase}.svg`));
+    setRaparigaSprite(npcPath(`/rapariga/${spriteBase}.webp`));
 
     stepIndexRef.current++;
 

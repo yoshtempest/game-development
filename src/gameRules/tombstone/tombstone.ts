@@ -36,7 +36,7 @@ export function getTombstoneSpawn(position: TombstoneSpawnPosition): {
 }
 
 export function getTombstoneSrc(variant: TombstoneVariant) {
-  return npcPath(`/tombstone/${variant}.svg`);
+  return npcPath(`/tombstone/${variant}.webp`);
 }
 
 function clampToGrid(value: number, max: number) {

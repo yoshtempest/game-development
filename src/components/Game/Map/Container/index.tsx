@@ -30,7 +30,7 @@ function SlotContent({ slot }: { slot: ContainerSlot }) {
         loading="lazy"
         decoding="async"
         className={styles.slotIcon}
-        src={itemData.image ?? itemPath(`${slot.id}.svg`)}
+        src={itemData.image ?? itemPath(`${slot.id}.webp`)}
         alt={itemData.name}
       />
       <span className={styles.slotName}>{itemData.name}</span>

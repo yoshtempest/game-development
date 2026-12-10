@@ -11,7 +11,7 @@ function createElementTitle(element: ElementType) {
       const bonus = [0, 1, 2, 3, 5, 10][level] ?? 0;
       return `Aumenta dano em ${bonus}% contra NPCs do elemento ${element}`;
     },
-    icon: elementBadgePath(`${element.toLowerCase()}.svg`),
+    icon: elementBadgePath(`${element.toLowerCase()}.webp`),
     condition: { type: "killElement" as const, element },
     levels: [
       { count: 10, bonus: [] },

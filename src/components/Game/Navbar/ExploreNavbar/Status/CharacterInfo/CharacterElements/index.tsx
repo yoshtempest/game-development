@@ -25,7 +25,7 @@ export function CharacterElements({ character }: Props) {
             <img
               loading="lazy"
               decoding="async"
-              src={elementBadgePath(`${type.toLowerCase()}.svg`)}
+              src={elementBadgePath(`${type.toLowerCase()}.webp`)}
               className={styles.badge}
               alt={type}
             />

@@ -22,7 +22,7 @@ type Props = {
  * Arsenal do Unlimited Blade Works (issue #219): todas as armas do yvel, a
  * batalha pausada por trás. Clicar fora fecha sem trocar.
  *
- * O ícone reusa o mesmo arquivo do botão de troca (`/yvel/<arma>.svg`). Arma
+ * O ícone reusa o mesmo arquivo do botão de troca (`/yvel/<arma>.webp`). Arma
  * sem sprite ainda (o autor adiciona aos poucos) cai no rótulo: o `onError`
  * esconde a imagem quebrada em vez de mostrar o ícone de erro do browser.
  */
@@ -64,7 +64,7 @@ export function YvelArsenal({
               >
                 {!missingIcons.has(weapon) && (
                   <img
-                    src={playerPath(`/yvel/${weapon}.svg`)}
+                    src={playerPath(`/yvel/${weapon}.webp`)}
                     alt=""
                     width={48}
                     height={48}

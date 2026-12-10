@@ -14,7 +14,7 @@ export type ExploreEmoteOption = {
 
 /**
  * Animações listadas no menu "Animações", na ordem exibida. O sprite de cada
- * uma mora em `player/<personagem>/movement/<id>.svg`; personagem sem o
+ * uma mora em `player/<personagem>/movement/<id>.webp`; personagem sem o
  * arquivo cai no sprite parado (ver `Entities/Player`).
  */
 export const EXPLORE_EMOTES: readonly ExploreEmoteOption[] = [

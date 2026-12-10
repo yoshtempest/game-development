@@ -118,18 +118,53 @@ export function useBattleNet({
       const from = msg.from as string | undefined;
       if (remoteId && from && from !== remoteId) return;
       setRemoteSeenAt(Date.now());
-      setRemotePlayer({
-        id: from ?? remoteId ?? "",
-        x: Number(msg.x ?? 0),
-        y: Number(msg.y ?? 0),
-        hp: Number(msg.hp ?? 0),
-        state: msg.state as string | undefined,
-        direction: msg.direction as Direction | undefined,
-        character: msg.character as string | undefined,
-        maxHp: readOptionalNumber(msg.maxHp),
-        armor: readArmor(msg.armor),
-        level: readOptionalNumber(msg.level),
-        name: typeof msg.name === "string" ? msg.name : undefined,
+      setRemotePlayer((previous) => {
+        const x = Number(msg.x ?? 0);
+        const y = Number(msg.y ?? 0);
+        const hp = Number(msg.hp ?? 0);
+        const state = msg.state as string | undefined;
+        const direction = msg.direction as Direction | undefined;
+        // Pacote de delta: o que não veio continua valendo (`undefined` = não
+        // enviado, não "apagado"). Só o primeiro pacote traz os campos fixos.
+        const character =
+          typeof msg.character === "string"
+            ? msg.character
+            : previous?.character;
+        const maxHp = readOptionalNumber(msg.maxHp) ?? previous?.maxHp;
+        const armor = readArmor(msg.armor) ?? previous?.armor;
+        const level = readOptionalNumber(msg.level) ?? previous?.level;
+        const name = typeof msg.name === "string" ? msg.name : previous?.name;
+        const id = from ?? remoteId ?? previous?.id ?? "";
+        if (
+          previous &&
+          previous.id === id &&
+          previous.x === x &&
+          previous.y === y &&
+          previous.hp === hp &&
+          previous.state === state &&
+          previous.direction === direction &&
+          previous.character === character &&
+          previous.maxHp === maxHp &&
+          previous.level === level &&
+          previous.name === name &&
+          previous.armor?.physical === armor?.physical &&
+          previous.armor?.magical === armor?.magical
+        ) {
+          return previous;
+        }
+        return {
+          id,
+          x,
+          y,
+          hp,
+          state,
+          direction,
+          character,
+          maxHp,
+          armor,
+          level,
+          name,
+        };
       });
     });
   }, [receivesPlayerState, remoteId, subscribe]);

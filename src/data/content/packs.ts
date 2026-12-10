@@ -80,7 +80,7 @@ export const CONTENT_PACKS: readonly ContentPackDef[] = [
 ];
 
 /**
- * Resolve o pacote de um caminho relativo a `assets/` (ex.: `npcs/x/a.svg`).
+ * Resolve o pacote de um caminho relativo a `assets/` (ex.: `npcs/x/a.webp`).
  * É a regra única de agrupamento: o cálculo de estado e o download leem daqui,
  * então o arquivo contado como "instalado" é o mesmo que foi gravado.
  */

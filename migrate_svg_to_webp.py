@@ -33,7 +33,7 @@ def find_svgs():
         path
         for path in ROOT.rglob("*")
         if path.is_file()
-        and path.suffix.lower() == ".svg"
+        and path.suffix.lower() == ".webp"
         and not any(part in IGNORED_DIRS for part in path.parts)
     ]
 

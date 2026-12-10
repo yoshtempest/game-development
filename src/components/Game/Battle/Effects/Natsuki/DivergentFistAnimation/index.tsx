@@ -49,7 +49,7 @@ export function DivergentFistAnimation({
   const imgHeight = npcHeight * 2;
   const imgWidth = imgHeight * SPRITE_ASPECT;
 
-  const src = effectsPath(`/divergent/${spriteName}.svg`);
+  const src = effectsPath(`/divergent/${spriteName}.webp`);
 
   return (
     <img

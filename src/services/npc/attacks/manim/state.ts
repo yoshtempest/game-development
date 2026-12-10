@@ -15,7 +15,7 @@ import type { NewPlayerStatus } from "@/gameRules/battle/status/statusEffects";
  *
  * - `atom`: comprime o jogador num átomo por 3s (paralisia) e chuta enquanto
  *   ele não pode reagir.
- * - `potion`: combina elementos químicos (`combine.svg`) e arremessa poções
+ * - `potion`: combina elementos químicos (`combine.webp`) e arremessa poções
  *   que aplicam um status ao acertar.
  * - `problem`: "isso é problema minha gente" — cálculos atravessam o fundo e
  *   tiram 1 de vida a cada 50ms de quem não está bloqueando.

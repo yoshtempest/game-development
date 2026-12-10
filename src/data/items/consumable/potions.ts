@@ -40,55 +40,55 @@ export const POTIONS = createPotions({
     type: "consumable",
   },
   mana_potion_great: {
-    image: manaPotionPath("great.svg"),
+    image: manaPotionPath("great.webp"),
     name: "Poção de Mana Grande",
     description: "Poção de mana reforçada. Recupera 100 de mana em batalha.",
     type: "consumable",
   },
   healing_potion: {
-    image: itemPath("healingPotion.svg"),
+    image: itemPath("healingPotion.webp"),
     name: "Poção de Cura",
     description:
       "Poção vermelha. Recupera 30% da vida máxima, em batalha ou explorando.",
     type: "consumable",
   },
   assopra: {
-    image: itemPath("assopra.svg"),
+    image: itemPath("assopra.webp"),
     name: "Assopra",
     description:
       "Um sopro gelado na ferida. Cura queimadura e dá imunidade a ela por 60s.",
     type: "consumable",
   },
   cha_camomila: {
-    image: itemPath("chaCamomila.svg"),
+    image: itemPath("chaCamomila.webp"),
     name: "Chá de Camomila",
     description:
       "Chá quentinho que acalma o estômago. Cura veneno e dá imunidade a ele por 60s.",
     type: "consumable",
   },
   beterraba: {
-    image: itemPath("beterraba.svg"),
+    image: itemPath("beterraba.webp"),
     name: "Beterraba",
     description:
       "Repõe o sangue. Cura sangramento e dá imunidade a ele por 60s.",
     type: "consumable",
   },
   freeze_resistance: {
-    image: itemPath("freezeResistance.svg"),
+    image: itemPath("freezeResistance.webp"),
     name: "Poção Anticongelante",
     description:
       "Esquenta por dentro. Cura congelamento e dá imunidade a ele por 60s.",
     type: "consumable",
   },
   paralyze_resistance: {
-    image: itemPath("paralyzeResistance.svg"),
+    image: itemPath("paralyzeResistance.webp"),
     name: "Poção Antiparalisia",
     description:
       "Solta os músculos. Cura paralisia e dá imunidade a ela por 60s.",
     type: "consumable",
   },
   all_resistance: {
-    image: itemPath("allResistance.svg"),
+    image: itemPath("allResistance.webp"),
     name: "Poção Panaceia",
     description:
       "Remédio para tudo. Cura todos os status e dá imunidade a eles por 60s.",

@@ -17,7 +17,7 @@ export const CHARACTER_STATE_FOLDER_ALT: Record<
 > = {
   marshadow: {
     // O marshadow NÃO tem pasta de movimento própria na raiz do inFight:
-    // as animações de andar/atacar ficam em `inFight/default/${state}.svg`
+    // as animações de andar/atacar ficam em `inFight/default/${state}.webp`
     // (tratado no branch abaixo via default/), então aqui já cai o override.
   },
 };

@@ -74,21 +74,21 @@ export function resolveBattleSprite(
     // Cura (Conversão de Energia): `heal.webp` para cura fraca e `heal2.webp`
     // para cura >= 5% da vida máxima. As duas poses vivem em `habilities/heal/`.
     if (state === "heal" || state === "heal2") {
-      return playerPathNatsukiHabilities(`/heal/${state}.svg`);
+      return playerPathNatsukiHabilities(`/heal/${state}.webp`);
     }
     const sphereSprite = stateData(NATSUKI_SPHERE_SETUP_SPRITES, state);
     if (sphereSprite) {
-      return playerPathNatsukiHabilities(`/Setup/${sphereSprite}.svg`);
+      return playerPathNatsukiHabilities(`/Setup/${sphereSprite}.webp`);
     }
 
     const attackSprite = stateData(NATSUKI_ATTACK_SPRITES, state);
 
     if (attackSprite) {
-      return playerPath(`/natsuki/inFight/attacks/${attackSprite}.svg`);
+      return playerPath(`/natsuki/inFight/attacks/${attackSprite}.webp`);
     }
   }
   // Genki Dama do ematron: a fase de subida usa o sprite `falling.webp` (não
-  // existe `genkiDamaRising.svg`). O sprite está em `inFight/jump/`, não
+  // existe `genkiDamaRising.webp`). O sprite está em `inFight/jump/`, não
   // em `inFight/movement/jump/`.
   if (state === "genkiDamaRising" && character === "ematron") {
     return playerPath(`/ematron/inFight/jump/falling.webp`);
@@ -98,13 +98,13 @@ export function resolveBattleSprite(
     const abilitySprite = stateData(EMATRON_HABILITIES_SPRITES, state);
 
     if (abilitySprite) {
-      return playerPathEmatronHabilities(`/${abilitySprite}.svg`);
+      return playerPathEmatronHabilities(`/${abilitySprite}.webp`);
     }
 
     const attackSprite = stateData(EMATRON_ATTACK_SPRITES, state);
 
     if (attackSprite) {
-      return playerPath(`/ematron/inFight/attacks/${attackSprite}.svg`);
+      return playerPath(`/ematron/inFight/attacks/${attackSprite}.webp`);
     }
   }
 
@@ -113,7 +113,7 @@ export function resolveBattleSprite(
 
     if (attackSprite) {
       return playerPath(
-        `/marshadow/inFight/default/attacks/${attackSprite}.svg`,
+        `/marshadow/inFight/default/attacks/${attackSprite}.webp`,
       );
     }
   }
@@ -125,7 +125,7 @@ export function resolveBattleSprite(
   }
   // Habilidades do marshadow: os sprites da sequência ficam em pastas próprias
   // (`habilities/atomic/`, `habilities/domainExpansion/`,
-  // `habilities/granReyCero/`) — não existe `default/preparingAtomic.svg` nem
+  // `habilities/granReyCero/`) — não existe `default/preparingAtomic.webp` nem
   // `default/preMugetsu.webp`.
   if (character === "marshadow") {
     const spriteMappings = [
@@ -147,7 +147,7 @@ export function resolveBattleSprite(
       const sprite = stateData(sprites, state);
 
       if (sprite) {
-        return playerPathMarshadowHabilities(`/${folder}/${sprite}.svg`);
+        return playerPathMarshadowHabilities(`/${folder}/${sprite}.webp`);
       }
     }
   }
@@ -155,7 +155,7 @@ export function resolveBattleSprite(
   // vêm da pasta `vastolordForm/` — nenhum estado volta ao `default/`.
   if (character === "marshadow" && form === "vastolordForm") {
     const sprite = stateData(MARSHADOW_VASTOLORD_SPRITES, state) ?? "idle/idle";
-    return playerPath(`/marshadow/inFight/vastolordForm/${sprite}.svg`);
+    return playerPath(`/marshadow/inFight/vastolordForm/${sprite}.webp`);
   }
   // Habilidade ativa (Killer Queen/Explosão de Stacks): não há pasta `special`
   // para nenhum personagem. O srGuaxinim já saiu acima com a pose do Bites the Dust;
@@ -187,20 +187,20 @@ export function resolveBattleSprite(
   const folder = stateData(STATE_FOLDER, state);
   if (folder === null) {
     if (character === "yvel" && weapon) {
-      return playerPath(`/${character}/inFight/${weapon}/${state}.svg`);
+      return playerPath(`/${character}/inFight/${weapon}/${state}.webp`);
     }
     if (character === "drika" && weapon) {
-      return playerPath(`/${character}/inFight/${weapon}/${state}.svg`);
+      return playerPath(`/${character}/inFight/${weapon}/${state}.webp`);
     }
     if (character === "marshadow") {
-      return playerPath(`/${character}/inFight/default/${state}.svg`);
+      return playerPath(`/${character}/inFight/default/${state}.webp`);
     }
     if (character === "babidi") {
       return playerPath(
-        `/babidi/inFight/${getBabidiAttackMode()}/${state}.svg`,
+        `/babidi/inFight/${getBabidiAttackMode()}/${state}.webp`,
       );
     }
-    return playerPath(`/${character}/inFight/${state}.svg`);
+    return playerPath(`/${character}/inFight/${state}.webp`);
   }
   // O ematron aninha TODO o movimento em `inFight/movement/` (idle/jump/run
   // não ficam na raiz do inFight como no natsuki/marshadow). O override por
@@ -216,7 +216,7 @@ export function resolveBattleSprite(
   if (character === "babidi" && folder === "attack") {
     if (getBabidiAttackMode() === "withMissile") {
       const file = state === "attack" ? "attack" : "preAttack";
-      return playerPath(`/babidi/inFight/withMissile/attacks/${file}.svg`);
+      return playerPath(`/babidi/inFight/withMissile/attacks/${file}.webp`);
     }
     const variant = babidiAttackVariant ?? "right";
     const file =
@@ -225,25 +225,25 @@ export function resolveBattleSprite(
         : variant === "both"
           ? "bothSidesAttack"
           : "rightHandAttack";
-    return playerPath(`/babidi/inFight/withGun/attacks/${file}.svg`);
+    return playerPath(`/babidi/inFight/withGun/attacks/${file}.webp`);
   }
   if (character === "yvel" && weapon) {
     return playerPath(
-      `/${character}/inFight/${weapon}/${resolved}/${state}.svg`,
+      `/${character}/inFight/${weapon}/${resolved}/${state}.webp`,
     );
   }
   if (character === "drika" && weapon) {
     return playerPath(
-      `/${character}/inFight/${weapon}/${resolved}/${state}.svg`,
+      `/${character}/inFight/${weapon}/${resolved}/${state}.webp`,
     );
   }
   if (character === "marshadow") {
-    return playerPath(`/${character}/inFight/default/${resolved}/${state}.svg`);
+    return playerPath(`/${character}/inFight/default/${resolved}/${state}.webp`);
   }
   if (character === "babidi") {
     return playerPath(
-      `/babidi/inFight/${getBabidiAttackMode()}/${resolved}/${state}.svg`,
+      `/babidi/inFight/${getBabidiAttackMode()}/${resolved}/${state}.webp`,
     );
   }
-  return playerPath(`/${character}/inFight/${resolved}/${state}.svg`);
+  return playerPath(`/${character}/inFight/${resolved}/${state}.webp`);
 }

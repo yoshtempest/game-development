@@ -11,5 +11,5 @@ import { playerPathNatsukiHabilities } from "@/utils/paths/characters/natsuki";
  */
 export function resolveDivergentFistSprite(state: PlayerState): string | null {
   const sprite = DIVERGENT_FIST_SPRITES[state];
-  return sprite ? playerPathNatsukiHabilities(`/divergentFist/${sprite}.svg`) : null;
+  return sprite ? playerPathNatsukiHabilities(`/divergentFist/${sprite}.webp`) : null;
 }

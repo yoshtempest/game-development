@@ -10,7 +10,7 @@ export function ElementBadges({ npcType }: { npcType: string }) {
           loading="lazy"
           decoding="async"
           key={element}
-          src={elementBadgePath(`${element.toLowerCase()}.svg`)}
+          src={elementBadgePath(`${element.toLowerCase()}.webp`)}
           alt={element}
           title={element}
           className={styles.elementBadge}

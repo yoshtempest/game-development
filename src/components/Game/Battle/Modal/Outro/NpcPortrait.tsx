@@ -21,7 +21,7 @@ function getPortraitCandidates(
   npcType: string,
   result: BattleOutroResult,
 ): string[] {
-  return [`${result}.svg`, "face.webp", "default.webp"].map((file) =>
+  return [`${result}.webp`, "face.webp", "default.webp"].map((file) =>
     npcPath(`/${npcType}/${file}`),
   );
 }

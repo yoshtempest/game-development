@@ -41,7 +41,7 @@ export function ListItem({ item, isSelected, rejected, onClick }: Props) {
                 loading="lazy"
                 decoding="async"
                 className={styles.icon}
-                src={itemData.image ?? itemPath(`${item.id}.svg`)}
+                src={itemData.image ?? itemPath(`${item.id}.webp`)}
                 alt={itemData.name}
               />
             )}

@@ -47,7 +47,7 @@ export function DropItem({ isOpen, item, onDrop, onClose }: Props) {
               loading="lazy"
               decoding="async"
               className={styles.itemIcon}
-              src={itemData.image ?? itemPath(`${item.id}.svg`)}
+              src={itemData.image ?? itemPath(`${item.id}.webp`)}
               alt={itemData.name}
             />
           )}

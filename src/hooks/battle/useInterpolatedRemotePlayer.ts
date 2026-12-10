@@ -104,7 +104,10 @@ export function useInterpolatedRemotePlayer(
     if (moved) setPosition(next);
 
     const converged = distance(next, predicted) <= SETTLE_DISTANCE;
-    const extrapolationDone = now - sample.at >= MAX_PREDICTION_MS;
+    const noVelocity =
+      velocityRef.current.x === 0 && velocityRef.current.y === 0;
+    const extrapolationDone =
+      noVelocity || now - sample.at >= MAX_PREDICTION_MS;
     if (converged && extrapolationDone) {
       rafRef.current = 0;
       return;

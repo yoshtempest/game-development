@@ -61,7 +61,7 @@ function pose(
   gridY: number,
   ms: number,
 ): JandersonPose {
-  return { src: npcPath(`/janderson/${sprite}.svg`), gridX, gridY, ms };
+  return { src: npcPath(`/janderson/${sprite}.webp`), gridX, gridY, ms };
 }
 
 /**

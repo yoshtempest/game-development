@@ -23,7 +23,7 @@ export function createMaterials<T extends Record<string, MaterialEntry>>(
       id,
       {
         id,
-        image: itemPath(`${folder}/${toFileName(id as keyof T & string)}.svg`),
+        image: itemPath(`${folder}/${toFileName(id as keyof T & string)}.webp`),
         type: "material",
         ...entry,
       },

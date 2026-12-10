@@ -35,7 +35,7 @@ function resolvePortrait(
   base: string,
   pose: string | undefined,
 ): string {
-  const path = `${base}/${pose ?? "right"}.svg`;
+  const path = `${base}/${pose ?? "right"}.webp`;
   return kind === "player" ? playerPath(path) : npcPath(path);
 }
 

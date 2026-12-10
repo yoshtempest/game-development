@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNavigate } from "react-router";
 import { useOnline } from "@/contexts/OnlineContext";
@@ -13,6 +13,23 @@ import type { NpcHitIntent } from "@/hooks/battle/coop/types";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { BattleSnapshot } from "@/hooks/battle/useBattleSnapshot";
+
+/** Estado do jogador na arena: 10 Hz além das mudanças de estado. */
+const PLAYER_STATE_INTERVAL_MS = 100;
+
+/**
+ * Sem mudança nenhuma o jogador ainda manda este heartbeat: é o que mantém
+ * `remoteFresh` verdadeiro no outro lado (queda de rede não vira "morto").
+ */
+const PLAYER_STATE_HEARTBEAT_MS = 1000;
+
+/**
+ * Os campos fixos (maxHp/armadura/nome/personagem) viajam só quando mudam —
+ * mas um cliente que entrou depois do primeiro pacote nunca os veria. Reenviá-los
+ * a cada 1 s faz o parceiro que chega atrasado se completar sozinho, sem voltar
+ * a repeti-los 10 vezes por segundo.
+ */
+const PLAYER_STATE_STATIC_REFRESH_MS = 1000;
 
 type Props = {
   player: Player;
@@ -339,51 +356,97 @@ export function useOnlineBattle({
   // `playerState` (estado de exploração/sala) para o servidor não confundir os
   // dois canais. O payload vai num ref para o intervalo não ser recriado a
   // cada frame (o que o impedia de disparar).
-  // `maxHp`/`armor`/`level`/`name` alimentam o PvP: o oponente usa a armadura
-  // e o HP máximo deste jogador no próprio funil de dano e no HUD.
-  const battlePlayerStateRef = useLatestRef({
+  //
+  // O que muda rápido (posição/HP/estado) sai sempre; o que é fixo na luta
+  // (maxHp/armadura/nível/nome/personagem) só vai quando muda — é o que o PvP
+  // usa no funil de dano e no HUD, e não precisa repetir 10 vezes por segundo.
+  const battlePlayerDynamicRef = useLatestRef({
     x: player.x,
     y: player.y,
     hp: battle.playerHP,
+    state: player.state,
+    direction: player.battleDirection,
+  });
+  const battlePlayerStaticRef = useLatestRef({
     maxHp: battle.playerMaxHp,
     armor: battle.totalArmor,
     level: battle.char.level,
     name: online.playerName,
-    state: player.state,
-    direction: player.battleDirection,
     character: player.character,
   });
+  const lastPlayerStaticKeyRef = useRef<string | null>(null);
+  const lastPlayerStaticSentAtRef = useRef(0);
+  const lastPlayerDynamicKeyRef = useRef<string | null>(null);
+  const lastPlayerSentAtRef = useRef(0);
 
-  useEffect(() => {
+  const sendBattlePlayerState = useCallback(() => {
     if (isBattleHost || !online.connected) return;
-    const id = setInterval(() => {
-      battleSocketSend({
-        type: "battlePlayerState",
-        ...battlePlayerStateRef.current,
-      });
-    }, 100);
-    return () => clearInterval(id);
-  }, [isBattleHost, online.connected, battleSocketSend, battlePlayerStateRef]);
-
-  // Mudança de estado (ataque, pulo, direção) não pode esperar o próximo tick de
-  // 100 ms: sem isso a animação remota chega atrasada e "trava" no meio do golpe.
-  const lastSentStateRef = useRef<string | null>(null);
-  useEffect(() => {
-    if (isBattleHost || !online.connected) return;
-    const key = `${player.state}|${player.battleDirection}`;
-    if (lastSentStateRef.current === key) return;
-    lastSentStateRef.current = key;
+    const dynamic = battlePlayerDynamicRef.current;
+    const statics = battlePlayerStaticRef.current;
+    const dynamicKey = `${dynamic.x}|${dynamic.y}|${dynamic.hp}|${dynamic.state}|${dynamic.direction}`;
+    const staticKey = `${statics.maxHp}|${statics.armor.physical}|${statics.armor.magical}|${statics.level}|${statics.name}|${statics.character}`;
+    const now = Date.now();
+    const staticChanged = staticKey !== lastPlayerStaticKeyRef.current;
+    // Parado e sem mudança: só o heartbeat de 1 s justifica um pacote.
+    if (
+      !staticChanged &&
+      dynamicKey === lastPlayerDynamicKeyRef.current &&
+      now - lastPlayerSentAtRef.current < PLAYER_STATE_HEARTBEAT_MS
+    ) {
+      return;
+    }
+    // Nem toda mudança de posição carrega os campos fixos: eles vão quando
+    // mudam ou no refresh periódico que cobre quem entrou depois do 1º pacote.
+    const includeStatic =
+      staticChanged ||
+      now - lastPlayerStaticSentAtRef.current >= PLAYER_STATE_STATIC_REFRESH_MS;
+    if (includeStatic) {
+      lastPlayerStaticKeyRef.current = staticKey;
+      lastPlayerStaticSentAtRef.current = now;
+    }
+    lastPlayerDynamicKeyRef.current = dynamicKey;
+    lastPlayerSentAtRef.current = now;
     battleSocketSend({
       type: "battlePlayerState",
-      ...battlePlayerStateRef.current,
+      ...dynamic,
+      ...(includeStatic ? statics : {}),
     });
+  }, [
+    isBattleHost,
+    online.connected,
+    battleSocketSend,
+    battlePlayerDynamicRef,
+    battlePlayerStaticRef,
+  ]);
+
+  useEffect(() => {
+    if (isBattleHost || !online.connected) return;
+    const id = setInterval(sendBattlePlayerState, PLAYER_STATE_INTERVAL_MS);
+    return () => clearInterval(id);
+  }, [isBattleHost, online.connected, sendBattlePlayerState]);
+
+  // Reconexão: força o próximo pacote a carregar de novo os campos fixos, que
+  // o outro lado pode ter perdido ao voltar para a sala.
+  useEffect(() => {
+    if (online.connected) return;
+    lastPlayerStaticKeyRef.current = null;
+    lastPlayerStaticSentAtRef.current = 0;
+    lastPlayerDynamicKeyRef.current = null;
+    lastPlayerSentAtRef.current = 0;
+  }, [online.connected]);
+
+  // Mudança de estado (ataque, pulo, direção) não pode esperar o próximo tick
+  // de 100 ms: sem isso a animação remota chega atrasada e "trava" no meio do
+  // golpe. `sendBattlePlayerState` deduplica, então isso não vira spam.
+  useEffect(() => {
+    if (isBattleHost || !online.connected) return;
+    sendBattlePlayerState();
   }, [
     isBattleHost,
     online.connected,
     player.state,
     player.battleDirection,
-    battleSocketSend,
-    battlePlayerStateRef,
+    sendBattlePlayerState,
   ]);
 
   // Guest: solicita re-sync ao conectar (no duelo não há líder para responder)
