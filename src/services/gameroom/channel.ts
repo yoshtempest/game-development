@@ -244,6 +244,25 @@ export class GameRoomChannel {
   }
 
   /**
+   * Mede o round trip com o gameroom em milissegundos, ou `null` quando não há
+   * conexão/sala.
+   *
+   * É o mesmo `echo` que o cliente já sabe medir; o HUD de desempenho lê daqui
+   * para mostrar o ping sem abrir um segundo canal nem inventar outro caminho
+   * de mensagem. Qualquer falha vira `null` para o HUD mostrar "—" em vez de
+   * quebrar enquanto a conexão cai ou reconecta.
+   */
+  async ping(): Promise<number | null> {
+    const client = this.client;
+    if (!client || !client.seat || !this.currentStatus.connected) return null;
+    try {
+      return await client.ping();
+    } catch {
+      return null;
+    }
+  }
+
+  /**
    * Confere se a mensagem cabe no frame do gameroom.
    *
    * Uma mensagem grande demais derrubaria a conexão inteira (`1009`) e o

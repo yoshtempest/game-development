@@ -44,6 +44,7 @@ import { useRegenTimer } from "@/hooks/player/useRegenTimer";
 import { useExploreLocation } from "@/hooks/scene/useExploreLocation";
 import { CombatTutorialProvider } from "@/contexts/CombatTutorialContext";
 import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
+import { PerformanceOverlay } from "@/components/Game/PerformanceOverlay";
 import { Animations } from "./Controls/Animations";
 
 export function GameApp() {
@@ -270,6 +271,10 @@ export function GameApp() {
             <GameButtons />
             <Animations />
             <SocialOverlay />
+            {/* HUD de desempenho só no modo online (sala ativa ou reconectando). */}
+            {(connected || online.reconnecting) && (
+              <PerformanceOverlay channel={online.channel} />
+            )}
           </>
         )}
       </CombatTutorialProvider>
