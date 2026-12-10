@@ -15,7 +15,7 @@ export const sceneBackgrounds = {
   JomasioEntrance: jomasioPath("/jomasioEntrance.svg"),
   FootballCourt: jomasioPath("/footballCourt.svg"),
   FootballCourtBattle: jomasioPath("/battle/footballCourt.svg"),
-  Home: rootAssetPath("mainGame.svg"),
+  Home: rootAssetPath("mainGame.webp"),
   HallOne: jomasioPath("/hall/one.svg"),
   HallJailson: jomasioPath("/hall/two.svg"),
   HallHell: jomasioPath("/hall/hell.svg"),

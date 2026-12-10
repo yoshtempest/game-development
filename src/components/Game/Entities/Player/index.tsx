@@ -9,30 +9,8 @@ import { NameTag } from "@/components/Game/Entities/NameTag";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
 import { ProfessionBadge } from "@/components/Game/ProfessionBadge";
 import { motion } from "motion/react";
+import type { Props } from "./types";
 
-type Props = {
-  character: CharacterId;
-  direction: Direction;
-  gridX: number;
-  gridY: number;
-  height?: number;
-  TILE_SIZE: number;
-  PLAYER_SIZE: number;
-  hasPeru?: boolean;
-  moving?: boolean;
-  /**
-   * Nick de outro jogador online. Presente = avatar remoto: mostra o nick e
-   * esconde o que vem dos contexts do jogador local (partículas de level-up e
-   * selo de profissão), que apareciam sobre o avatar do outro.
-   */
-  remoteName?: string;
-  /**
-   * Pose de exploração. Sprite esperado em
-   * `player/<personagem>/movement/<emote>.webp`; enquanto o arquivo não existir
-   * o `onError` cai no sprite parado, então a mecânica funciona sem o asset.
-   */
-  emote?: ExploreEmote;
-};
 
 /**
  * `memo`: a cena de exploração re-renderiza a cada passo e as props do
@@ -53,6 +31,38 @@ export const Player = memo(function Player({
   emote,
 }: Props) {
   const [missingEmoteSrc, setMissingEmoteSrc] = useState<string | null>(null);
+
+  /**
+   * Espelhamento alternado dos passos verticais: andando para cima/baixo o
+   * sprite troca `scaleX(1)` por `scaleX(-1)` a cada tile (passo 1 → 1,
+   * passo 2 → -1, passo 3 → 1 …), o que dá a leitura de passo sem arte de
+   * caminhada própria para up/down. Fica em estado local porque é puramente
+   * visual. Ajustar o estado durante o render é o padrão do React para derivar
+   * de prop e evita um frame com o flip atrasado em relação ao tile novo. Só
+   * conta passos verticais: mover em left/right não mexe na fase do up/down.
+   */
+  const [stepFlipState, setStepFlipState] = useState({
+    gridX,
+    gridY,
+    verticalSteps: 0,
+  });
+
+  const isVerticalStep = direction === "up" || direction === "down";
+
+  if (stepFlipState.gridX !== gridX || stepFlipState.gridY !== gridY) {
+    setStepFlipState({
+      gridX,
+      gridY,
+      verticalSteps: stepFlipState.verticalSteps + (isVerticalStep ? 1 : 0),
+    });
+  }
+
+  const verticalFlip =
+    isVerticalStep && stepFlipState.verticalSteps > 0
+      ? stepFlipState.verticalSteps % 2 === 1
+        ? 1
+        : -1
+      : 1;
 
   const spriteDirection = direction === "left" ? "right" : direction;
   const spriteName = moving
@@ -88,7 +98,10 @@ export const Player = memo(function Player({
           height: PLAYER_SIZE,
           left: gridX * TILE_SIZE - 11,
           top: gridY * TILE_SIZE - (PLAYER_SIZE - TILE_SIZE - gridY),
-          transform: `translate(-10%, -20%) scaleX(${direction === "left" ? -1 : 1})`,
+          // A sombra acompanha o espelhamento do passo vertical.
+          transform: `translate(-10%, -20%) scaleX(${
+            direction === "left" ? -1 : verticalFlip
+          })`,
           zIndex: getEntityZIndex(gridY) - 1,
           transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
           pointerEvents: "none",
@@ -121,37 +134,47 @@ export const Player = memo(function Player({
           transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
         }}
       >
-        <motion.img
-          src={src}
-          onError={handleSpriteError}
-          animate={
-            moving
-              ? {
-                  y: 0,
-                  rotate: 0,
-                  scaleY: 1,
-                }
-              : {
-                  y: [0, 1, 0],
-                  x: [0, 1, 0],
-                  rotate: [0, 0.5, 0, -0.5, 0],
-                  scaleY: [1, 1.005, 1],
-                }
-          }
-          transition={
-            moving
-              ? {
-                  duration: 0.15,
-                  ease: "easeOut",
-                }
-              : {
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
-          }
-          style={{ width: "100%", height: "100%", objectFit: "contain" }}
-        />
+        {/* O flip vertical fica só no sprite: overlays (partículas, selo, nick)
+            continuam presos à caixa, sem espelhar texto. */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            transform: `scaleX(${verticalFlip})`,
+          }}
+        >
+          <motion.img
+            src={src}
+            onError={handleSpriteError}
+            animate={
+              moving
+                ? {
+                    y: 0,
+                    rotate: 0,
+                    scaleY: 1,
+                  }
+                : {
+                    y: [0, 1, 0],
+                    x: [0, 1, 0],
+                    rotate: [0, 0.5, 0, -0.5, 0],
+                    scaleY: [1, 1.005, 1],
+                  }
+            }
+            transition={
+              moving
+                ? {
+                    duration: 0.15,
+                    ease: "easeOut",
+                  }
+                : {
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }
+            }
+            style={{ width: "100%", height: "100%", objectFit: "contain" }}
+          />
+        </div>
         {remoteName == null ? (
           <>
             <LevelUpParticles character={character} size={PLAYER_SIZE} />

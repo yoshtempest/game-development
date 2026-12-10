@@ -1,0 +1,23 @@
+export type Props = {
+  character: CharacterId;
+  direction: Direction;
+  gridX: number;
+  gridY: number;
+  height?: number;
+  TILE_SIZE: number;
+  PLAYER_SIZE: number;
+  hasPeru?: boolean;
+  moving?: boolean;
+  /**
+   * Nick de outro jogador online. Presente = avatar remoto: mostra o nick e
+   * esconde o que vem dos contexts do jogador local (partículas de level-up e
+   * selo de profissão), que apareciam sobre o avatar do outro.
+   */
+  remoteName?: string;
+  /**
+   * Pose de exploração. Sprite esperado em
+   * `player/<personagem>/movement/<emote>.webp`; enquanto o arquivo não existir
+   * o `onError` cai no sprite parado, então a mecânica funciona sem o asset.
+   */
+  emote?: ExploreEmote;
+};
