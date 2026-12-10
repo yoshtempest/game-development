@@ -6,7 +6,8 @@ import tseslint from "typescript-eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", "dev-dist"]),
+  // `.venv` é o ambiente Python do script de migração de imagens: fora do app.
+  globalIgnores(["dist", "dev-dist", ".venv"]),
   {
     files: ["src/**/*.{ts,tsx}"],
     extends: [

@@ -197,12 +197,15 @@ export function NPCBattle({
             decoding="async"
             src={resolvedSrc}
             style={{
+              // Mesma caixa do sprite: a sombra acompanha a proporção da arte.
               width: "100%",
               height: "100%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+              position: "absolute",
+              inset: 0,
               filter: "brightness(0)",
               opacity: shadow.opacity,
-              objectFit: isPetArt ? "contain" : undefined,
-              objectPosition: isPetArt ? "bottom center" : undefined,
               transform: `scaleX(${flipX}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
               transformOrigin: "bottom center",
             }}
@@ -235,12 +238,18 @@ export function NPCBattle({
               .join(" ")}
             onAnimationEnd={hitFlash.endFlash}
             style={{
+              // A caixa continua definindo o tamanho do NPC (o `sizeMultiplier`
+              // escala todo mundo de forma consistente), mas a imagem não é mais
+              // esticada: `contain` respeita a proporção do WebP e o pé fica no
+              // chão. Antes, width/height 100% deformava sprites não quadrados.
               width: "100%",
               height: "100%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
               transform: `scaleX(${flipX})`,
-              objectFit: isPetArt ? "contain" : undefined,
-              objectPosition: isPetArt ? "bottom center" : undefined,
               position: "absolute",
+              bottom: 0,
+              left: 0,
               opacity: showPurpleHole ? 1 : isDying || isUnderground ? 0 : 1,
               filter: isDying ? "grayscale(100%)" : "none",
               ...(showPurpleHole

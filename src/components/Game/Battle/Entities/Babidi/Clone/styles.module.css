@@ -14,6 +14,10 @@
   left: 0;
   width: 80px;
   height: 80px;
+  /* O sprite do clone não é quadrado (cloneIdle 246×400): `contain` mantém a
+     proporção e o corte da metade cai no meio da arte, não do letterbox. */
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 .left {
@@ -49,6 +53,9 @@
   transform: translate(-50%, -100%);
   width: 80px;
   height: 80px;
+  /* Proporção do WebP preservada dentro da caixa fixa do clone. */
+  object-fit: contain;
+  object-position: bottom center;
   pointer-events: none;
   z-index: 14;
   animation: cloneFade 0.5s ease-out;

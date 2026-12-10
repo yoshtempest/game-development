@@ -37,6 +37,10 @@ export function BabidiMachineGama({ machineGama }: Props) {
           transform: "translate(-50%, -100%)",
           width: 200,
           height: 200,
+          // O sprite muda de proporção por estado (laser é largo, idle é quase
+          // quadrado): `contain` evita esticar o WebP na caixa fixa.
+          objectFit: "contain",
+          objectPosition: "bottom center",
           zIndex: 15,
           pointerEvents: "none",
           animation:

@@ -46,6 +46,10 @@ export function Coffin({
               style={{
                 width: "100%",
                 height: "100%",
+                // O caixão não é quadrado (coffin 109×198): `contain` mantém a
+                // proporção e ancora o pé no chão da caixa.
+                objectFit: "contain",
+                objectPosition: "bottom center",
               }}
             />
           </div>

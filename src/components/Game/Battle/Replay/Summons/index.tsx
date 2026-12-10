@@ -22,6 +22,8 @@ export function ReplaySummons({ summons, tileSize }: Props) {
           style={{
             width: tileSize,
             height: tileSize,
+            objectFit: "contain",
+            objectPosition: "bottom center",
             left: summon.x,
             top: summon.y,
             transform: `translate(-50%, -100%) scaleX(${

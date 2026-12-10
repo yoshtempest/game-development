@@ -63,6 +63,9 @@ export const NPC = memo(function NPC({
           zIndex: getEntityZIndex(gridY) - 1,
           opacity: hidden || fading ? 0 : shadow.opacity,
           filter: "brightness(0)",
+          // Preserva a proporção do WebP: a caixa define o limite, a imagem não.
+          objectFit: "contain",
+          objectPosition: "bottom center",
           transform: `${flipX ? "scaleX(-1) " : ""}translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
           transformOrigin: "bottom center",
           pointerEvents: "none",
@@ -88,6 +91,9 @@ export const NPC = memo(function NPC({
           // animação em CSS vence a opacidade inline enquanto roda, então o fim
           // de um `teleportOut`/`teleportIn` não conflita com nada aqui.
           opacity: hidden || fading ? 0 : 1,
+          // Preserva a proporção do WebP dentro da caixa do tile.
+          objectFit: "contain",
+          objectPosition: "bottom center",
           transform: flipX ? "scaleX(-1)" : undefined,
           // O mesmo deslize do jogador (`Entities/Player`): quem anda só troca o
           // tile no estado e deixa o CSS andar os pixels. NPC parado não muda de

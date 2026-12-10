@@ -23,6 +23,9 @@ export function ReplayNpcSprite({ npcType, frame, tileSize }: Props) {
       style={{
         width: npcSize,
         height: npcSize,
+        // Proporção do WebP preservada dentro da caixa do replay.
+        objectFit: "contain",
+        objectPosition: "bottom center",
         left: frame.nx,
         top: frame.ny,
         transform: `translate(-50%, -100%) scaleX(${

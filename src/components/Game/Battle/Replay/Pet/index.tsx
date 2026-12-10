@@ -61,8 +61,8 @@ export function ReplayPet({ frame, tileSize }: Props) {
       style={{
         width: tileSize * 0.8,
         height: tileSize * 0.8,
-        objectFit: isPetArt ? "contain" : undefined,
-        objectPosition: isPetArt ? "bottom center" : undefined,
+        objectFit: "contain",
+        objectPosition: "bottom center",
         left: frame.petx,
         top: frame.pety,
         transform: `translate(-50%, -100%) scaleX(${flipX})`,

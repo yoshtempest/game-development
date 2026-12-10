@@ -28,6 +28,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Mesma proporção do sprite na cena (ver NPCBattle): sem esticar o WebP. */
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 /* Fundo do corte: fatia central do sprite em silhueta preta. Fica parada
@@ -37,6 +40,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
   clip-path: inset(0 47% 0 47%);
   filter: brightness(0);
   opacity: 0;
