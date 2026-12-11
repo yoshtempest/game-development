@@ -1,0 +1,70 @@
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-8);
+  width: min(100%, var(--size-360));
+  margin: auto;
+  padding: var(--size-24);
+  border: 1px solid var(--gold-30);
+  border-radius: var(--size-10);
+  background: var(--white-04);
+  box-shadow: 0 0 var(--size-30) var(--overlay-60);
+}
+
+.gateIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-48);
+  height: var(--size-48);
+  border-radius: 50%;
+  background: var(--gold-12);
+  color: var(--gold-bright);
+  font-size: var(--fs-20);
+}
+
+.gateTitle {
+  margin: 0;
+  font-size: var(--fs-18);
+}
+
+.gateText {
+  margin: 0;
+  font-size: var(--fs-11);
+  color: var(--white-60);
+  text-align: center;
+}
+
+.gateInput {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--size-8) var(--size-12);
+  border: 1px solid var(--gold-30);
+  border-radius: var(--size-6);
+  background: var(--white-04);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: var(--fs-12);
+  outline: none;
+}
+
+.gateInput:focus {
+  border-color: var(--gold-bright);
+}
+
+.gateError {
+  margin: 0;
+  font-size: var(--fs-11);
+  color: var(--danger);
+}
+
+.gateActions {
+  display: flex;
+  gap: var(--size-8);
+  width: 100%;
+}
+
+.gateActions > * {
+  flex: 1;
+}

@@ -1,0 +1,13 @@
+.feedback {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+}
+
+.feedbackSuccess {
+  color: var(--success);
+}
+
+.feedbackError {
+  color: var(--danger);
+}

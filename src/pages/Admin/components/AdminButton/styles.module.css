@@ -1,0 +1,38 @@
+.primaryButton,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-6);
+  padding: var(--size-8) var(--size-12);
+  border-radius: var(--size-6);
+  font-family: inherit;
+  font-size: var(--fs-11);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    filter 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+.primaryButton {
+  border: 1px solid var(--gold-deep);
+  background: var(--gold-bright);
+  color: var(--surface-panel-deep);
+}
+
+.primaryButton:hover {
+  filter: brightness(1.08);
+}
+
+.ghostButton {
+  border: 1px solid var(--gold-30);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.ghostButton:hover {
+  background: var(--gold-12);
+  border-color: var(--gold-bright);
+}
