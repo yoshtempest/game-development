@@ -6,6 +6,11 @@ import { useHighlight } from "@/hooks/battle/highlight/useHighlight";
 import { useTombstones } from "@/contexts/TombstoneContext";
 import type { ReplayData } from "@/utils/types/replay";
 
+/** Tempo em que o NPC fica sozinho no palco antes do outro do player. */
+const NPC_OUTRO_LEAD_MS = 1500;
+/** Duração do outro do player (retrato, fala e som). */
+const PLAYER_OUTRO_MS = 2500;
+
 type OutroProps = {
   redirectTo?: string;
   onVictory?: () => void;
@@ -28,6 +33,9 @@ export function useBattleOutro({
 
   const [showDefeat, setShowDefeat] = useState(false);
   const [showOutro, setShowOutro] = useState<"victory" | "defeat" | null>(null);
+  // Fase em que só o NPC está em cena (animação/sprite de fim de batalha).
+  // Existe para o outro do player não começar no mesmo frame do NPC.
+  const [showNpcOutro, setShowNpcOutro] = useState(false);
   const [skipVictoryDelay, setSkipVictoryDelay] = useState(false);
   const [lastRewards, setLastRewards] = useState<RewardInfo | null>(null);
   const outroTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -60,10 +68,11 @@ export function useBattleOutro({
     if (!hasBattleOutro) {
       setShowClear(false);
       setShowOutro(null);
+      setShowNpcOutro(false);
     }
   }, [hasBattleOutro]);
 
-  // Sequência de vitória: Clear (1.5s) → Outro (2.5s) → Highlight
+  // Sequência de vitória: Clear/NPC → Outro do player → Highlight
   useEffect(() => {
     if (!showVictory) return undefined;
     if (!hasBattleOutro) {
@@ -71,20 +80,22 @@ export function useBattleOutro({
       return undefined;
     }
 
-    // 1. Mostra Clear imediatamente
+    // 1. O NPC entra em cena sozinho; a animação Clear acompanha o lead.
     setShowClear(true);
+    setShowNpcOutro(true);
 
-    // 2. Após Clear (1.5s), mostra Outro
+    // 2. Depois do lead, começa o outro do player (modal + sprite + fala).
     const clearTimeoutId = setTimeout(() => {
       setShowClear(false);
+      setShowNpcOutro(false);
       setShowOutro("victory");
 
-      // 3. Após Outro (2.5s), prepara highlight
+      // 3. Após o outro do player, prepara highlight.
       outroTimeoutRef.current = setTimeout(() => {
         setShowOutro(null);
         prepareAndShowHighlight();
-      }, 2500);
-    }, 1500); // Clear dura 1.5s
+      }, PLAYER_OUTRO_MS);
+    }, NPC_OUTRO_LEAD_MS); // Lead do NPC
 
     return () => {
       window.clearTimeout(clearTimeoutId);
@@ -92,6 +103,9 @@ export function useBattleOutro({
     };
   }, [showVictory, prepareAndShowHighlight, hasBattleOutro]);
 
+  // Derrota: o NPC vencedor comemora primeiro (sprite de vitória + pulinhos) e
+  // só depois o player entra no outro de derrota. Sem esse lead, o sprite/retrato
+  // de vitória do NPC e o de derrota do player trocavam no mesmo frame.
   useEffect(() => {
     if (!showDefeat) return undefined;
     if (!hasBattleOutro) {
@@ -99,12 +113,21 @@ export function useBattleOutro({
       return undefined;
     }
 
-    setShowOutro("defeat");
-    outroTimeoutRef.current = setTimeout(() => {
-      setShowOutro(null);
-      prepareAndShowHighlight();
-    }, 2500);
-    return () => window.clearTimeout(outroTimeoutRef.current);
+    setShowNpcOutro(true);
+
+    const leadTimeoutId = setTimeout(() => {
+      setShowNpcOutro(false);
+      setShowOutro("defeat");
+      outroTimeoutRef.current = setTimeout(() => {
+        setShowOutro(null);
+        prepareAndShowHighlight();
+      }, PLAYER_OUTRO_MS);
+    }, NPC_OUTRO_LEAD_MS);
+
+    return () => {
+      window.clearTimeout(leadTimeoutId);
+      if (outroTimeoutRef.current) window.clearTimeout(outroTimeoutRef.current);
+    };
   }, [showDefeat, prepareAndShowHighlight, hasBattleOutro]);
 
   const handleCloseOutro = useCallback(() => {

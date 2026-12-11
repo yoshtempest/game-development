@@ -53,3 +53,7 @@
   color: var(--text-color);
   text-shadow: 0 0 var(--size-4) var(--overlay-80);
 }
+
+.marginTop {
+  margin: 0 0 var(--size-8);
+}

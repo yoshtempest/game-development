@@ -1,4 +1,5 @@
-import styles from "@/components/Game/Navbar/ExploreNavbar/Config/styles.module.css";
+import shared from "@/components/Game/Navbar/ExploreNavbar/Config/styles.module.css";
+import styles from "./styles.module.css";
 import InstallButton from "@/components/PWA";
 import { UpdateButton } from "@/components/Game/Navbar/ExploreNavbar/Config/UpdateButton";
 import type { GameLanguage } from "@/data/settings/language";
@@ -24,19 +25,19 @@ export function HelpSection({
   onActivate,
 }: Props) {
   return (
-    <div className={styles.flexColumn}>
+    <div className={shared.flexColumn}>
       <div className="navbarContainerRow sectionHeader">
         <LifeBuoy />
         <h2>Ajuda</h2>
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 0 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 0 ? shared.selected : ""
         }`}
         onClick={() => onActivate?.(0)}
       >
         {selectedColumn === 2 && selectedIndex === 0 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
         <div className="navbarContainerRow">
           <Signpost />
@@ -45,12 +46,12 @@ export function HelpSection({
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 1 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 1 ? shared.selected : ""
         }`}
         onClick={() => onActivate?.(1)}
       >
         {selectedColumn === 2 && selectedIndex === 1 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <div className="navbarContainerRow">
@@ -60,12 +61,12 @@ export function HelpSection({
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 2 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 2 ? shared.selected : ""
         }`}
         onClick={() => onActivate?.(2)}
       >
         {selectedColumn === 2 && selectedIndex === 2 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <div className="navbarContainerRow">
@@ -75,35 +76,35 @@ export function HelpSection({
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 3 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 3 ? shared.selected : ""
         }`}
       >
         {selectedColumn === 2 && selectedIndex === 3 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <UpdateButton />
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 4 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 4 ? shared.selected : ""
         }`}
         onClick={() => onActivate?.(4)}
       >
         {selectedColumn === 2 && selectedIndex === 4 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <InstallButton />
       </div>
       <div
         className={`${styles.tutorialButton} ${
-          selectedColumn === 2 && selectedIndex === 5 ? styles.selected : ""
+          selectedColumn === 2 && selectedIndex === 5 ? shared.selected : ""
         }`}
         onClick={() => onActivate?.(5)}
       >
         {selectedColumn === 2 && selectedIndex === 5 && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <div className="navbarContainerRow">
@@ -111,7 +112,7 @@ export function HelpSection({
           <h2>Idioma: {LANGUAGE_LABEL[language]}</h2>
         </div>
       </div>
-      <p className={styles.languageHint}>
+      <p className={shared.languageHint}>
         {language === "en"
           ? 'Use "Traduzir esta página" (Translate this page) no menu do navegador.'
           : "Em English, a tradução é feita pelo próprio navegador."}

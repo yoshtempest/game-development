@@ -2,7 +2,8 @@ import { Minus, Plus, Volume2, SixteenthNotes } from "lucide-react";
 
 import { BGM_COLUMN, SFX_COLUMN } from "@/hooks/menu/config/configConstants";
 
-import styles from "@/components/Game/Navbar/ExploreNavbar/Config/styles.module.css";
+import shared from "@/components/Game/Navbar/ExploreNavbar/Config/styles.module.css";
+import styles from "./styles.module.css";
 
 type Props = {
   sfxVolume: number;
@@ -24,14 +25,14 @@ export function VolumeSection({
   onBgmUp,
 }: Props) {
   return (
-    <div className={styles.flexColumn}>
+    <div className={shared.flexColumn}>
       <div className="navbarContainerRow sectionHeader">
         <Volume2 />
         <h2>Sons</h2>
       </div>
       <div className={styles.volumeContainer}>
         {selectedColumn === SFX_COLUMN && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
       <div className="navbarContainerRow">
@@ -64,14 +65,14 @@ export function VolumeSection({
       </div>
       <div className={styles.volumeContainer}>
         {selectedColumn === BGM_COLUMN && (
-          <span className={styles.cursor}>▼</span>
+          <span className={shared.cursor}>▼</span>
         )}
 
         <div className="navbarContainerRow">
           <SixteenthNotes />
           <h2>Música de Fundo: {bgmVolume}</h2>
         </div>
-        <div className={styles.flexRow}>
+        <div className={shared.flexRow}>
           <button
             type="button"
             className={styles.volumeButton}

@@ -1,0 +1,45 @@
+.tutorialButton {
+  position: relative;
+  text-wrap: nowrap;
+  padding: var(--fs-8) var(--smaller);
+  border-radius: var(--size-5);
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-color);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 32, 64, 0.75),
+    rgba(5, 16, 36, 0.85)
+  );
+  border: var(--size-1) solid var(--nav-panel-line-soft);
+  box-shadow: inset 0 0 var(--size-12) rgba(0, 140, 255, 0.08);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.tutorialButton:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 52, 96, 0.9),
+    rgba(7, 24, 52, 0.95)
+  );
+  border-color: var(--nav-panel-line);
+}
+
+.tutorialButton.selected {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 95, 208, 0.55),
+    rgba(6, 40, 110, 0.7)
+  );
+  border-color: var(--nav-panel-line);
+}
+
+.languageHint {
+  max-width: 100%;
+  text-wrap: wrap;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-14);
+}
