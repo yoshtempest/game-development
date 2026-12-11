@@ -207,8 +207,7 @@ export function runPetSkill(
       deps.summonsPetBlindRef.current = next;
       deps.onVisual?.({
         kind: "tornado",
-        x: battle.npcHP > 0 ? npc.x : playerX,
-        y: battle.npcHP > 0 ? npc.y : playerY,
+        fromX: playerX, dir: 1
       });
       break;
     }

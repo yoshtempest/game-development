@@ -11,10 +11,10 @@
 
 .tornado {
   position: absolute;
-  transform: translate(-50%, -100%);
   width: auto;
   pointer-events: none;
   z-index: 16;
+  max-height: 20vw;
   animation:
     tornadoSpin 700ms linear infinite,
     tornadoFade 2000ms ease-in-out both;
@@ -22,8 +22,8 @@
 
 .tsunami {
   position: absolute;
-  transform: translate(-50%, -100%);
   width: auto;
+  max-height: 20vw;
   pointer-events: none;
   z-index: 15;
   animation: tsunamiSweep 1500ms ease-out both;
@@ -58,6 +58,7 @@
 @keyframes tornadoFade {
   0% {
     opacity: 0;
+    transform: translate(-50%, -100%) translateX(0);
   }
   15% {
     opacity: 1;
@@ -67,8 +68,10 @@
   }
   100% {
     opacity: 0;
+    transform: translate(-50%, -100%) translateX(var(--travel, 0));
   }
 }
+
 
 @keyframes tsunamiSweep {
   0% {

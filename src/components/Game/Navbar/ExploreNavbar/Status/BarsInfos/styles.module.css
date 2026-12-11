@@ -37,7 +37,7 @@
   color: var(--text-color);
 }
 
-.statusName svg {
+.statusName webp {
   width: 15px;
   height: 15px;
   stroke-width: 2.5;

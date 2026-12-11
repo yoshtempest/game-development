@@ -18,7 +18,7 @@ import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
  */
 export type PetSkillVisualEvent =
   | { kind: "cat"; catId: RaparigaCatId }
-  | { kind: "tornado"; x: number; y: number }
+  | { kind: "tornado"; fromX: number; dir: 1 | -1 }
   | { kind: "tsunami"; fromX: number; dir: 1 | -1 };
 
 export type PetSkillRunDeps = {

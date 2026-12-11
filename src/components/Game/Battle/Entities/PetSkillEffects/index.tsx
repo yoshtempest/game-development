@@ -77,7 +77,14 @@ export function PetSkillEffects({
     );
   }
 
+  const distance =
+    visual.dir > 0
+      ? ProjectileConstants.MAP_WIDTH - visual.fromX
+      : visual.fromX;
+  const travel = visual.dir * distance * battleScaleX;
+
   if (visual.kind === "tornado") {
+
     return (
       <img
         key={visual.nonce}
@@ -86,22 +93,21 @@ export function PetSkillEffects({
         src={TORNADO_SRC}
         alt=""
         className={styles.tornado}
-        style={{
-          left: visual.x * battleScaleX,
-          top: visual.y * battleScaleY,
-          height: TILE_SIZE * 2.2,
-        }}
+        style={
+          {
+            left: visual.fromX * battleScaleX,
+            top: player.y * battleScaleY,
+            height: TILE_SIZE * 4,
+            "--travel": `${travel}px`,
+          } as CSSProperties & { "--travel": string }
+        }
       />
     );
   }
 
   // Tsunami: a onda sai da posição do jogador e varre até a borda do lado do
   // inimigo. A distância em px reusa a escala da arena, não o viewport direto.
-  const distance =
-    visual.dir > 0
-      ? ProjectileConstants.MAP_WIDTH - visual.fromX
-      : visual.fromX;
-  const travel = visual.dir * distance * battleScaleX;
+
 
   return (
     <img
