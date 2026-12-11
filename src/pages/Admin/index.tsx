@@ -7,20 +7,23 @@ import { useInventory } from "@/contexts/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { NpcCardImage } from "@/components/Game/NpcCard";
 import { ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/data/admin";
+import { PET_DROPS } from "@/data/characters/pets/petDrops";
 import { EQUIPMENT_LIST, type EquipmentId } from "@/data/equipment";
 import {
   RANK_COLORS,
   RANK_LABELS,
   SLOT_LABELS,
 } from "@/data/equipment/definitions";
+import { PETS } from "@/data/equipment/pets";
 import { ITEMS } from "@/data/items";
 import { getCardNpcType } from "@/data/npc";
 import { loadGame, saveGame } from "@/services/save/saveService";
+import { petFallbackImagePath } from "@/utils/character/petVisuals";
 import { SLOT_ICONS } from "@/utils/equipment/equipmentMenu";
 import { itemPath } from "@/utils/paths";
 import styles from "./styles.module.css";
 
-type Tab = "items" | "equipment";
+type Tab = "items" | "equipment" | "pets";
 
 type AdminItem = {
   id: ItemId;
@@ -35,6 +38,15 @@ type AdminEquipment = {
   name: string;
   slot: EquipmentSlot;
   rank: EquipmentRank;
+};
+
+type AdminPet = {
+  id: EquipmentId;
+  name: string;
+  rank: EquipmentRank;
+  /** Pasta do sprite em `public/assets/npcs/pets/`. */
+  npcType: string;
+  image: string;
 };
 
 type Feedback = {
@@ -76,15 +88,43 @@ const ALL_ITEMS: AdminItem[] = (Object.keys(ITEMS) as ItemId[])
 
 /**
  * Equipamentos moram em outro registro (`EQUIPMENT_LIST`, chave própria de
- * storage), por isso não aparecem em `ITEMS`. O painel lista os dois catálogos
- * porque, para testar, arma/armadura/pet são tão "item do jogo" quanto poção.
+ * storage), por isso não aparecem em `ITEMS`. Pets também são equipamentos no
+ * storage, mas ganharam aba própria — aqui ficam só arma/armadura/acessório/
+ * bolsa para as duas listas não se repetirem.
  */
-const ALL_EQUIPMENT: AdminEquipment[] = EQUIPMENT_LIST.map((entry) => ({
-  id: entry.id,
-  name: entry.name,
-  slot: entry.slot,
-  rank: entry.rank,
-})).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+const ALL_EQUIPMENT: AdminEquipment[] = EQUIPMENT_LIST.filter(
+  (entry) => entry.slot !== "pet",
+)
+  .map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    slot: entry.slot,
+    rank: entry.rank,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+/**
+ * Pets são `PETS` (slot `pet`), mas o sprite não fica no id do equipamento:
+ * `PET_DROPS` resolve o nome da pasta em `public/assets/npcs/pets/` e o
+ * fallback remove o prefixo `pet_` para os que ainda não têm entrada de drop.
+ */
+const ALL_PETS: AdminPet[] = PETS.map((pet) => {
+  const npcType = PET_DROPS[pet.id]?.npcType ?? pet.id.replace("pet_", "");
+  return {
+    id: pet.id,
+    name: pet.name,
+    rank: pet.rank,
+    npcType,
+    image: petFallbackImagePath(npcType),
+  };
+}).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+/** Rótulo do contador de resultados, singular e plural por aba. */
+const RESULT_LABELS: Record<Tab, readonly [string, string]> = {
+  items: ["item", "itens"],
+  equipment: ["equipamento", "equipamentos"],
+  pets: ["pet", "pets"],
+};
 
 /** Busca sem acento e sem caixa: "pocao" encontra "Poção". */
 function normalize(value: string): string {
@@ -106,9 +146,10 @@ export default function Admin() {
   const navigate = useNavigate();
   const { items, addItem, hasSpaceFor, maxSlots } = useInventory();
   const { player } = usePlayer();
-  const { addDrop, getQuantityTotal } = useEquipment();
+  const { addDrop, getQuantityTotal, getEquippedInfo } = useEquipment();
 
   const character = player.character;
+  const equippedPetId = getEquippedInfo(character, "pet")?.id ?? null;
 
   const [unlocked, setUnlocked] = useState(readUnlocked);
   const [password, setPassword] = useState("");
@@ -165,8 +206,24 @@ export default function Admin() {
     );
   }, [query]);
 
+  const filteredPets = useMemo(() => {
+    const term = normalize(query.trim());
+    if (!term) return ALL_PETS;
+    return ALL_PETS.filter(
+      (pet) =>
+        normalize(pet.name).includes(term) ||
+        normalize(pet.id).includes(term) ||
+        normalize(pet.npcType).includes(term) ||
+        normalize(RANK_LABELS[pet.rank]).includes(term),
+    );
+  }, [query]);
+
   const resultCount =
-    tab === "items" ? filteredItems.length : filteredEquipment.length;
+    tab === "items"
+      ? filteredItems.length
+      : tab === "equipment"
+        ? filteredEquipment.length
+        : filteredPets.length;
 
   function handleUnlock(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -219,14 +276,14 @@ export default function Admin() {
     });
   }
 
-  function handleAddEquipment(equipment: AdminEquipment) {
-    // Equipamento vai para a coleção do personagem (não para a mochila).
+  function handleAddCollection(entry: { id: EquipmentId; name: string }) {
+    // Equipamento/pet vai para a coleção do personagem (não para a mochila).
     // `addDrop` já cuida de somar na chave certa e tocar o som.
-    addDrop(character, equipment.id);
-    const total = getQuantityTotal(character, equipment.id) + 1;
+    addDrop(character, entry.id);
+    const total = getQuantityTotal(character, entry.id) + 1;
     setFeedback({
       kind: "success",
-      text: `${equipment.name} +1 na coleção (agora x${total}).`,
+      text: `${entry.name} +1 na coleção (agora x${total}).`,
     });
   }
 
@@ -340,6 +397,19 @@ export default function Admin() {
             Equipamentos
             <span className={styles.tabCount}>{ALL_EQUIPMENT.length}</span>
           </button>
+          <button
+            className={`${styles.tab} ${tab === "pets" ? styles.tabActive : ""}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === "pets"}
+            onClick={() => {
+              setTab("pets");
+              setFeedback(null);
+            }}
+          >
+            Pets
+            <span className={styles.tabCount}>{ALL_PETS.length}</span>
+          </button>
         </div>
 
         <label className={styles.search}>
@@ -355,8 +425,8 @@ export default function Admin() {
           />
         </label>
         <span className={styles.resultCount}>
-          {resultCount} {tab === "items" ? "item" : "equip."}
-          {resultCount === 1 ? "" : "s"}
+          {resultCount}{" "}
+          {RESULT_LABELS[tab][resultCount === 1 ? 0 : 1]}
         </span>
       </div>
 
@@ -422,7 +492,7 @@ export default function Admin() {
             );
           })}
         </div>
-      ) : (
+      ) : tab === "equipment" ? (
         <div className={styles.grid}>
           {filteredEquipment.map((equipment) => {
             const owned = getQuantityTotal(character, equipment.id);
@@ -431,7 +501,7 @@ export default function Admin() {
                 key={equipment.id}
                 className={styles.item}
                 type="button"
-                onClick={() => handleAddEquipment(equipment)}
+                onClick={() => handleAddCollection(equipment)}
                 aria-label={`Pegar 1 ${equipment.name}`}
               >
                 <span className={styles.itemTop}>
@@ -458,6 +528,51 @@ export default function Admin() {
                     {RANK_LABELS[equipment.rank]}
                   </span>
                   <span className={styles.itemId}>{equipment.id}</span>
+                </span>
+
+                <span className={styles.itemAction}>Pegar 1x</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className={styles.grid}>
+          {filteredPets.map((pet) => {
+            const owned =
+              getQuantityTotal(character, pet.id) +
+              (equippedPetId === pet.id ? 1 : 0);
+            return (
+              <button
+                key={pet.id}
+                className={styles.item}
+                type="button"
+                onClick={() => handleAddCollection(pet)}
+                title={`${pet.name} · ${RANK_LABELS[pet.rank]}`}
+                aria-label={`Pegar 1 ${pet.name}`}
+              >
+                <span className={styles.itemTop}>
+                  <img
+                    className={styles.itemImage}
+                    src={pet.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {owned > 0 && (
+                    <span className={styles.owned}>x{owned}</span>
+                  )}
+                </span>
+
+                <span className={styles.itemName}>{pet.name}</span>
+
+                <span className={styles.itemMeta}>
+                  <span
+                    className={styles.itemType}
+                    style={{ color: RANK_COLORS[pet.rank] }}
+                  >
+                    Pet · {RANK_LABELS[pet.rank]}
+                  </span>
+                  <span className={styles.itemId}>{pet.id}</span>
                 </span>
 
                 <span className={styles.itemAction}>Pegar 1x</span>
