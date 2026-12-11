@@ -1,0 +1,52 @@
+/*
+ * Ângulo do setor já revelado. Registrar a custom property permite animar o
+ * valor entre os ticks do cooldown; sem o `@property` a máscara saltaria em
+ * passos.
+ */
+@property --cooldown-elapsed {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/*
+ * Camada escura que cobre a arte enquanto a habilidade recarrega. `z-index: -1`
+ * mantém rótulo/contador acima; o botão cria stacking context (`z-index` na
+ * classe `.abilityButton`), então a camada ainda pinta sobre o fundo do botão.
+ *
+ * A máscara cônica revela o botão no sentido horário: o setor transparente
+ * cresce de 0° até 360° e o preto termina de sumir junto com o cooldown. O
+ * `border-radius: inherit` mantém o recorte circular do botão.
+ */
+.cooldownOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: inherit;
+
+  -webkit-mask-image: conic-gradient(
+    transparent 0deg,
+    transparent var(--cooldown-elapsed),
+    black var(--cooldown-elapsed),
+    black 360deg
+  );
+  mask-image: conic-gradient(
+    transparent 0deg,
+    transparent var(--cooldown-elapsed),
+    black var(--cooldown-elapsed),
+    black 360deg
+  );
+
+  transition: --cooldown-elapsed 100ms linear;
+
+  pointer-events: none;
+  will-change: mask-image;
+}
+
+/* Cooldown */
+.cooldown {
+  font-size: var(--fs-14);
+  font-weight: bold;
+}

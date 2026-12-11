@@ -44,7 +44,7 @@ import { useRegenTimer } from "@/hooks/player/useRegenTimer";
 import { useExploreLocation } from "@/hooks/scene/useExploreLocation";
 import { CombatTutorialProvider } from "@/contexts/CombatTutorialContext";
 import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
-import { PerformanceOverlay } from "@/components/Game/PerformanceOverlay";
+import { PerformanceOverlay } from "@/components/Game/Online/PerformanceOverlay";
 import { Animations } from "./Controls/Animations";
 
 export function GameApp() {

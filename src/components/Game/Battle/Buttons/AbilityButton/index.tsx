@@ -1,7 +1,10 @@
 import type { CSSProperties } from "react";
 
 import styles from "./styles.module.css";
-import type { Props } from "./types"
+import type { Props } from "./types";
+import { CooldownOverlay } from "@/components/Game/Battle/Overlay/Cooldown";
+import { ReadyBurst } from "./ReadyBurst";
+import { useCooldownReturn } from "./useCooldownReturn";
 
 /**
  * Botão base unificado para todas as habilidades de batalha.
@@ -45,6 +48,15 @@ export function AbilityButton({
   imageSize = "cover",
 }: Props) {
   const locked = disabled || (type === "standard" && !ready);
+
+  // O overlay/flash só fazem sentido nas habilidades com cooldown de relógio;
+  // `useCooldownReturn` fica antes dos returns de `hold`/`combo` para manter a
+  // ordem de hooks estável.
+  const cooldown = useCooldownReturn({
+    active: type === "standard",
+    ready,
+    remaining,
+  });
 
   // Helper para pegar classe customizada ou padrão
   const c = (key: keyof CustomAbilityClasses) =>
@@ -163,6 +175,8 @@ export function AbilityButton({
       title={title}
       style={inlineStyle}
     >
+      {cooldown.cooling && <CooldownOverlay progress={cooldown.progress} />}
+      {cooldown.flash && <ReadyBurst />}
       {renderExtra?.beforeLabel}
       {type === "count" && (
         <span className={c("count")}>

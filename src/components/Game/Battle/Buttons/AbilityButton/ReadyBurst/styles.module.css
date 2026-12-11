@@ -1,0 +1,87 @@
+/* =========================
+   RECARGA: OVERLAY + RETORNO
+   ========================= */
+
+
+/* Brilho na borda no instante em que o cooldown zera. */
+.readyGlow {
+  position: absolute;
+  inset: calc(var(--size-4) * -1);
+  z-index: 3;
+
+  border: var(--size-2) solid rgba(255, 255, 255, 0.9);
+  border-radius: inherit;
+
+  box-shadow:
+    0 0 var(--size-24) var(--ability-aurora),
+    inset 0 0 var(--size-16) rgba(255, 255, 255, 0.7);
+
+  pointer-events: none;
+  opacity: 0;
+
+  animation: readyGlow 300ms ease-out forwards;
+}
+
+@keyframes readyGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Faíscas radiais ao redor do botão; o ângulo vem de `--sparkle-angle`. */
+.sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+
+  width: var(--size-6);
+  height: var(--size-6);
+  margin-top: calc(var(--size-6) / -2);
+  margin-left: calc(var(--size-6) / -2);
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--white) 0%,
+    var(--ability-aurora) 45%,
+    transparent 72%
+  );
+  box-shadow: 0 0 var(--size-6) var(--ability-aurora);
+
+  pointer-events: none;
+  opacity: 0;
+
+  animation: sparkleBurst 300ms ease-out forwards;
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--sparkle-angle)) translateX(var(--size-20))
+      scale(0.2);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--sparkle-angle)) translateX(var(--size-40))
+      scale(0.1);
+  }
+}
+
+/* Tooltip nativo já funciona via title attribute */

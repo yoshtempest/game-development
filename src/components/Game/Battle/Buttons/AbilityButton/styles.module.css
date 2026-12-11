@@ -39,9 +39,9 @@
 
 .abilityDisabled,
 :disabled {
-  opacity: 0.5;
+  opacity: 0.9;
   cursor: not-allowed;
-  border-color: var(--accent-30);
+  border-color: var(--accent-80);
 }
 
 /* Container para type="combo" */
@@ -58,12 +58,6 @@
   gap: var(--size-6);
   font-size: var(--fs-10);
   white-space: wrap;
-}
-
-/* Cooldown */
-.cooldown {
-  font-size: var(--fs-14);
-  font-weight: bold;
 }
 
 /* Custo/valor */
@@ -116,5 +110,3 @@
 
   pointer-events: none;
 }
-
-/* Tooltip nativo já funciona via title attribute */
