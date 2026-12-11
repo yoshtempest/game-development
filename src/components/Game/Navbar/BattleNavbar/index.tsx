@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
-import styles from "./styles.module.css";
 import { useBattleNavbarMenu } from "@/hooks/battle/useBattleNavbarMenu";
 import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
 import { NavbarContainer } from "@/components/Game/Navbar/NavbarContainer";
@@ -39,14 +38,14 @@ export function BattleNavbar() {
   if (location === "menu") {
     return (
       <nav
-        className={`${styles.battleNavbar} ${isClosing ? styles.closing : ""}`}
+        className={`navbar ${isClosing ? "closing" : ""}`}
         onAnimationEnd={handleCloseAnimationEnd}
       >
-        <ul className={styles.list}>
+        <ul className="navbarList">
           {options.map((item, index) => (
             <li
               key={item.label}
-              className={`${styles.item} ${
+              className={`navbarItem ${
                 selectedIndex === index ? "active" : ""
               }`}
               onClick={() => onSelect(index)}
@@ -54,7 +53,7 @@ export function BattleNavbar() {
               <img
                 loading="lazy"
                 decoding="async"
-                className={styles.icon}
+                className="navbarIcon"
                 src={item.icon}
                 alt=""
               />

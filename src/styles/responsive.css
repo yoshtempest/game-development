@@ -4,3 +4,11 @@
  * `styles/viewport.css`, o app é rotacionado e essas regras não se aplicam
  * mais — o bloco foi removido para não conflitar com o novo esquema.
  */
+
+ @media (orientation: portrait) {
+  /* Orientação forçada landscape: troca vw ↔ vh nos eixos. */
+  .navbar {
+    width: 15vh;
+    height: 93vw;
+  }
+}

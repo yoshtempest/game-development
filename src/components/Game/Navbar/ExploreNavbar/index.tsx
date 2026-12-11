@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
-import type { AnimationEvent, ComponentType, LazyExoticComponent } from "react";
+import type { ComponentType, LazyExoticComponent } from "react";
 
-import styles from "./styles.module.css";
 import { useNavbarMenu } from "@/hooks/menu/useNavbar";
 import { useNavbar } from "@/contexts/NavbarContext";
 import { NavbarContainer } from "@/components/Game/Navbar/NavbarContainer";
@@ -33,23 +32,18 @@ const SCREENS: Record<MenuScreen, LazyExoticComponent<ComponentType>> = {
 
 export function Navbar() {
   const { screen, selectedIndex, options, onSelect } = useNavbarMenu();
-  const { isClosing, finishClose } = useNavbar();
-
-  function handleCloseAnimationEnd(e: AnimationEvent<HTMLElement>) {
-    if (isClosing && e.animationName === styles.slideToRight) finishClose();
-  }
+  const { isClosing } = useNavbar();
 
   if (screen === "menu") {
     return (
       <nav
-        className={`${styles.navbar} ${isClosing ? styles.closing : ""}`}
-        onAnimationEnd={handleCloseAnimationEnd}
+        className={`navbar ${isClosing ? "closing" : ""}`}
       >
-        <ul className={styles.list}>
+        <ul className="navbarList">
           {options.map((item, index) => (
             <li
               key={item.label}
-              className={`${styles.item} ${
+              className={`navbarItem ${
                 selectedIndex === index ? "active" : ""
               }`}
               onClick={() => onSelect(index)}
@@ -57,7 +51,7 @@ export function Navbar() {
               <img
                 loading="lazy"
                 decoding="async"
-                className={styles.icon}
+                className="navbarIcon"
                 src={item.icon}
                 alt=""
                 onError={hideBrokenImage}
