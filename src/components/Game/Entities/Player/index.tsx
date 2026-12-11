@@ -29,6 +29,7 @@ export const Player = memo(function Player({
   PLAYER_SIZE,
   hasPeru,
   moving,
+  zIndex,
   remoteName,
   emote,
 }: Props) {
@@ -50,8 +51,13 @@ export const Player = memo(function Player({
     ? `moving${spriteDirection.charAt(0).toUpperCase() + spriteDirection.slice(1)}`
     : spriteDirection;
 
-  const spritePath = hasPeru
-    ? `/${character}/movement/withPeru/${spriteName}.webp`
+  // Montado na montaria: usa a pasta withMount e fica menor/mais alto (sentado).
+  const mounted = hasPeru ?? false;
+  const displaySize = mounted ? PLAYER_SIZE * 0.82 : PLAYER_SIZE;
+  const mountCenterX = (PLAYER_SIZE - displaySize) / 2;
+
+  const spritePath = mounted
+    ? `/${character}/movement/withMount/${spriteName}.webp`
     : `/${character}/movement/${spriteName}.webp`;
 
   const idleSrc = playerPath(spritePath);
@@ -69,21 +75,25 @@ export const Player = memo(function Player({
   const entityY = gridY * TILE_SIZE - height * TILE_SIZE * HEIGHT_STEP_OFFSET;
   const shadow = computeEntityShadow(entityX, entityY, mapWidth, mapHeight);
 
+  const baseZIndex = zIndex ?? getEntityZIndex(gridY);
+
   return (
     <>
       <div
         aria-hidden
         style={{
           position: "absolute",
-          width: PLAYER_SIZE,
-          height: PLAYER_SIZE,
-          left: gridX * TILE_SIZE - 11,
-          top: gridY * TILE_SIZE - (PLAYER_SIZE - TILE_SIZE - gridY),
+          width: displaySize,
+          height: displaySize,
+          left: gridX * TILE_SIZE - 11 + mountCenterX,
+          top:
+            gridY * TILE_SIZE -
+            (PLAYER_SIZE - TILE_SIZE - gridY),
           // A sombra acompanha o espelhamento do passo vertical.
           transform: `translate(-10%, -20%) scaleX(${
             direction === "left" ? -1 : verticalFlip
           })`,
-          zIndex: getEntityZIndex(gridY) - 1,
+          zIndex: baseZIndex - 1,
           transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
           pointerEvents: "none",
         }}
@@ -106,12 +116,15 @@ export const Player = memo(function Player({
       <div
         style={{
           position: "absolute",
-          width: PLAYER_SIZE,
-          height: PLAYER_SIZE,
-          left: gridX * TILE_SIZE - 11,
-          top: gridY * TILE_SIZE - height * TILE_SIZE * HEIGHT_STEP_OFFSET,
+          width: displaySize,
+          height: displaySize,
+          left: gridX * TILE_SIZE - 11 + mountCenterX,
+          top:
+            gridY * TILE_SIZE -
+            height * TILE_SIZE * HEIGHT_STEP_OFFSET +
+            10,
           transform: `translate(-10%, -20%) scaleX(${direction === "left" ? -1 : 1})`,
-          zIndex: getEntityZIndex(gridY),
+          zIndex: baseZIndex,
           transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
         }}
       >

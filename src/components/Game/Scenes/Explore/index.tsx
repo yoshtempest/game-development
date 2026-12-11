@@ -10,6 +10,7 @@ import { MountToggle } from "@/components/Game/Interactions/MountToggle";
 import { useExplorePet } from "@/hooks/scene/pet/useExplorePet";
 import { usePetFollower } from "@/hooks/scene/pet/usePetFollower";
 import { isPetHidden } from "@/gameRules/movement/petFollow";
+import { getEntityZIndex } from "@/utils/entityDepth";
 import { NPC } from "@/components/Game/Entities/Npc";
 import { Tombstone } from "@/components/Game/Entities/Tombstone";
 import { Plate } from "@/components/Game/Map/Plate";
@@ -617,32 +618,79 @@ export function ExploreScene({
 
         {/* <LevelSteps heightMap={heightMap} TILE_SIZE={TILE_SIZE} /> */}
 
-        {explorePet.pet && !explorePet.mounted && !isPetHidden(petTrail) && (
-          <PetFollower
-            npcType={explorePet.pet.npcType}
-            stars={explorePet.pet.stars}
-            gridX={petTrail.follower.gridX}
-            gridY={petTrail.follower.gridY}
-            height={petTrail.follower.height}
-            direction={petTrail.follower.direction}
-            moving={player.moving}
+        {explorePet.pet &&
+          !explorePet.mounted &&
+          !isPetHidden(petTrail) && (
+            <PetFollower
+              npcType={explorePet.pet.npcType}
+              stars={explorePet.pet.stars}
+              gridX={petTrail.follower.gridX}
+              gridY={petTrail.follower.gridY}
+              height={petTrail.follower.height}
+              direction={petTrail.follower.direction}
+              moving={player.moving}
+              TILE_SIZE={TILE_SIZE}
+              PLAYER_SIZE={PLAYER_SIZE}
+            />
+          )}
+
+        {/* Montado: pet e personagem dividem o mesmo tile/direção. O z-index
+            depende da direção (down/up: pet na frente; right/left: player na
+            frente), para a sobreposição ficar coerente com o sprite. */}
+        {explorePet.pet &&
+          explorePet.mounted &&
+          (() => {
+            const petFront =
+              player.direction === "down" || player.direction === "up";
+            const baseZ = getEntityZIndex(player.gridY);
+            // Espaço de 3 níveis: sombra do player (playerZ-1), player, pet — sem colisão.
+            const petZ = petFront ? baseZ + 2 : baseZ;
+            const playerZ = petFront ? baseZ + 1 : baseZ + 2;
+            return (
+              <>
+                <PetFollower
+                  npcType={explorePet.pet.npcType}
+                  stars={explorePet.pet.stars}
+                  gridX={player.gridX}
+                  gridY={player.gridY}
+                  height={player.height}
+                  direction={player.direction}
+                  moving={player.moving}
+                  TILE_SIZE={TILE_SIZE}
+                  PLAYER_SIZE={PLAYER_SIZE}
+                  zIndex={petZ}
+                />
+                <Player
+                  character={player.character}
+                  direction={player.direction}
+                  gridX={player.gridX}
+                  gridY={player.gridY}
+                  height={player.height}
+                  TILE_SIZE={TILE_SIZE}
+                  PLAYER_SIZE={PLAYER_SIZE}
+                  hasPeru={player.hasPeru}
+                  moving={player.moving}
+                  emote={player.emote}
+                  zIndex={playerZ}
+                />
+              </>
+            );
+          })()}
+
+        {!(explorePet.pet && explorePet.mounted) && (
+          <Player
+            character={player.character}
+            direction={player.direction}
+            gridX={player.gridX}
+            gridY={player.gridY}
+            height={player.height}
             TILE_SIZE={TILE_SIZE}
             PLAYER_SIZE={PLAYER_SIZE}
+            hasPeru={player.hasPeru}
+            moving={player.moving}
+            emote={player.emote}
           />
         )}
-
-        <Player
-          character={player.character}
-          direction={player.direction}
-          gridX={player.gridX}
-          gridY={player.gridY}
-          height={player.height}
-          TILE_SIZE={TILE_SIZE}
-          PLAYER_SIZE={PLAYER_SIZE}
-          hasPeru={player.hasPeru}
-          moving={player.moving}
-          emote={player.emote}
-        />
 
         {questDirection && (
           <QuestDirectionArrow

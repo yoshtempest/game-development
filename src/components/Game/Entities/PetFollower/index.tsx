@@ -23,6 +23,11 @@ type Props = {
   moving?: boolean;
   TILE_SIZE: number;
   PLAYER_SIZE: number;
+  /**
+   * Sobrescreve o z-index calculado. Usado no modo montado, onde o pet e o
+   * jogador dividem o mesmo tile e a ordem depende da direção.
+   */
+  zIndex?: number;
 };
 
 /**
@@ -44,6 +49,7 @@ export const PetFollower = memo(function PetFollower({
   moving = false,
   TILE_SIZE,
   PLAYER_SIZE,
+  zIndex,
 }: Props) {
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
 
@@ -78,7 +84,7 @@ export const PetFollower = memo(function PetFollower({
           (PLAYER_SIZE - size) -
           height * TILE_SIZE * HEIGHT_STEP_OFFSET,
         transform: `translate(-10%, -20%) scaleX(${mirror})`,
-        zIndex: getEntityZIndex(gridY) - 1,
+        zIndex: zIndex ?? getEntityZIndex(gridY) - 1,
         transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
         pointerEvents: "none",
       }}
