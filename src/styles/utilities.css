@@ -250,7 +250,6 @@
 
 .abilityButton:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
   animation: none;
   border-color: var(--border-medium);
 }
