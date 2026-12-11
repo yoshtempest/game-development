@@ -248,7 +248,7 @@ export function Settings() {
   return (
     <div className="containerOfNavbar">
       <div className={`${styles.battleContainer} `}>
-        <VolumeSection {...volume} />
+        <VolumeSection {...volume} containerDirection="row"/>
         {battleInfo && playerStats && classData && playerSummary && (
           <>
             <h2 className={styles.center}>Configurações de Batalha</h2>

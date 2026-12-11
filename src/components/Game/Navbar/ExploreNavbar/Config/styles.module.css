@@ -4,7 +4,7 @@
   top: 5%;
   right: 0;
   gap: var(--size-20);
-  width: calc(var(--game-viewport-width) - var(--size-6));
+  width: calc(var(--game-viewport-width) - var(--size-77));
   height: var(--vh-90);
   align-items: flex-start;
   justify-content: center;

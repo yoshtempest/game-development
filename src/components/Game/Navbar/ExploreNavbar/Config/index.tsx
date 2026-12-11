@@ -121,6 +121,7 @@ export function Config() {
             onSfxUp={() => setSfxVolume(Math.min(sfxVolume + 10, 100))}
             onBgmDown={() => setBgmVolume(Math.max(bgmVolume - 10, 0))}
             onBgmUp={() => setBgmVolume(Math.min(bgmVolume + 10, 100))}
+            containerDirection="column"
           />
         </div>
       )}
