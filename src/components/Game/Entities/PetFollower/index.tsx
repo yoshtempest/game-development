@@ -5,6 +5,7 @@ import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
 
 import { PET_FOLLOWER_SIZE_RATIO } from "@/data/characters/pets/petFollow";
+import { getMountLayerClip } from "@/data/characters/pets/mountLayers";
 
 import { getEntityZIndex } from "@/utils/entityDepth";
 import {
@@ -28,6 +29,13 @@ type Props = {
    * jogador dividem o mesmo tile e a ordem depende da direção.
    */
   zIndex?: number;
+  /**
+   * Camada da montaria. No modo montado a mesma sprite é desenhada duas vezes
+   * (back atrás do player, front na frente) com clip-path complementar, para o
+   * personagem ficar "sentado" entre a frente e as costas do pet sem gerar
+   * imagem nova. Ausente = sprite inteira (comportamento normal/seguidor).
+   */
+  mountLayer?: "back" | "front";
 };
 
 /**
@@ -50,6 +58,7 @@ export const PetFollower = memo(function PetFollower({
   TILE_SIZE,
   PLAYER_SIZE,
   zIndex,
+  mountLayer,
 }: Props) {
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
 
@@ -70,6 +79,13 @@ export const PetFollower = memo(function PetFollower({
   const size = PLAYER_SIZE * PET_FOLLOWER_SIZE_RATIO;
   const starStyle = petStarStyle(stars);
   const mirror = direction === "left" ? -1 : verticalFlip;
+  // Só a camada frontal é recortada (cabeça/plumas por cima do player). A
+  // camada traseira renderiza a sprite inteira atrás do player, evitando que o
+  // recorte geométrico "corte" o corpo do personagem ao meio.
+  const mountClip =
+    mountLayer === "front"
+      ? getMountLayerClip(npcType, direction).front
+      : undefined;
 
   return (
     <div
@@ -108,6 +124,7 @@ export const PetFollower = memo(function PetFollower({
           filter: starStyle.filter,
           transform: starStyle.transform,
           transformOrigin: "bottom center",
+          clipPath: mountClip,
         }}
       />
     </div>

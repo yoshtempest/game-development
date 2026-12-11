@@ -634,18 +634,18 @@ export function ExploreScene({
             />
           )}
 
-        {/* Montado: pet e personagem dividem o mesmo tile/direção. O z-index
-            depende da direção (down/up: pet na frente; right/left: player na
-            frente), para a sobreposição ficar coerente com o sprite. */}
+        {/* Montado: pet e personagem dividem o mesmo tile/direção. A mesma
+            sprite do pet é desenhada 2x: inteira atrás (costas/base) e só a
+            região frontal recortada na frente — o player fica no meio, sentado
+            sobre a montaria, sem gerar imagem nova. */}
         {explorePet.pet &&
           explorePet.mounted &&
           (() => {
-            const petFront =
-              player.direction === "down" || player.direction === "up";
             const baseZ = getEntityZIndex(player.gridY);
-            // Espaço de 3 níveis: sombra do player (playerZ-1), player, pet — sem colisão.
-            const petZ = petFront ? baseZ + 2 : baseZ;
-            const playerZ = petFront ? baseZ + 1 : baseZ + 2;
+            // Ordem visual (frente->trás): frente do pet, player, base do pet.
+            const backZ = baseZ + 1;
+            const playerZ = baseZ + 3;
+            const frontZ = baseZ + 4;
             return (
               <>
                 <PetFollower
@@ -658,7 +658,8 @@ export function ExploreScene({
                   moving={player.moving}
                   TILE_SIZE={TILE_SIZE}
                   PLAYER_SIZE={PLAYER_SIZE}
-                  zIndex={petZ}
+                  zIndex={backZ}
+                  mountLayer="back"
                 />
                 <Player
                   character={player.character}
@@ -672,6 +673,19 @@ export function ExploreScene({
                   moving={player.moving}
                   emote={player.emote}
                   zIndex={playerZ}
+                />
+                <PetFollower
+                  npcType={explorePet.pet.npcType}
+                  stars={explorePet.pet.stars}
+                  gridX={player.gridX}
+                  gridY={player.gridY}
+                  height={player.height}
+                  direction={player.direction}
+                  moving={player.moving}
+                  TILE_SIZE={TILE_SIZE}
+                  PLAYER_SIZE={PLAYER_SIZE}
+                  zIndex={frontZ}
+                  mountLayer="front"
                 />
               </>
             );
