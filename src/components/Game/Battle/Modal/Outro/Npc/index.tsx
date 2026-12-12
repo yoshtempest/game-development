@@ -32,7 +32,7 @@ export function BattleNpcOutro({
   onNext,
 }: Props) {
   const title = getNpcDisplayName(npcType, isAlfa);
-  const message = getNpcOutroLine(npcType, result);
+  const message = getNpcOutroLine(npcType, result, isAlfa);
 
   useBattleOutroNpcSound(npcType, result);
 

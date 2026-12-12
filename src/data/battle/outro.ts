@@ -65,11 +65,11 @@ export function getOutroLine(
 /**
  * Falas do NPC na fase de outro dele, do ponto de vista do próprio NPC.
  *
- * Vazio de propósito: a apresentação do NPC existe para todos os alfas/bosses,
- * mas as falas específicas ainda não foram escritas. Quem for preenchendo entra
- * aqui por `NpcType`; o fallback genérico mantém a fase visível para qualquer
- * criatura e o compilador não obriga cada NPC a ter texto (o universo é grande
- * demais para travar o build por causa de uma fala).
+ * A chave é o `NpcType` base — a batalha carrega o tipo base e o booleano
+ * `isAlfa`, nunca o id do alfa (ex.: o Edson luta como `hungryDeath` + alfa).
+ * Quem for preenchendo entra aqui; o fallback genérico mantém a fase visível
+ * para qualquer criatura e o compilador não obriga cada NPC a ter texto (o
+ * universo é grande demais para travar o build por causa de uma fala).
  */
 export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
   maugrelo: {
@@ -108,27 +108,35 @@ export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
     victory: "Sinta o poder do meu prime, moleque!",
     defeat: "Ai que dor na lombar meu fi...",
   },
-  edson: {
+};
+
+/**
+ * Falas próprias das versões alfa, também por `NpcType` base (o mesmo critério
+ * de `NPC_ALFA_NAMES`). Assim Edson (`hungryDeath` alfa) não fala como um Morto
+ * de Fome comum; sem entrada aqui o alfa herda a fala da forma base.
+ */
+export const NPC_ALFA_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
+  hungryDeath: {
     victory: "Essa coca é de noissss",
     defeat: "essa cadela me largou mermo?",
   },
-  blackMouth: {
+  hungryDog: {
     victory: "HEHEHE, vou vomitar no chão da sala!",
     defeat: "Au au au au au...",
   },
-  wandinha: {
+  vandinhaFragment: {
     victory: "I'll dance, dance, dance. With my hands, hands!",
     defeat: "Não me toque, seu fracassado!",
   },
-  kingGoat: {
+  goat: {
     victory: "Eu sou o rei, aquele que governa os bodes, eu sou BODÃO!",
     defeat: "Vou tomar uma, cansei dessa vida já..",
   },
-  kingPiu: {
+  piupiu: {
     victory: "Você pinta como eu pinto?",
     defeat: "Mas que belo pinto, hein?",
   },
-  friedRice: {
+  rice: {
     victory: "Eu evolui, por meio da dor e dor experimentos realizados, EU ME TORNEI UM REI, MUAHAHA!",
     defeat: "Não saciei a fome, eu sou inútil...",
   },
@@ -137,7 +145,14 @@ export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
 export function getNpcOutroLine(
   npcType: string,
   type: "victory" | "defeat",
+  isAlfa = false,
 ): string {
-  const line = isNpcType(npcType) ? NPC_OUTRO_LINES[npcType]?.[type] : undefined;
-  return line ?? (type === "victory" ? "Hmpf. Fraco." : "Impossível...");
+  const fallback = type === "victory" ? "Hmpf. Fraco." : "Impossível...";
+  if (!isNpcType(npcType)) return fallback;
+
+  const line = isAlfa
+    ? (NPC_ALFA_OUTRO_LINES[npcType]?.[type] ?? NPC_OUTRO_LINES[npcType]?.[type])
+    : NPC_OUTRO_LINES[npcType]?.[type];
+
+  return line ?? fallback;
 }
