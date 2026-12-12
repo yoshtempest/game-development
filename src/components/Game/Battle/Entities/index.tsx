@@ -34,7 +34,6 @@ import { DomainExpansionEffects } from "@/components/Game/Battle/Effects/Domain/
 import { MugetsuDisintegration } from "@/components/Game/Battle/Effects/Marshadow/MugetsuDisintegration";
 import { NatsukiSphere } from "@/components/Game/Battle/Entities/Projectiles/NatsukiSphere";
 import { BabidiBombDrop } from "./Projectiles/BabidiBombDrop";
-import { getOpponentOutroResult } from "@/gameRules/battle/outro";
 import type { Props } from "./types";
 
 export function BattleEntities({
@@ -73,6 +72,7 @@ export function BattleEntities({
   npcBleeding = false,
   preAtomic = false,
   outroExpression = null,
+  npcOutroResult = null,
   hidePlayer = false,
   atomicHalo = false,
   atomicFlash = false,
@@ -136,9 +136,7 @@ export function BattleEntities({
             npcBleeding={npcBleeding}
             purpleHole={purpleHole}
             pushCount={npc.pushCount}
-            outroResult={
-              outroExpression ? getOpponentOutroResult(outroExpression) : null
-            }
+            outroResult={npcOutroResult}
           />
 
           <NpcProjectile

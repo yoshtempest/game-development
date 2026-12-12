@@ -1,3 +1,5 @@
+import { isNpcType } from "@/data/npc/npc";
+
 type OutroLines = {
   victory: string;
   defeat: string;
@@ -58,4 +60,23 @@ export function getOutroLine(
     OUTRO_LINES[character]?.[type] ??
     (type === "victory" ? "Vitória!" : "Derrota...")
   );
+}
+
+/**
+ * Falas do NPC na fase de outro dele, do ponto de vista do próprio NPC.
+ *
+ * Vazio de propósito: a apresentação do NPC existe para todos os alfas/bosses,
+ * mas as falas específicas ainda não foram escritas. Quem for preenchendo entra
+ * aqui por `NpcType`; o fallback genérico mantém a fase visível para qualquer
+ * criatura e o compilador não obriga cada NPC a ter texto (o universo é grande
+ * demais para travar o build por causa de uma fala).
+ */
+export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {};
+
+export function getNpcOutroLine(
+  npcType: string,
+  type: "victory" | "defeat",
+): string {
+  const line = isNpcType(npcType) ? NPC_OUTRO_LINES[npcType]?.[type] : undefined;
+  return line ?? (type === "victory" ? "Hmpf. Fraco." : "Impossível...");
 }

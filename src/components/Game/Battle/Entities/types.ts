@@ -110,6 +110,11 @@ export type Props = {
   /** Vitória/derrota: jogador troca para expressions/<tipo>.webp (battleOutro). */
   outroExpression?: "victory" | "defeat" | null;
   /**
+   * Resultado do ponto de vista do NPC (inverso do player). O NPC troca de
+   * sprite logo que a batalha acaba, antes da fase de outro do player.
+   */
+  npcOutroResult?: "victory" | "defeat" | null;
+  /**
    * Esconde o sprite do player local: a cinemática do "Retrocesso Temporal"
    * (#284) desenha a própria cópia dele saindo pelo portal.
    */

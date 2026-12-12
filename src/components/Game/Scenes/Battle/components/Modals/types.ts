@@ -6,9 +6,13 @@ export type Props = {
   showClear: boolean;
   isTraining: boolean;
   showOutro: "victory" | "defeat" | null;
+  /** Fase em que só o NPC está em cena, antes do outro do player. */
+  showNpcOutro: boolean;
   /** Só alfas e bosses (ou acima) montam o BattleOutro. */
   hasBattleOutro: boolean;
   handleCloseOutro: () => void;
+  /** Fecha a fala do NPC e abre o outro do player. */
+  handleCloseNpcOutro: () => void;
   playerCharacter: CharacterId;
   showHighlight: boolean;
   highlightData: ReplayData | null;

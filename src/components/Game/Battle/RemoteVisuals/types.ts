@@ -28,6 +28,7 @@ type LocalSceneKey =
   | "layer"
   | "npcBleeding"
   | "purpleHole"
+  | "npcOutroResult"
   | "playerNameTag";
 
 /** O que o `Player` da arena lê do jogador. */

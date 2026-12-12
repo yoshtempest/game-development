@@ -70,12 +70,16 @@ export type BattleSceneApi = {
   showVictory: boolean;
   showDefeat: boolean;
   showOutro: BattleOutroResult | null;
+  /** Fase em que só o NPC está em cena, antes do outro do player. */
+  showNpcOutro: boolean;
   /** Alfa ou classe boss+; controla o modal e os sprites de fim de batalha. */
   hasBattleOutro: boolean;
   showHighlight: boolean;
   highlightData: ReplayData | null;
   handleCloseHighlight: () => void;
   handleCloseOutro: () => void;
+  /** Fecha a fala do NPC e abre o outro do player. */
+  handleCloseNpcOutro: () => void;
   handleRetry: () => void;
   handleContinue: () => void;
   navigate: NavigateFunction;

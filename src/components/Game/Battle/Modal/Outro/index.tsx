@@ -9,7 +9,7 @@ import { useBattleOutroSound } from "@/hooks/battle/modals/useOutroSound";
 import { getOpponentOutroResult } from "@/gameRules/battle/outro";
 import { getNpcDisplayName } from "@/data/npc/displayNames";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
-import { NpcOutroPortrait } from "./NpcPortrait";
+import { NpcOutroPortrait } from "./Npc/Portrait";
 
 type Props = {
   character: string;
@@ -30,7 +30,7 @@ export function BattleOutro({
   const title = type === "victory" ? "Vitória" : "Derrota";
   const message = getOutroLine(character, type);
 
-  useBattleOutroSound(character, type, npcType);
+  useBattleOutroSound(character, type);
 
   const { dialogueSpeedMs } = useSettings();
   const { displayedText, isComplete, skip } = useTypewriter(
