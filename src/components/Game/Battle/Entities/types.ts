@@ -110,8 +110,9 @@ export type Props = {
   /** Vitória/derrota: jogador troca para expressions/<tipo>.webp (battleOutro). */
   outroExpression?: "victory" | "defeat" | null;
   /**
-   * Resultado do ponto de vista do NPC (inverso do player). O NPC troca de
-   * sprite logo que a batalha acaba, antes da fase de outro do player.
+   * Resultado do ponto de vista do NPC (inverso do player). Quando definido, o
+   * NPC troca para `victory.webp`/`defeat.webp` e ignora o fade-out da morte —
+   * ele entra em cena antes da fase de outro do player, como o player faz.
    */
   npcOutroResult?: "victory" | "defeat" | null;
   /**

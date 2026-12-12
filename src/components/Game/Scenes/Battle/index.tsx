@@ -535,10 +535,18 @@ export function BattleScene(props: Props) {
   // O NPC entra em cena antes do player: o sprite dele usa o resultado assim
   // que a batalha termina, independente da fase do outro do player. A regra do
   // outro (classe alfa/boss, fora do treino) é a mesma dos dois lados.
+  // `battle.isNpcDying` entra junto para a troca acontecer no instante em que o
+  // NPC morre, sem passar pelo fade-out da morte (o `onNpcDeath` que liga
+  // `showVictory` só roda 300ms depois).
+  const arenaResult: "victory" | "defeat" | null = showDefeat
+    ? "defeat"
+    : showVictory || battle.isNpcDying
+      ? "victory"
+      : null;
   const npcOutroResult =
-    isTraining || !hasBattleOutro || outroResult == null
+    isTraining || isPvp || !hasBattleOutro || arenaResult == null
       ? null
-      : getOpponentOutroResult(outroResult);
+      : getOpponentOutroResult(arenaResult);
 
   const { setBattleCollision } = usePlayerActions();
 

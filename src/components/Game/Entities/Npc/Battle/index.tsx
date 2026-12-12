@@ -115,10 +115,10 @@ export function NPCBattle({
 
   const src = isExploding
     ? npcPathProjectile("/explosion.webp")
-    : isHungryDeathRunning
-      ? npcPath(`/hungryDeath/run${runFrame + 1}.webp`)
-      : outroResult
-        ? npcPath(`/${npcType}/${outroResult}.webp`)
+    : outroResult
+      ? npcPath(`/${npcType}/${outroResult}.webp`)
+      : isHungryDeathRunning
+        ? npcPath(`/hungryDeath/run${runFrame + 1}.webp`)
         : `${basePath}`;
 
   // Alguns bosses não possuem o sprite resolvido (ex.: idle.webp na 2ª fase).
@@ -165,12 +165,21 @@ export function NPCBattle({
     });
   };
 
+  // ── Sprite do outro ───────────────────────────────────────────────────────
+  // NPC com direito a BattleOutro não desaparece no fade da morte: troca para
+  // `defeat.webp`/`victory.webp` e continua em cena, como o player faz. Sem
+  // `outroResult`, o fade-out normal do `isDying`/`isUnderground` segue valendo.
+  const showOutroSprite = outroResult != null;
+  const hideForDeath = (isDying || isUnderground) && !showOutroSprite;
+
   // ── Furo da esfera purple ─────────────────────────────────────────────────
   // Só aparece se a purple matou o NPC: em vez de sumir no fade, o sprite fica
   // visível e perde um pedaço circular no lado central-direito (o ponto do
   // impacto). O `%` do furo é no espaço LOCAL da imagem e precisa compensar o
   // `scaleX(-1)` da direita para o buraco cair sempre no lado direito da TELA.
-  const showPurpleHole = purpleHole && isDying && !isExploding;
+  // O sprite do BattleOutro tem prioridade: a luta terminou, o NPC não some.
+  const showPurpleHole =
+    purpleHole && isDying && !isExploding && !showOutroSprite;
   const holeX = direction === "right" ? 28 : 72;
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
@@ -250,8 +259,8 @@ export function NPCBattle({
               position: "absolute",
               bottom: 0,
               left: 0,
-              opacity: showPurpleHole ? 1 : isDying || isUnderground ? 0 : 1,
-              filter: isDying ? "grayscale(100%)" : "none",
+              opacity: showPurpleHole ? 1 : hideForDeath ? 0 : 1,
+              filter: hideForDeath ? "grayscale(100%)" : "none",
               ...(showPurpleHole
                 ? {
                     maskImage: holeMask,
