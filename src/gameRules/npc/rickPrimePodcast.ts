@@ -1,5 +1,40 @@
 import type { RickPrimePodcastEpisode } from "@/data/dialogues/rickPrimePodcast";
 
+const FEMALE_CHARACTERS = new Set<string>(["drika", "laricell", "camyKaze", "yra"]);
+
+export function isFemalePlayerCharacter(characterId: string): boolean {
+  return FEMALE_CHARACTERS.has(characterId);
+}
+
+/**
+ * Ajusta marcadores de gênero nas falas do Rick Prime.
+ * Suporta:
+ * - `{masc/fem}` (ex.: `{moleque/garota}`)
+ * - `palavra(a)` (ex.: `garoto(a)` -> garoto/garota, `bem-vindo(a)`)
+ */
+export function formatRickPrimeDialogue(
+  dialogue: Dialogue[],
+  isFemale: boolean,
+): Dialogue[] {
+  return dialogue.map((line) => {
+    const message = formatGenderedText(line.message, isFemale);
+    if (message === line.message) return line;
+    return { ...line, message };
+  });
+}
+
+function formatGenderedText(text: string, isFemale: boolean): string {
+  const byPair = text.replace(/\{([^}/]+)\/([^}]+)\}/g, (_m, masc: string, fem: string) =>
+    isFemale ? fem : masc,
+  );
+  return byPair.replace(/(\p{L}+)\(a\)/gu, (_m, base: string) => {
+    if (!isFemale) return base;
+    if (base.endsWith("o")) return `${base.slice(0, -1)}a`;
+    if (base.endsWith("O")) return `${base.slice(0, -1)}A`;
+    return `${base}a`;
+  });
+}
+
 /** Cena padrão onde o Rick Prime aparece pela primeira vez. */
 export const RICK_PRIME_DEFAULT_SCENE_PATH = "/jomasioEntrance/one";
 

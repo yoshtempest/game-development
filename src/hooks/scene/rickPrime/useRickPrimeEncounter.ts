@@ -11,6 +11,8 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import {
   NO_RICK_PRIME_PROGRESS,
   RICK_PRIME_DEFAULT_SCENE_PATH,
+  formatRickPrimeDialogue,
+  isFemalePlayerCharacter,
   normalizeRickPrimeProgress,
   pickRickPrimeEpisode,
   pickRickPrimeNextScene,
@@ -165,6 +167,7 @@ export function useRickPrimeEncounter(scenePath: string) {
 
       const current = progressRef.current;
       const episode = pickRickPrimeEpisode(current, RICK_PRIME_PODCAST);
+      const isFemale = isFemalePlayerCharacter(player.character);
 
       const next: RickPrimeProgress = {
         ...current,
@@ -175,13 +178,13 @@ export function useRickPrimeEncounter(scenePath: string) {
       setProgress(next);
 
       if (episode) {
-        dialogueSystem.start(episode.dialogue, () => {
+        dialogueSystem.start(formatRickPrimeDialogue(episode.dialogue, isFemale), () => {
           startLeaveAnimation();
         });
         return;
       }
 
-      dialogueSystem.start(rickPrimeLostPatienceDialogue, () => {
+      dialogueSystem.start(formatRickPrimeDialogue(rickPrimeLostPatienceDialogue, isFemale), () => {
         navigateWithFade(RICK_PRIME_BATTLE_ROUTE, {
           state: { battleOrigin: location.pathname },
         });
@@ -189,6 +192,7 @@ export function useRickPrimeEncounter(scenePath: string) {
     },
     [
       phase,
+      player.character,
       progressRef,
       setProgress,
       navigateWithFade,
