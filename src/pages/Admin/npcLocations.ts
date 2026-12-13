@@ -13,6 +13,7 @@ import {
   RICK_PRIME_DEFAULT_SCENE_PATH,
   RICK_PRIME_SCENE_POOL,
 } from "@/gameRules/npc/rickPrimePodcast";
+import { npcPath } from "@/utils/paths";
 import type { SceneNPCData } from "@/utils/types/maps/exploreScene";
 
 export type NpcLocationEntry = {
@@ -22,6 +23,7 @@ export type NpcLocationEntry = {
   route: string;
   gridX: number;
   gridY: number;
+  image?: string;
 };
 
 type SceneGroup = {
@@ -55,6 +57,19 @@ function npcNameFromSrc(src: unknown): string | null {
   const match = src.match(/\/npc\/([^/]+)\//) ?? src.match(/\/npcs\/[^/]+\/([^/]+)\//);
   if (!match?.[1]) return null;
   return match[1];
+}
+
+function resolveNpcImage(npc: SceneNPCData): string | undefined {
+  if (typeof npc.src === "string") return npc.src;
+  if (typeof npc.src === "function") {
+    try {
+      const result = npc.src({} as never);
+      return typeof result === "string" ? result : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
 }
 
 function resolveNpcName(npc: SceneNPCData): { name: string; npcId: string } {
@@ -92,6 +107,7 @@ function buildNpcLocations(): NpcLocationEntry[] {
           route: `${group.routePrefix}/${sceneId}`,
           gridX: npc.gridX,
           gridY: npc.gridY,
+          image: resolveNpcImage(npc),
         });
       }
     }
@@ -112,6 +128,7 @@ function buildNpcLocations(): NpcLocationEntry[] {
       route,
       gridX: spawn.gridX,
       gridY: spawn.gridY,
+      image: npcPath("/rickPrime/default.webp"),
     });
   }
   // Garante a cena padrão caso não esteja no pool.
@@ -126,6 +143,7 @@ function buildNpcLocations(): NpcLocationEntry[] {
       route,
       gridX: spawn.gridX,
       gridY: spawn.gridY,
+      image: npcPath("/rickPrime/default.webp"),
     });
   }
 

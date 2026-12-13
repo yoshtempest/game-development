@@ -32,9 +32,22 @@ export function AdminNpcLocations({ entries }: Props) {
             key={`${entry.route}-${entry.npcId}-${entry.gridX}-${entry.gridY}-${index}`}
             className={styles.row}
           >
-            <div className={styles.nameBlock}>
-              <span className={styles.name}>{entry.name}</span>
-              <span className={styles.id}>{entry.npcId}</span>
+            <div className={styles.left}>
+              {entry.image ? (
+                <img
+                  className={styles.avatar}
+                  src={entry.image}
+                  alt={entry.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className={styles.avatarPlaceholder} aria-hidden="true" />
+              )}
+              <div className={styles.nameBlock}>
+                <span className={styles.name}>{entry.name}</span>
+                <span className={styles.id}>{entry.npcId}</span>
+              </div>
             </div>
             <div className={styles.meta}>
               <span className={styles.route}>{entry.route}</span>
