@@ -21,6 +21,7 @@ import {
   type Feedback,
   type Tab,
 } from "./catalog";
+import { NPC_LOCATIONS } from "./npcLocations";
 
 function readUnlocked(): boolean {
   try {
@@ -112,12 +113,27 @@ export function useAdminPanel() {
     );
   }, [query]);
 
+  const filteredNpcLocations = useMemo(() => {
+    const term = normalize(query.trim());
+    if (!term) return NPC_LOCATIONS;
+    return NPC_LOCATIONS.filter((entry) => {
+      return (
+        normalize(entry.name).includes(term) ||
+        normalize(entry.npcId).includes(term) ||
+        normalize(entry.route).includes(term) ||
+        normalize(entry.sceneId).includes(term)
+      );
+    });
+  }, [query]);
+
   const resultCount =
     tab === "items"
       ? filteredItems.length
       : tab === "equipment"
         ? filteredEquipment.length
-        : filteredPets.length;
+        : tab === "pets"
+          ? filteredPets.length
+          : filteredNpcLocations.length;
 
   const resultLabel = RESULT_LABELS[tab][resultCount === 1 ? 0 : 1];
 
@@ -220,6 +236,7 @@ export function useAdminPanel() {
     filteredItems,
     filteredEquipment,
     filteredPets,
+    filteredNpcLocations,
     resultCount,
     resultLabel,
     counts: CATALOG_COUNTS,

@@ -70,19 +70,21 @@ export default function Admin() {
 
           <AdminFeedback feedback={panel.feedback} />
 
-          <AdminNpcLocations />
-
-          <AdminCatalog
-            tab={panel.tab}
-            items={panel.filteredItems}
-            equipment={panel.filteredEquipment}
-            pets={panel.filteredPets}
-            ownedItems={panel.ownedItems}
-            getCollectionQuantity={panel.getCollectionQuantity}
-            equippedPetId={panel.equippedPetId}
-            onAddItem={panel.addItemToBag}
-            onAddCollection={panel.addToCollection}
-          />
+          {panel.tab === "npcs" ? (
+            <AdminNpcLocations entries={panel.filteredNpcLocations} />
+          ) : (
+            <AdminCatalog
+              tab={panel.tab}
+              items={panel.filteredItems}
+              equipment={panel.filteredEquipment}
+              pets={panel.filteredPets}
+              ownedItems={panel.ownedItems}
+              getCollectionQuantity={panel.getCollectionQuantity}
+              equippedPetId={panel.equippedPetId}
+              onAddItem={panel.addItemToBag}
+              onAddCollection={panel.addToCollection}
+            />
+          )}
 
           {panel.resultCount === 0 && (
             <p className={styles.empty}>

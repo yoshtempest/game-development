@@ -9,6 +9,10 @@ import { JOMASIO_ENTRANCE_SCENES } from "@/scenes/jomasioEntrance";
 import { LIBRARY_SCENES } from "@/scenes/library";
 import { PCROOM_SCENES } from "@/scenes/pcroom";
 import { getNpcDisplayName } from "@/data/npc/displayNames";
+import {
+  RICK_PRIME_DEFAULT_SCENE_PATH,
+  RICK_PRIME_SCENE_POOL,
+} from "@/gameRules/npc/rickPrimePodcast";
 import type { SceneNPCData } from "@/utils/types/maps/exploreScene";
 
 export type NpcLocationEntry = {
@@ -62,6 +66,17 @@ function resolveNpcName(npc: SceneNPCData): { name: string; npcId: string } {
   };
 }
 
+const RICK_PRIME_SPAWNS: Record<string, { gridX: number; gridY: number }> = {
+  "/jomasioEntrance/one": { gridX: 2, gridY: 7 },
+  "/jomasioEntrance/two": { gridX: 2, gridY: 7 },
+  "/hall/one": { gridX: 2, gridY: 6 },
+  "/cafeteria/one": { gridX: 3, gridY: 6 },
+  "/cantina/one": { gridX: 3, gridY: 6 },
+  "/playground/one": { gridX: 2, gridY: 6 },
+  "/brodi/one": { gridX: 2, gridY: 6 },
+  "/library/one": { gridX: 2, gridY: 6 },
+};
+
 function buildNpcLocations(): NpcLocationEntry[] {
   const entries: NpcLocationEntry[] = [];
 
@@ -80,6 +95,38 @@ function buildNpcLocations(): NpcLocationEntry[] {
         });
       }
     }
+  }
+
+  // Rick Prime é injetado por hook (posição dinâmica). Lista os spawns possíveis.
+  const seen = new Set<string>();
+  for (const route of RICK_PRIME_SCENE_POOL) {
+    if (seen.has(route)) continue;
+    seen.add(route);
+    const spawn = RICK_PRIME_SPAWNS[route] ?? { gridX: 2, gridY: 6 };
+    const parts = route.split("/").filter(Boolean);
+    const sceneId = parts[1] ?? route;
+    entries.push({
+      name: "Rick Prime (dinâmico)",
+      npcId: "rickPrime",
+      sceneId,
+      route,
+      gridX: spawn.gridX,
+      gridY: spawn.gridY,
+    });
+  }
+  // Garante a cena padrão caso não esteja no pool.
+  if (!seen.has(RICK_PRIME_DEFAULT_SCENE_PATH)) {
+    const route = RICK_PRIME_DEFAULT_SCENE_PATH;
+    const spawn = RICK_PRIME_SPAWNS[route] ?? { gridX: 2, gridY: 7 };
+    const parts = route.split("/").filter(Boolean);
+    entries.push({
+      name: "Rick Prime (dinâmico)",
+      npcId: "rickPrime",
+      sceneId: parts[1] ?? route,
+      route,
+      gridX: spawn.gridX,
+      gridY: spawn.gridY,
+    });
   }
 
   return entries.sort((a, b) => a.name.localeCompare(b.name, "pt-BR") || a.route.localeCompare(b.route));

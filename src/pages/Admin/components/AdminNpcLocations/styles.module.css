@@ -102,3 +102,13 @@
   color: var(--white-60);
   text-align: center;
 }
+
+.current {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--white-60);
+}
+
+.current strong {
+  color: #93c5fd;
+}
