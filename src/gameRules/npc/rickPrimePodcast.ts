@@ -1,20 +1,41 @@
 import type { RickPrimePodcastEpisode } from "@/data/dialogues/rickPrimePodcast";
 
+/** Cena padrão onde o Rick Prime aparece pela primeira vez. */
+export const RICK_PRIME_DEFAULT_SCENE_PATH = "/jomasioEntrance/one";
+
+/**
+ * Pool de cenas para onde o Rick Prime pode teleportar. Inclui a cena padrão.
+ * Usar pathnames reais de exploração (rotas do router).
+ */
+export const RICK_PRIME_SCENE_POOL = [
+  "/jomasioEntrance/one",
+  "/jomasioEntrance/two",
+  "/hall/one",
+  "/cafeteria/one",
+  "/cantina/one",
+  "/playground/one",
+  "/brodi/one",
+  "/library/one",
+] as const;
+
 /**
  * Progresso salvo dos encontros com o Rick Prime.
  *
  * `encounters` conta quantas vezes o jogador falou com ele e `heard` guarda
  * o `id` dos episódios já ouvidos — é o `heard` que garante que ele nunca
  * repete uma fala, mesmo depois de recarregar o jogo.
+ * `locationSceneId` é o pathname da cena onde ele está atualmente.
  */
 export type RickPrimeProgress = {
   encounters: number;
   heard: number[];
+  locationSceneId: string;
 };
 
 export const NO_RICK_PRIME_PROGRESS: RickPrimeProgress = {
   encounters: 0,
   heard: [],
+  locationSceneId: RICK_PRIME_DEFAULT_SCENE_PATH,
 };
 
 /**
@@ -69,6 +90,18 @@ export function pickRickPrimeEpisode(
 }
 
 /**
+ * Sorteia a próxima cena do Rick Prime, diferente da atual quando possível.
+ */
+export function pickRickPrimeNextScene(
+  currentSceneId: string,
+  random: () => number = Math.random,
+): string {
+  const pool = RICK_PRIME_SCENE_POOL.filter((scene) => scene !== currentSceneId);
+  const choices = pool.length > 0 ? pool : [...RICK_PRIME_SCENE_POOL];
+  return choices[Math.floor(random() * choices.length)] ?? RICK_PRIME_DEFAULT_SCENE_PATH;
+}
+
+/**
  * Save antigo ou corrompido volta ao início em vez de quebrar o sorteio:
  * `heard` fora do formato faria o Rick Prime repetir falas ou nunca lutar.
  */
@@ -83,5 +116,10 @@ export function normalizeRickPrimeProgress(
   const heard = Array.isArray(data.heard)
     ? data.heard.filter((id): id is number => typeof id === "number")
     : [];
-  return { encounters, heard };
+  const locationSceneId =
+    typeof (data as { locationSceneId?: unknown }).locationSceneId === "string" &&
+    (data as { locationSceneId: string }).locationSceneId.length > 0
+      ? (data as { locationSceneId: string }).locationSceneId
+      : RICK_PRIME_DEFAULT_SCENE_PATH;
+  return { encounters, heard, locationSceneId };
 }

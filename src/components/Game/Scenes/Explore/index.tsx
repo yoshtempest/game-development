@@ -60,6 +60,7 @@ import {
 } from "@/data/dialogues/sceneMemories";
 import { useAutoWalk } from "@/hooks/scene/autoWalk/useAutoWalk";
 import { RemotePlayers } from "@/components/Game/RemotePlayers";
+import { useRickPrimeEncounter } from "@/hooks/scene/rickPrime/useRickPrimeEncounter";
 import type { ExploreSceneComponentProps } from "./types";
 
 export function ExploreScene({
@@ -195,11 +196,13 @@ export function ExploreScene({
     height: player.height,
   });
   const { play: playSansTalking } = useSansTalking(dialogueSystem.isOpen);
+  const rickPrime = useRickPrimeEncounter(location.pathname);
   const hasStarted = useRef(false);
 
   const resolvedNpcs = useMemo(
-    () =>
-      npcs.map((npc) => {
+    () => {
+      const base = rickPrime.rickPrimeNpc ? [...npcs, rickPrime.rickPrimeNpc] : npcs;
+      return base.map((npc) => {
         const resolvedSrc =
           typeof npc.src === "function"
             ? npc.src({ ...npcContext, dialogueIndex: dialogueSystem.index })
@@ -210,10 +213,12 @@ export function ExploreScene({
           size:
             typeof npc.size === "function" ? npc.size(resolvedSrc) : npc.size,
         };
-      }),
+      });
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       npcs,
+      rickPrime.rickPrimeNpc,
       flags,
       quests,
       items,
@@ -495,6 +500,26 @@ export function ExploreScene({
             key={`encounter-${encounterNpc.gridX}-${encounterNpc.gridY}`}
             {...encounterNpc}
             TILE_SIZE={TILE_SIZE}
+          />
+        )}
+
+        {rickPrime.portalPos && rickPrime.phase !== "gone" && (
+          <img
+            src={rickPrime.portalSrc}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{
+              position: "absolute",
+              width: TILE_SIZE * 1.4,
+              height: TILE_SIZE * 1.4,
+              left: rickPrime.portalPos.gridX * TILE_SIZE - TILE_SIZE * 0.2,
+              top: rickPrime.portalPos.gridY * TILE_SIZE - TILE_SIZE * 0.6,
+              zIndex: getEntityZIndex(rickPrime.portalPos.gridY),
+              pointerEvents: "none",
+              opacity: rickPrime.phase === "entering" ? 0.3 : 1,
+              transition: "opacity 300ms ease",
+            }}
           />
         )}
 

@@ -4,6 +4,7 @@ import { AdminCatalog } from "./components/AdminCatalog";
 import { AdminFeedback } from "./components/AdminFeedback";
 import { AdminGate } from "./components/AdminGate";
 import { AdminHeader } from "./components/AdminHeader";
+import { AdminNpcLocations } from "./components/AdminNpcLocations";
 import { AdminToolbar } from "./components/AdminToolbar";
 import { useAdminPanel } from "./useAdminPanel";
 import styles from "./styles.module.css";
@@ -68,6 +69,8 @@ export default function Admin() {
           />
 
           <AdminFeedback feedback={panel.feedback} />
+
+          <AdminNpcLocations />
 
           <AdminCatalog
             tab={panel.tab}

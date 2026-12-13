@@ -6,7 +6,6 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useProfessionProgress } from "@/contexts/ProfessionProgressContext";
 import { useProfessionBadge } from "@/contexts/ProfessionBadgeContext";
 
-import { useRickPrimeEncounter } from "@/hooks/scene/rickPrime/useRickPrimeEncounter";
 import {
   useDoofusRick,
   type DoofusRickSpot,
@@ -60,11 +59,6 @@ type Props = {
 
 const MINE_COOLDOWN_MS = THREE_THOUSAND_MS;
 
-/**
- * Tile do Rick Prime na entrada do Jomásio: canto esquerdo do pátio, livre
- * das rochas (y=10) e fora do caminho entre o spawn (7,12) e a porta (7,7).
- */
-const RICK_PRIME_TILE = { gridX: 3, gridY: 11 };
 
 /**
  * Pontos onde o Doofus Rick pode estar a cada visita. Só o pátio de baixo
@@ -117,7 +111,6 @@ export function JomasioEntranceScene({ sceneId }: Props) {
   const equippedWeaponId = useEquippedWeaponId();
   const { showProfessionBadge } = useProfessionBadge();
 
-  const { rickPrimeNpc } = useRickPrimeEncounter(RICK_PRIME_TILE);
   const { doofusRickNpc } = useDoofusRick(DOOFUS_RICK_SPOTS);
 
   const sceneWithRicks = useMemo(
@@ -127,12 +120,11 @@ export function JomasioEntranceScene({ sceneId }: Props) {
             ...scene,
             npcs: [
               ...(scene.npcs ?? []),
-              rickPrimeNpc,
               ...(doofusRickNpc ? [doofusRickNpc] : []),
             ],
           }
         : scene,
-    [scene, rickPrimeNpc, doofusRickNpc],
+    [scene, doofusRickNpc],
   );
 
   const [popup, setPopup] = useState<string | null>(null);
