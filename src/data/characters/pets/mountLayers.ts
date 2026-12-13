@@ -36,9 +36,9 @@ const MOUNT_LAYER_OVERRIDES: Partial<
 > = {
   // Peru (turkey): ajuste inicial; afine os percentuais conforme a arte.
   turkey: {
-    down: { front: "inset(0 0 60% 0)" },
-    up: { front: "inset(60% 0 0 0)" },
-    right: { front: "inset(0 0 0 50%)" },
+    down: { front: "inset(100% 0 0 0)" },
+    up: { front: "inset(100% 0 0 0)" },
+    right: { front: "inset(0 0 0 80%)" },
   },
 };
 
