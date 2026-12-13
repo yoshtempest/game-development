@@ -107,7 +107,8 @@ export function PetSkillEffects({
 
   // Tsunami: a onda sai da posição do jogador e varre até a borda do lado do
   // inimigo. A distância em px reusa a escala da arena, não o viewport direto.
-
+  // Flip: padrão scaleX(-1); inimigo à esquerda (dir < 0) => scaleX(1).
+  const tsunamiFlip = visual.dir < 0 ? 1 : -1;
 
   return (
     <img
@@ -123,7 +124,8 @@ export function PetSkillEffects({
           top: player.y * battleScaleY,
           height: TILE_SIZE * 4,
           "--travel": `${travel}px`,
-        } as CSSProperties & { "--travel": string }
+          "--flip": tsunamiFlip,
+        } as CSSProperties & { "--travel": string; "--flip": number }
       }
     />
   );
