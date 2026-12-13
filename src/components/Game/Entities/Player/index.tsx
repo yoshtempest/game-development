@@ -6,6 +6,7 @@ import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
 import { getEntityZIndex } from "@/utils/entityDepth";
 import { MAP_GRID_COLS, MAP_GRID_ROWS } from "@/data/grid";
+import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { NameTag } from "@/components/Game/Entities/NameTag";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
@@ -53,8 +54,6 @@ export const Player = memo(function Player({
 
   // Montado na montaria: usa a pasta withMount e fica menor/mais alto (sentado).
   const mounted = hasPeru ?? false;
-  const displaySize = mounted ? PLAYER_SIZE * 0.82 : PLAYER_SIZE;
-  const mountCenterX = (PLAYER_SIZE - displaySize) / 2;
 
   const spritePath = mounted
     ? `/${character}/movement/withMount/${spriteName}.webp`
@@ -64,6 +63,11 @@ export const Player = memo(function Player({
   const emoteSrc =
     emote && !moving ? playerPath(`/${character}/movement/${emote}.webp`) : null;
   const src = emoteSrc && emoteSrc !== missingEmoteSrc ? emoteSrc : idleSrc;
+
+  // Escala por exceção (lista em data/sprites/playerSpriteScale.ts).
+  const spriteScale = getPlayerSpriteScale(src);
+  const displaySize = (mounted ? PLAYER_SIZE * 0.82 : PLAYER_SIZE) * spriteScale;
+  const mountCenterX = (PLAYER_SIZE - displaySize) / 2;
 
   function handleSpriteError() {
     if (src === emoteSrc) setMissingEmoteSrc(emoteSrc);
@@ -83,7 +87,7 @@ export const Player = memo(function Player({
         aria-hidden
         style={{
           position: "absolute",
-          width: displaySize,
+          width: displaySize - 20,
           height: displaySize,
           left: gridX * TILE_SIZE - 11 + mountCenterX,
           top:
@@ -93,6 +97,7 @@ export const Player = memo(function Player({
           transform: `translate(-10%, -20%) scaleX(${
             direction === "left" ? -1 : verticalFlip
           })`,
+          opacity: shadow.opacity,
           zIndex: baseZIndex - 1,
           transition: `left ${EXPLORE_MOVE_INTERVAL}ms, top ${EXPLORE_MOVE_INTERVAL}ms`,
           pointerEvents: "none",
