@@ -20,13 +20,11 @@ const petSkillClasses: CustomAbilityClasses = {
   button: styles.button,
   ready: styles.ready,
   cooldown: styles.cooldown,
-  skillName: styles.skillName,
 };
 
 export function PetSkillButton({
   ready,
   remaining,
-  skillName,
   imageUrl,
   disabled = false,
   onClick,
@@ -43,13 +41,6 @@ export function PetSkillButton({
         backgroundImage: imageUrl ? `url("${imageUrl}")` : undefined,
         backgroundSize: imageUrl ? "cover" : undefined,
         backgroundPosition: imageUrl ? "center" : undefined,
-      }}
-      renderExtra={{
-        beforeLabel: (
-          <span className={styles.skillName}>
-            {remaining > 0 ? "" : (skillName ?? "")}
-          </span>
-        ),
       }}
     />
   );

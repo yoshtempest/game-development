@@ -286,7 +286,6 @@ export function BattleAbilities({
                 petSkill.definition,
                 petSkill.nextCatId,
               )}
-              skillName={petSkill.definition.skill.name}
               ready={petSkill.ready}
               remaining={petSkill.remaining}
               cooldownMs={petSkill.definition.skill.cooldownMs}
