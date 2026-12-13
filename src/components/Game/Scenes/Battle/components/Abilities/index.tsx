@@ -5,10 +5,15 @@ import {
   CURSED_ENERGY_HEAL_RATIO,
   BLINK_ENERGY_COST,
   DIVERGENT_FIST_COST,
+  sphereEnergyCost,
 } from "@/gameRules/battle/cursedEnergy";
-import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
+import {
+  YVEL_WEAPON_SWITCH_MANA_COST,
+  getEnergyName,
+} from "@/gameRules/battle/mana";
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 import { SAMUEL_WEAPON_LABELS } from "@/data/characters/samurion/grimoire";
+import { getActiveAbility } from "@/data/characters/abilities";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import { getPetSkillIcon } from "@/data/characters/pets/petSkills";
 import { playerAbilityBackgroundPath } from "@/utils/paths";
@@ -32,8 +37,11 @@ import { GranReyCeroButton } from "@/components/Game/Battle/Buttons/Marshadow/Gr
 import { BankaiButton } from "@/components/Game/Battle/Buttons/Marshadow/Bankai";
 import { useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
+import { useAbilityFeedback } from "@/hooks/battle/useAbilityFeedback";
+import { useStableCallback } from "@/hooks/useStableCallback";
 import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
 import {
+  getAbilityUnlockLevel,
   getDomainExpansionAbilityId,
   isAbilityUnlocked,
 } from "@/gameRules/player/abilityUnlock";
@@ -151,6 +159,75 @@ export function BattleAbilities({
     ? playerAbilityBackgroundPath(player.character, "domainExpansion")
     : undefined;
 
+  const notifyUnavailable = useAbilityFeedback();
+
+  /**
+   * Traduz o bloqueio do slot no requisito que o jogador precisa cumprir.
+   * A ordem importa: nível e recarga explicam o botão antes de qualquer
+   * motivo específico; custo de energia é o último recurso porque só o
+   * registro de habilidades o conhece.
+   */
+  function getUnavailableReason(slot: AbilitySlot): string {
+    const ability = slot.abilityId
+      ? getActiveAbility(player.character, slot.abilityId)
+      : undefined;
+    const name = slot.label ?? ability?.name ?? "Esta habilidade";
+
+    if (slot.abilityId && isLocked(slot.abilityId)) {
+      const level = getAbilityUnlockLevel(player.character, slot.abilityId);
+      return `${name} é desbloqueada no Nv.${level}.`;
+    }
+
+    if (slot.remaining != null && slot.remaining > 0) {
+      return `${name} estará pronta em ${slot.remaining.toFixed(1)}s.`;
+    }
+
+    if (slot.reason) return slot.reason;
+
+    if (
+      slot.abilityId === "cursedEnergyConversion" &&
+      battle.playerHP >= battle.playerMaxHp
+    ) {
+      return "Sua vida já está cheia — não há o que converter.";
+    }
+
+    if (
+      slot.abilityId === "blink" &&
+      ALL_PREDICATES.isNatsukiDomain(player.state)
+    ) {
+      return "O Blink não pode ser usado dentro da Expansão de Domínio.";
+    }
+
+    const cost = ability?.cost;
+    if (cost != null && battleMana != null && battleMana.playerMana < cost) {
+      const energy = getEnergyName(player.character);
+      return `${name} custa ${cost} de ${energy}; você tem ${Math.floor(battleMana.playerMana)}.`;
+    }
+
+    if (controlsDisabled) {
+      return `Aguarde o momento da batalha para usar ${name}.`;
+    }
+
+    return `${name} não está disponível agora.`;
+  }
+
+  /** Motivo específico das esferas vermelha/roxa (custo em % da energia). */
+  function getSphereBlockedReason(
+    variant: "red" | "purple",
+  ): string | undefined {
+    if (sphere != null) return "Já existe uma esfera em campo.";
+    if (battleMana == null) return undefined;
+    const cost = sphereEnergyCost(variant, battleMana.playerMaxMana);
+    const label = variant === "red" ? "Esfera Vermelha" : "Esfera Roxa";
+    return `${label} custa ${cost} de Energia Amaldiçoada; você tem ${Math.floor(battleMana.playerMana)}.`;
+  }
+
+  // Identidade estável: o listener de teclado não deve ser re-registrado a
+  // cada render da batalha só porque o motivo lê estado que muda.
+  const announceUnavailable = useStableCallback((slot: AbilitySlot) => {
+    notifyUnavailable(getUnavailableReason(slot));
+  });
+
   useAbilityShortcuts({
     abilitySlotsRef,
     controlsDisabled,
@@ -159,6 +236,7 @@ export function BattleAbilities({
     playerCharacter: player.character,
     triggerAbilityCameraFocus,
     domainClashActive,
+    onUnavailable: announceUnavailable,
   });
 
   return (
@@ -185,7 +263,14 @@ export function BattleAbilities({
         const idx = buttons.indexOf(btn);
         if (idx < 0) return;
         const slot = abilitySlotsRef.current[idx];
-        if (!slot || !slot.hold || slot.disabled || !slot.abilityId) return;
+        if (!slot) return;
+        // Botão nativo `disabled` não emite `click` (só `pointerdown` chega
+        // aqui), então é neste ponto que a tentativa bloqueada vira som+toast.
+        if (slot.disabled) {
+          announceUnavailable(slot);
+          return;
+        }
+        if (!slot.hold || !slot.abilityId) return;
         triggerAbilityCameraFocus(player.character, slot.abilityId);
       }}
     >
@@ -194,8 +279,10 @@ export function BattleAbilities({
         (() => {
           abilitySlotsRef.current.push({
             click: petSkill.trigger,
-            disabled: controlsDisabled,
+            disabled: controlsDisabled || !petSkill.ready,
             hold: false,
+            label: petSkill.definition.skill.name,
+            remaining: petSkill.remaining,
           });
           return (
             <PetSkillButton
@@ -286,22 +373,28 @@ export function BattleAbilities({
           if (sphere?.variant === "purple") {
             abilitySlotsRef.current.push({
               click: purplePress,
-              disabled: controlsDisabled || !purpleUsable || isLocked("purpleSphere"),
+              disabled:
+                controlsDisabled || !purpleUsable || isLocked("purpleSphere"),
               hold: false,
               abilityId: "purpleSphere",
+              reason: getSphereBlockedReason("purple"),
             });
           } else {
             abilitySlotsRef.current.push({
               click: bluePress,
-              disabled: controlsDisabled || !blueUsable || isLocked("blueSphere"),
+              disabled:
+                controlsDisabled || !blueUsable || isLocked("blueSphere"),
               hold: false,
               abilityId: "blueSphere",
+              reason:
+                sphere != null ? "Já existe uma esfera em campo." : undefined,
             });
             abilitySlotsRef.current.push({
               click: redPress,
               disabled: controlsDisabled || !redUsable || isLocked("redSphere"),
               hold: false,
               abilityId: "redSphere",
+              reason: getSphereBlockedReason("red"),
             });
           }
           abilitySlotsRef.current.push({
@@ -325,6 +418,12 @@ export function BattleAbilities({
             disabled: blinkOrCursedDisabled,
             hold: false,
             abilityId: honoredOneActive ? "blink" : "cursedEnergyConversion",
+            reason:
+              !honoredOneActive &&
+              battle.playerHP < battle.playerMaxHp &&
+              (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO
+                ? `A conversão precisa de ${CURSED_ENERGY_HEAL_RATIO} de Energia Amaldiçoada.`
+                : undefined,
           });
           return (
             <>
@@ -438,21 +537,28 @@ export function BattleAbilities({
           if (!vastolordActive) {
             abilitySlotsRef.current.push({
               click: atomicPress,
-              disabled: controlsDisabled || isLocked("iAmAtomic"),
+              disabled:
+                controlsDisabled || isLocked("iAmAtomic") || !atomicUsable,
               hold: false,
               abilityId: "iAmAtomic",
+              remaining: atomicRemaining,
             });
             abilitySlotsRef.current.push({
               click: granReyCeroPress,
-              disabled: controlsDisabled || isLocked("granReyCero"),
+              disabled:
+                controlsDisabled ||
+                isLocked("granReyCero") ||
+                !granReyCeroUsable,
               hold: false,
               abilityId: "granReyCero",
+              remaining: granReyCeroRemaining,
             });
             abilitySlotsRef.current.push({
               click: bankaiPress,
-              disabled: controlsDisabled,
+              disabled: controlsDisabled || !bankaiUsable,
               hold: false,
               abilityId: "bankai",
+              remaining: bankaiRemaining,
             });
           } else {
             abilitySlotsRef.current.push({
@@ -460,6 +566,10 @@ export function BattleAbilities({
               disabled: !vastolordLaserUsable,
               hold: false,
               abilityId: "vastolordLaser",
+              reason:
+                vastolordLaserStacks <= 0
+                  ? "O Laser Vastolord está sem cargas — derrote um inimigo na forma para ganhar +1."
+                  : undefined,
             });
           }
           return !vastolordActive ? (
@@ -496,9 +606,11 @@ export function BattleAbilities({
         (() => {
           abilitySlotsRef.current.push({
             click: activeAbilityPress,
-            disabled: controlsDisabled || isLocked("killerQueen"),
+            disabled:
+              controlsDisabled || activeAbilityLocked || !activeAbilityUsable,
             hold: false,
             abilityId: "killerQueen",
+            remaining: activeAbilityRemaining,
           });
           return (
             <KillerQueenButton
@@ -525,9 +637,11 @@ export function BattleAbilities({
 
           abilitySlotsRef.current.push({
             click: activeAbilityPress,
-            disabled: controlsDisabled || activeAbilityLocked,
+            disabled:
+              controlsDisabled || activeAbilityLocked || !activeAbilityUsable,
             hold: false,
             abilityId: "stackExplosion",
+            remaining: activeAbilityRemaining,
           });
 
           if (vampireActive) {
@@ -537,6 +651,7 @@ export function BattleAbilities({
               disabled: controlsDisabled || !laricell.bite.usable,
               hold: false,
               abilityId: "vampireBite",
+              remaining: laricell.bite.remaining,
             });
           } else {
             for (const button of normalButtons) {
@@ -548,6 +663,7 @@ export function BattleAbilities({
                   !button.state.usable,
                 hold: false,
                 abilityId: button.abilityId,
+                remaining: button.state.remaining,
               });
             }
           }
@@ -619,21 +735,28 @@ export function BattleAbilities({
         (() => {
           abilitySlotsRef.current.push({
             click: babidiBombDropPress,
-            disabled: controlsDisabled || !babidiBombDropUsable || isLocked("dimensionalPortal"),
+            disabled:
+              controlsDisabled ||
+              !babidiBombDropUsable ||
+              isLocked("dimensionalPortal"),
             hold: false,
             abilityId: "dimensionalPortal",
+            remaining: babidiBombDropRemaining,
           });
           abilitySlotsRef.current.push({
             click: fishingNetPress,
-            disabled: controlsDisabled || !fishingNetUsable || isLocked("fishingNet"),
+            disabled:
+              controlsDisabled || !fishingNetUsable || isLocked("fishingNet"),
             hold: false,
             abilityId: "fishingNet",
+            remaining: fishingNetRemaining,
           });
           abilitySlotsRef.current.push({
             click: babidiToxicFormPress,
             disabled: controlsDisabled || !babidiToxicFormUsable,
             hold: false,
             abilityId: "toxicForm",
+            remaining: babidiToxicFormRemaining,
           });
           return (
             <>
@@ -658,15 +781,27 @@ export function BattleAbilities({
                 disabled={controlsDisabled || !babidiToxicFormUsable}
                 onClick={babidiToxicFormPress}
               />
-              {babidiMachineGamaControl && (
-                <GenericAbilityButton
-                  characterId="babidi"
-                  abilityId="machineGamaSelfDestruct"
-                  ready={true}
-                  disabled={false}
-                  onClick={babidiMachineGamaSelfDestruct}
-                />
-              )}
+              {babidiMachineGamaControl &&
+                (() => {
+                  // O botão do Machine Gama é sempre usável, mas ocupa lugar na
+                  // barra: sem slot aqui os índices seguintes (domínio) passam
+                  // a apontar para o botão errado no clique e no atalho.
+                  abilitySlotsRef.current.push({
+                    click: babidiMachineGamaSelfDestruct,
+                    disabled: false,
+                    hold: false,
+                    abilityId: "machineGamaSelfDestruct",
+                  });
+                  return (
+                    <GenericAbilityButton
+                      characterId="babidi"
+                      abilityId="machineGamaSelfDestruct"
+                      ready={true}
+                      disabled={false}
+                      onClick={babidiMachineGamaSelfDestruct}
+                    />
+                  );
+                })()}
             </>
           );
         })()}

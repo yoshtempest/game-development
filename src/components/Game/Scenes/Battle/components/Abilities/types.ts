@@ -4,9 +4,21 @@ export type AbilitySlot = {
   click?: () => void;
   press?: () => void;
   release?: () => void;
+  /**
+   * Bloqueio completo do botão: `disabled` do componente + cooldown/gate que
+   * o deixa sem uso. A barra usa isto para dar feedback no clique e no atalho
+   * numérico — o atributo `disabled` nativo impede o `click`, mas o
+   * `pointerdown` continua chegando no contêiner (Chromium).
+   */
   disabled: boolean;
   hold: boolean;
   abilityId?: string;
+  /** Nome exibido no toast quando o bloqueio não vem do registro. */
+  label?: string;
+  /** Segundos restantes de recarga, quando o botão tem cooldown. */
+  remaining?: number;
+  /** Requisito específico do bloqueio (sobrepõe o motivo genérico). */
+  reason?: string;
 };
 
 type SceneSlice = Pick<

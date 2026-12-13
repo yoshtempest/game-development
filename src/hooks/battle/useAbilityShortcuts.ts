@@ -14,6 +14,8 @@ type Params = {
   ) => boolean;
   /** Permite só o atalho do domínio durante o clash PvP. */
   domainClashActive?: boolean;
+  /** Chamado quando a tecla aponta para um botão bloqueado (sem efeito). */
+  onUnavailable?: (slot: AbilitySlot) => void;
 };
 
 export function useAbilityShortcuts({
@@ -24,6 +26,7 @@ export function useAbilityShortcuts({
   playerCharacter,
   triggerAbilityCameraFocus,
   domainClashActive = false,
+  onUnavailable,
 }: Params) {
   const pressedAbilityKeysRef = useRef<Set<string>>(new Set());
 
@@ -43,10 +46,17 @@ export function useAbilityShortcuts({
       if (!/^[1-9]$/.test(e.key)) return;
       const idx = Number(e.key) - 1;
       const slot = abilitySlotsRef.current[idx];
-      if (!slot || slot.disabled) return;
+      if (!slot) return;
+      if (slot.disabled) {
+        onUnavailable?.(slot);
+        return;
+      }
       const isDomainSlot =
         slot.abilityId === "domainExpansion" || slot.abilityId === "domainBurst";
-      if (controlsDisabled && !(domainClashActive && isDomainSlot)) return;
+      if (controlsDisabled && !(domainClashActive && isDomainSlot)) {
+        onUnavailable?.(slot);
+        return;
+      }
       if (slot.hold) {
         if (pressedAbilityKeysRef.current.has(e.key)) return;
         pressedAbilityKeysRef.current.add(e.key);
@@ -85,6 +95,7 @@ export function useAbilityShortcuts({
     playerCharacter,
     triggerAbilityCameraFocus,
     domainClashActive,
+    onUnavailable,
     abilitySlotsRef,
   ]);
 }

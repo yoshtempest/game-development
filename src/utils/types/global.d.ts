@@ -903,5 +903,7 @@ declare global {
     | "knifeAttack"
     | "knifeCut"
     | "chooseYourCharacter"
-    | "hungryDeath";
+    | "hungryDeath"
+    | "abilityAble"
+    | "abilityDisabled";
 }

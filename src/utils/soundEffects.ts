@@ -18,6 +18,10 @@ export function createSounds() {
   return {
     win: battleDefault("win.mp3"),
     defeat: battleDefault("defeat.mp3"),
+    // Feedback dos botões de habilidade: um som de recusa e um de retorno do
+    // cooldown, compartilhados por todos os personagens.
+    abilityDisabled: sfx("battle/abilityDisabled.mp3"),
+    abilityAble: sfx("battle/abilityAble.mp3"),
     domainBreak: battleDefault("domainBreak.mp3"),
     domainInitiate: battleDefault("domainInitiate.mp3"),
     run: battleDefault("run.mp3"),

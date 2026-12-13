@@ -5,6 +5,8 @@ type Props = {
   ready: boolean;
   remaining: number;
   cooldownMs: number;
+  /** Nome da habilidade exibido sobre a arte quando ela está pronta. */
+  skillName?: string;
   imageUrl?: string;
   disabled?: boolean;
   onClick: () => void;
@@ -24,6 +26,7 @@ const petSkillClasses: CustomAbilityClasses = {
 export function PetSkillButton({
   ready,
   remaining,
+  skillName,
   imageUrl,
   disabled = false,
   onClick,
@@ -44,7 +47,7 @@ export function PetSkillButton({
       renderExtra={{
         beforeLabel: (
           <span className={styles.skillName}>
-            {remaining > 0 ? "" : ""}
+            {remaining > 0 ? "" : (skillName ?? "")}
           </span>
         ),
       }}

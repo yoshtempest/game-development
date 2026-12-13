@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 
 /** Duração do flash + sparkles quando a habilidade volta a ficar pronta. */
 export const READY_FLASH_MS = 300;
@@ -23,6 +24,7 @@ type Options = {
  * termina exatamente quando o botão volta a ficar usável.
  */
 export function useCooldownReturn({ active, ready, remaining }: Options) {
+  const { playSound } = useSoundEffects();
   const totalRef = useRef(0);
   const wasCoolingRef = useRef(false);
   const [flash, setFlash] = useState(false);
@@ -41,10 +43,13 @@ export function useCooldownReturn({ active, ready, remaining }: Options) {
     if (!wasCoolingRef.current) return;
     wasCoolingRef.current = false;
     totalRef.current = 0;
+    // O aviso sonoro acompanha o flash: o botão voltou a ficar usável agora,
+    // então o jogador não precisa estar olhando para a barra.
+    playSound("abilityAble");
     setFlash(true);
     const id = window.setTimeout(() => setFlash(false), READY_FLASH_MS);
     return () => window.clearTimeout(id);
-  }, [ready]);
+  }, [ready, playSound]);
 
   // Recomeço de cooldown antes do flash terminar: corta a animação para ela não
   // ficar presa ligada até a próxima recarga.
