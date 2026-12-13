@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 import { useNavbarMenu } from "@/hooks/menu/useNavbar";
@@ -32,12 +32,25 @@ const SCREENS: Record<MenuScreen, LazyExoticComponent<ComponentType>> = {
 
 export function Navbar() {
   const { screen, selectedIndex, options, onSelect } = useNavbarMenu();
-  const { isClosing } = useNavbar();
+  const { isClosing, finishClose } = useNavbar();
+  const finishCloseRef = useRef(finishClose);
+  finishCloseRef.current = finishClose;
+
+  useEffect(() => {
+    if (!isClosing) return;
+    const id = setTimeout(() => finishCloseRef.current(), 600);
+    return () => clearTimeout(id);
+  }, [isClosing]);
+
+  function handleCloseAnimationEnd() {
+    if (isClosing) finishClose();
+  }
 
   if (screen === "menu") {
     return (
       <nav
         className={`navbar ${isClosing ? "closing" : ""}`}
+        onAnimationEnd={handleCloseAnimationEnd}
       >
         <ul className="navbarList">
           {options.map((item, index) => (
