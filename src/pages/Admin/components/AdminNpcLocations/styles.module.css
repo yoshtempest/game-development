@@ -135,3 +135,26 @@
   border: 1px solid var(--white-10);
   flex-shrink: 0;
 }
+
+.currentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8);
+  flex-wrap: wrap;
+}
+
+.resetButton {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  border-radius: var(--radius-3);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--text-color);
+  font-size: var(--fs-11);
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  background: rgba(34, 211, 238, 0.2);
+}

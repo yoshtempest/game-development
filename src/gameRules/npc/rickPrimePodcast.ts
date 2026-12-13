@@ -151,10 +151,17 @@ export function normalizeRickPrimeProgress(
   const heard = Array.isArray(data.heard)
     ? data.heard.filter((id): id is number => typeof id === "number")
     : [];
-  const locationSceneId =
+  const rawLocation =
     typeof (data as { locationSceneId?: unknown }).locationSceneId === "string" &&
     (data as { locationSceneId: string }).locationSceneId.length > 0
       ? (data as { locationSceneId: string }).locationSceneId
       : RICK_PRIME_DEFAULT_SCENE_PATH;
+  const safeLocation = RICK_PRIME_SCENE_POOL.includes(
+    rawLocation as (typeof RICK_PRIME_SCENE_POOL)[number],
+  )
+    ? rawLocation
+    : RICK_PRIME_DEFAULT_SCENE_PATH;
+  // Primeira aparição sempre no jomasioEntrance; depois pode ir para qualquer cena do pool.
+  const locationSceneId = encounters === 0 ? RICK_PRIME_DEFAULT_SCENE_PATH : safeLocation;
   return { encounters, heard, locationSceneId };
 }

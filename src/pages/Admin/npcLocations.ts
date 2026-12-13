@@ -83,13 +83,13 @@ function resolveNpcName(npc: SceneNPCData): { name: string; npcId: string } {
 
 const RICK_PRIME_SPAWNS: Record<string, { gridX: number; gridY: number }> = {
   "/jomasioEntrance/one": { gridX: 2, gridY: 7 },
-  "/jomasioEntrance/two": { gridX: 2, gridY: 7 },
   "/hall/one": { gridX: 2, gridY: 6 },
   "/cafeteria/one": { gridX: 3, gridY: 6 },
   "/cantina/one": { gridX: 3, gridY: 6 },
-  "/playground/one": { gridX: 2, gridY: 6 },
-  "/brodi/one": { gridX: 2, gridY: 6 },
+  "/cantina/four": { gridX: 3, gridY: 6 },
+  "/brodiclass/one": { gridX: 2, gridY: 6 },
   "/library/one": { gridX: 2, gridY: 6 },
+  "/library/two": { gridX: 2, gridY: 6 },
 };
 
 function buildNpcLocations(): NpcLocationEntry[] {

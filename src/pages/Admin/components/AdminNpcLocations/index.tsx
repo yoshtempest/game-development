@@ -14,17 +14,26 @@ type Props = {
 };
 
 export function AdminNpcLocations({ entries }: Props) {
-  const [rickProgress] = useCompressedStorage<RickPrimeProgress>(
+  const [rickProgress, setRickProgress] = useCompressedStorage<RickPrimeProgress>(
     RICK_PRIME_PODCAST_KEY,
     NO_RICK_PRIME_PROGRESS,
     normalizeRickPrimeProgress,
   );
 
+  function resetRickPrime() {
+    setRickProgress(NO_RICK_PRIME_PROGRESS);
+  }
+
   return (
     <section className={styles.section}>
-      <p className={styles.current}>
-        Rick Prime (local atual): <strong>{rickProgress.locationSceneId}</strong>
-      </p>
+      <div className={styles.currentRow}>
+        <p className={styles.current}>
+          Rick Prime (local atual): <strong>{rickProgress.locationSceneId}</strong>
+        </p>
+        <button type="button" className={styles.resetButton} onClick={resetRickPrime}>
+          Resetar para JomasioEntrance
+        </button>
+      </div>
 
       <div className={styles.list}>
         {entries.map((entry, index) => (
