@@ -19,6 +19,7 @@ import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
 import type { PlayerStatusApplication } from "@/gameRules/battle/status/statusEffects";
@@ -102,6 +103,17 @@ export function PlayerBattle(props: PlayerBattleProps) {
   useSrGuaxinimSeeingSound(src);
 
   const dimensions = getPlayerDimensions(PLAYER_SIZE);
+  const spriteScale = getPlayerSpriteScale(src);
+  const scaledDimensions =
+    spriteScale === 1
+      ? dimensions
+      : {
+          ...dimensions,
+          width: dimensions.width * spriteScale,
+          height: dimensions.height * spriteScale,
+          chargingEffectWidth: dimensions.chargingEffectWidth * spriteScale,
+          chargingEffectHeight: dimensions.chargingEffectHeight * spriteScale,
+        };
 
   const blink = getBlinkConfig(blinkSilhouette);
 
@@ -154,8 +166,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
         aria-hidden
         style={{
           position: "absolute",
-          width: dimensions.width,
-          height: dimensions.height,
+          width: scaledDimensions.width,
+          height: scaledDimensions.height,
           left: x * dimensions.scaleX,
           top: groundY * dimensions.scaleY,
           transform: "translate(-50%, -100%)",
@@ -180,8 +192,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
       <div
         style={{
           position: "absolute",
-          width: dimensions.width,
-          height: dimensions.height,
+          width: scaledDimensions.width,
+          height: scaledDimensions.height,
           left: x * dimensions.scaleX,
           top: y * dimensions.scaleY,
           transform: "translate(-50%, -100%)",
@@ -191,8 +203,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
       >
         {isChargingKi && (
           <ChargingKiEffect
-            width={dimensions.chargingEffectWidth}
-            height={dimensions.chargingEffectHeight}
+            width={scaledDimensions.chargingEffectWidth}
+            height={scaledDimensions.chargingEffectHeight}
           />
         )}
 
@@ -232,7 +244,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
         {levelUpParticles && (
           <LevelUpParticles
             character={character}
-            size={Math.round(dimensions.height)}
+            size={Math.round(scaledDimensions.height)}
           />
         )}
       </div>
