@@ -46,7 +46,7 @@ import {
 } from "@/hooks/battle/useBattleViewport";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/TitleContext";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
@@ -508,30 +508,6 @@ export function BattleScene(props: Props) {
   const alfaDigActive =
     isAlfa && npcType === "hungryDog" && npc.ai?.hungryDog?.phase === "dig";
 
-  // Resultado do ponto de vista do player, definido no mesmo instante em que a
-  // batalha termina. O NPC usa o inverso já na arena; o player só troca para o
-  // retrato de vitória/derrota quando a fase de outro dele começa (`showOutro`),
-  // depois do lead do NPC — os dois nunca disparam no mesmo frame.
-  const outroResult: "victory" | "defeat" | null = showDefeat
-    ? "defeat"
-    : showVictory
-      ? "victory"
-      : null;
-
-  // O convidado do co-op não monta o BattleOutro local (`showOutro` pertence à
-  // cena local): espelha o resultado na hora, como antes. Uma vez iniciado, o
-  // retrato do player permanece até o retry/ida embora.
-  const [playerOutroPlayed, setPlayerOutroPlayed] = useState(false);
-  useEffect(() => {
-    if (showOutro != null || (isBattleGuest && outroResult != null)) {
-      setPlayerOutroPlayed(true);
-    }
-    if (outroResult == null) setPlayerOutroPlayed(false);
-  }, [showOutro, isBattleGuest, outroResult]);
-
-  const outroExpression: "victory" | "defeat" | null =
-    isTraining || !hasBattleOutro || !playerOutroPlayed ? null : outroResult;
-
   // O NPC entra em cena antes do player: o sprite dele usa o resultado assim
   // que a batalha termina, independente da fase do outro do player. A regra do
   // outro (classe alfa/boss, fora do treino) é a mesma dos dois lados.
@@ -543,6 +519,11 @@ export function BattleScene(props: Props) {
     : showVictory || battle.isNpcDying
       ? "victory"
       : null;
+
+  // Troca a sprite do player assim que o resultado é conhecido, mesmo antes
+  // da fase de outro dele (o NPC entra primeiro; o player só "atua" depois).
+  const outroExpression: "victory" | "defeat" | null =
+    isTraining || !hasBattleOutro || arenaResult == null ? null : arenaResult;
   const npcOutroResult =
     isTraining || isPvp || !hasBattleOutro || arenaResult == null
       ? null
