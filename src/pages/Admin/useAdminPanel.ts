@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
 import { useEquipment } from "@/contexts/EquipmentContext";
 import { useInventory } from "@/contexts/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/data/admin";
+import { CHARACTERS, type CharacterId } from "@/data/characters/list";
 import { RANK_LABELS, SLOT_LABELS } from "@/data/equipment/definitions";
 import { loadGame, saveGame } from "@/services/save/saveService";
 
@@ -37,6 +39,7 @@ export function useAdminPanel() {
   const navigate = useNavigate();
   const { items, addItem, hasSpaceFor, maxSlots } = useInventory();
   const { player } = usePlayer();
+  const { grantXP } = useCharacterProgress();
   const { addDrop, getQuantityTotal, getEquippedInfo } = useEquipment();
 
   const character = player.character;
@@ -46,6 +49,8 @@ export function useAdminPanel() {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<Tab>("items");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [xpCharacter, setXpCharacter] = useState<CharacterId>(character);
+  const [xpAmount, setXpAmount] = useState("");
 
   const ownedItems = useMemo(() => {
     const owned = new Map<ItemId, number>();
@@ -182,6 +187,24 @@ export function useAdminPanel() {
     return getQuantityTotal(character, id);
   }
 
+  function grantXpToCharacter() {
+    const amount = Math.floor(Number(xpAmount));
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setFeedback({
+        kind: "error",
+        text: "Informe uma quantidade de XP válida (maior que 0).",
+      });
+      return;
+    }
+
+    grantXP(xpCharacter, amount);
+    setFeedback({
+      kind: "success",
+      text: `+${amount} XP para ${xpCharacter}.`,
+    });
+    setXpAmount("");
+  }
+
   return {
     unlocked,
     unlock,
@@ -205,5 +228,11 @@ export function useAdminPanel() {
     equippedPetId,
     addItemToBag,
     addToCollection,
+    characters: CHARACTERS,
+    xpCharacter,
+    setXpCharacter,
+    xpAmount,
+    setXpAmount,
+    grantXpToCharacter,
   };
 }

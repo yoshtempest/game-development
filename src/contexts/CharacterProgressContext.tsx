@@ -29,6 +29,8 @@ import { MAX_SLEEP } from "@/data/player/sleep";
 type ContextType = {
   progress: CharactersProgress;
   addXP: (character: Character, amount: number) => void;
+  /** Concede XP bruto (sem multiplicadores/buffs), usado pelo painel admin. */
+  grantXP: (character: Character, amount: number) => void;
   addCoins: (character: Character, amount: number) => void;
   addHyperCoins: (character: Character, amount: number) => void;
   addStat: (
@@ -117,6 +119,49 @@ export function CharacterProgressProvider({
       });
     },
     [difficulty, setProgress, clear, push],
+  );
+
+  // 🛠️ XP BRUTO (admin): sem multiplicadores/buffs e sem som de level up.
+  const grantXP = useCallback(
+    (character: Character, amount: number) => {
+      if (!Number.isFinite(amount) || amount <= 0) return;
+
+      setProgress((prev) => {
+        const char = prev[character];
+        if (!char) return prev;
+
+        let newXP = char.xp + Math.floor(amount);
+        let newLevel = char.level;
+        let levelsGained = 0;
+        let xpNeeded = getXPToNextLevelUtil(newLevel);
+        let newHunger = char.hunger;
+        let newSleep = char.sleep;
+
+        while (newXP >= xpNeeded) {
+          newXP -= xpNeeded;
+          newLevel++;
+          levelsGained++;
+          newHunger = MAX_HUNGER;
+          newSleep = MAX_SLEEP;
+          xpNeeded = getXPToNextLevelUtil(newLevel);
+        }
+
+        return {
+          ...prev,
+          [character]: {
+            ...char,
+            level: newLevel,
+            xp: newXP,
+            hunger: newHunger,
+            sleep: newSleep,
+            battleHP: levelsGained > 0 ? null : char.battleHP,
+            battleMana: levelsGained > 0 ? null : char.battleMana,
+            stats: applyLevelUpStats(char.stats, levelsGained),
+          },
+        };
+      });
+    },
+    [setProgress],
   );
 
   // 💀 INCREMENTAR KILLS
@@ -353,6 +398,7 @@ export function CharacterProgressProvider({
     () => ({
       progress,
       addXP,
+      grantXP,
       addCoins,
       addHyperCoins,
       addStat,
@@ -372,6 +418,7 @@ export function CharacterProgressProvider({
     [
       progress,
       addXP,
+      grantXP,
       addCoins,
       addHyperCoins,
       addStat,
