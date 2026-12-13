@@ -57,7 +57,7 @@ export function BattleAbilities({
   scene,
   controlsDisabled,
   isBattleNavOpen,
-  isPvp,
+  isPvp: _isPvp,
   domainClashActive = false,
   onDomainClashPress,
 }: Props) {
@@ -136,12 +136,13 @@ export function BattleAbilities({
   const playerLevel = progress[player.character]?.level ?? 1;
 
   /**
-   * Habilidade bloqueada por nível (issue #485) não aparece na barra: o botão
-   * e o slot andam sempre juntos, então esconder um mantém o índice de
+   * Habilidade bloqueada por nível não aparece na barra: o botão e o slot
+   * andam sempre juntos, então esconder um mantém o índice de
    * `abilitySlotsRef` casando 1:1 com os `.abilityButton` renderizados.
+   * PvP não ignora o nível aqui — a regra é: sem nível, não exibe.
    */
   function isLocked(abilityId: string): boolean {
-    return !isAbilityUnlocked(player.character, abilityId, playerLevel, isPvp);
+    return !isAbilityUnlocked(player.character, abilityId, playerLevel, false);
   }
   const domainLocked = isLocked(
     getDomainExpansionAbilityId(player.character) ?? "domainBurst",
