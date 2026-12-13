@@ -78,7 +78,7 @@ export const RANK_LABELS: Record<EquipmentRank, string> = {
   7: "Elite",
   8: "Mítico",
   9: "Lendário",
-  0: "Transcendente",
+  0: "Calamidade",
   EX: "Divino",
 };
 
