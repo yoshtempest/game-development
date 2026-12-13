@@ -64,9 +64,22 @@ export function AdminQuests({ quests, kind, kindOptions, onKindChange }: Props) 
                 setSelectedId((prev) => (prev === quest.id ? null : quest.id))
               }
             >
-              <div className={styles.nameBlock}>
-                <span className={styles.name}>{quest.name}</span>
-                <span className={styles.id}>{quest.id}</span>
+              <div className={styles.left}>
+                {quest.image ? (
+                  <img
+                    className={styles.thumb}
+                    src={quest.image}
+                    alt={quest.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className={styles.thumbPlaceholder} aria-hidden="true" />
+                )}
+                <div className={styles.nameBlock}>
+                  <span className={styles.name}>{quest.name}</span>
+                  <span className={styles.id}>{quest.id}</span>
+                </div>
               </div>
               <span className={styles.kindBadge}>{kindLabel(quest.kind)}</span>
             </button>
@@ -76,7 +89,18 @@ export function AdminQuests({ quests, kind, kindOptions, onKindChange }: Props) 
         <div className={styles.details}>
           {selected ? (
             <>
-              <h3 className={styles.detailsTitle}>{selected.name}</h3>
+              <div className={styles.detailsHeader}>
+                {selected.image ? (
+                  <img
+                    className={styles.detailsImage}
+                    src={selected.image}
+                    alt={selected.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
+                <h3 className={styles.detailsTitle}>{selected.name}</h3>
+              </div>
               <p className={styles.detailLine}>
                 <strong>ID:</strong> {selected.id}
               </p>
