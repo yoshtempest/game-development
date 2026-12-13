@@ -136,19 +136,15 @@ export function BattleAbilities({
   const playerLevel = progress[player.character]?.level ?? 1;
 
   /**
-   * Habilidade bloqueada por nível (issue #485) fica visível e desabilitada em
-   * vez de sumir: o índice de `abilitySlotsRef` precisa casar 1:1 com os
-   * `.abilityButton` renderizados para clique e atalho numérico continuarem
-   * apontando para o botão certo.
+   * Habilidade bloqueada por nível (issue #485) não aparece na barra: o botão
+   * e o slot andam sempre juntos, então esconder um mantém o índice de
+   * `abilitySlotsRef` casando 1:1 com os `.abilityButton` renderizados.
    */
   function isLocked(abilityId: string): boolean {
     return !isAbilityUnlocked(player.character, abilityId, playerLevel, isPvp);
   }
   const domainLocked = isLocked(
     getDomainExpansionAbilityId(player.character) ?? "domainBurst",
-  );
-  const activeAbilityLocked = isLocked(
-    player.character === "laricell" ? "stackExplosion" : "killerQueen",
   );
 
   const domainConfig = getDomainExpansion(
@@ -302,9 +298,10 @@ export function BattleAbilities({
 
       {player.character === "yvel" &&
         (() => {
+          // Bloqueada por nível some da barra — botão e slot juntos.
+          if (isLocked("weaponSwitch")) return null;
           const weaponSwitchDisabled =
             controlsDisabled ||
-            isLocked("weaponSwitch") ||
             (!yvelBladeWorks.active &&
               battleMana != null &&
               battleMana.playerMana < YVEL_WEAPON_SWITCH_MANA_COST);
@@ -325,6 +322,7 @@ export function BattleAbilities({
 
       {player.character === "samurion" &&
         (() => {
+          if (isLocked("grimoire")) return null;
           const grimoireDisabled =
             controlsDisabled ||
             (battleMana != null &&
@@ -350,9 +348,10 @@ export function BattleAbilities({
 
       {player.character === "drika" &&
         (() => {
+          if (isLocked("sigilo")) return null;
           abilitySlotsRef.current.push({
             click: () => openSigilo?.(),
-            disabled: controlsDisabled || isLocked("sigilo"),
+            disabled: controlsDisabled,
             hold: false,
             abilityId: "sigilo",
           });
@@ -360,7 +359,7 @@ export function BattleAbilities({
             <button
               type="button"
               className="abilityButton"
-              disabled={controlsDisabled || isLocked("sigilo")}
+              disabled={controlsDisabled}
               onClick={() => openSigilo?.()}
             >
               Sigilo
@@ -370,42 +369,58 @@ export function BattleAbilities({
 
       {player.character === "natsuki" &&
         (() => {
-          if (sphere?.variant === "purple") {
+          // As três esferas nascem no mesmo marco de nível; exigir as três
+          // evita uma SphereJunction pela metade (o gesto de fusão precisa dos
+          // dois botões para arrastar um sobre o outro).
+          const spheresUnlocked =
+            !isLocked("blueSphere") &&
+            !isLocked("redSphere") &&
+            !isLocked("purpleSphere");
+
+          if (spheresUnlocked) {
+            if (sphere?.variant === "purple") {
+              abilitySlotsRef.current.push({
+                click: purplePress,
+                disabled: controlsDisabled || !purpleUsable,
+                hold: false,
+                abilityId: "purpleSphere",
+                reason: getSphereBlockedReason("purple"),
+              });
+            } else {
+              abilitySlotsRef.current.push({
+                click: bluePress,
+                disabled: controlsDisabled || !blueUsable,
+                hold: false,
+                abilityId: "blueSphere",
+                reason:
+                  sphere != null ? "Já existe uma esfera em campo." : undefined,
+              });
+              abilitySlotsRef.current.push({
+                click: redPress,
+                disabled: controlsDisabled || !redUsable,
+                hold: false,
+                abilityId: "redSphere",
+                reason: getSphereBlockedReason("red"),
+              });
+            }
+          }
+
+          const divergentFistUnlocked = !isLocked("divergentFist");
+          if (divergentFistUnlocked) {
             abilitySlotsRef.current.push({
-              click: purplePress,
+              click: activateDivergentFist,
               disabled:
-                controlsDisabled || !purpleUsable || isLocked("purpleSphere"),
+                controlsDisabled ||
+                (battleMana?.playerMana ?? 0) < DIVERGENT_FIST_COST,
               hold: false,
-              abilityId: "purpleSphere",
-              reason: getSphereBlockedReason("purple"),
-            });
-          } else {
-            abilitySlotsRef.current.push({
-              click: bluePress,
-              disabled:
-                controlsDisabled || !blueUsable || isLocked("blueSphere"),
-              hold: false,
-              abilityId: "blueSphere",
-              reason:
-                sphere != null ? "Já existe uma esfera em campo." : undefined,
-            });
-            abilitySlotsRef.current.push({
-              click: redPress,
-              disabled: controlsDisabled || !redUsable || isLocked("redSphere"),
-              hold: false,
-              abilityId: "redSphere",
-              reason: getSphereBlockedReason("red"),
+              abilityId: "divergentFist",
             });
           }
-          abilitySlotsRef.current.push({
-            click: activateDivergentFist,
-            disabled:
-              controlsDisabled ||
-              isLocked("divergentFist") ||
-              (battleMana?.playerMana ?? 0) < DIVERGENT_FIST_COST,
-            hold: false,
-            abilityId: "divergentFist",
-          });
+
+          const switchAbilityId = honoredOneActive
+            ? "blink"
+            : "cursedEnergyConversion";
+          const switchAbilityUnlocked = !isLocked(switchAbilityId);
           const blinkOrCursedDisabled = honoredOneActive
             ? controlsDisabled ||
               ALL_PREDICATES.isNatsukiDomain(player.state) ||
@@ -413,154 +428,157 @@ export function BattleAbilities({
             : controlsDisabled ||
               (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO ||
               battle.playerHP >= battle.playerMaxHp;
-          abilitySlotsRef.current.push({
-            click: honoredOneActive ? blink : convertCursedEnergy,
-            disabled: blinkOrCursedDisabled,
-            hold: false,
-            abilityId: honoredOneActive ? "blink" : "cursedEnergyConversion",
-            reason:
-              !honoredOneActive &&
-              battle.playerHP < battle.playerMaxHp &&
-              (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO
-                ? `A conversão precisa de ${CURSED_ENERGY_HEAL_RATIO} de Energia Amaldiçoada.`
-                : undefined,
-          });
+          if (switchAbilityUnlocked) {
+            abilitySlotsRef.current.push({
+              click: honoredOneActive ? blink : convertCursedEnergy,
+              disabled: blinkOrCursedDisabled,
+              hold: false,
+              abilityId: switchAbilityId,
+              reason:
+                !honoredOneActive &&
+                battle.playerHP < battle.playerMaxHp &&
+                (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO
+                  ? `A conversão precisa de ${CURSED_ENERGY_HEAL_RATIO} de Energia Amaldiçoada.`
+                  : undefined,
+            });
+          }
+
           return (
             <>
-              <SphereJunction
-                blueActive={
-                  sphere?.variant === "blue" && sphere.phase !== "dismissing"
-                }
-                blueDisabled={controlsDisabled || !blueUsable || isLocked("blueSphere")}
-                redDisabled={controlsDisabled || !redUsable || isLocked("redSphere")}
-                purpleActive={sphere?.variant === "purple"}
-                purpleDisabled={controlsDisabled || !purpleUsable || isLocked("purpleSphere")}
-                onBlue={bluePress}
-                onRed={redPress}
-                onPurple={purplePress}
-              />
-              <DivergentFistButton
-                energy={battleMana?.playerMana ?? 0}
-                active={divergentFistActive}
-                disabled={
-                  controlsDisabled ||
-                  isLocked("divergentFist") ||
-                  (battleMana?.playerMana ?? 0) < DIVERGENT_FIST_COST
-                }
-                onClick={activateDivergentFist}
-              />
-              {honoredOneActive ? (
-                <BlinkButton
-                  disabled={
-                    controlsDisabled ||
-                    ALL_PREDICATES.isNatsukiDomain(player.state) ||
-                    (battleMana?.playerMana ?? 0) < BLINK_ENERGY_COST
+              {spheresUnlocked && (
+                <SphereJunction
+                  blueActive={
+                    sphere?.variant === "blue" && sphere.phase !== "dismissing"
                   }
-                  onClick={blink}
-                />
-              ) : (
-                <CursedEnergyButton
-                  energy={battleMana?.playerMana ?? 0}
-                  energyMax={battleMana?.playerMaxMana ?? 100}
-                  disabled={
-                    controlsDisabled ||
-                    (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO ||
-                    battle.playerHP >= battle.playerMaxHp
-                  }
-                  onClick={convertCursedEnergy}
+                  blueDisabled={controlsDisabled || !blueUsable}
+                  redDisabled={controlsDisabled || !redUsable}
+                  purpleActive={sphere?.variant === "purple"}
+                  purpleDisabled={controlsDisabled || !purpleUsable}
+                  onBlue={bluePress}
+                  onRed={redPress}
+                  onPurple={purplePress}
                 />
               )}
+              {divergentFistUnlocked && (
+                <DivergentFistButton
+                  energy={battleMana?.playerMana ?? 0}
+                  active={divergentFistActive}
+                  disabled={
+                    controlsDisabled ||
+                    (battleMana?.playerMana ?? 0) < DIVERGENT_FIST_COST
+                  }
+                  onClick={activateDivergentFist}
+                />
+              )}
+              {switchAbilityUnlocked &&
+                (honoredOneActive ? (
+                  <BlinkButton
+                    disabled={
+                      controlsDisabled ||
+                      ALL_PREDICATES.isNatsukiDomain(player.state) ||
+                      (battleMana?.playerMana ?? 0) < BLINK_ENERGY_COST
+                    }
+                    onClick={blink}
+                  />
+                ) : (
+                  <CursedEnergyButton
+                    energy={battleMana?.playerMana ?? 0}
+                    energyMax={battleMana?.playerMaxMana ?? 100}
+                    disabled={
+                      controlsDisabled ||
+                      (battleMana?.playerMana ?? 0) < CURSED_ENERGY_HEAL_RATIO ||
+                      battle.playerHP >= battle.playerMaxHp
+                    }
+                    onClick={convertCursedEnergy}
+                  />
+                ))}
             </>
           );
         })()}
 
       {player.character === "ematron" &&
         (() => {
-          abilitySlotsRef.current.push({
-            press: clonePress,
-            release: cloneRelease,
-            disabled: controlsDisabled || !cloneUsable || isLocked("clone"),
-            hold: true,
-            abilityId: "clone",
-          });
-          abilitySlotsRef.current.push({
-            press: kiChargePress,
-            release: kiChargeRelease,
-            disabled: controlsDisabled || !kiChargeUsable || isLocked("kiCharge"),
-            hold: true,
-            abilityId: "kiCharge",
-          });
-          abilitySlotsRef.current.push({
-            press: genkiDamaPress,
-            release: genkiDamaRelease,
-            disabled: controlsDisabled || !genkiDamaUsable || isLocked("genkiDama"),
-            hold: true,
-            abilityId: "genkiDama",
-          });
-          abilitySlotsRef.current.push({
-            click: kamehamehaPress,
-            disabled: controlsDisabled || !kamehamehaUsable || isLocked("kamehameha"),
-            hold: false,
-            abilityId: "kamehameha",
-          });
+          const cloneUnlocked = !isLocked("clone");
+          const kiChargeUnlocked = !isLocked("kiCharge");
+          const genkiDamaUnlocked = !isLocked("genkiDama");
+          const kamehamehaUnlocked = !isLocked("kamehameha");
+
+          if (cloneUnlocked) {
+            abilitySlotsRef.current.push({
+              press: clonePress,
+              release: cloneRelease,
+              disabled: controlsDisabled || !cloneUsable,
+              hold: true,
+              abilityId: "clone",
+            });
+          }
+          if (kiChargeUnlocked) {
+            abilitySlotsRef.current.push({
+              press: kiChargePress,
+              release: kiChargeRelease,
+              disabled: controlsDisabled || !kiChargeUsable,
+              hold: true,
+              abilityId: "kiCharge",
+            });
+          }
+          if (genkiDamaUnlocked) {
+            abilitySlotsRef.current.push({
+              press: genkiDamaPress,
+              release: genkiDamaRelease,
+              disabled: controlsDisabled || !genkiDamaUsable,
+              hold: true,
+              abilityId: "genkiDama",
+            });
+          }
+          if (kamehamehaUnlocked) {
+            abilitySlotsRef.current.push({
+              click: kamehamehaPress,
+              disabled: controlsDisabled || !kamehamehaUsable,
+              hold: false,
+              abilityId: "kamehameha",
+            });
+          }
+
           return (
             <>
-              <EmatronCloneButton
-                energy={battleMana?.playerMana ?? 0}
-                disabled={controlsDisabled || !cloneUsable || isLocked("clone")}
-                onPress={clonePress}
-                onRelease={cloneRelease}
-              />
-              <EmatronKiChargeButton
-                energy={battleMana?.playerMana ?? 0}
-                energyMax={battleMana?.playerMaxMana ?? 100}
-                disabled={controlsDisabled || !kiChargeUsable || isLocked("kiCharge")}
-                onPress={kiChargePress}
-                onRelease={kiChargeRelease}
-              />
-              <EmatronGenkiDamaButton
-                energy={battleMana?.playerMana ?? 0}
-                disabled={controlsDisabled || !genkiDamaUsable || isLocked("genkiDama")}
-                onPress={genkiDamaPress}
-                onRelease={genkiDamaRelease}
-              />
-              <EmatronKamehamehaButton
-                disabled={controlsDisabled || !kamehamehaUsable || isLocked("kamehameha")}
-                onClick={kamehamehaPress}
-              />
+              {cloneUnlocked && (
+                <EmatronCloneButton
+                  energy={battleMana?.playerMana ?? 0}
+                  disabled={controlsDisabled || !cloneUsable}
+                  onPress={clonePress}
+                  onRelease={cloneRelease}
+                />
+              )}
+              {kiChargeUnlocked && (
+                <EmatronKiChargeButton
+                  energy={battleMana?.playerMana ?? 0}
+                  energyMax={battleMana?.playerMaxMana ?? 100}
+                  disabled={controlsDisabled || !kiChargeUsable}
+                  onPress={kiChargePress}
+                  onRelease={kiChargeRelease}
+                />
+              )}
+              {genkiDamaUnlocked && (
+                <EmatronGenkiDamaButton
+                  energy={battleMana?.playerMana ?? 0}
+                  disabled={controlsDisabled || !genkiDamaUsable}
+                  onPress={genkiDamaPress}
+                  onRelease={genkiDamaRelease}
+                />
+              )}
+              {kamehamehaUnlocked && (
+                <EmatronKamehamehaButton
+                  disabled={controlsDisabled || !kamehamehaUsable}
+                  onClick={kamehamehaPress}
+                />
+              )}
             </>
           );
         })()}
 
       {player.character === "marshadow" &&
         (() => {
-          if (!vastolordActive) {
-            abilitySlotsRef.current.push({
-              click: atomicPress,
-              disabled:
-                controlsDisabled || isLocked("iAmAtomic") || !atomicUsable,
-              hold: false,
-              abilityId: "iAmAtomic",
-              remaining: atomicRemaining,
-            });
-            abilitySlotsRef.current.push({
-              click: granReyCeroPress,
-              disabled:
-                controlsDisabled ||
-                isLocked("granReyCero") ||
-                !granReyCeroUsable,
-              hold: false,
-              abilityId: "granReyCero",
-              remaining: granReyCeroRemaining,
-            });
-            abilitySlotsRef.current.push({
-              click: bankaiPress,
-              disabled: controlsDisabled || !bankaiUsable,
-              hold: false,
-              abilityId: "bankai",
-              remaining: bankaiRemaining,
-            });
-          } else {
+          if (vastolordActive) {
             abilitySlotsRef.current.push({
               click: vastolordLaserPress,
               disabled: !vastolordLaserUsable,
@@ -571,43 +589,83 @@ export function BattleAbilities({
                   ? "O Laser Vastolord está sem cargas — derrote um inimigo na forma para ganhar +1."
                   : undefined,
             });
+            return (
+              <VastolordLaserButton
+                charges={vastolordLaserStacks}
+                disabled={!vastolordLaserUsable}
+                onClick={vastolordLaserPress}
+              />
+            );
           }
-          return !vastolordActive ? (
+
+          const atomicUnlocked = !isLocked("iAmAtomic");
+          const granReyCeroUnlocked = !isLocked("granReyCero");
+          const bankaiUnlocked = !isLocked("bankai");
+
+          if (atomicUnlocked) {
+            abilitySlotsRef.current.push({
+              click: atomicPress,
+              disabled: controlsDisabled || !atomicUsable,
+              hold: false,
+              abilityId: "iAmAtomic",
+              remaining: atomicRemaining,
+            });
+          }
+          if (granReyCeroUnlocked) {
+            abilitySlotsRef.current.push({
+              click: granReyCeroPress,
+              disabled: controlsDisabled || !granReyCeroUsable,
+              hold: false,
+              abilityId: "granReyCero",
+              remaining: granReyCeroRemaining,
+            });
+          }
+          if (bankaiUnlocked) {
+            abilitySlotsRef.current.push({
+              click: bankaiPress,
+              disabled: controlsDisabled || !bankaiUsable,
+              hold: false,
+              abilityId: "bankai",
+              remaining: bankaiRemaining,
+            });
+          }
+
+          return (
             <>
-              <AtomicButton
-                ready={atomicUsable}
-                remaining={atomicRemaining}
-                disabled={controlsDisabled || isLocked("iAmAtomic")}
-                onClick={atomicPress}
-              />
-              <GranReyCeroButton
-                ready={granReyCeroUsable}
-                remaining={granReyCeroRemaining}
-                disabled={controlsDisabled || isLocked("granReyCero")}
-                onClick={granReyCeroPress}
-              />
-              <BankaiButton
-                ready={bankaiUsable}
-                remaining={bankaiRemaining}
-                disabled={controlsDisabled}
-                onClick={bankaiPress}
-              />
+              {atomicUnlocked && (
+                <AtomicButton
+                  ready={atomicUsable}
+                  remaining={atomicRemaining}
+                  disabled={controlsDisabled}
+                  onClick={atomicPress}
+                />
+              )}
+              {granReyCeroUnlocked && (
+                <GranReyCeroButton
+                  ready={granReyCeroUsable}
+                  remaining={granReyCeroRemaining}
+                  disabled={controlsDisabled}
+                  onClick={granReyCeroPress}
+                />
+              )}
+              {bankaiUnlocked && (
+                <BankaiButton
+                  ready={bankaiUsable}
+                  remaining={bankaiRemaining}
+                  disabled={controlsDisabled}
+                  onClick={bankaiPress}
+                />
+              )}
             </>
-          ) : (
-            <VastolordLaserButton
-              charges={vastolordLaserStacks}
-              disabled={!vastolordLaserUsable}
-              onClick={vastolordLaserPress}
-            />
           );
         })()}
 
       {player.character === "srGuaxinim" &&
         (() => {
+          if (isLocked("killerQueen")) return null;
           abilitySlotsRef.current.push({
             click: activeAbilityPress,
-            disabled:
-              controlsDisabled || activeAbilityLocked || !activeAbilityUsable,
+            disabled: controlsDisabled || !activeAbilityUsable,
             hold: false,
             abilityId: "killerQueen",
             remaining: activeAbilityRemaining,
@@ -616,7 +674,7 @@ export function BattleAbilities({
             <KillerQueenButton
               ready={activeAbilityUsable}
               remaining={activeAbilityRemaining}
-              disabled={controlsDisabled || activeAbilityLocked}
+              disabled={controlsDisabled}
               onClick={activeAbilityPress}
             />
           );
@@ -628,39 +686,41 @@ export function BattleAbilities({
           // de `activeAbility` é só da Explosão de Stacks e usá-lo nos demais
           // botões faria a Parede herdar o cooldown da explosão (e vice-versa).
           const vampireActive = laricell.visual.vampireActive;
+          const stackExplosionUnlocked = !isLocked("stackExplosion");
+          const vampireBiteUnlocked = !isLocked("vampireBite");
           const normalButtons = [
             { abilityId: "iceWall", state: laricell.iceWall },
             { abilityId: "explodingEarrings", state: laricell.earrings },
             { abilityId: "smokeBomb", state: laricell.smokeBomb },
             { abilityId: "vampireForm", state: laricell.vampireForm },
-          ];
+          ].filter((button) => !isLocked(button.abilityId));
 
-          abilitySlotsRef.current.push({
-            click: activeAbilityPress,
-            disabled:
-              controlsDisabled || activeAbilityLocked || !activeAbilityUsable,
-            hold: false,
-            abilityId: "stackExplosion",
-            remaining: activeAbilityRemaining,
-          });
+          if (stackExplosionUnlocked) {
+            abilitySlotsRef.current.push({
+              click: activeAbilityPress,
+              disabled: controlsDisabled || !activeAbilityUsable,
+              hold: false,
+              abilityId: "stackExplosion",
+              remaining: activeAbilityRemaining,
+            });
+          }
 
           if (vampireActive) {
             // A Mordida substitui A1–A3 enquanto a forma dura (issue #517).
-            abilitySlotsRef.current.push({
-              click: laricell.bite.press,
-              disabled: controlsDisabled || !laricell.bite.usable,
-              hold: false,
-              abilityId: "vampireBite",
-              remaining: laricell.bite.remaining,
-            });
+            if (vampireBiteUnlocked) {
+              abilitySlotsRef.current.push({
+                click: laricell.bite.press,
+                disabled: controlsDisabled || !laricell.bite.usable,
+                hold: false,
+                abilityId: "vampireBite",
+                remaining: laricell.bite.remaining,
+              });
+            }
           } else {
             for (const button of normalButtons) {
               abilitySlotsRef.current.push({
                 click: button.state.press,
-                disabled:
-                  controlsDisabled ||
-                  isLocked(button.abilityId) ||
-                  !button.state.usable,
+                disabled: controlsDisabled || !button.state.usable,
                 hold: false,
                 abilityId: button.abilityId,
                 remaining: button.state.remaining,
@@ -670,61 +730,57 @@ export function BattleAbilities({
 
           return (
             <>
-              <StackExplosionButton
-                ready={activeAbilityUsable}
-                remaining={activeAbilityRemaining}
-                disabled={controlsDisabled || activeAbilityLocked}
-                onClick={activeAbilityPress}
-              />
-              {vampireActive ? (
-                <VampireBiteButton
-                  ready={laricell.bite.remaining <= 0}
-                  remaining={laricell.bite.remaining}
-                  disabled={controlsDisabled || !laricell.bite.usable}
-                  onClick={laricell.bite.press}
+              {stackExplosionUnlocked && (
+                <StackExplosionButton
+                  ready={activeAbilityUsable}
+                  remaining={activeAbilityRemaining}
+                  disabled={controlsDisabled}
+                  onClick={activeAbilityPress}
                 />
+              )}
+              {vampireActive ? (
+                vampireBiteUnlocked && (
+                  <VampireBiteButton
+                    ready={laricell.bite.remaining <= 0}
+                    remaining={laricell.bite.remaining}
+                    disabled={controlsDisabled || !laricell.bite.usable}
+                    onClick={laricell.bite.press}
+                  />
+                )
               ) : (
                 <>
-                  <IceWallButton
-                    ready={laricell.iceWall.remaining <= 0}
-                    remaining={laricell.iceWall.remaining}
-                    disabled={
-                      controlsDisabled ||
-                      isLocked("iceWall") ||
-                      !laricell.iceWall.usable
-                    }
-                    onClick={laricell.iceWall.press}
-                  />
-                  <ExplodingEarringsButton
-                    ready={laricell.earrings.remaining <= 0}
-                    remaining={laricell.earrings.remaining}
-                    disabled={
-                      controlsDisabled ||
-                      isLocked("explodingEarrings") ||
-                      !laricell.earrings.usable
-                    }
-                    onClick={laricell.earrings.press}
-                  />
-                  <SmokeBombButton
-                    ready={laricell.smokeBomb.remaining <= 0}
-                    remaining={laricell.smokeBomb.remaining}
-                    disabled={
-                      controlsDisabled ||
-                      isLocked("smokeBomb") ||
-                      !laricell.smokeBomb.usable
-                    }
-                    onClick={laricell.smokeBomb.press}
-                  />
-                  <VampireFormButton
-                    ready={laricell.vampireForm.remaining <= 0}
-                    remaining={laricell.vampireForm.remaining}
-                    disabled={
-                      controlsDisabled ||
-                      isLocked("vampireForm") ||
-                      !laricell.vampireForm.usable
-                    }
-                    onClick={laricell.vampireForm.press}
-                  />
+                  {!isLocked("iceWall") && (
+                    <IceWallButton
+                      ready={laricell.iceWall.remaining <= 0}
+                      remaining={laricell.iceWall.remaining}
+                      disabled={controlsDisabled || !laricell.iceWall.usable}
+                      onClick={laricell.iceWall.press}
+                    />
+                  )}
+                  {!isLocked("explodingEarrings") && (
+                    <ExplodingEarringsButton
+                      ready={laricell.earrings.remaining <= 0}
+                      remaining={laricell.earrings.remaining}
+                      disabled={controlsDisabled || !laricell.earrings.usable}
+                      onClick={laricell.earrings.press}
+                    />
+                  )}
+                  {!isLocked("smokeBomb") && (
+                    <SmokeBombButton
+                      ready={laricell.smokeBomb.remaining <= 0}
+                      remaining={laricell.smokeBomb.remaining}
+                      disabled={controlsDisabled || !laricell.smokeBomb.usable}
+                      onClick={laricell.smokeBomb.press}
+                    />
+                  )}
+                  {!isLocked("vampireForm") && (
+                    <VampireFormButton
+                      ready={laricell.vampireForm.remaining <= 0}
+                      remaining={laricell.vampireForm.remaining}
+                      disabled={controlsDisabled || !laricell.vampireForm.usable}
+                      onClick={laricell.vampireForm.press}
+                    />
+                  )}
                 </>
               )}
             </>
@@ -733,59 +789,73 @@ export function BattleAbilities({
 
       {player.character === "babidi" &&
         (() => {
-          abilitySlotsRef.current.push({
-            click: babidiBombDropPress,
-            disabled:
-              controlsDisabled ||
-              !babidiBombDropUsable ||
-              isLocked("dimensionalPortal"),
-            hold: false,
-            abilityId: "dimensionalPortal",
-            remaining: babidiBombDropRemaining,
-          });
-          abilitySlotsRef.current.push({
-            click: fishingNetPress,
-            disabled:
-              controlsDisabled || !fishingNetUsable || isLocked("fishingNet"),
-            hold: false,
-            abilityId: "fishingNet",
-            remaining: fishingNetRemaining,
-          });
-          abilitySlotsRef.current.push({
-            click: babidiToxicFormPress,
-            disabled: controlsDisabled || !babidiToxicFormUsable,
-            hold: false,
-            abilityId: "toxicForm",
-            remaining: babidiToxicFormRemaining,
-          });
+          const bombUnlocked = !isLocked("dimensionalPortal");
+          const netUnlocked = !isLocked("fishingNet");
+          const toxicFormUnlocked = !isLocked("toxicForm");
+
+          if (bombUnlocked) {
+            abilitySlotsRef.current.push({
+              click: babidiBombDropPress,
+              disabled: controlsDisabled || !babidiBombDropUsable,
+              hold: false,
+              abilityId: "dimensionalPortal",
+              remaining: babidiBombDropRemaining,
+            });
+          }
+          if (netUnlocked) {
+            abilitySlotsRef.current.push({
+              click: fishingNetPress,
+              disabled: controlsDisabled || !fishingNetUsable,
+              hold: false,
+              abilityId: "fishingNet",
+              remaining: fishingNetRemaining,
+            });
+          }
+          if (toxicFormUnlocked) {
+            abilitySlotsRef.current.push({
+              click: babidiToxicFormPress,
+              disabled: controlsDisabled || !babidiToxicFormUsable,
+              hold: false,
+              abilityId: "toxicForm",
+              remaining: babidiToxicFormRemaining,
+            });
+          }
+
           return (
             <>
-              <BombButton
-                ready={babidiBombDropUsable}
-                remaining={babidiBombDropRemaining}
-                disabled={controlsDisabled || !babidiBombDropUsable || isLocked("dimensionalPortal")}
-                onClick={babidiBombDropPress}
-              />
-              <NetButton
-                ready={fishingNetUsable}
-                remaining={fishingNetRemaining}
-                disabled={controlsDisabled || !fishingNetUsable || isLocked("fishingNet")}
-                onClick={fishingNetPress}
-              />
-              <GenericAbilityButton
-                characterId="babidi"
-                abilityId="toxicForm"
-                accent="#6cff3a"
-                ready={babidiToxicFormUsable}
-                remaining={babidiToxicFormRemaining}
-                disabled={controlsDisabled || !babidiToxicFormUsable}
-                onClick={babidiToxicFormPress}
-              />
+              {bombUnlocked && (
+                <BombButton
+                  ready={babidiBombDropUsable}
+                  remaining={babidiBombDropRemaining}
+                  disabled={controlsDisabled || !babidiBombDropUsable}
+                  onClick={babidiBombDropPress}
+                />
+              )}
+              {netUnlocked && (
+                <NetButton
+                  ready={fishingNetUsable}
+                  remaining={fishingNetRemaining}
+                  disabled={controlsDisabled || !fishingNetUsable}
+                  onClick={fishingNetPress}
+                />
+              )}
+              {toxicFormUnlocked && (
+                <GenericAbilityButton
+                  characterId="babidi"
+                  abilityId="toxicForm"
+                  accent="#6cff3a"
+                  ready={babidiToxicFormUsable}
+                  remaining={babidiToxicFormRemaining}
+                  disabled={controlsDisabled || !babidiToxicFormUsable}
+                  onClick={babidiToxicFormPress}
+                />
+              )}
               {babidiMachineGamaControl &&
                 (() => {
-                  // O botão do Machine Gama é sempre usável, mas ocupa lugar na
-                  // barra: sem slot aqui os índices seguintes (domínio) passam
-                  // a apontar para o botão errado no clique e no atalho.
+                  // O botão do Machine Gama é sempre usável (a própria condição
+                  // é o gate), mas ocupa lugar na barra: sem slot aqui os
+                  // índices seguintes (domínio) passam a apontar para o botão
+                  // errado no clique e no atalho.
                   abilitySlotsRef.current.push({
                     click: babidiMachineGamaSelfDestruct,
                     disabled: false,
@@ -808,32 +878,33 @@ export function BattleAbilities({
 
       {/* Botão único: a variante da Forma Vastolord substitui o domínio base,
           não convive com ele. O gate de nível vem do mesmo registro usado pelo
-          atalho e pelo menu de Status. */}
-      {(() => {
-        const clashPress = onDomainClashPress ?? domainExpansionPress;
-        const click = domainClashActive ? clashPress : domainExpansionPress;
-        const disabled = domainClashActive
-          ? false
-          : controlsDisabled || domainLocked;
-        abilitySlotsRef.current.push({
-          click,
-          disabled,
-          hold: false,
-          abilityId:
-            domainConfig.kind === "mugetsu" ? "domainExpansion" : "domainBurst",
-        });
-        return (
-          <DomainExpansionButton
-            name={domainConfig.name}
-            description={domainConfig.description}
-            accent={domainConfig.accent}
-            background={domainBackground}
-            ready={domainExpansionUsable || domainClashActive}
-            disabled={disabled}
-            onClick={click}
-          />
-        );
-      })()}
+          atalho e pelo menu de Status; bloqueado, o botão não aparece. */}
+      {!domainLocked &&
+        (() => {
+          const clashPress = onDomainClashPress ?? domainExpansionPress;
+          const click = domainClashActive ? clashPress : domainExpansionPress;
+          const disabled = domainClashActive ? false : controlsDisabled;
+          abilitySlotsRef.current.push({
+            click,
+            disabled,
+            hold: false,
+            abilityId:
+              domainConfig.kind === "mugetsu"
+                ? "domainExpansion"
+                : "domainBurst",
+          });
+          return (
+            <DomainExpansionButton
+              name={domainConfig.name}
+              description={domainConfig.description}
+              accent={domainConfig.accent}
+              background={domainBackground}
+              ready={domainExpansionUsable || domainClashActive}
+              disabled={disabled}
+              onClick={click}
+            />
+          );
+        })()}
 
       {/* O emote/taunt saiu daqui: é uma opção do menu flutuante de animações,
           disponível somente enquanto a batalha está montada. */}
