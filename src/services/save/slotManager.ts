@@ -160,6 +160,7 @@ export const GAME_STATE_KEYS = [
   "footballcourt_dog_spots",
   "babidi_attack_mode",
   "rick_prime_podcast",
+  "mercantile_state",
   "mahoraga_event_last_day",
   "mahoraga_event_last_fought_day",
   "mahoraga_event_notified_today"

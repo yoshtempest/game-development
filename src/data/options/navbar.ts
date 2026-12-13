@@ -1,4 +1,4 @@
-import { equipmentIconPath, navbarIconPath } from "@/utils/paths";
+import { coinPath, equipmentIconPath, navbarIconPath } from "@/utils/paths";
 
 export const NAVBAR_OPTIONS = [
   { icon: navbarIconPath("player.webp"), label: "Jogador", screen: "player" },
@@ -29,6 +29,11 @@ export const NAVBAR_OPTIONS = [
     icon: equipmentIconPath("pets.webp"),
     label: "Pets",
     screen: "pets",
+  },
+  {
+    icon: coinPath("kwanzas.webp"),
+    label: "Mercantil",
+    screen: "mercantile",
   },
   { icon: navbarIconPath("saves.webp"), label: "Saves", screen: "saves" },
   {

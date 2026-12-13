@@ -60,6 +60,7 @@ export const ONLINE_SEAT_SESSION_KEY = "jomasio_gameroom_seat";
 export const ONLINE_GUILD_SESSION_KEY = "jomasio_online_guild_id";
 /** Encontros e episódios já ouvidos do Rick Prime (issue #442). */
 export const RICK_PRIME_PODCAST_KEY = "rick_prime_podcast";
+export const MERCANTILE_KEY = "mercantile_state";
 /**
  * Opt-in de notificações locais do PWA. Global (fora do slot): é preferência do
  * aparelho, não do save — a permissão do navegador também é por origem.

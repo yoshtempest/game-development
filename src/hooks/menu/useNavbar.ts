@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useNavbar } from "@/contexts/NavbarContext";
 import type { NavbarOption } from "@/utils/types/player/navbar";
 import { usePlayerActions } from "@/contexts/PlayerContext";
@@ -10,12 +10,27 @@ import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useStableCallback } from "@/hooks/useStableCallback";
 import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";
+import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
 
 export function useNavbarMenu() {
   const { closeNavbar, screen, setScreen } = useNavbar();
   const { setMode } = usePlayerActions();
   const { playSelect, playClose } = useMenuSFX();
   const { playSound } = useSoundEffects();
+  const { progress } = useCharacterProgress();
+
+  const mercantileUnlocked = useMemo(
+    () => Object.values(progress).some((p) => p.level >= 20),
+    [progress],
+  );
+
+  const options = useMemo(
+    () =>
+      (mercantileUnlocked
+        ? NAVBAR_OPTIONS
+        : NAVBAR_OPTIONS.filter((o) => o.screen !== "mercantile")) as unknown as readonly NavbarOption[],
+    [mercantileUnlocked],
+  );
 
   const isActive = screen === "menu";
   const {
@@ -25,18 +40,18 @@ export function useNavbarMenu() {
     selectPrev,
     selectNext,
   } = useCircularSelection({
-    length: NAVBAR_OPTIONS.length,
+    length: options.length,
     enabled: isActive,
   });
 
   const openIndex = useCallback(
     (index: number) => {
       playSelect();
-      const selected: NavbarOption = getSelected(NAVBAR_OPTIONS, index);
+      const selected: NavbarOption = getSelected(options, index);
       setScreen(selected.screen);
       if (selected.confirmSfx) playSound(selected.confirmSfx);
     },
-    [playSelect, playSound, setScreen],
+    [options, playSelect, playSound, setScreen],
   );
 
   const onUp = useStableCallback(selectPrev);
@@ -79,7 +94,7 @@ export function useNavbarMenu() {
   return {
     screen,
     selectedIndex,
-    options: NAVBAR_OPTIONS,
+    options,
     onSelect,
   };
 }
