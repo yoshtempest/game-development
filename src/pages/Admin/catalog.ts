@@ -5,8 +5,9 @@ import { ITEMS } from "@/data/items";
 import { petFallbackImagePath } from "@/utils/character/petVisuals";
 import { NPC_LOCATIONS } from "./npcLocations";
 import { ALL_ADMIN_QUESTS } from "./questCatalog";
+import { CHARACTERS } from "@/data/options/characters";
 
-export type Tab = "items" | "equipment" | "pets" | "npcs" | "quests";
+export type Tab = "items" | "equipment" | "pets" | "npcs" | "quests" | "characters";
 
 export type AdminItem = {
   id: ItemId;
@@ -109,6 +110,7 @@ export const CATALOG_COUNTS: Record<Tab, number> = {
   pets: ALL_PETS.length,
   npcs: NPC_LOCATIONS.length,
   quests: ALL_ADMIN_QUESTS.length,
+  characters: CHARACTERS.length,
 };
 
 /** Rótulo do contador de resultados, singular e plural por aba. */
@@ -118,6 +120,7 @@ export const RESULT_LABELS: Record<Tab, readonly [string, string]> = {
   pets: ["pet", "pets"],
   npcs: ["NPC", "NPCs"],
   quests: ["missão", "missões"],
+  characters: ["personagem", "personagens"],
 };
 
 /** Busca sem acento e sem caixa: "pocao" encontra "Poção". */

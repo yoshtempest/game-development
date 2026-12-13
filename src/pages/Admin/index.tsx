@@ -1,6 +1,5 @@
-import type { CharacterId } from "@/data/characters/list";
-
 import { AdminCatalog } from "./components/AdminCatalog";
+import { AdminCharacters } from "./components/AdminCharacters";
 import { AdminFeedback } from "./components/AdminFeedback";
 import { AdminGate } from "./components/AdminGate";
 import { AdminHeader } from "./components/AdminHeader";
@@ -29,35 +28,7 @@ export default function Admin() {
             maxSlots={panel.maxSlots}
             onLock={panel.lock}
             onBack={panel.back}
-          />
-
-          <div className={styles.xpRow}>
-            <span className={styles.xpLabel}>Dar XP:</span>
-            <select
-              className={styles.xpSelect}
-              value={panel.xpCharacter}
-              onChange={(e) =>
-                panel.setXpCharacter(e.target.value as CharacterId)
-              }
-            >
-              {panel.characters.map((id) => (
-                <option key={id} value={id}>
-                  {id}
-                </option>
-              ))}
-            </select>
-            <input
-              className={styles.xpInput}
-              type="number"
-              min={1}
-              placeholder="Quantidade de XP"
-              value={panel.xpAmount}
-              onChange={(e) => panel.setXpAmount(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") panel.grantXpToCharacter();
-              }}
-            />
-          </div>
+          />     
 
           <AdminToolbar
             tab={panel.tab}
@@ -79,6 +50,23 @@ export default function Admin() {
               kind={panel.questKind}
               kindOptions={panel.questKindOptions}
               onKindChange={panel.setQuestKind}
+            />
+          ) : panel.tab === "characters" ? (
+            <AdminCharacters
+              characters={panel.filteredCharacters}
+              selectedCharacter={panel.adminSelectedCharacter}
+              onSelectCharacter={panel.setAdminSelectedCharacter}
+              xpAmount={panel.adminXpAmount}
+              onXpAmountChange={panel.setAdminXpAmount}
+              onGrantXp={panel.grantXpToSelectedCharacter}
+              itemId={panel.adminItemId}
+              onItemIdChange={panel.setAdminItemId}
+              onGiveItem={panel.giveItemToSelectedPlayer}
+              questId={panel.adminQuestId}
+              onQuestIdChange={panel.setAdminQuestId}
+              onGiveQuest={panel.giveQuestToSelectedPlayer}
+              items={panel.allItems}
+              quests={panel.allQuests}
             />
           ) : (
             <AdminCatalog

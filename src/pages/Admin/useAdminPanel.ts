@@ -5,8 +5,9 @@ import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
 import { useEquipment } from "@/contexts/EquipmentContext";
 import { useInventory } from "@/contexts/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
+import { useQuests } from "@/contexts/QuestContext";
 import { ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/data/admin";
-import { CHARACTERS, type CharacterId } from "@/data/characters/list";
+import { type CharacterId } from "@/data/characters/list";
 import { RANK_LABELS, SLOT_LABELS } from "@/data/equipment/definitions";
 import { loadGame, saveGame } from "@/services/save/saveService";
 
@@ -27,6 +28,8 @@ import {
   QUEST_KIND_OPTIONS,
   type AdminQuestKind,
 } from "./questCatalog";
+import { CHARACTERS as CHARACTER_OPTIONS } from "@/data/options/characters";
+import { QUESTS } from "@/data/quests";
 
 function readUnlocked(): boolean {
   try {
@@ -47,6 +50,7 @@ export function useAdminPanel() {
   const { player } = usePlayer();
   const { grantXP } = useCharacterProgress();
   const { addDrop, getQuantityTotal, getEquippedInfo } = useEquipment();
+  const { quests, addQuest } = useQuests();
 
   const character = player.character;
   const equippedPetId = getEquippedInfo(character, "pet")?.id ?? null;
@@ -58,6 +62,10 @@ export function useAdminPanel() {
   const [xpCharacter, setXpCharacter] = useState<CharacterId>(character);
   const [xpAmount, setXpAmount] = useState("");
   const [questKind, setQuestKind] = useState<AdminQuestKind>("all");
+  const [adminSelectedCharacter, setAdminSelectedCharacter] = useState<CharacterId>(character);
+  const [adminXpAmount, setAdminXpAmount] = useState("");
+  const [adminItemId, setAdminItemId] = useState<ItemId>(ALL_ITEMS[0]?.id ?? ("" as ItemId));
+  const [adminQuestId, setAdminQuestId] = useState<string>(Object.keys(QUESTS)[0] ?? "");
 
   const ownedItems = useMemo(() => {
     const owned = new Map<ItemId, number>();
@@ -146,6 +154,14 @@ export function useAdminPanel() {
     });
   }, [query, questKind]);
 
+  const filteredCharacters = useMemo(() => {
+    const term = normalize(query.trim());
+    if (!term) return CHARACTER_OPTIONS;
+    return CHARACTER_OPTIONS.filter(
+      (c) => normalize(c.name).includes(term) || normalize(c.image).includes(term),
+    );
+  }, [query]);
+
   const resultCount =
     tab === "items"
       ? filteredItems.length
@@ -155,7 +171,9 @@ export function useAdminPanel() {
           ? filteredPets.length
           : tab === "npcs"
             ? filteredNpcLocations.length
-            : filteredQuests.length;
+            : tab === "quests"
+              ? filteredQuests.length
+              : filteredCharacters.length;
 
   const resultLabel = RESULT_LABELS[tab][resultCount === 1 ? 0 : 1];
 
@@ -243,6 +261,53 @@ export function useAdminPanel() {
     setXpAmount("");
   }
 
+  function grantXpToSelectedCharacter() {
+    const amount = Math.floor(Number(adminXpAmount));
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setFeedback({
+        kind: "error",
+        text: "Informe uma quantidade de XP válida (maior que 0).",
+      });
+      return;
+    }
+    grantXP(adminSelectedCharacter, amount);
+    setFeedback({
+      kind: "success",
+      text: `+${amount} XP para ${adminSelectedCharacter}.`,
+    });
+    setAdminXpAmount("");
+  }
+
+  function giveItemToSelectedPlayer() {
+    if (!adminItemId) return;
+    const item = ALL_ITEMS.find((entry) => entry.id === adminItemId);
+    if (!item) return;
+    if (!hasSpaceFor([{ id: adminItemId }])) {
+      setFeedback({
+        kind: "error",
+        text: `Mochila cheia: não há espaço para ${item.name}.`,
+      });
+      return;
+    }
+    addItem({ id: adminItemId });
+    setFeedback({ kind: "success", text: `Item "${item.name}" concedido.` });
+  }
+
+  function giveQuestToSelectedPlayer() {
+    const quest = (QUESTS as Record<string, Quest | undefined>)[adminQuestId];
+    if (!quest) {
+      setFeedback({ kind: "error", text: "Missão inválida." });
+      return;
+    }
+    const already = quests.some((q) => q.id === quest.id);
+    if (already) {
+      setFeedback({ kind: "error", text: `A missão "${quest.name}" já está na lista.` });
+      return;
+    }
+    addQuest({ ...quest, progress: 0, completed: false, claimed: false });
+    setFeedback({ kind: "success", text: `Missão "${quest.name}" concedida.` });
+  }
+
   return {
     unlocked,
     unlock,
@@ -260,6 +325,7 @@ export function useAdminPanel() {
     filteredPets,
     filteredNpcLocations,
     filteredQuests,
+    filteredCharacters,
     questKind,
     setQuestKind,
     questKindOptions: QUEST_KIND_OPTIONS,
@@ -271,11 +337,25 @@ export function useAdminPanel() {
     equippedPetId,
     addItemToBag,
     addToCollection,
-    characters: CHARACTERS,
+    characters: CHARACTER_OPTIONS.map((c) => c.image),
     xpCharacter,
     setXpCharacter,
     xpAmount,
     setXpAmount,
     grantXpToCharacter,
+    characterOptions: CHARACTER_OPTIONS,
+    adminSelectedCharacter,
+    setAdminSelectedCharacter,
+    adminXpAmount,
+    setAdminXpAmount,
+    grantXpToSelectedCharacter,
+    adminItemId,
+    setAdminItemId,
+    giveItemToSelectedPlayer,
+    adminQuestId,
+    setAdminQuestId,
+    giveQuestToSelectedPlayer,
+    allItems: ALL_ITEMS,
+    allQuests: Object.values(QUESTS),
   };
 }
