@@ -1,0 +1,141 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8);
+  min-height: 0;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+}
+
+.filterLabel {
+  font-size: var(--fs-12);
+  color: var(--white-60);
+}
+
+.select {
+  height: 32px;
+  padding: 0 var(--size-8);
+  border: 1px solid var(--white-20);
+  border-radius: var(--radius-3);
+  background: rgba(8, 23, 47, 0.7);
+  color: var(--text-color);
+  font-size: var(--fs-12);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--size-12);
+  min-height: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--size-8);
+  padding: 8px 10px;
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-3);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.row:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.rowActive {
+  border-color: rgba(34, 211, 238, 0.7);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-12);
+  color: var(--text-color);
+}
+
+.id {
+  font-size: var(--fs-10);
+  color: var(--white-60);
+  word-break: break-word;
+}
+
+.kindBadge {
+  flex-shrink: 0;
+  font-size: var(--fs-10);
+  color: #93c5fd;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--size-12);
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-3);
+  background: rgba(8, 23, 47, 0.45);
+  max-height: 360px;
+  overflow: auto;
+}
+
+.detailsTitle {
+  margin: 0;
+  font-size: var(--fs-14);
+  color: var(--text-color);
+}
+
+.detailLine {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--white-60);
+  line-height: 1.4;
+}
+
+.detailLine strong {
+  color: var(--text-color);
+}
+
+.conditions {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--white-10);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.conditionsTitle {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--white-60);
+}

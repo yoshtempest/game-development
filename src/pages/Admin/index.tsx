@@ -5,6 +5,7 @@ import { AdminFeedback } from "./components/AdminFeedback";
 import { AdminGate } from "./components/AdminGate";
 import { AdminHeader } from "./components/AdminHeader";
 import { AdminNpcLocations } from "./components/AdminNpcLocations";
+import { AdminQuests } from "./components/AdminQuests";
 import { AdminToolbar } from "./components/AdminToolbar";
 import { useAdminPanel } from "./useAdminPanel";
 import styles from "./styles.module.css";
@@ -72,6 +73,13 @@ export default function Admin() {
 
           {panel.tab === "npcs" ? (
             <AdminNpcLocations entries={panel.filteredNpcLocations} />
+          ) : panel.tab === "quests" ? (
+            <AdminQuests
+              quests={panel.filteredQuests}
+              kind={panel.questKind}
+              kindOptions={panel.questKindOptions}
+              onKindChange={panel.setQuestKind}
+            />
           ) : (
             <AdminCatalog
               tab={panel.tab}

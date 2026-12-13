@@ -18,6 +18,7 @@ const TAB_ENTRIES: readonly { id: Tab; label: string }[] = [
   { id: "equipment", label: "Equipamentos" },
   { id: "pets", label: "Pets" },
   { id: "npcs", label: "NPCs no Mapa" },
+  { id: "quests", label: "Missões" },
 ];
 
 /** Abas do catálogo, busca e contador de resultados. */

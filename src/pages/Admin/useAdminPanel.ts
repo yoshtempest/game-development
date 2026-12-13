@@ -22,6 +22,11 @@ import {
   type Tab,
 } from "./catalog";
 import { NPC_LOCATIONS } from "./npcLocations";
+import {
+  ALL_ADMIN_QUESTS,
+  QUEST_KIND_OPTIONS,
+  type AdminQuestKind,
+} from "./questCatalog";
 
 function readUnlocked(): boolean {
   try {
@@ -52,6 +57,7 @@ export function useAdminPanel() {
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [xpCharacter, setXpCharacter] = useState<CharacterId>(character);
   const [xpAmount, setXpAmount] = useState("");
+  const [questKind, setQuestKind] = useState<AdminQuestKind>("all");
 
   const ownedItems = useMemo(() => {
     const owned = new Map<ItemId, number>();
@@ -126,6 +132,20 @@ export function useAdminPanel() {
     });
   }, [query]);
 
+  const filteredQuests = useMemo(() => {
+    const term = normalize(query.trim());
+    return ALL_ADMIN_QUESTS.filter((quest) => {
+      if (questKind !== "all" && quest.kind !== questKind) return false;
+      if (!term) return true;
+      return (
+        normalize(quest.name).includes(term) ||
+        normalize(quest.id).includes(term) ||
+        normalize(quest.description).includes(term) ||
+        normalize(quest.progressType ?? "").includes(term)
+      );
+    });
+  }, [query, questKind]);
+
   const resultCount =
     tab === "items"
       ? filteredItems.length
@@ -133,7 +153,9 @@ export function useAdminPanel() {
         ? filteredEquipment.length
         : tab === "pets"
           ? filteredPets.length
-          : filteredNpcLocations.length;
+          : tab === "npcs"
+            ? filteredNpcLocations.length
+            : filteredQuests.length;
 
   const resultLabel = RESULT_LABELS[tab][resultCount === 1 ? 0 : 1];
 
@@ -237,6 +259,10 @@ export function useAdminPanel() {
     filteredEquipment,
     filteredPets,
     filteredNpcLocations,
+    filteredQuests,
+    questKind,
+    setQuestKind,
+    questKindOptions: QUEST_KIND_OPTIONS,
     resultCount,
     resultLabel,
     counts: CATALOG_COUNTS,
