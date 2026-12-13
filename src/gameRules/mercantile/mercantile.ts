@@ -17,6 +17,7 @@ export type MercantileOffer = {
   /** Quando concluída, volta a ficar disponível neste timestamp. */
   availableAt: number;
   completed: boolean;
+  mode: "buy" | "sell";
 };
 
 export type MercantileState = {
@@ -55,9 +56,7 @@ function uid(): string {
   return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-const WANT_POOL: ItemId[] = [
-  "kwanzas",
-  "hypercoin",
+const BUY_WANT_POOL: ItemId[] = [
   "queijo_cabra",
   "porcao_arroz",
   "ovo_piupiu",
@@ -67,6 +66,13 @@ const WANT_POOL: ItemId[] = [
   "hungry_essence",
   "figurant_totem",
   "rare_scale",
+];
+
+const SELL_WANT_POOL: ItemId[] = [
+  "kwanzas",
+  "queijo_cabra",
+  "porcao_arroz",
+  "ovo_piupiu",
 ];
 
 /** Itens que o jogador pode oferecer (tem no inventário, qty > 0). */
@@ -80,21 +86,35 @@ function getOfferable(items: InventoryItem[]): ItemValue[] {
     }));
 }
 
-function makeOfferFromInventory(items: InventoryItem[], now: number): MercantileOffer | null {
+function makeOffer(
+  items: InventoryItem[],
+  now: number,
+  mode: "buy" | "sell",
+): MercantileOffer | null {
   const offerable = getOfferable(items);
-  if (offerable.length === 0) {
-    return null;
-  }
+  const giveBase =
+    mode === "buy"
+      ? pick([
+          { id: "kwanzas" as ItemId, value: getItemUnitValue("kwanzas"), maxQty: 5000 },
+          { id: "hypercoin" as ItemId, value: getItemUnitValue("hypercoin"), maxQty: 200 },
+        ].filter((c) => offerable.some((o) => o.id === c.id) || true))
+      : pick(offerable.filter((o) => o.id !== "kwanzas" && o.id !== "hypercoin"));
 
-  const giveBase = pick(offerable);
   if (!giveBase) return null;
 
-  const maxGive = Math.max(1, Math.min(giveBase.maxQty, giveBase.id === "kwanzas" ? 1000 : 10));
-  const minGive = giveBase.id === "kwanzas" ? Math.min(100, maxGive) : 1;
+  const maxGive =
+    mode === "buy"
+      ? (giveBase.id === "kwanzas" ? 1200 : 20)
+      : Math.max(1, Math.min(giveBase.maxQty, 10));
+  const minGive =
+    mode === "buy"
+      ? (giveBase.id === "kwanzas" ? 100 : 1)
+      : 1;
   const giveQty = clampQty(minGive + Math.floor(Math.random() * (maxGive - minGive + 1)));
   const giveValue = giveQty * giveBase.value;
 
-  const candidates = WANT_POOL
+  const pool = mode === "buy" ? BUY_WANT_POOL : SELL_WANT_POOL;
+  const candidates = pool
     .filter((id) => id !== giveBase.id && Boolean(ITEMS[id]))
     .map((id) => ({ id, value: getItemUnitValue(id) }));
 
@@ -109,7 +129,9 @@ function makeOfferFromInventory(items: InventoryItem[], now: number): Mercantile
     if (!best || diff < best.diff) best = { id: c.id, qty: cappedQty, diff };
   }
 
-  const want = best ?? { id: "kwanzas" as ItemId, qty: clampQty(giveValue), diff: 0 };
+  const fallbackWant: ItemId =
+    mode === "buy" ? "porcao_arroz" : "kwanzas";
+  const want = best ?? { id: fallbackWant, qty: clampQty(giveValue / getItemUnitValue(fallbackWant)), diff: 0 };
 
   return {
     id: uid(),
@@ -117,6 +139,7 @@ function makeOfferFromInventory(items: InventoryItem[], now: number): Mercantile
     want: { itemId: want.id, quantity: want.qty },
     availableAt: now,
     completed: false,
+    mode,
   };
 }
 
@@ -124,22 +147,45 @@ export function generateMercantileOffers(
   items: InventoryItem[],
   now = Date.now(),
 ): MercantileOffer[] {
+  // Sempre 2 compras (dá kwanzas/hypercoins por item) + 1 venda (dá item por kwanzas/comida).
+  const modes: Array<"buy" | "sell"> = ["buy", "buy", "sell"];
+  // embaralha posição do slot de venda
+  for (let i = modes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = modes[i]!;
+    modes[i] = modes[j]!;
+    modes[j] = tmp;
+  }
+
   const offers: MercantileOffer[] = [];
-  for (let i = 0; i < MERCANTILE_SLOTS; i++) {
-    const offer = makeOfferFromInventory(items, now);
-    if (offer) offers.push(offer);
+  for (const mode of modes) {
+    const offer = makeOffer(items, now, mode);
+    if (offer) {
+      offers.push(offer);
+      continue;
+    }
+    // fallback seguro por modo
+    if (mode === "buy") {
+      offers.push({
+        id: uid(),
+        give: { itemId: "kwanzas", quantity: 150 + offers.length * 100 },
+        want: { itemId: (BUY_WANT_POOL[offers.length % BUY_WANT_POOL.length] ?? "porcao_arroz") as ItemId, quantity: 1 },
+        availableAt: now,
+        completed: false,
+        mode: "buy",
+      });
+    } else {
+      offers.push({
+        id: uid(),
+        give: { itemId: (getOfferable(items).find((o) => o.id !== "kwanzas" && o.id !== "hypercoin")?.id ?? "porcao_arroz") as ItemId, quantity: 1 },
+        want: { itemId: "kwanzas", quantity: 120 },
+        availableAt: now,
+        completed: false,
+        mode: "sell",
+      });
+    }
   }
-  while (offers.length < MERCANTILE_SLOTS) {
-    const fallback: MercantileOffer = {
-      id: uid(),
-      give: { itemId: "kwanzas", quantity: 150 + offers.length * 100 },
-      want: { itemId: (WANT_POOL[(offers.length + 1) % WANT_POOL.length] ?? "porcao_arroz") as ItemId, quantity: 1 },
-      availableAt: now,
-      completed: false,
-    };
-    offers.push(fallback);
-  }
-  return offers;
+  return offers.slice(0, MERCANTILE_SLOTS);
 }
 
 export function normalizeMercantileState(raw: unknown): MercantileState {
@@ -161,6 +207,7 @@ export function normalizeMercantileState(raw: unknown): MercantileState {
       want: { itemId: want.itemId as ItemId, quantity: clampQty(Number(want.quantity) || 1) },
       availableAt: typeof offer.availableAt === "number" ? offer.availableAt : 0,
       completed: Boolean(offer.completed),
+      mode: offer.mode === "sell" ? "sell" : "buy",
     });
   }
   return { offers: offers.slice(0, MERCANTILE_SLOTS) };
@@ -173,28 +220,57 @@ export function reconcileMercantileState(
   now = Date.now(),
 ): MercantileState {
   let changed = false;
-  const offers: MercantileOffer[] = state.offers.slice(0, MERCANTILE_SLOTS).map((offer) => {
+  let offers: MercantileOffer[] = state.offers.slice(0, MERCANTILE_SLOTS).map((offer) => {
     if (offer.completed && now >= offer.availableAt) {
-      const next = makeOfferFromInventory(items, now);
+      const next = makeOffer(items, now, offer.mode);
       if (next) {
         changed = true;
         return next;
       }
       changed = true;
-      const fallback = generateMercantileOffers(items, now)[0];
-      return fallback ? { ...fallback, id: uid() } : offer;
+      return { ...offer, id: uid(), completed: false, availableAt: now };
     }
     return offer;
   });
 
-  while (offers.length < MERCANTILE_SLOTS) {
-    const next = makeOfferFromInventory(items, now) ?? generateMercantileOffers(items, now)[0];
-    if (!next) break;
-    offers.push({ ...next, id: uid() });
+  if (offers.length === 0) {
+    offers = generateMercantileOffers(items, now);
     changed = true;
   }
 
-  return changed || offers.length !== state.offers.length ? { offers } : state;
+  while (offers.length < MERCANTILE_SLOTS) {
+    // mantém regra: no máximo 1 venda
+    const hasSell = offers.some((o) => o.mode === "sell");
+    const mode: "buy" | "sell" = hasSell ? "buy" : "sell";
+    const next = makeOffer(items, now, mode) ?? generateMercantileOffers(items, now)[0];
+    if (!next) break;
+    offers.push({ ...next, id: uid(), mode });
+    changed = true;
+  }
+
+  // Garante no máximo 1 venda.
+  const sellIndexes = offers
+    .map((o, i) => (o.mode === "sell" ? i : -1))
+    .filter((i) => i >= 0);
+  if (sellIndexes.length > 1) {
+    for (let k = 1; k < sellIndexes.length; k++) {
+      const idx = sellIndexes[k]!;
+      const replacement = makeOffer(items, now, "buy");
+      if (replacement) {
+        offers[idx] = replacement;
+        changed = true;
+      }
+    }
+  }
+  if (sellIndexes.length === 0 && offers.length > 0) {
+    const replacement = makeOffer(items, now, "sell");
+    if (replacement) {
+      offers[offers.length - 1] = replacement;
+      changed = true;
+    }
+  }
+
+  return changed || offers.length !== state.offers.length ? { offers: offers.slice(0, MERCANTILE_SLOTS) } : state;
 }
 
 export function getResourceName(itemId: ItemId): string {
