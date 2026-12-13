@@ -10,7 +10,8 @@ import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 import { SAMUEL_WEAPON_LABELS } from "@/data/characters/samurion/grimoire";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
-import { npcPath, playerAbilityBackgroundPath } from "@/utils/paths";
+import { getPetSkillIcon } from "@/data/characters/pets/petSkills";
+import { playerAbilityBackgroundPath } from "@/utils/paths";
 import { PetSkillButton } from "@/components/Game/Battle/Buttons/PetSkill";
 import { WeaponSwitchButton } from "@/components/Game/Battle/Buttons/WeaponSwitch";
 import { CursedEnergyButton } from "@/components/Game/Battle/Buttons/Natsuki/CursedEnergy";
@@ -198,7 +199,10 @@ export function BattleAbilities({
           });
           return (
             <PetSkillButton
-              imageUrl={npcPath(`/${petSkill.definition.npcType}/face.webp`)}
+              imageUrl={getPetSkillIcon(
+                petSkill.definition,
+                petSkill.nextCatId,
+              )}
               skillName={petSkill.definition.skill.name}
               ready={petSkill.ready}
               remaining={petSkill.remaining}

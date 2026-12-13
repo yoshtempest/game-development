@@ -33,6 +33,17 @@ export function def(
   };
 }
 
+/**
+ * Declara a arte que representa a habilidade no botão sem inchar a assinatura
+ * de `def` (que já recebe os dados da passiva, da skill e da montaria).
+ */
+export function withSkillIcon(
+  definition: PetSkillDefinition,
+  skillIcon: string,
+): PetSkillDefinition {
+  return { ...definition, skillIcon };
+}
+
 export function getPetRoleFromSkills(
   petId: string,
   skills: Record<string, PetSkillDefinition>,

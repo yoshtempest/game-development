@@ -476,9 +476,10 @@ export function useBattleCombat({
     };
   }, []);
 
-  executePetSkillRef.current = () => {
+  executePetSkillRef.current = (raparigaCatId) => {
     if (!petSkillDef || battle.isEnding.current) return;
     runPetSkill(petSkillDef, {
+      raparigaCatId,
       petLevel,
       petStars,
       affinityMultiplier: petAffinityMultiplier,

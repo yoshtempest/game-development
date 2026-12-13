@@ -10,6 +10,7 @@ export {
   isMountablePet,
   PET_SKILLS,
 } from "./registry";
+export { getPetSkillIcon } from "./skillIcon";
 export type {
   PetAbilityInfo,
   PetPassiveEffect,

@@ -2,7 +2,6 @@ import styles from "./styles.module.css";
 import { AbilityButton } from "@/components/Game/Battle/Buttons/AbilityButton";
 
 type Props = {
-  skillName: string;
   ready: boolean;
   remaining: number;
   cooldownMs: number;
@@ -23,7 +22,6 @@ const petSkillClasses: CustomAbilityClasses = {
 };
 
 export function PetSkillButton({
-  skillName,
   ready,
   remaining,
   imageUrl,
@@ -34,7 +32,6 @@ export function PetSkillButton({
     <AbilityButton
       type="standard"
       customClasses={petSkillClasses}
-      label={skillName}
       ready={ready}
       remaining={remaining}
       disabled={disabled}
@@ -47,7 +44,7 @@ export function PetSkillButton({
       renderExtra={{
         beforeLabel: (
           <span className={styles.skillName}>
-            {ready ? skillName : remaining > 0 ? "" : ""}
+            {remaining > 0 ? "" : ""}
           </span>
         ),
       }}

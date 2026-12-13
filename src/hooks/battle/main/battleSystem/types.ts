@@ -1,3 +1,4 @@
+import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { ProjectileHitDamageFn } from "@/utils/types/battle/projectileHit";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
 import type { OnBeforeNpcHit } from "@/hooks/battle/npc/blocking/useBlocking";
@@ -53,7 +54,11 @@ export type BattleSystemProps = {
   divergentFistRef?: React.RefObject<boolean>;
   onDivergentFistConsumedRef?: React.RefObject<() => void>;
   petId?: string | null;
-  onPetSkillRef?: React.RefObject<() => void>;
+  /**
+   * Executa a habilidade do pet. O argumento é o gato já sorteado da Rapariga;
+   * os outros pets ignoram.
+   */
+  onPetSkillRef?: React.RefObject<(raparigaCatId?: RaparigaCatId) => void>;
   isMenuRef?: React.RefObject<boolean>;
   /** Pausa global (menu/intro/victory/passiva O Abençoado): pausa os ticks de dano. */
   isPausedRef?: React.RefObject<boolean>;

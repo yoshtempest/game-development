@@ -4,7 +4,9 @@ import { battleBehaviors } from "@/gameRules/battle/behaviors/player";
 import {
   getPetSkillDefinition,
   PET_SKILL_COOLDOWN_MS,
+  pickRaparigaCat,
 } from "@/data/characters/pets/petSkills";
+import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { usePetSkillCooldown } from "@/hooks/battle/player/pets/petSkill/usePetSkill";
 import { usePetPassive } from "@/hooks/battle/player/pets/usePetPassive";
@@ -331,6 +333,13 @@ export function useBattleSystem(props: BattleSystemProps) {
   const petIsBattle =
     hasPet && petSkillDef !== null && petSkillDef.role !== "montaria";
 
+  // A Rapariga sorteia o gato antes do uso: o botão mostra exatamente o que
+  // será invocado. O trigger consome esse gato e já prepara o próximo.
+  const [nextRaparigaCat, setNextRaparigaCat] = useState<RaparigaCatId | null>(
+    () =>
+      petSkillDef?.skillEffect.kind === "summonCat" ? pickRaparigaCat() : null,
+  );
+
   const { oneHitShieldRef, reset: resetPetPassive } = usePetPassive({
     passiveEffect: petSkillDef?.passiveEffect ?? null,
     enabled: petIsBattle,
@@ -440,6 +449,13 @@ export function useBattleSystem(props: BattleSystemProps) {
     spriteNpcType: petSkillDef?.battleSprite ?? "goat",
   });
 
+  const triggerPetSkillWithCat = useCallback(() => {
+    onPetSkillRef?.current?.(nextRaparigaCat ?? undefined);
+    if (petSkillDef?.skillEffect.kind === "summonCat") {
+      setNextRaparigaCat(pickRaparigaCat());
+    }
+  }, [nextRaparigaCat, onPetSkillRef, petSkillDef]);
+
   const {
     remaining: petSkillRemaining,
     ready: petSkillReady,
@@ -450,7 +466,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     cooldownMs: petSkillDef?.skill.cooldownMs ?? PET_SKILL_COOLDOWN_MS,
     isPaused: isEnding.current,
     isPausedRef,
-    onTrigger: () => onPetSkillRef?.current?.(),
+    onTrigger: triggerPetSkillWithCat,
   });
 
   /**
@@ -719,6 +735,10 @@ export function useBattleSystem(props: BattleSystemProps) {
           remaining: petSkillRemaining,
           ready: petSkillReady,
           trigger: triggerPetSkill,
+          nextCatId:
+            petSkillDef.skillEffect.kind === "summonCat"
+              ? nextRaparigaCat
+              : null,
         }
       : null,
     damageNumbers,

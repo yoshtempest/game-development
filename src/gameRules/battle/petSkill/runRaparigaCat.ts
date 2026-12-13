@@ -30,7 +30,9 @@ export function runRaparigaCat(
   random: () => number = Math.random,
 ): RaparigaCatId {
   const { petLevel, petStars, npcType, battle, spawnDamageRef, npc } = deps;
-  const catId = pickRaparigaCat(random);
+  // O gato pode vir pré-sorteado pelo botão (mesma arte exibida na habilidade);
+  // sem ele, sorteia agora para não deixar a invocação sem efeito.
+  const catId = deps.raparigaCatId ?? pickRaparigaCat(random);
   const effect = RAPARIGA_CATS[catId].effect;
 
   function hitNpc(

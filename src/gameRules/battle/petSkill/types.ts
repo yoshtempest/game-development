@@ -87,6 +87,11 @@ export type PetSkillRunDeps = {
   npcPetBlindRef: RefObject<PetBlind>;
   /** Cegueira do Tornado de Terra (Peru) por summon inimigo (id → cegueira). */
   summonsPetBlindRef: RefObject<Record<string, PetBlind>>;
+  /**
+   * Rapariga: gato já sorteado para esta invocação. O botão mostra o mesmo
+   * gato que será invocado; ausente = sorteia no momento do uso (fallback).
+   */
+  raparigaCatId?: RaparigaCatId;
   /** Apresentação da habilidade na cena (não altera nenhuma regra). */
   onVisual?: (visual: PetSkillVisualEvent) => void;
   playSound: (sound: SoundId, loop?: boolean, volumeOverride?: number) => void;

@@ -59,6 +59,12 @@ export type PetSkillDefinition = {
   /** Pasta do sprite em batalha; a arte de `follow/` tem prioridade. */
   battleSprite: string;
   /**
+   * Nome do arquivo em `pets/<npcType>/` que representa a habilidade no botão
+   * (tornado, tsunami, invocação...). Ausente = `default.webp` do pet. A
+   * Rapariga não declara este campo: usa o gato pré-sorteado da invocação.
+   */
+  skillIcon?: string;
+  /**
    * Pode ser montado na exploração (#513). É independente de `role`: o Peru
    * luta (é `suporte`) e mesmo assim é montaria. O sprite montado continua
    * vindo de `hasPeru` no `PlayerContext`.

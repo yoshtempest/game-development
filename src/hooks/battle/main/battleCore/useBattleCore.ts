@@ -7,6 +7,7 @@ import { useNpcTargeting } from "@/hooks/battle/npc/useNpcTargeting";
 import { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
 import { LaricellVampireConstants } from "@/data/characters/laricell/laricell";
+import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
 import { useGrabThrow } from "@/hooks/battle/throw/useGrabThrow";
 import { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
@@ -621,7 +622,9 @@ export function useBattleCore({
 
   const babidiShield = useBabidiShield(player.character);
 
-  const executePetSkillRef = useRef<() => void>(() => {});
+  const executePetSkillRef = useRef<
+    (raparigaCatId?: RaparigaCatId) => void
+  >(() => {});
 
   // Preenchido pelo useSrGuaxinimOraPunch com o multiplicador atual (escala ORA).
   const srGuaxinimOraMultiplierRef = useRef<() => number>(() => 1);
