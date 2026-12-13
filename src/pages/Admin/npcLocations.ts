@@ -82,7 +82,7 @@ function resolveNpcName(npc: SceneNPCData): { name: string; npcId: string } {
 }
 
 const RICK_PRIME_SPAWNS: Record<string, { gridX: number; gridY: number }> = {
-  "/jomasioEntrance/one": { gridX: 2, gridY: 7 },
+  "/jomasioEntrance/one": { gridX: 5, gridY: 8 },
   "/hall/one": { gridX: 2, gridY: 6 },
   "/cafeteria/one": { gridX: 3, gridY: 6 },
   "/cantina/one": { gridX: 3, gridY: 6 },

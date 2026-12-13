@@ -33,8 +33,8 @@ export const RICK_PRIME_BATTLE_ROUTE = "/battle/rickprime";
 const PORTAL_SRC = playerAbilityPath("babidi", "portals", "defaultPortal.webp");
 
 const SPAWN_BY_SCENE: Record<string, Point> = {
-  "/jomasioEntrance/one": { gridX: 2, gridY: 7 },
-  "/jomasioEntrance/two": { gridX: 2, gridY: 7 },
+  "/jomasioEntrance/one": { gridX: 5, gridY: 8 },
+  "/jomasioEntrance/two": { gridX: 5, gridY: 8 },
   "/hall/one": { gridX: 2, gridY: 6 },
   "/cafeteria/one": { gridX: 3, gridY: 6 },
   "/cantina/one": { gridX: 3, gridY: 6 },
