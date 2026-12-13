@@ -29,22 +29,47 @@ export function useBattleHP(
   const [playerShield, setPlayerShield] = useState(initialShield);
 
   useEffect(() => {
-    if (playerMaxHp > prevMaxHpRef.current) {
-      const diff = playerMaxHp - prevMaxHpRef.current;
-      setPlayerHP((hp) => Math.min(playerMaxHp, hp + diff));
-    }
-    prevMaxHpRef.current = playerMaxHp;
-  }, [playerMaxHp]);
-
-  // Subir de nível cura para 100% — dentro de batalha o HP vive neste
-  // state, então o `battleHP: null` gravado pelo addXP não chega aqui.
-  useEffect(() => {
     const prev = prevLevelRef.current;
+    const characterChanged =
+      prev.character !== undefined && playerCharacter !== prev.character;
+    const leveledUp =
+      !characterChanged &&
+      playerLevel != null &&
+      prev.level != null &&
+      playerLevel > prev.level;
+
     prevLevelRef.current = { character: playerCharacter, level: playerLevel };
-    if (playerLevel == null || prev.level == null) return;
-    if (playerCharacter !== prev.character) return;
-    if (playerLevel <= prev.level) return;
-    setPlayerHP(playerMaxHp);
+
+    const prevMax = prevMaxHpRef.current;
+    prevMaxHpRef.current = playerMaxHp;
+
+    if (characterChanged) {
+      // Troca de personagem: preserva a proporção do HP no max do novo personagem.
+      // Sem isso, o HP absoluto "vaza" (ex.: 1.000.000 num personagem de 100 HP).
+      setPlayerHP((hp) => {
+        if (prevMax <= 0) return Math.min(hp, playerMaxHp);
+        const ratio = Math.min(1, Math.max(0, hp / prevMax));
+        return Math.min(playerMaxHp, Math.max(0, Math.round(playerMaxHp * ratio)));
+      });
+      return;
+    }
+
+    if (leveledUp) {
+      // Subir de nível cura para 100% — dentro de batalha o HP vive neste
+      // state, então o `battleHP: null` gravado pelo addXP não chega aqui.
+      setPlayerHP(playerMaxHp);
+      return;
+    }
+
+    if (playerMaxHp > prevMax) {
+      const diff = playerMaxHp - prevMax;
+      setPlayerHP((hp) => Math.min(playerMaxHp, hp + diff));
+      return;
+    }
+
+    if (playerMaxHp < prevMax) {
+      setPlayerHP((hp) => Math.min(playerMaxHp, hp));
+    }
   }, [playerLevel, playerCharacter, playerMaxHp]);
 
   useEffect(() => {
