@@ -33,6 +33,7 @@ interface UseConfigActionsParams {
   navigateRef: RefObject<(path: string) => void>;
   onConfirmRef: RefObject<(() => void) | undefined>;
   onContentConfirmRef: RefObject<((index: number) => void) | undefined>;
+  onLayoutEditRef: RefObject<(() => void) | undefined>;
   setScreen: (s: "menu" | "tutorial") => void;
 }
 
@@ -66,6 +67,7 @@ export function useConfigActions({
   navigateRef,
   onConfirmRef,
   onContentConfirmRef,
+  onLayoutEditRef,
   setScreen,
 }: UseConfigActionsParams) {
   /**
@@ -108,6 +110,11 @@ export function useConfigActions({
 
           if (idx === 5) {
             setLanguageRef.current(language === "pt" ? "en" : "pt");
+          }
+
+          if (idx === 6) {
+            onLayoutEditRef.current?.();
+            return true;
           }
         }
       }
@@ -163,6 +170,7 @@ export function useConfigActions({
     navigateRef,
     onConfirmRef,
     onContentConfirmRef,
+    onLayoutEditRef,
   ]);
 
   const handleConfirm = useCallback((): boolean => {

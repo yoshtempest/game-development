@@ -8,6 +8,8 @@ import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
+import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
+import { useDraggableControl } from "@/components/Game/Controls/useDraggableControl";
 
 function useUiButtonCooldowns() {
   const [cooldowns, setCooldowns] = useState<Record<UIButtonType, boolean>>({
@@ -47,6 +49,12 @@ export function GameButtons() {
   const { isBattleNavOpen, toggleBattleNavbar } = useBattleNavbar();
   const { player } = usePlayer();
   const { cooldowns, trigger } = useUiButtonCooldowns();
+  const { layout, isEditing, setControlPosition } = useTouchControlsLayout();
+  const onMove = useCallback(
+    (pos: { x: number; y: number }) => setControlPosition("actions", pos),
+    [setControlPosition],
+  );
+  const drag = useDraggableControl({ enabled: isEditing, onMove });
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -102,41 +110,51 @@ export function GameButtons() {
   }
 
   return (
-    <div className={styles.gameButtons}>
-      <div className={styles.row}>
-        <button
-          className={`${styles.open} ${cooldowns.open ? styles.cooldown : ""}`}
-          onPointerDown={handleOpen}
-        />
-      </div>
-      <div className={styles.row}>
-        <button
-          className={`${styles.button} ${cooldowns.cancel ? styles.cooldown : ""}`}
-          style={
-            highlightedControl === "cancel"
-              ? { border: "3px solid white" }
-              : undefined
-          }
-          onPointerDown={handleCancelDown}
-          onPointerUp={handleCancelUp}
-          onPointerLeave={handleCancelUp}
-        >
-          B
-        </button>
+    <div
+      className={`${styles.actionsSlot} ${isEditing ? styles.editing : ""}`}
+      style={{ left: `${layout.actions.x}%`, top: `${layout.actions.y}%` }}
+      onPointerDown={drag.onPointerDown}
+      onPointerMove={drag.onPointerMove}
+      onPointerUp={drag.onPointerUp}
+      onPointerCancel={drag.onPointerCancel}
+    >
+      {isEditing && <div className={styles.editBadge}>Mover</div>}
+      <div className={`${styles.gameButtons} ${isEditing ? styles.editBlocker : ""}`}>
+        <div className={styles.row}>
+          <button
+            className={`${styles.open} ${cooldowns.open ? styles.cooldown : ""}`}
+            onPointerDown={handleOpen}
+          />
+        </div>
+        <div className={styles.row}>
+          <button
+            className={`${styles.button} ${cooldowns.cancel ? styles.cooldown : ""}`}
+            style={
+              highlightedControl === "cancel"
+                ? { border: "3px solid white" }
+                : undefined
+            }
+            onPointerDown={handleCancelDown}
+            onPointerUp={handleCancelUp}
+            onPointerLeave={handleCancelUp}
+          >
+            B
+          </button>
 
-        <button
-          className={`${styles.button} ${cooldowns.confirm ? styles.cooldown : ""}`}
-          style={
-            highlightedControl === "confirm"
-              ? { border: "3px solid white" }
-              : undefined
-          }
-          onPointerDown={handleConfirmDown}
-          onPointerUp={handleConfirmUp}
-          onPointerLeave={handleConfirmUp}
-        >
-          L
-        </button>
+          <button
+            className={`${styles.button} ${cooldowns.confirm ? styles.cooldown : ""}`}
+            style={
+              highlightedControl === "confirm"
+                ? { border: "3px solid white" }
+                : undefined
+            }
+            onPointerDown={handleConfirmDown}
+            onPointerUp={handleConfirmUp}
+            onPointerLeave={handleConfirmUp}
+          >
+            L
+          </button>
+        </div>
       </div>
     </div>
   );

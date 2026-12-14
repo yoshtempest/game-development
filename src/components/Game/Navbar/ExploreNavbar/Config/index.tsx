@@ -13,16 +13,25 @@ import { DifficultySection } from "./Difficulty";
 import { DialogueSpeedSection } from "./DialogueSpeed";
 import { HelpSection } from "./Help";
 import { VolumeSection } from "./Volume";
+import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 
 export function Config() {
   const { sfxVolume, bgmVolume, setSfxVolume, setBgmVolume } = useAudio();
   const { difficulty } = usePlayer();
   const { dialogueSpeed } = useSettings();
+  const { startEditing, resetLayout } = useTouchControlsLayout();
+  const { closeNavbar } = useNavbar();
   const contentConfirmRef = useRef<(index: number) => void>(() => undefined);
   const handleContentConfirm = useCallback(
     (index: number) => contentConfirmRef.current(index),
     [],
   );
+  const handleLayoutEdit = useCallback(() => {
+    closeNavbar();
+    // Dá tempo da navbar fechar antes de ativar a edição.
+    window.setTimeout(() => startEditing(), 0);
+  }, [closeNavbar, startEditing]);
   const {
     selectedIndex,
     selectedColumn,
@@ -40,8 +49,18 @@ export function Config() {
     selectTab,
     selectCell,
     activateCell,
-  } = useConfigSelection(true, undefined, handleContentConfirm);
+  } = useConfigSelection(true, undefined, handleContentConfirm, handleLayoutEdit);
   const content = useContentPacks(activeTab === "conteudo");
+  const handleHelpActivate = useCallback(
+    (index: number) => {
+      if (index === 6) {
+        handleLayoutEdit();
+        return;
+      }
+      activateCell(2, index);
+    },
+    [activateCell, handleLayoutEdit],
+  );
 
   useEffect(() => {
     contentConfirmRef.current = content.confirmRow;
@@ -110,8 +129,13 @@ export function Config() {
             showQuestIndicator={showQuestIndicator}
             sharedXp={sharedXp}
             language={language}
-            onActivate={(index) => activateCell(2, index)}
+            onActivate={handleHelpActivate}
           />
+          <div className={styles.bottomRow}>
+            <button type="button" className={styles.resetLayoutButton} onClick={resetLayout}>
+              Resetar posição dos botões
+            </button>
+          </div>
 
           <VolumeSection
             sfxVolume={sfxVolume}

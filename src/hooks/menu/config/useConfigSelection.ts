@@ -36,6 +36,7 @@ export function useConfigSelection(
   isActive: boolean,
   onConfirm?: () => void,
   onContentConfirm?: (index: number) => void,
+  onLayoutEdit?: () => void,
 ) {
   const navigate = useNavigate();
   const { pushControls } = useGameControls();
@@ -124,6 +125,7 @@ export function useConfigSelection(
   const setShowInstructionsRef = useLatestRef(setShowInstructions);
   const onConfirmRef = useLatestRef(onConfirm);
   const onContentConfirmRef = useLatestRef(onContentConfirm);
+  const onLayoutEditRef = useLatestRef(onLayoutEdit);
   const navigateRef = useLatestRef(navigate);
 
   const modeRef = useLatestRef(player.mode);
@@ -204,6 +206,7 @@ export function useConfigSelection(
     navigateRef,
     onConfirmRef,
     onContentConfirmRef,
+    onLayoutEditRef,
     setScreen,
   });
 

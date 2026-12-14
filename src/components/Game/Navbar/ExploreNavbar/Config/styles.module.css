@@ -148,3 +148,20 @@
   color: var(--nav-panel-line);
   font-size: var(--fs-14);
 }
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.resetLayoutButton {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}

@@ -50,6 +50,7 @@ import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
 import { PerformanceOverlay } from "@/components/Game/Online/PerformanceOverlay";
 import { Animations } from "./Controls/Animations";
 import { SaveIndicator } from "@/components/Game/Notification/SaveIndicator";
+import { TouchControlsEditor } from "@/components/Game/Controls/TouchControlsEditor";
 
 export function GameApp() {
   const { isOpen } = useInventory();
@@ -313,6 +314,7 @@ export function GameApp() {
             <GameButtons />
             <Animations />
             <SocialOverlay />
+            <TouchControlsEditor />
             {/* HUD de desempenho só no modo online (sala ativa ou reconectando). */}
             {(connected || online.reconnecting) && (
               <PerformanceOverlay channel={online.channel} />
