@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { gridMove } from "@/gameRules/menu/navigation";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { ITEMS } from "@/data/items";

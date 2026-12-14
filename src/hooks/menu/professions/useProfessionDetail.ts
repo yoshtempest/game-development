@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import {

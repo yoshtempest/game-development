@@ -1,11 +1,11 @@
 import { useState, useCallback } from "react";
 import { REWARDS, isCharRewardId } from "@/data/rewards";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useTitles } from "@/contexts/TitleContext";
-import { usePlayTime } from "@/contexts/PlayTimeContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
+import { usePlayTime } from "@/contexts/Navbar/PlayTimeContext";
 import { useFlags } from "@/contexts/FlagContext";
-import { useBestiary } from "@/contexts/BestiaryContext";
+import { useBestiary } from "@/contexts/Navbar/BestiaryContext";
 import { getClassKills } from "@/utils/rewards";
 import {
   getProgress,

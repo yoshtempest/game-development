@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useVictory } from "@/hooks/battle/victory/useVictory";
 import { useHighlight } from "@/hooks/battle/highlight/useHighlight";
-import { useTombstones } from "@/contexts/TombstoneContext";
+import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import type { ReplayData } from "@/utils/types/replay";
 
 /** Duração da animação Clear, antes da fala do NPC. */

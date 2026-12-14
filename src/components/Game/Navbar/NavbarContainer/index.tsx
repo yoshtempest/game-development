@@ -2,8 +2,8 @@ import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 
 import styles from "./styles.module.css";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 
 type Props = {
   children: ReactNode;

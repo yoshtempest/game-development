@@ -10,7 +10,7 @@ import { useSansTalking } from "@/hooks/interaction/useSansTalking";
 import { firstCutsceneDialogue } from "@/data/dialogues/firstCutscene";
 
 import { sceneBackgrounds } from "@/data/scene/background";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import styles from "./styles.module.css";
 
 export default function FirstCutscene() {

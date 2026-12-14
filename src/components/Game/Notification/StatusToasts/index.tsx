@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useToast } from "@/contexts/ToastContext";
 import { getCharacterName } from "@/data/options/characters";
 import { HUNGRY_THRESHOLD } from "@/data/player/hunger";

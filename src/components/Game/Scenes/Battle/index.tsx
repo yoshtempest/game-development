@@ -38,14 +38,14 @@ import { TransformationAura } from "@/components/Game/Battle/Effects/Transformat
 import { JumpIndicator } from "@/components/Game/Battle/Jump/indicator";
 import { JumpDangerZone } from "@/components/Game/Battle/Jump/dangerZone";
 import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleAudio } from "@/hooks/battle/useBattleAudio";
 import {
   useBattleViewport,
   getBattleBackgroundStyle,
 } from "@/hooks/battle/useBattleViewport";
 import { usePlayerActions } from "@/contexts/PlayerContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";

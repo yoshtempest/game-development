@@ -1,6 +1,6 @@
 import styles from "./styles.module.css";
 import { Download, RefreshCw } from "lucide-react";
-import { useUpdate } from "@/contexts/UpdateContext";
+import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 
 /**
  * Button that checks for a new service worker and, once one is waiting, applies

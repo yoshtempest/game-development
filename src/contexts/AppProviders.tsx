@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { TransitionProvider } from "@/contexts/Transition/TransitionContext";
-import { PWAProvider } from "@/contexts/PWAContext";
-import { UpdateProvider } from "@/contexts/UpdateContext";
+import { PWAProvider } from "@/contexts/Navbar/PWAContext";
+import { UpdateProvider } from "@/contexts/Navbar/UpdateContext";
 import { NotificationProvider } from "@/contexts/NotificationContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { OnlineProvider } from "@/contexts/OnlineContext";

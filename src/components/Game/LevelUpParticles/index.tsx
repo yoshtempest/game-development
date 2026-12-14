@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import styles from "./styles.module.css";
 
 /** Duração da animação de partículas do level up (2s). */

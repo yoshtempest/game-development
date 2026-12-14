@@ -3,7 +3,7 @@ import type { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
 import type { useBattleStageSetup } from "@/hooks/battle/useBattleStageSetup";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 /**
  * Contratos das entidades de batalha (`useBattleEntities`): a IA dos summons

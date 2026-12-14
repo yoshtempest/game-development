@@ -1,4 +1,4 @@
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { RefObject } from "react";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useBlinkAnimation } from "@/hooks/battle/player/characters/natsuki/blinkAnimation/useBlinkAnimation";

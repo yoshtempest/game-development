@@ -5,7 +5,7 @@ import { DIRECTOR_SCENES } from "@/scenes/director";
 import { getDirectorDialogue } from "@/scenes/director/one/dialogue";
 import { createDirector } from "@/interactions/director";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useQuestActions } from "@/hooks/quest/useQuestActions";
 import { useFlags } from "@/contexts/FlagContext";

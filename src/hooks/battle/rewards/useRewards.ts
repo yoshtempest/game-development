@@ -1,13 +1,13 @@
 import type { Props } from "./types";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { usePetProgress } from "@/contexts/PetProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { useFlags } from "@/contexts/FlagContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { CHEST_DROP_CHANCE, KEY_DROP_CHANCE } from "@/data/battle/drops";
 import { calculateXP } from "@/gameRules/battle/calculateXp";
 import {

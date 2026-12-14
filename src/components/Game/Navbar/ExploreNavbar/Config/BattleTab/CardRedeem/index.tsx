@@ -1,6 +1,6 @@
 import styles from "./styles.module.css";
 import { useState, useCallback } from "react";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { NPC_CARDS } from "@/data/npc";
 import { REDEEMED_CARDS_KEY } from "@/data/storageKeys";
 
@@ -22,7 +22,7 @@ function loadRedeemedCards(): string[] {
     return [];
   }
 }
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 
 type Props = {

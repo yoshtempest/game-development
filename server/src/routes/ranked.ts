@@ -61,10 +61,11 @@ const getMatchById = db.prepare("SELECT * FROM ranked_matches WHERE id = ?");
 const setMatchWinner = db.prepare("UPDATE ranked_matches SET winner_id = ?, status = 'done' WHERE id = ?");
 const addPdd = db.prepare("UPDATE users SET pdd = MAX(0, COALESCE(pdd,0) + ?) WHERE id = ?");
 const listLeaguePlayers = db.prepare(`
-  SELECT id, username, tag, COALESCE(pdd,0) as pdd
-  FROM users
-  WHERE COALESCE(pdd,0) >= ? AND (? IS NULL OR COALESCE(pdd,0) < ?)
-  ORDER BY COALESCE(pdd,0) DESC, username ASC
+  SELECT u.id, u.username, u.tag, COALESCE(u.pdd,0) as pdd, COALESCE(p.max_level, 0) as max_level
+  FROM users u
+  LEFT JOIN presence p ON p.user_id = u.id
+  WHERE COALESCE(u.pdd,0) >= ? AND (? IS NULL OR COALESCE(u.pdd,0) < ?)
+  ORDER BY COALESCE(u.pdd,0) DESC, u.username ASC
   LIMIT 50
 `);
 const leaderboard = db.prepare(`

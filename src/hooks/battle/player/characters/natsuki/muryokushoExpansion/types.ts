@@ -1,5 +1,5 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 import type { MarshadowBattleForm } from "@/utils/paths/characters/marshadow/types";
 

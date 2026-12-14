@@ -1,5 +1,5 @@
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { canSpendPoints } from "@/gameRules/menu/validation";
 import { STATS_MENU_ROWS } from "@/data/player/statEffects";
 import { statusIconPath } from "@/utils/paths";

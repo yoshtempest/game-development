@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { BattleScene } from "@/components/Game/Scenes/Battle";
 import { BattleProviders } from "@/components/Game/Battle/BattleProviders";
 import { BattleNavbar } from "@/components/Game/Navbar/BattleNavbar";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useFlags } from "@/contexts/FlagContext";
 import { useOnline } from "@/contexts/OnlineContext";
 import { parsePvpBestOf } from "@/hooks/battle/pvp/usePvpMatch";

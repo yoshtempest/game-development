@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Utensils } from "lucide-react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { MAX_HUNGER } from "@/data/player/hunger";
 import styles from "./styles.module.css";
 

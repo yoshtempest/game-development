@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { VISITED_LOCATIONS_KEY } from "@/data/storageKeys";
 import { getTodayDate } from "@/data/quests/generation";
 import { slotKey } from "@/services/save/slotManager";

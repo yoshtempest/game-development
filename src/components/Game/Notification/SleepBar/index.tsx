@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Moon } from "lucide-react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { MAX_SLEEP } from "@/data/player/sleep";
 import styles from "./styles.module.css";
 

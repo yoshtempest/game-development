@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import { useBestiaryMenu } from "@/hooks/menu/useBestiary";
-import { useBestiary } from "@/contexts/BestiaryContext";
+import { useBestiary } from "@/contexts/Navbar/BestiaryContext";
 import { BESTIARY_DATA, BESTIARY_NPC_ORDER } from "@/data/bestiary";
 import {
   getNpcClass,

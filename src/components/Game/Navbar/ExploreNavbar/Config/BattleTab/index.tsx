@@ -1,7 +1,7 @@
 import styles from "./styles.module.css";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { Link } from "react-router";
-import { useBattleInfo } from "@/contexts/BattleInfoContext";
+import { useBattleInfo } from "@/contexts/Battle/BattleInfoContext";
 import { CardRedeem } from "./CardRedeem";
 import { ElementChart } from "@/components/Game/Navbar/shared/ElementChart";
 

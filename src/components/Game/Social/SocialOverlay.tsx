@@ -17,8 +17,6 @@ import {
   type PvpBestOf,
 } from "@/hooks/battle/pvp/usePvpMatch";
 import { EnterListener, CancelListener } from "./listeners";
-import { FriendListPanel } from "./FriendListPanel";
-import { RankedPanel } from "./RankedPanel";
 import styles from "./styles.module.css";
 
 type ChoiceState =
@@ -64,8 +62,6 @@ export function SocialOverlay() {
   } | null>(null);
   /** x1 que eu mandei e ainda espera resposta (o aceite chega sem `bestOf`). */
   const sentPvpRef = useRef<{ to: string; bestOf: PvpBestOf } | null>(null);
-  const [showFriends, setShowFriends] = useState(false);
-  const [showRanked, setShowRanked] = useState(false);
 
   // Detecta jogador remoto à frente
   const frontTile = (() => {
@@ -217,10 +213,7 @@ export function SocialOverlay() {
                   fromUsername: user.username,
                   fromTag: user.tag,
                 });
-                setChoice(null);
-                return;
               }
-              setShowFriends(true);
               setChoice(null);
               return;
             } else if (idx === 2) {
@@ -338,32 +331,12 @@ export function SocialOverlay() {
         />
       )}
 
-      <div className={styles.multiplayerButtons}>
-        <button
-          type="button"
-          className={styles.friendsButton}
-          onClick={() => { setShowFriends((v) => !v); setShowRanked(false); }}
-        >
-          Amigos
-        </button>
-        <button
-          type="button"
-          className={styles.friendsButton}
-          onClick={() => { setShowRanked((v) => !v); setShowFriends(false); }}
-        >
-          Rankeada
-        </button>
-      </div>
-
-      {showFriends && <FriendListPanel onClose={() => setShowFriends(false)} />}
-      {showRanked && <RankedPanel onClose={() => setShowRanked(false)} />}
 
       <CancelListener
         onCancel={() => {
           setChoice(null);
           setPendingInvite(null);
-          setShowFriends(false);
-          setShowRanked(false);
+          // menus multiplayer movidos para navbar
         }}
       />
     </>

@@ -47,7 +47,7 @@ import { getNpcElementTypes } from "@/data/types/npcElementTypes";
 import { ARENA_BURN_FRACTION } from "@/data/battle/arenaHazards";
 import { getProfessionWeaponDamageMultiplier } from "@/gameRules/professions/weapon";
 import { useEnergy } from "@/hooks/battle/effects/energy/useEnergy";
-import { useBattleMana } from "@/contexts/BattleManaContext";
+import { useBattleMana } from "@/contexts/Battle/BattleManaContext";
 import { gainSpecial } from "@/gameRules/battle/special";
 import {
   applyPlayerStatus,

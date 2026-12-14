@@ -1,4 +1,4 @@
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useQuestMenu } from "@/hooks/menu/quest/useQuestMenu";
 import type { QuestTab } from "@/utils/types/player/quest";
 import styles from "./styles.module.css";

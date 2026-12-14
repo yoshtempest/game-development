@@ -6,7 +6,7 @@ import { createCantina } from "@/interactions/cantina";
 import { npcPath, itemPath } from "@/utils/paths";
 import type { MessageCardConfig } from "@/utils/types/interaction";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import type { DialogueSystem } from "@/utils/types/sceneHooks";
 import { useFlags } from "@/contexts/FlagContext";
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-import { useBattleHealth } from "@/contexts/BattleHealthContext";
+import { useBattleHealth } from "@/contexts/Battle/BattleHealthContext";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 

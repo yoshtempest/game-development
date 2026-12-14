@@ -10,8 +10,8 @@ import { ToastStack } from "@/components/Game/Notification/ToastStack";
 import { MahoragaEventNotifier } from "@/components/Game/Notification/MahoragaEvent";
 import { CharacterUnlockModal } from "@/components/Game/Unlock/CharacterUnlockModal";
 import { PetUnlockModal } from "@/components/Game/Unlock/PetUnlockModal";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { Navbar } from "@/components/Game/Navbar/ExploreNavbar";
 
 import { lazy, Suspense, useEffect, useRef } from "react";
@@ -28,22 +28,23 @@ import {
   loadGameFromCloud,
 } from "@/services/save/saveService";
 
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useOnline } from "@/contexts/OnlineContext";
 import { useBattleSocket } from "@/hooks/useBattleSocket";
 import { useNavigate } from "react-router";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { isCharacter } from "@/data/characters/list";
 import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useHungerTimer } from "@/hooks/hunger/useHungerTimer";
 import { api } from "@/utils/api";
 import { useSleepTimer } from "@/hooks/sleep/useSleepTimer";
 import { useRegenTimer } from "@/hooks/player/useRegenTimer";
 import { useExploreLocation } from "@/hooks/scene/useExploreLocation";
-import { CombatTutorialProvider } from "@/contexts/CombatTutorialContext";
+import { CombatTutorialProvider } from "@/contexts/Battle/CombatTutorialContext";
 import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
 import { PerformanceOverlay } from "@/components/Game/Online/PerformanceOverlay";
 import { Animations } from "./Controls/Animations";
@@ -55,6 +56,7 @@ export function GameApp() {
   const { setQuests, refreshDailyWeekly, quests } = useQuests();
 
   const { chooseClass, setCharacter, player, playerClass } = usePlayer();
+  const { progress } = useCharacterProgress();
   const online = useOnline();
   const { connected, updateState } = online;
   const {
@@ -77,12 +79,13 @@ export function GameApp() {
   useExploreLocation();
 
   // Presença para friendlist (servidor opcional).
+  const maxLevel = Math.max(0, ...Object.values(progress).map((p) => p?.level ?? 0));
   useEffect(() => {
     if (!isAuthenticated) return;
     let cancelled = false;
     const ping = () => {
       void api
-        .updatePresence(location.pathname, player.character)
+        .updatePresence(location.pathname, player.character, maxLevel)
         .catch(() => {
           if (cancelled) return;
         });
@@ -93,7 +96,7 @@ export function GameApp() {
       cancelled = true;
       window.clearInterval(id);
     };
-  }, [isAuthenticated, location.pathname, player.character]);
+  }, [isAuthenticated, location.pathname, player.character, maxLevel]);
 
   useEffect(() => {
     if (!connected) return;

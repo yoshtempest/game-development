@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 
 import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";

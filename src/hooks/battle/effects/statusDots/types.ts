@@ -1,4 +1,4 @@
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { Enchantment } from "@/data/equipment/enchantments";

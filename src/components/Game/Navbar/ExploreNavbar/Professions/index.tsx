@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import { useProfessionProgress } from "@/contexts/ProfessionProgressContext";
+import { useProfessionProgress } from "@/contexts/Progress/ProfessionProgressContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { PROFESSIONS } from "@/data/professions";

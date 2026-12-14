@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { usePetProgress } from "@/contexts/PetProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import {
@@ -10,7 +10,7 @@ import {
   enhanceFromPetStars,
 } from "@/data/characters/pets/petProgress";
 import { canPetEvolve } from "@/gameRules/pets/evolution";
-import type { PetPettingOutcome } from "@/contexts/PetProgressContext";
+import type { PetPettingOutcome } from "@/contexts/Progress/PetProgressContext";
 import type { PetEntry } from "@/hooks/menu/pets/menu/types";
 import type { EquippedItemInfo } from "@/utils/types/player/equipment";
 

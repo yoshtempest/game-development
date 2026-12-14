@@ -1,4 +1,4 @@
-import { useProfessionBadge } from "@/contexts/ProfessionBadgeContext";
+import { useProfessionBadge } from "@/contexts/Navbar/ProfessionBadgeContext";
 import styles from "./styles.module.css";
 
 /**

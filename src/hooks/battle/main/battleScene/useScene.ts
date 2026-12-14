@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNavigate, useLocation } from "react-router";
-import { useBattleMana } from "@/contexts/BattleManaContext";
+import { useBattleMana } from "@/contexts/Battle/BattleManaContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import {
   pauseAttackSounds,

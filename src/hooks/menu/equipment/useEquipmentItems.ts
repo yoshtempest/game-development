@@ -1,4 +1,4 @@
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { getEquipmentById } from "@/data/equipment";
 import { getEffectiveStats } from "@/gameRules/battle/equipment";
 import {

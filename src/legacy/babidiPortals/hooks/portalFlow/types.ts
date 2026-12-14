@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { PlaySound } from "@/utils/types/audio";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
 import type { BabidiPortal } from "@/legacy/babidiPortals/types";

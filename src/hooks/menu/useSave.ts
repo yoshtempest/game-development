@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";

@@ -1,4 +1,4 @@
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { getSkillTree } from "@/data/passiveSkills";
 import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import type { PassiveSkillId } from "@/utils/types/player/passiveSkills";

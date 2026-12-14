@@ -1,7 +1,7 @@
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { MAX_HUNGER, getHungerMultiplier } from "@/data/player/hunger";
 import { MAX_SLEEP } from "@/data/player/sleep";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { getRankMultiplier } from "@/gameRules/rank";
 import { getEquipmentStatsBonus } from "@/gameRules/battle/equipment";
 import { getMaxMana, getEnergyName, hasManaBar } from "@/gameRules/battle/mana";

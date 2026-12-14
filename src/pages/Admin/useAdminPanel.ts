@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/data/admin";
 import { type CharacterId } from "@/data/characters/list";
 import { RANK_LABELS, SLOT_LABELS } from "@/data/equipment/definitions";

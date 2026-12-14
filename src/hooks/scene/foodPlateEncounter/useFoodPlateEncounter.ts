@@ -4,11 +4,11 @@ import type {
   RaparigaState,
 } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useGroundItems } from "@/contexts/GroundItemContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useGroundItems } from "@/contexts/Item/GroundItemContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 // flags not needed
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { npcPath } from "@/utils/paths";
 import { useToast } from "@/contexts/ToastContext";
 import { useGameControls } from "@/contexts/GameControlsContext";

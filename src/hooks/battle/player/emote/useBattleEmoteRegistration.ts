@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import {
   useBattleEmote,
   type BattleEmoteHandler,
-} from "@/contexts/BattleEmoteContext";
+} from "@/contexts/Battle/BattleEmoteContext";
 
 /**
  * Publica o emote da cena de batalha para o menu flutuante de animações.

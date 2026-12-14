@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useFlags } from "@/contexts/FlagContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 
 /**
  * Hook que fornece o contexto de diálogo para cenas exploráveis.

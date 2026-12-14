@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { TITLE_IDS } from "@/data/titles";

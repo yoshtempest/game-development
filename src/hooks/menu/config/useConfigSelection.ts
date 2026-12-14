@@ -6,8 +6,8 @@ import { useAudio } from "@/hooks/audio/useAudio";
 
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useSettings } from "@/hooks/settings/useSetting";
-import { useUpdate } from "@/contexts/UpdateContext";
-import { usePWA } from "@/contexts/PWAContext";
+import { useUpdate } from "@/contexts/Navbar/UpdateContext";
+import { usePWA } from "@/contexts/Navbar/PWAContext";
 import type { ConfigTab } from "@/data/config/tabs";
 import { CONFIG_TABS, CONFIG_TAB_COUNT } from "@/data/config/tabs";
 import { useLatestRef } from "@/hooks/useLatestRef";

@@ -1,4 +1,4 @@
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { RefObject } from "react";
 
 export type Props = {

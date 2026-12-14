@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo } from "react";
-import { useTombstones } from "@/contexts/TombstoneContext";
+import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useProfessionProgress } from "@/contexts/ProfessionProgressContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useProfessionProgress } from "@/contexts/Progress/ProfessionProgressContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useHasToolEquipped } from "@/hooks/interaction/useHasToolEquipped";
 import { NPCS, getNpcDisplayName } from "@/data/npc";

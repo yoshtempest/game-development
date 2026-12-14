@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ONE_THOUSAND_MS } from "@/data/ms";
 import { MANA_REGEN_PER_SECOND } from "@/gameRules/battle/mana";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 export function useManaRegenTick(
   battleManaRef: React.RefObject<BattleManaApi | null>,

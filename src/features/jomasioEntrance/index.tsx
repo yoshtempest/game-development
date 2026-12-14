@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState } from "react";
 
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useProfessionProgress } from "@/contexts/ProfessionProgressContext";
-import { useProfessionBadge } from "@/contexts/ProfessionBadgeContext";
+import { useProfessionProgress } from "@/contexts/Progress/ProfessionProgressContext";
+import { useProfessionBadge } from "@/contexts/Navbar/ProfessionBadgeContext";
 
 import {
   useDoofusRick,

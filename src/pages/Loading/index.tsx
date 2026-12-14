@@ -3,10 +3,10 @@ import { useNavigate } from "react-router";
 import { rootAssetPath } from "@/utils/paths";
 import { hasSave } from "@/services/save/saveService";
 import styles from "./styles.module.css";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useBackgroundAudio } from "@/hooks/audio/useBackgroundAudio";
-import { useUpdate } from "@/contexts/UpdateContext";
+import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 import { TWO_THOUSAND_MS } from "@/data/ms";
 import loading from "/assets/songs/transitions/loading.mp3";
 

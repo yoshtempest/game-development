@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { useFlags } from "@/contexts/FlagContext";

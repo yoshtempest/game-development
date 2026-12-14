@@ -65,6 +65,7 @@ export type GuildMember = {
   username: string;
   role: "owner" | "member" | string;
   joined_at: string;
+  max_level?: number;
 };
 
 export type GuildInfo = {
@@ -106,6 +107,7 @@ export type FriendInfo = {
   online: boolean;
   scene: string | null;
   character: string | null;
+  maxLevel?: number;
 };
 
 export type FriendRequest = {
@@ -116,7 +118,7 @@ export type FriendRequest = {
 };
 
 export type RankedLeague = { id: number; name: string; min: number; max: number | null };
-export type RankedPlayer = { id: number; username: string; tag: string | null; pdd: number };
+export type RankedPlayer = { id: number; username: string; tag: string | null; pdd: number; max_level?: number };
 export type RankedMatch = {
   id: number;
   player_a: number;
@@ -176,8 +178,8 @@ export const api = {
     request<{ ok: boolean }>("POST", `/friends/requests/${id}/accept`),
   declineFriendRequest: (id: number) =>
     request<{ ok: boolean }>("POST", `/friends/requests/${id}/decline`),
-  updatePresence: (scene: string | null, character: string | null) =>
-    request<{ ok: boolean }>("POST", "/friends/presence", { scene, character }),
+  updatePresence: (scene: string | null, character: string | null, maxLevel: number) =>
+    request<{ ok: boolean }>("POST", "/friends/presence", { scene, character, maxLevel }),
 
   getRankedMe: () => request<{ pdd: number; league: RankedLeague; inQueue: boolean; match: RankedMatch | null }>("GET", "/ranked/me"),
   getRankedLeague: () => request<{ league: RankedLeague; players: RankedPlayer[] }>("GET", "/ranked/league"),

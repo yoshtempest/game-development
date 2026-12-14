@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { MouseEvent } from "react";
 
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useCharacterMenu } from "@/hooks/menu/useCharacter";
 import { useStatusMenu } from "@/hooks/menu/useStatus";
 import { useStableCallback } from "@/hooks/useStableCallback";

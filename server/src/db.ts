@@ -70,6 +70,11 @@ try {
 } catch {
   // já existe
 }
+try {
+  db.exec("ALTER TABLE presence ADD COLUMN max_level INTEGER NOT NULL DEFAULT 0");
+} catch {
+  // já existe
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS friend_requests (
@@ -92,6 +97,7 @@ db.exec(`
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     scene TEXT,
     character TEXT,
+    max_level INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT DEFAULT (datetime('now'))
   );
 
@@ -165,9 +171,10 @@ const getGuildForUser: Statement = db.prepare(`
   LIMIT 1
 `);
 const listGuildMembers: Statement = db.prepare(`
-  SELECT u.id, u.username, m.role, m.joined_at
+  SELECT u.id, u.username, m.role, m.joined_at, COALESCE(p.max_level, 0) as max_level
   FROM guild_members m
   JOIN users u ON u.id = m.user_id
+  LEFT JOIN presence p ON p.user_id = u.id
   WHERE m.guild_id = ?
   ORDER BY m.joined_at ASC
 `);

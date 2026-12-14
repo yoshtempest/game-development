@@ -10,8 +10,8 @@ import type { ReactNode } from "react";
 import type { GameControlLayer } from "@/utils/types/player/controls";
 
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useNavbar } from "@/contexts/NavbarContext";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 
 import { shouldConsumeInput } from "@/gameRules/movement/input";
 import { useLatestRef } from "@/hooks/useLatestRef";

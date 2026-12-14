@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from "react";
 
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 
 import {
   getPetSkillDefinition,

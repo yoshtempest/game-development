@@ -1,4 +1,4 @@
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 import type { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
 import type { RefObject } from "react";

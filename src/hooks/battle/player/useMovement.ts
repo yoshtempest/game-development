@@ -20,7 +20,7 @@ import {
   useBattleGravity,
   type CollisionParams,
 } from "@/hooks/battle/utilities/useGravity";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { getSkillTree } from "@/data/passiveSkills";
 import {

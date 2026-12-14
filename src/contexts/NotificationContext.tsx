@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { useUpdate } from "@/contexts/UpdateContext";
+import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 
 import {
   LAST_PLAYED_KEY,

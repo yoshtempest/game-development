@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useToast } from "@/contexts/ToastContext";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleKillCounter } from "@/hooks/battle/death/useKillCounter";
 import { useNpcTargeting } from "@/hooks/battle/npc/useNpcTargeting";
 import { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";

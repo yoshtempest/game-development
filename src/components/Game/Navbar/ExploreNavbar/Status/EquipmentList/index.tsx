@@ -1,5 +1,5 @@
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { EQUIPMENT_SLOTS, RANK_COLORS } from "@/data/equipment/definitions";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useStableCallback } from "@/hooks/useStableCallback";

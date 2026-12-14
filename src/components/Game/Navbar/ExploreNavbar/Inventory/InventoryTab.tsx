@@ -1,6 +1,6 @@
 import { chestPath } from "@/utils/paths";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useInventoryMenu } from "@/hooks/menu/useInventory";
 import type { FilterConfig } from "@/utils/types/inventory/filterConfig";
@@ -22,7 +22,7 @@ import {
   isProfessionItem,
 } from "@/data/inventory/itemInfo";
 import { INVENTORY_GRID_COLUMNS } from "@/data/inventory/tabs";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { CHARACTERS } from "@/data/characters/list";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
@@ -33,7 +33,7 @@ import { useItemControls } from "@/hooks/menu/itemControls/useItemControls";
 import { useRewardsControls } from "@/hooks/menu/rewardsControls/useRewardsControls";
 import { DropItem } from "./DropItem";
 import { isDroppable } from "@/data/items/droppable";
-import { useGroundItems } from "@/contexts/GroundItemContext";
+import { useGroundItems } from "@/contexts/Item/GroundItemContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 
 const CURRENCY_IDS = ["kwanzas", "hypercoin"] as const;

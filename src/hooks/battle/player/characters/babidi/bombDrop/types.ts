@@ -1,6 +1,6 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { BabidiBombDropVisual } from "@/utils/types/character/babidi";
 import type { PlaySound } from "@/utils/types/audio";
 

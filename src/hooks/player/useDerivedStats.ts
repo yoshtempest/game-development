@@ -1,7 +1,7 @@
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { getTotalArmor, getWeaponCritRate } from "@/gameRules/battle/equipment";
 import {
   TECHNIQUE_CDR_PER_POINT,

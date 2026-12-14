@@ -1,12 +1,12 @@
 import { useRef } from "react";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { getHungerMultiplier, MAX_HUNGER } from "@/data/player/hunger";
 import { MAX_SLEEP } from "@/data/player/sleep";
-import { useBattleMana } from "@/contexts/BattleManaContext";
-import { useBattleHealth } from "@/contexts/BattleHealthContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useBattleMana } from "@/contexts/Battle/BattleManaContext";
+import { useBattleHealth } from "@/contexts/Battle/BattleHealthContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { computeMaxHp } from "@/gameRules/battle/entities/player";
 import { getEquipmentStatsBonus } from "@/gameRules/battle/equipment";
 import { getRankMultiplier } from "@/gameRules/rank";

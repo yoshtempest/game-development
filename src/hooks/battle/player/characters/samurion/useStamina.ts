@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";

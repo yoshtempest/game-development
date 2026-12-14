@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { BRODICLASS_SCENES } from "@/scenes/brodiclass";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useFlags } from "@/contexts/FlagContext";
 
 import { sceneBackgrounds } from "@/data/scene/background";

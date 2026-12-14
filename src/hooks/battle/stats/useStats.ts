@@ -1,9 +1,9 @@
 import type { Props } from "./types";
 import { useMemo } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useTitles } from "@/contexts/TitleContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import {
   getEquipmentStatsBonus,
   getWeaponCritRate,

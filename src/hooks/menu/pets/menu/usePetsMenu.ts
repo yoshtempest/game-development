@@ -1,8 +1,8 @@
 import type { PetEntry } from "./types";
 import { useEffect, useRef, useState } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { usePetProgress } from "@/contexts/PetProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
 import { PETS } from "@/data/equipment/pets";
 import { PET_DROPS } from "@/data/characters/pets/petDrops";
 import {

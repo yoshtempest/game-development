@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useCombatTasks } from "@/hooks/tutorial/useCombatTasks";
-import { useCombatTutorial } from "@/contexts/CombatTutorialContext";
+import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import { useCutscene } from "@/hooks/interaction/cutscene/useCutscene";
 import { npcPath } from "@/utils/paths";
 import Talking from "@/components/Game/Interactions/Talking";

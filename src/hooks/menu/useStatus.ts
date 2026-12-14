@@ -1,4 +1,4 @@
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { canSpendPoints } from "@/gameRules/menu/validation";
 import { STATS } from "@/data/player/statList";
 import { useCircularSelection } from "@/hooks/menu/useCircularSelection";

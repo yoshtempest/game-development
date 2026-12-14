@@ -1,9 +1,9 @@
 import { useState, useCallback } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { openChest, type ChestDropResult } from "@/data/items/chests/chests";
 import { DAILY_CHEST_KEY } from "@/data/storageKeys";

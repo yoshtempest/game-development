@@ -8,9 +8,9 @@ import {
   type ReactNode,
 } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { getMaxMana } from "@/gameRules/battle/mana";
 

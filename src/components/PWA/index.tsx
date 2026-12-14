@@ -1,4 +1,4 @@
-import { usePWA } from "@/contexts/PWAContext";
+import { usePWA } from "@/contexts/Navbar/PWAContext";
 import styles from "./styles.module.css";
 import { Download } from "lucide-react";
 

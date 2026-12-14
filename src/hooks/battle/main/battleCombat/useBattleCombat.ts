@@ -55,7 +55,7 @@ import {
   useCooldownPauseTick,
 } from "@/hooks/battle/utilities/useCooldowns";
 import { runPetSkill } from "@/gameRules/battle/petSkill/petSkill";
-import { usePetProgress } from "@/contexts/PetProgressContext";
+import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
 import { getPetAffinityMultiplier } from "@/gameRules/pets/affinity";
 import {
   ONE_THOUSAND_FIVE_HUNDRED_MS,

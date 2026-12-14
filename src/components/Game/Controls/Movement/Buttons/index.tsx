@@ -3,7 +3,7 @@ import { MoveUp, MoveDown, MoveLeft, MoveRight } from "lucide-react";
 
 import styles from "./styles.module.css";
 import type { GameControlLayer } from "@/utils/types/player/controls";
-import { useCombatTutorial } from "@/contexts/CombatTutorialContext";
+import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 
 type Props = {
   activeControls: GameControlLayer;

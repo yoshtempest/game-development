@@ -3,7 +3,7 @@ import { SceneBase } from "@/components/Game/Scenes/Base";
 import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
 import { HELLROOM_SCENES } from "@/scenes/hellroom";
 import { useFlags } from "@/contexts/FlagContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { sceneBackgrounds } from "@/data/scene/background";
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePlayer, usePlayerActions } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useEquipment } from "@/contexts/EquipmentContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { CHARACTERS } from "@/data/options/characters";
 import { CharacterElements } from "@/components/Game/Navbar/ExploreNavbar/Status/CharacterInfo/CharacterElements";
 import { npcPath, playerPath } from "@/utils/paths";

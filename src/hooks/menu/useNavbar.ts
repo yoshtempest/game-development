@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import type { NavbarOption } from "@/utils/types/player/navbar";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { NAVBAR_OPTIONS } from "@/data/options/navbar";
@@ -10,7 +10,7 @@ import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useStableCallback } from "@/hooks/useStableCallback";
 import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 
 export function useNavbarMenu() {
   const { closeNavbar, screen, setScreen } = useNavbar();

@@ -7,7 +7,7 @@ import { SceneBase } from "@/components/Game/Scenes/Base";
 import { PCROOM_SCENES } from "@/scenes/pcroom";
 import { createPcsRoom } from "@/interactions/pcsRoom";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useQuestActions } from "@/hooks/quest/useQuestActions";

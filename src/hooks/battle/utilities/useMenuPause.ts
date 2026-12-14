@@ -1,7 +1,7 @@
 import { type RefObject } from "react";
 
-import { useNavbar } from "@/contexts/NavbarContext";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 type MenuPause = {

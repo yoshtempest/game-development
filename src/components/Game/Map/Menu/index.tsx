@@ -2,7 +2,7 @@ import styles from "./styles.module.css";
 import { useMapMenu } from "@/hooks/menu/useMap";
 import { playerPath } from "@/utils/paths";
 import { SCENE_MAP, type MapCell } from "@/data/scene/map";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { QUEST_ROUTES } from "@/data/quests/waypoints";
 

@@ -1,7 +1,7 @@
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { FOOTBALLCOURT_SCENES } from "@/scenes/footballCourt";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { useFootballCourtDogs } from "@/hooks/scene/footballCourtDogs/useFootballCourtDogs";
 import { useMemo } from "react";

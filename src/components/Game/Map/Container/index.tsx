@@ -1,7 +1,7 @@
 import { itemPath } from "@/utils/paths";
 
 import { ITEMS } from "@/data/items";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 
 import type { ContainerSlot } from "@/utils/types/container";
 

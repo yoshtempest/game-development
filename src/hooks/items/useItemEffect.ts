@@ -1,8 +1,8 @@
 import { useLocation, useNavigate } from "react-router";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useNavbar } from "@/contexts/NavbarContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { ItemService } from "@/services/items/itemService";
 
 type Props = {

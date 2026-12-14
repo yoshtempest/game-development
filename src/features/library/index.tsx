@@ -5,9 +5,9 @@ import { SceneBase } from "@/components/Game/Scenes/Base";
 import { LIBRARY_SCENES } from "@/scenes/library";
 import { createLibrary } from "@/interactions/library";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useFlags } from "@/contexts/FlagContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 
 import { useNavigate, useLocation } from "react-router";
 

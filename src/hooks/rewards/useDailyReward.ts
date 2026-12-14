@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { DAILY_REWARD } from "@/data/rewards/dailyReward";
 import { DAILY_REWARD_KEY } from "@/data/storageKeys";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { slotKey } from "@/services/save/slotManager";
 import { getTimeUntilMidnight } from "@/utils/quest/questTimer";
 

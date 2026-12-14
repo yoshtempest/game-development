@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { useTitles } from "@/contexts/TitleContext";
-import { useBestiary } from "@/contexts/BestiaryContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
+import { useBestiary } from "@/contexts/Navbar/BestiaryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { incrementClassKill } from "@/utils/rewards";
 
 export function useBattleKillCounter() {

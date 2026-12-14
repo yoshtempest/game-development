@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ITEMS } from "@/data/items";
 import { MERCANTILE_KEY } from "@/data/storageKeys";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useToast } from "@/contexts/ToastContext";
 import { coinPath } from "@/utils/paths";
 import {

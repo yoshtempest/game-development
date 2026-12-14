@@ -1,10 +1,10 @@
 import { useLocation } from "react-router";
 import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useFlags } from "@/contexts/FlagContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useTombstones } from "@/contexts/TombstoneContext";
+import { useTombstones } from "@/contexts/Item/TombstoneContext";
 
 import { QUESTS } from "@/data/quests";
 import { ITEMS } from "@/data/items";

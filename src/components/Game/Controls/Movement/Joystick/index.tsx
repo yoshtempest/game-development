@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import type { GameControlLayer } from "@/utils/types/player/controls";
-import { useCombatTutorial } from "@/contexts/CombatTutorialContext";
+import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 
 type Dir = Direction;
 

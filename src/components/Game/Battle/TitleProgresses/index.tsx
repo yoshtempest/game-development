@@ -1,5 +1,5 @@
 import styles from "./styles.module.css";
-import { useTitles } from "@/contexts/TitleContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { TITLES, type TitleId } from "@/data/titles";
 import type { TitleDef, TitlesData } from "@/utils/types/player/titles";
 

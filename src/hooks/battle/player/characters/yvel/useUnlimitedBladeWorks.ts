@@ -1,7 +1,7 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";

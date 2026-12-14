@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import type { BattleNavbarOption } from "@/utils/types/player/battleNavbar";
 import { BATTLE_NAVBAR_OPTIONS } from "@/data/options/battleNavbar";
 import { getSelected } from "@/gameRules/menu/selection";

@@ -2,7 +2,7 @@ import { itemPath } from "@/utils/paths";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./styles.module.css";
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { getBattleItems } from "@/gameRules/items/battleItems";
 import { ITEMS } from "@/data/items";
 import { circularNext, circularPrev } from "@/gameRules/menu/navigation";

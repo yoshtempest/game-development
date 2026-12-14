@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Medal } from "lucide-react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useProfessionProgress } from "@/contexts/ProfessionProgressContext";
+import { useProfessionProgress } from "@/contexts/Progress/ProfessionProgressContext";
 import { PROFESSIONS } from "@/data/professions";
 import {
   DEFAULT_PROFESSION_PROFICIENCY,

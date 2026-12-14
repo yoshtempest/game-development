@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { isMovementLocked } from "@/gameRules/movement/state";
 import { isPlayerRestrained } from "@/gameRules/battle/playerStates";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useDashDetection } from "./dashDetection/useDashDetection";
 

@@ -1,4 +1,4 @@
-import { useBattleMana } from "@/contexts/BattleManaContext";
+import { useBattleMana } from "@/contexts/Battle/BattleManaContext";
 import type { AbilitySlot, Props } from "./types";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import {
@@ -39,7 +39,7 @@ import { useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
 import { useAbilityFeedback } from "@/hooks/battle/useAbilityFeedback";
 import { useStableCallback } from "@/hooks/useStableCallback";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import {
   getAbilityUnlockLevel,
   getDomainExpansionAbilityId,

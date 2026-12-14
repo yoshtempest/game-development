@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 import { useNavbarMenu } from "@/hooks/menu/useNavbar";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { NavbarContainer } from "@/components/Game/Navbar/NavbarContainer";
 import { hideBrokenImage } from "@/utils/hideBrokenImage";
 import type { MenuScreen } from "@/utils/types/player/navbar";
@@ -27,7 +27,7 @@ const SCREENS: Record<MenuScreen, LazyExoticComponent<ComponentType>> = {
   titles: lazyNamed(() => import("./Titles"), "TitlesScreen"),
   pets: lazyNamed(() => import("./Pets"), "Pets"),
   mercantile: lazyNamed(() => import("./Mercantile"), "Mercantile"),
-  guild: lazyNamed(() => import("./Guild"), "Guild"),
+  multiplayer: lazyNamed(() => import("./Multiplayer"), "Multiplayer"),
   saves: lazyNamed(() => import("./Saves"), "Saves"),
   config: lazyNamed(() => import("./Config"), "Config"),
 };

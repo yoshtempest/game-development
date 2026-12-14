@@ -11,9 +11,9 @@ import { soundEffectPath } from "@/utils/paths";
 
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useBattleInfo } from "@/contexts/BattleInfoContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useTitles } from "@/contexts/TitleContext";
+import { useBattleInfo } from "@/contexts/Battle/BattleInfoContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
 import {
   getEquipmentStatsBonus,
   getTotalArmor,

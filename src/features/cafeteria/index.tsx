@@ -7,10 +7,10 @@ import { createCafeteria } from "@/interactions/cafeteria";
 import { CAFETERIA_RETURN_KEY } from "@/data/storageKeys";
 import { CAFETERIA_FRIDGE, CAFETERIA_STOVE } from "@/data/containers";
 
-import { useInventory } from "@/contexts/InventoryContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useQuestActions } from "@/hooks/quest/useQuestActions";
 import { useFlags } from "@/contexts/FlagContext";
-import { useGroundItems } from "@/contexts/GroundItemContext";
+import { useGroundItems } from "@/contexts/Item/GroundItemContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 
 import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncounter";

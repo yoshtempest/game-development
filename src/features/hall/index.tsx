@@ -3,8 +3,8 @@ import { useNavigate } from "react-router";
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { HALL_SCENES } from "@/scenes/hall";
 import { PandemonyPuzzle } from "@/components/Game/Map/PandemonyPuzzle";
-import { useInventory } from "@/contexts/InventoryContext";
-import { useQuests } from "@/contexts/QuestContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { useQuests } from "@/contexts/Navbar/QuestContext";
 import Talking from "@/components/Game/Interactions/Talking";
 import { BLOCKED_MESSAGES } from "@/data/messages";
 

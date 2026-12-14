@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 import { useBattleNavbarMenu } from "@/hooks/battle/useBattleNavbarMenu";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { NavbarContainer } from "@/components/Game/Navbar/NavbarContainer";
 import type { BattleNavScreen } from "@/utils/types/player/battleNavbar";
 

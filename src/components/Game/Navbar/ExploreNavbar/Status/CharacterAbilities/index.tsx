@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Zap, ShieldCheck } from "lucide-react";
 
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 
 import { getCharacterAbilities } from "@/data/characters/abilities";
 import { getAbilityUnlockLevel } from "@/gameRules/player/abilityUnlock";

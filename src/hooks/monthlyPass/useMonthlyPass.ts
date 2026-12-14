@@ -1,9 +1,9 @@
 import { useState, useCallback } from "react";
 import { MONTHLY_MISSIONS } from "@/data/rewards/monthlyPass";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCharacterProgress } from "@/contexts/CharacterProgressContext";
-import { useTitles } from "@/contexts/TitleContext";
-import { usePlayTime } from "@/contexts/PlayTimeContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
+import { usePlayTime } from "@/contexts/Navbar/PlayTimeContext";
 import { getClassKills } from "@/utils/rewards";
 import type { StoredPass } from "./types";
 import { getCurrentMonth } from "./getCurrentMonth";

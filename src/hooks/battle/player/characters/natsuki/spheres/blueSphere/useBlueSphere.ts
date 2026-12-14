@@ -16,7 +16,7 @@ import {
 } from "@/data/characters/natsuki/natsuki";
 
 import type { RefObject } from "react";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";

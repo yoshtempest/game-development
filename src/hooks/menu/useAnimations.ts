@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 
 import { usePlayerActions } from "@/contexts/PlayerContext";
-import { useBattleEmote } from "@/contexts/BattleEmoteContext";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useBattleEmote } from "@/contexts/Battle/BattleEmoteContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useStableCallback } from "@/hooks/useStableCallback";
 import { EXPLORE_EMOTES } from "@/data/player/emotes";

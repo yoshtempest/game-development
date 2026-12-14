@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useTitles } from "@/contexts/TitleContext";
-import { useTombstones } from "@/contexts/TombstoneContext";
+import { useTitles } from "@/contexts/Navbar/TitleContext";
+import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { slotKey } from "@/services/save/slotManager";
 import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";

@@ -36,7 +36,7 @@ const insertFriendship = db.prepare(
   "INSERT OR IGNORE INTO friendships (user_id, friend_id) VALUES (?, ?)",
 );
 const listFriends = db.prepare(`
-  SELECT u.id, u.username, u.tag, p.scene, p.character, p.updated_at as presence_at
+  SELECT u.id, u.username, u.tag, p.scene, p.character, p.max_level, p.updated_at as presence_at
   FROM friendships f
   JOIN users u ON u.id = f.friend_id
   LEFT JOIN presence p ON p.user_id = u.id
@@ -44,11 +44,12 @@ const listFriends = db.prepare(`
   ORDER BY u.username COLLATE NOCASE ASC
 `);
 const upsertPresence = db.prepare(`
-  INSERT INTO presence (user_id, scene, character, updated_at)
-  VALUES (?, ?, ?, datetime('now'))
+  INSERT INTO presence (user_id, scene, character, max_level, updated_at)
+  VALUES (?, ?, ?, ?, datetime('now'))
   ON CONFLICT(user_id) DO UPDATE SET
     scene = excluded.scene,
     character = excluded.character,
+    max_level = excluded.max_level,
     updated_at = excluded.updated_at
 `);
 
@@ -60,6 +61,7 @@ router.get("/", authMiddleware, (req: Request, res: Response) => {
     tag: string | null;
     scene: string | null;
     character: string | null;
+    max_level: number | null;
     presence_at: string | null;
   }>).map((f) => {
     const presenceMs = f.presence_at ? Date.parse(f.presence_at + "Z") : 0;
@@ -71,6 +73,7 @@ router.get("/", authMiddleware, (req: Request, res: Response) => {
       online,
       scene: online ? f.scene : null,
       character: online ? f.character : null,
+      maxLevel: f.max_level ?? 0,
     };
   });
   const requests = listIncomingRequests.all(userId);
@@ -153,7 +156,8 @@ router.post("/presence", authMiddleware, (req: Request, res: Response) => {
   const userId = authUserId(req);
   const scene = typeof req.body?.scene === "string" ? req.body.scene.slice(0, 120) : null;
   const character = typeof req.body?.character === "string" ? req.body.character.slice(0, 60) : null;
-  upsertPresence.run(userId, scene, character);
+  const maxLevel = typeof req.body?.maxLevel === "number" && Number.isFinite(req.body.maxLevel) ? Math.max(0, Math.floor(req.body.maxLevel)) : 0;
+  upsertPresence.run(userId, scene, character, maxLevel);
   res.json({ ok: true });
 });
 

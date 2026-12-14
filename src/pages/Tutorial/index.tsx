@@ -15,7 +15,7 @@ import { useNameInput } from "@/hooks/tutorial/useNameInput";
 import { useQuestActions } from "@/hooks/quest/useQuestActions";
 import { QUESTS } from "@/data/quests";
 import { sceneBackgrounds } from "@/data/scene/background";
-import { useNavbar } from "@/contexts/NavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 
 export default function Tutorial() {
   const navigate = useNavigate();

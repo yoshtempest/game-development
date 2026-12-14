@@ -1,5 +1,5 @@
 import type { BattleObstacle } from "@/utils/types/maps/battle";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { BattleCoop } from "@/hooks/battle/coop/types";
 import type { useBlinkAnimation } from "@/hooks/battle/player/characters/natsuki/blinkAnimation/useBlinkAnimation";
 import type { useBattleStageSetup } from "@/hooks/battle/useBattleStageSetup";

@@ -4,10 +4,10 @@ import type { UIButtonType } from "@/data/uiButtonKeys";
 import { UI_BUTTON_COOLDOWNS, UI_BUTTON_KEYS } from "@/data/uiButtonKeys";
 import styles from "./styles.module.css";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import { useNavbar } from "@/contexts/NavbarContext";
-import { useBattleNavbar } from "@/contexts/BattleNavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useCombatTutorial } from "@/contexts/CombatTutorialContext";
+import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 
 function useUiButtonCooldowns() {
   const [cooldowns, setCooldowns] = useState<Record<UIButtonType, boolean>>({

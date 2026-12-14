@@ -5,7 +5,7 @@ import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
 import type { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
 import type { useBlinkAnimation } from "@/hooks/battle/player/characters/natsuki/blinkAnimation/useBlinkAnimation";
-import type { BattleManaApi } from "@/contexts/BattleManaContext";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
 
 /**

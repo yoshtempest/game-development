@@ -2,7 +2,7 @@ import type { Props } from "./types";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { useTombstones } from "@/contexts/TombstoneContext";
+import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { goodPowderDialogue } from "@/data/dialogues/goodPowder";
 import { getNpcDisplayName } from "@/data/npc";
