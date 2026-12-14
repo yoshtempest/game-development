@@ -3,6 +3,44 @@ import type { InventoryItem } from "@/utils/types/player/inventory";
 import { storage } from "./storageService";
 import { slotManager, slotKeyFor, type SlotIndex } from "./slotManager";
 
+export type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+type SaveStatusListener = (status: SaveStatus) => void;
+const saveStatusListeners = new Set<SaveStatusListener>();
+let lastSaveStatus: SaveStatus = "idle";
+
+function notifySaveStatus(status: SaveStatus) {
+  lastSaveStatus = status;
+  saveStatusListeners.forEach((fn) => fn(status));
+}
+
+export function subscribeSaveStatus(listener: SaveStatusListener): () => void {
+  saveStatusListeners.add(listener);
+  listener(lastSaveStatus);
+  return () => {
+    saveStatusListeners.delete(listener);
+  };
+}
+
+export function getSaveStatus(): SaveStatus {
+  return lastSaveStatus;
+}
+
+type ManualSaveListener = () => void;
+const manualSaveListeners = new Set<ManualSaveListener>();
+
+/** Pede ao GameApp para montar e persistir o snapshot atual. */
+export function requestManualSave() {
+  manualSaveListeners.forEach((fn) => fn());
+}
+
+export function subscribeManualSave(listener: ManualSaveListener): () => void {
+  manualSaveListeners.add(listener);
+  return () => {
+    manualSaveListeners.delete(listener);
+  };
+}
+
 export type SaveData = {
   lastRoute: string;
   inventory: InventoryItem[];
@@ -10,6 +48,8 @@ export type SaveData = {
   playerClass: PlayerClass;
   character: string;
   progress?: CharactersProgress;
+  /** Epoch ms do último salvamento local (opcional para compat com saves antigos). */
+  savedAt?: number;
 };
 
 type TokenProvider = () => string | null;
@@ -34,7 +74,17 @@ export class SaveService {
   // --- Local storage ---
 
   saveGame(data: SaveData) {
-    storage.saveCompressed(slotManager.slotKey("game_save"), data);
+    const key = slotManager.slotKey("game_save");
+    // Backup rotativo: preserva o snapshot anterior antes de sobrescrever.
+    try {
+      const previous = localStorage.getItem(key);
+      if (previous) localStorage.setItem(`${key}_backup`, previous);
+    } catch {
+      // backup é best-effort; não bloqueia o save
+    }
+    const payload: SaveData = { ...data, savedAt: Date.now() };
+    storage.saveCompressed(key, payload);
+    notifySaveStatus("saved");
   }
 
   loadGame(): SaveData | null {
@@ -70,10 +120,14 @@ export class SaveService {
   // --- Cloud sync ---
 
   async saveGameToCloud(data: SaveData): Promise<void> {
+    notifySaveStatus("saving");
     try {
-      await this.request("PUT", "/save", { data });
+      await this.request("PUT", "/save", { data: { ...data, savedAt: data.savedAt ?? Date.now() } });
+      notifySaveStatus("saved");
     } catch (err) {
+      // Cloud é opcional: falha não deve assustar nem bloquear o save local.
       console.warn("Falha ao salvar na nuvem:", err);
+      notifySaveStatus("saved");
     }
   }
 

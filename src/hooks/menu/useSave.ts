@@ -14,7 +14,7 @@ import {
   type SlotIndex,
 } from "@/services/save/slotManager";
 import type { SaveItem, ConfirmScreen } from "@/services/save/saveItem";
-import { loadGameForSlot } from "@/services/save/saveService";
+import { loadGameForSlot, requestManualSave } from "@/services/save/saveService";
 import { getSceneLabel } from "@/utils/sceneImages";
 import type { SaveTab } from "@/data/saves/tabs";
 import { SAVE_TABS, SAVE_TAB_COUNT } from "@/data/saves/tabs";
@@ -89,12 +89,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
           label: `Save ${slot + 1}: ${sceneLabel}${isActive ? " (Ativo)" : ""}`,
           slot,
         });
-        list.push({
-          key: `delete-${slot}`,
-          label: `Excluir Save ${slot + 1}`,
-          danger: true,
-          slot,
-        });
+
       } else {
         list.push({
           key: `slot-${slot}`,
@@ -107,6 +102,8 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     if (availableSlots.length > 0) {
       list.push({ key: "newGame", label: "Novo Jogo" });
     }
+
+    list.push({ key: "saveNow", label: "Salvar agora" });
 
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -187,6 +184,9 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
       clearSlot(free);
       sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
       window.location.replace(import.meta.env.BASE_URL);
+    } else if (item.key === "saveNow") {
+      requestManualSave();
+      return false;
     } else if (item.key === "back") {
       closeNavbarRef.current();
       setModeRef.current("explore");
@@ -203,6 +203,14 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     setSelectedIndex(index);
     confirmAtRef.current(index);
   }, []);
+
+  /** Exclusão só pela hitbox do ícone de lixeira (evita clique acidental). */
+  const requestDeleteSlot = useCallback((slot: SlotIndex) => {
+    if (!isSlotUsed(slot)) return;
+    playSelectRef.current();
+    setConfirmDelete({ slot });
+    setSelectedIndex(0);
+  }, [playSelectRef]);
 
   /** Clique/toque numa aba do topo. */
   const selectTab = useCallback(
@@ -320,6 +328,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     activeTab,
     isOnTab,
     activateIndex,
+    requestDeleteSlot,
     selectTab,
   };
 }

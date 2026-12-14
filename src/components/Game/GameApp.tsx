@@ -14,7 +14,7 @@ import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { Navbar } from "@/components/Game/Navbar/ExploreNavbar";
 
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef } from "react";
 
 const Inventory = lazy(() =>
   import("@/components/Game/Navbar/ExploreNavbar/Inventory").then((m) => ({
@@ -26,6 +26,7 @@ import {
   saveGame,
   saveGameToCloud,
   loadGameFromCloud,
+  subscribeManualSave,
 } from "@/services/save/saveService";
 
 import { useQuests } from "@/contexts/Navbar/QuestContext";
@@ -48,6 +49,7 @@ import { CombatTutorialProvider } from "@/contexts/Battle/CombatTutorialContext"
 import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
 import { PerformanceOverlay } from "@/components/Game/Online/PerformanceOverlay";
 import { Animations } from "./Controls/Animations";
+import { SaveIndicator } from "@/components/Game/Notification/SaveIndicator";
 
 export function GameApp() {
   const { isOpen } = useInventory();
@@ -222,38 +224,51 @@ export function GameApp() {
     });
   }, [isAuthenticated, setItems, setQuests, chooseClass, setCharacter]);
 
-  // Save on route change
-  useEffect(() => {
-    if (prevRouteRef.current === location.pathname) return;
-    prevRouteRef.current = location.pathname;
+  const itemsRefForSave = useLatestRef(items);
+  const questsRefForSave = useLatestRef(quests);
+  const playerClassRef = useLatestRef(playerClass);
+  const characterRef = useLatestRef(player.character);
+  const isAuthenticatedRef = useLatestRef(isAuthenticated);
+  const locationPathRef = useLatestRef(location.pathname);
 
+  const persistCurrentSave = useCallback(() => {
+    const pathname = locationPathRef.current;
     const skipRoutes = new Set(["/", "/home", "/tutorial", "/admin"]);
     const lastRoute =
-      skipRoutes.has(location.pathname) ||
-      location.pathname.startsWith("/replay")
+      skipRoutes.has(pathname) || pathname.startsWith("/replay")
         ? (loadGame()?.lastRoute ?? "/jomasioEntrance")
-        : location.pathname;
+        : pathname;
 
     const data = {
       lastRoute,
-      inventory: items,
-      quests,
-      playerClass,
-      character: player.character,
+      inventory: itemsRefForSave.current,
+      quests: questsRefForSave.current,
+      playerClass: playerClassRef.current,
+      character: characterRef.current,
     };
 
     saveGame(data);
-    if (isAuthenticated) {
+    if (isAuthenticatedRef.current) {
       void saveGameToCloud(data);
     }
   }, [
-    location.pathname,
-    items,
-    quests,
-    playerClass,
-    player.character,
-    isAuthenticated,
+    locationPathRef,
+    itemsRefForSave,
+    questsRefForSave,
+    playerClassRef,
+    characterRef,
+    isAuthenticatedRef,
   ]);
+
+  // Save manual (menu de saves).
+  useEffect(() => subscribeManualSave(persistCurrentSave), [persistCurrentSave]);
+
+  // Save on route change (preserva comportamento anterior).
+  useEffect(() => {
+    if (prevRouteRef.current === location.pathname) return;
+    prevRouteRef.current = location.pathname;
+    persistCurrentSave();
+  }, [location.pathname, items, quests, playerClass, player.character, isAuthenticated, persistCurrentSave]);
 
   const chooseClassRef = useLatestRef(chooseClass);
   const setCharacterRef = useLatestRef(setCharacter);
@@ -313,6 +328,7 @@ export function GameApp() {
           <XpProfessionNotification />
           <MahoragaEventNotifier />
           <StatusToasts />
+          <SaveIndicator />
           <CharacterUnlockModal />
           <PetUnlockModal />
           <ToastStack />

@@ -1,5 +1,6 @@
 import { rootAssetPath } from "@/utils/paths";
 import { useRef } from "react";
+import { Trash2 } from "lucide-react";
 import { useSaveMenu } from "@/hooks/menu/useSave";
 import { isSlotUsed } from "@/services/save/slotManager";
 import {
@@ -12,6 +13,19 @@ import { ReplayList } from "@/components/Game/Navbar/ExploreNavbar/Saves/ReplayL
 import { SAVE_TABS, SAVE_TAB_LABELS } from "@/data/saves/tabs";
 import styles from "./styles.module.css";
 
+function formatSavedAt(savedAt?: number): string | null {
+  if (!savedAt) return null;
+  const d = new Date(savedAt);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function Saves() {
   const listRef = useRef<HTMLDivElement>(null);
   const {
@@ -22,6 +36,7 @@ export function Saves() {
     activeTab,
     isOnTab,
     activateIndex,
+    requestDeleteSlot,
     selectTab,
   } = useSaveMenu(listRef);
   if (confirmDelete !== "none") {
@@ -77,6 +92,7 @@ export function Saves() {
                 ? getSceneLabel(save.lastRoute)
                 : "Sem progresso";
               const playTime = used ? getPlayTimeForSlot(slot) : 0;
+              const savedAt = formatSavedAt(save?.savedAt);
 
               return (
                 <div
@@ -104,11 +120,28 @@ export function Saves() {
                         <span className={styles.playTime}>
                           {formatTime(playTime)}
                         </span>
+                        {savedAt && (
+                          <span className={styles.savedAt}>Salvo em: {savedAt}</span>
+                        )}
                       </>
                     ) : (
                       <span className={styles.emptyLabel}>Vazio</span>
                     )}
                   </div>
+                  {used && (
+                    <button
+                      type="button"
+                      className={styles.deleteIconButton}
+                      title={`Excluir Save ${slot + 1}`}
+                      aria-label={`Excluir Save ${slot + 1}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        requestDeleteSlot(slot);
+                      }}
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  )}
                 </div>
               );
             }

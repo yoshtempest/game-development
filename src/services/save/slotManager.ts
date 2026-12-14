@@ -92,6 +92,8 @@ export class SlotManager {
     GAME_STATE_KEYS.forEach((key) => {
       this.storage.removeItem(this.slotKeyFor(slot, key));
     });
+    // Backup rotativo do snapshot principal (não passa por slotKey como chave registrada).
+    this.storage.removeItem(`${this.slotKeyFor(slot, "game_save")}_backup`);
 
     const containerPrefix = CONTAINER_KEY_PREFIX;
     const containerSuffix = `_${slot}`;
