@@ -20,7 +20,7 @@ export function Config() {
   const { sfxVolume, bgmVolume, setSfxVolume, setBgmVolume } = useAudio();
   const { difficulty } = usePlayer();
   const { dialogueSpeed } = useSettings();
-  const { startEditing, resetLayout } = useTouchControlsLayout();
+  const { startEditing } = useTouchControlsLayout();
   const { closeNavbar } = useNavbar();
   const contentConfirmRef = useRef<(index: number) => void>(() => undefined);
   const handleContentConfirm = useCallback(
@@ -131,11 +131,6 @@ export function Config() {
             language={language}
             onActivate={handleHelpActivate}
           />
-          <div className={styles.bottomRow}>
-            <button type="button" className={styles.resetLayoutButton} onClick={resetLayout}>
-              Resetar posição dos botões
-            </button>
-          </div>
 
           <VolumeSection
             sfxVolume={sfxVolume}

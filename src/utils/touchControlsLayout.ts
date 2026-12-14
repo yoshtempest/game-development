@@ -10,8 +10,8 @@ export type ControlPosition = {
 export type TouchControlsLayout = Record<TouchControlId, ControlPosition>;
 
 export const DEFAULT_TOUCH_CONTROLS_LAYOUT: TouchControlsLayout = {
-  movement: { x: 9, y: 78 },
-  actions: { x: 90, y: 78 },
+  movement: { x: 6, y: 50 },
+  actions: { x: 93.5, y: 50 },
 };
 
 export function clampControlPosition(pos: ControlPosition): ControlPosition {
