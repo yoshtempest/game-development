@@ -20,6 +20,7 @@ import { BattleEmoteProvider } from "@/contexts/Battle/BattleEmoteContext";
 import { BattleNavbarProvider } from "@/contexts/Battle/BattleNavbarContext";
 import { GameControlsProvider } from "@/contexts/GameControlsContext";
 import { CharacterUnlockProvider } from "@/contexts/CharacterUnlockContext";
+import { TouchControlsLayoutProvider } from "@/contexts/TouchControlsLayoutContext";
 
 export function GameProviders({ children }: { children: ReactNode }) {
   return (
@@ -43,9 +44,11 @@ export function GameProviders({ children }: { children: ReactNode }) {
                                       <PlayTimeProvider>
                                         <BattleNavbarProvider>
                                           <GameControlsProvider>
-                                            <CharacterUnlockProvider>
-                                              {children}
-                                            </CharacterUnlockProvider>
+                                            <TouchControlsLayoutProvider>
+                                              <CharacterUnlockProvider>
+                                                {children}
+                                              </CharacterUnlockProvider>
+                                            </TouchControlsLayoutProvider>
                                           </GameControlsProvider>
                                         </BattleNavbarProvider>
                                       </PlayTimeProvider>

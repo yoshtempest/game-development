@@ -4,7 +4,9 @@ const ACTIVE_SLOT_KEY = "active_save_slot";
 
 export const CONTAINER_KEY_PREFIX = "container_";
 
-export type SlotIndex = 0 | 1;
+export const SAVE_SLOT_COUNT = 8;
+export const ALL_SAVE_SLOTS: SlotIndex[] = Array.from({ length: SAVE_SLOT_COUNT }, (_, i) => i as SlotIndex);
+export type SlotIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 /**
  * Chave que `slotKey()` aceita.
@@ -33,8 +35,8 @@ export class SlotManager {
 
   getActiveSlot(): SlotIndex {
     const raw = this.storage.getItem(ACTIVE_SLOT_KEY);
-    if (raw === "0") return 0;
-    if (raw === "1") return 1;
+    const n = Number(raw);
+    if (Number.isInteger(n) && n >= 0 && n < SAVE_SLOT_COUNT) return n as SlotIndex;
     return 0;
   }
 
@@ -51,9 +53,7 @@ export class SlotManager {
   }
 
   getSlotCount(): number {
-    const slot0 = this.storage.getItem(this.slotKeyFor(0, "game_save"));
-    const slot1 = this.storage.getItem(this.slotKeyFor(1, "game_save"));
-    return (slot0 ? 1 : 0) + (slot1 ? 1 : 0);
+    return this.getUsedSlots().length;
   }
 
   isSlotUsed(slot: SlotIndex): boolean {
@@ -61,21 +61,15 @@ export class SlotManager {
   }
 
   getAvailableSlots(): SlotIndex[] {
-    const available: SlotIndex[] = [];
-    if (!this.isSlotUsed(0)) available.push(0);
-    if (!this.isSlotUsed(1)) available.push(1);
-    return available;
+    return ALL_SAVE_SLOTS.filter((slot) => !this.isSlotUsed(slot));
   }
 
   getUsedSlots(): SlotIndex[] {
-    const used: SlotIndex[] = [];
-    if (this.isSlotUsed(0)) used.push(0);
-    if (this.isSlotUsed(1)) used.push(1);
-    return used;
+    return ALL_SAVE_SLOTS.filter((slot) => this.isSlotUsed(slot));
   }
 
   hasAnySave(): boolean {
-    return this.isSlotUsed(0) || this.isSlotUsed(1);
+    return ALL_SAVE_SLOTS.some((slot) => this.isSlotUsed(slot));
   }
 
   /**

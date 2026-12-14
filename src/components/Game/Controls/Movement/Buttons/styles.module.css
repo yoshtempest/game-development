@@ -4,10 +4,8 @@
   grid-template-columns: var(--size-46) var(--size-46) var(--size-46);
   grid-template-rows: var(--size-46) var(--size-46) var(--size-46);
 
-  position: fixed;
+  position: relative;
   align-self: center;
-  left: 1%;
-  z-index: 9999999999999999;
 
   grid-template-areas:
     ".    up    ."

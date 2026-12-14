@@ -1,11 +1,12 @@
 import { rootAssetPath } from "@/utils/paths";
 import { useRef } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, Save, Plus } from "lucide-react";
 import { useSaveMenu } from "@/hooks/menu/useSave";
 import { isSlotUsed } from "@/services/save/slotManager";
 import {
   loadGameForSlot,
   getPlayTimeForSlot,
+  requestManualSave,
 } from "@/services/save/saveService";
 import { getSceneImage, getSceneLabel } from "@/utils/sceneImages";
 import { formatTime } from "@/utils/formatDuration";
@@ -37,6 +38,7 @@ export function Saves() {
     isOnTab,
     activateIndex,
     requestDeleteSlot,
+    requestNewGame,
     selectTab,
   } = useSaveMenu(listRef);
   if (confirmDelete !== "none") {
@@ -128,23 +130,55 @@ export function Saves() {
                       <span className={styles.emptyLabel}>Vazio</span>
                     )}
                   </div>
-                  {used && (
-                    <button
-                      type="button"
-                      className={styles.deleteIconButton}
-                      title={`Excluir Save ${slot + 1}`}
-                      aria-label={`Excluir Save ${slot + 1}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        requestDeleteSlot(slot);
-                      }}
-                    >
-                      <Trash2 size={18} />
-                    </button>
-                  )}
+                  <div className={styles.cardActions}>
+                    {used ? (
+                      <>
+                        {isActive && (
+                          <button
+                            type="button"
+                            className={styles.iconButton}
+                            title="Salvar jogo"
+                            aria-label={`Salvar no slot ${slot + 1}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              requestManualSave();
+                            }}
+                          >
+                            <Save size={18} />
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className={`${styles.iconButton} ${styles.deleteIconButton}`}
+                          title={`Excluir Save ${slot + 1}`}
+                          aria-label={`Excluir Save ${slot + 1}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requestDeleteSlot(slot);
+                          }}
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.iconButton}
+                        title="Novo jogo"
+                        aria-label={`Novo jogo no slot ${slot + 1}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          requestNewGame(slot);
+                        }}
+                      >
+                        <Plus size={18} />
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             }
+
 
             return (
               <div

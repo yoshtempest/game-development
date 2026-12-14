@@ -142,18 +142,51 @@
   margin-top: 2px;
 }
 
-.deleteIconButton {
+
+
+.actionsRow {
+  display: flex;
+  gap: 10px;
+  width: 85%;
+  margin-bottom: var(--fs-8);
+}
+
+.actionHalf {
+  flex: 1;
+  width: auto;
+  margin-bottom: 0;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.iconButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  flex-shrink: 0;
-  border: 1px solid var(--red-700);
+  border: 1px solid var(--white-20);
   border-radius: 6px;
   background: transparent;
-  color: var(--red-500);
+  color: var(--text-color);
   cursor: pointer;
+}
+
+.iconButton:hover {
+  background: var(--white-10);
+  border-color: var(--text-color);
+}
+
+
+.deleteIconButton {
+  border-color: var(--red-700);
+  color: var(--red-500);
 }
 
 .deleteIconButton:hover {

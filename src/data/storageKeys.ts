@@ -72,3 +72,6 @@ export const LAST_PLAYED_KEY = "jomasio_last_played_at";
 export const LAST_REMINDER_KEY = "jomasio_last_reminder_at";
 export const MAHORAGA_EVENT_KEY = "mahoraga_event_last_fought_day";
 export const MAHORAGA_NOTIFIED_KEY = "mahoraga_event_notified_today";
+
+/** Posição dos controles touch na tela (global, fora do slot). */
+export const TOUCH_CONTROLS_LAYOUT_KEY = "touch_controls_layout";

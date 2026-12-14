@@ -10,11 +10,11 @@ import {
   isSlotUsed,
   clearSlot,
   getUsedSlots,
-  getAvailableSlots,
+  ALL_SAVE_SLOTS,
   type SlotIndex,
 } from "@/services/save/slotManager";
 import type { SaveItem, ConfirmScreen } from "@/services/save/saveItem";
-import { loadGameForSlot, requestManualSave } from "@/services/save/saveService";
+import { loadGameForSlot } from "@/services/save/saveService";
 import { getSceneLabel } from "@/utils/sceneImages";
 import type { SaveTab } from "@/data/saves/tabs";
 import { SAVE_TABS, SAVE_TAB_COUNT } from "@/data/saves/tabs";
@@ -63,7 +63,6 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
   const [isOnTab, setIsOnTab] = useState(true);
 
   const activeSlot = getActiveSlot();
-  const availableSlots = getAvailableSlots();
 
   const playMoveRef = useLatestRef(playMove);
   const playSelectRef = useLatestRef(playSelect);
@@ -77,7 +76,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
 
     const list: SaveItem[] = [];
 
-    for (const slot of [0, 1] as SlotIndex[]) {
+    for (const slot of ALL_SAVE_SLOTS) {
       if (isSlotUsed(slot)) {
         const save = loadGameForSlot(slot);
         const sceneLabel = save?.lastRoute
@@ -98,12 +97,6 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
         });
       }
     }
-
-    if (availableSlots.length > 0) {
-      list.push({ key: "newGame", label: "Novo Jogo" });
-    }
-
-    list.push({ key: "saveNow", label: "Salvar agora" });
 
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -177,16 +170,6 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
       if (!isSlotUsed(item.slot)) return false;
       setConfirmDelete({ slot: item.slot });
       setSelectedIndex(0);
-    } else if (item.key === "newGame") {
-      const free = getAvailableSlots()[0];
-      if (free === undefined) return false;
-      setActiveSlot(free);
-      clearSlot(free);
-      sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
-      window.location.replace(import.meta.env.BASE_URL);
-    } else if (item.key === "saveNow") {
-      requestManualSave();
-      return false;
     } else if (item.key === "back") {
       closeNavbarRef.current();
       setModeRef.current("explore");
@@ -210,6 +193,16 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     playSelectRef.current();
     setConfirmDelete({ slot });
     setSelectedIndex(0);
+  }, [playSelectRef]);
+
+  /** Novo jogo em um slot vazio específico. */
+  const requestNewGame = useCallback((slot: SlotIndex) => {
+    if (isSlotUsed(slot)) return;
+    playSelectRef.current();
+    setActiveSlot(slot);
+    clearSlot(slot);
+    sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
+    window.location.replace(import.meta.env.BASE_URL);
   }, [playSelectRef]);
 
   /** Clique/toque numa aba do topo. */
@@ -329,6 +322,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     isOnTab,
     activateIndex,
     requestDeleteSlot,
+    requestNewGame,
     selectTab,
   };
 }
