@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.js";
 import saveRoutes from "./routes/save.js";
 import guildRoutes from "./routes/guilds.js";
 import friendRoutes from "./routes/friends.js";
+import rankedRoutes from "./routes/ranked.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
@@ -18,6 +19,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/save", saveRoutes);
 app.use("/api/guilds", guildRoutes);
 app.use("/api/friends", friendRoutes);
+app.use("/api/ranked", rankedRoutes);
 
 // ---------------------------------------------------------------------------
 // Modo online (protótipo): salas em memória para jogadores na mesma rede.

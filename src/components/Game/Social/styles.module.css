@@ -29,11 +29,16 @@
   z-index: 1000;
 }
 
-.friendsButton {
+.multiplayerButtons {
   position: fixed;
   left: 2%;
   bottom: 18%;
   z-index: 999999;
+  display: flex;
+  gap: 8px;
+}
+
+.friendsButton {
   padding: 8px 12px;
   border: 1px solid var(--white-20);
   border-radius: 8px;

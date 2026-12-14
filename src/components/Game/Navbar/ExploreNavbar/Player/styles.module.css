@@ -224,3 +224,9 @@
   color: var(--white-60);
   font-weight: 500;
 }
+
+.rankedInfo {
+  margin: 4px 0 0;
+  font-size: var(--fs-12);
+  color: #93c5fd;
+}

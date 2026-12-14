@@ -65,6 +65,11 @@ try {
 } catch {
   // já existe
 }
+try {
+  db.exec("ALTER TABLE users ADD COLUMN pdd INTEGER NOT NULL DEFAULT 0");
+} catch {
+  // já existe
+}
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS friend_requests (
@@ -88,6 +93,22 @@ db.exec(`
     scene TEXT,
     character TEXT,
     updated_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS ranked_queue (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    pdd INTEGER NOT NULL DEFAULT 0,
+    league INTEGER NOT NULL DEFAULT 1,
+    queued_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS ranked_matches (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    player_a INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    player_b INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    winner_id INTEGER,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TEXT DEFAULT (datetime('now'))
   );
 `);
 

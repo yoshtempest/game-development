@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import { playerPath, itemFilterPath } from "@/utils/paths";
 import { usePlayerMenu } from "@/hooks/menu/usePlayer";
@@ -17,6 +17,7 @@ import { useDailyReward } from "@/hooks/rewards/useDailyReward";
 import { useMonthlyPass } from "@/hooks/monthlyPass/useMonthlyPass";
 import { useQuests } from "@/contexts/QuestContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { api, type RankedLeague } from "@/utils/api";
 import { SIDE_QUESTS } from "@/data/quests/sidequests";
 import {
   getDeaths,
@@ -83,10 +84,19 @@ export function Player() {
     claim: claimPass,
   } = useMonthlyPass();
   const { quests } = useQuests();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
+  const [ranked, setRanked] = useState<{ pdd: number; league: RankedLeague } | null>(null);
 
   const playerName = localStorage.getItem("playerName") || "Protagonista";
   const playerTag = user?.tag ? `#${user.tag}` : null;
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setRanked(null);
+      return;
+    }
+    void api.getRankedMe().then((res) => setRanked({ pdd: res.pdd, league: res.league })).catch(() => {});
+  }, [isAuthenticated]);
 
   const totalTitles = TITLE_IDS.length;
   const acquiredTitles = TITLE_IDS.filter(
@@ -198,6 +208,9 @@ export function Player() {
         {playerName}
         {playerTag && <span className={styles.playerTag}>{playerTag}</span>}
       </h2>
+      {ranked && (
+        <p className={styles.rankedInfo}>Rank: {ranked.league.name} • {ranked.pdd} PDD</p>
+      )}
 
       {subView === "rewards" ? (
         <PlayerRewards
