@@ -90,6 +90,10 @@
   color: var(--text-color);
 }
 
+.qtyMissing {
+  color: #ef4444;
+}
+
 .arrow {
   font-size: var(--fs-16);
   color: #93c5fd;
@@ -157,6 +161,11 @@
   background: rgba(8, 23, 47, 0.7);
   color: var(--text-color);
   font-size: var(--fs-12);
+}
+
+.inputMissing {
+  border-color: #ef4444;
+  color: #ef4444;
 }
 
 .customFooter {

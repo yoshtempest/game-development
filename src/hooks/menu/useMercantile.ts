@@ -176,6 +176,11 @@ export function useMercantile() {
     }));
   }, []);
 
+  const getOwnedQty = useCallback(
+    (itemId: ItemId) => items.find((it) => it.id === itemId)?.qty ?? 0,
+    [items],
+  );
+
   return {
     offers,
     now,
@@ -185,5 +190,6 @@ export function useMercantile() {
     inventoryOptions,
     allWantOptions,
     maxSlots,
+    getOwnedQty,
   };
 }

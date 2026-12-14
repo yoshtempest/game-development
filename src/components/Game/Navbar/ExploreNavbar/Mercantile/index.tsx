@@ -27,6 +27,7 @@ export function Mercantile() {
     getRemainingMs,
     inventoryOptions,
     allWantOptions,
+    getOwnedQty,
   } = useMercantile();
 
   const [giveId, setGiveId] = useState<ItemId>("kwanzas");
@@ -46,6 +47,8 @@ export function Mercantile() {
   const fair = isFairCustomTrade(customGive, customWant);
   const giveValue = getResourceValue(customGive.itemId, customGive.quantity);
   const wantValue = getResourceValue(customWant.itemId, customWant.quantity);
+  const customGiveOwned = getOwnedQty(giveId);
+  const customHasEnough = customGiveOwned >= customGive.quantity;
 
   return (
     <div className={styles.container}>
@@ -64,6 +67,8 @@ export function Mercantile() {
           const wantName = getResourceName(offer.want.itemId);
           const giveImg = getResourceImage(offer.give.itemId);
           const wantImg = getResourceImage(offer.want.itemId);
+          const giveOwned = getOwnedQty(offer.give.itemId);
+          const hasEnough = giveOwned >= offer.give.quantity;
 
           return (
             <button
@@ -79,7 +84,7 @@ export function Mercantile() {
               }
             >
               <p className={styles.cardText}>
-                "Você me dá <strong>{offer.give.quantity}x {giveName}</strong> e eu
+                "Você me dá <strong className={!locked && !hasEnough ? styles.qtyMissing : ""}>{offer.give.quantity}x {giveName}</strong> e eu
                 lhe dou <strong>{offer.want.quantity}x {wantName}</strong>"
               </p>
 
@@ -88,7 +93,7 @@ export function Mercantile() {
                   {giveImg ? (
                     <img src={giveImg} alt="" className={styles.itemIcon} onError={hideBrokenImage} />
                   ) : null}
-                  <span className={styles.qty}>x{offer.give.quantity}</span>
+                  <span className={`${styles.qty} ${!locked && !hasEnough ? styles.qtyMissing : ""}`}>x{offer.give.quantity}</span>
                 </div>
                 <span className={styles.arrow}>→</span>
                 <div className={styles.tradeSide}>
@@ -132,12 +137,15 @@ export function Mercantile() {
               ))}
             </select>
             <input
-              className={styles.input}
+              className={`${styles.input} ${!customHasEnough ? styles.inputMissing : ""}`}
               type="number"
               min={1}
               value={giveQty}
               onChange={(e) => setGiveQty(Number(e.target.value))}
             />
+            {!customHasEnough && (
+              <span className={styles.qtyMissing}>Você tem: x{customGiveOwned}</span>
+            )}
           </label>
 
           <label className={styles.field}>
