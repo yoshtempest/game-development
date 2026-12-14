@@ -67,7 +67,7 @@ export function GameApp() {
 
   const { getEquippedItem } = useEquipment();
   const location = useLocation();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const isAdminRoute = location.pathname.startsWith("/admin");
 
@@ -105,6 +105,8 @@ export function GameApp() {
       direction: player.direction,
       moving: player.moving ?? false,
       hasPeru: player.hasPeru ?? false,
+      accountUsername: user?.username,
+      accountTag: user?.tag ?? undefined,
     });
   }, [
     connected,
@@ -116,6 +118,8 @@ export function GameApp() {
     player.hasPeru,
     player.moving,
     updateState,
+    user?.username,
+    user?.tag,
   ]);
 
   // Co-op de guilda: o líder anuncia a batalha só para o parceiro

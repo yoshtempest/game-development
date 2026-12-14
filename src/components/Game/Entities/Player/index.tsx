@@ -32,6 +32,7 @@ export const Player = memo(function Player({
   moving,
   zIndex,
   remoteName,
+  remoteFriend,
   emote,
 }: Props) {
   const [missingEmoteSrc, setMissingEmoteSrc] = useState<string | null>(null);
@@ -180,7 +181,7 @@ export const Player = memo(function Player({
             <ProfessionBadge />
           </>
         ) : (
-          <NameTag name={remoteName} mirrored={direction === "left"} />
+          <NameTag name={remoteName} mirrored={direction === "left"} friend={remoteFriend} />
         )}
       </div>
     </>

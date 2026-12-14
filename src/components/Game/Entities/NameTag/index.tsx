@@ -8,6 +8,8 @@ type Props = {
    * legível.
    */
   mirrored?: boolean;
+  /** Amigo: destaca o nick em verde. */
+  friend?: boolean;
 };
 
 /**
@@ -15,10 +17,10 @@ type Props = {
  * do container do sprite, então acompanha posição, transição e profundidade
  * do personagem sem cálculo próprio.
  */
-export function NameTag({ name, mirrored = false }: Props) {
+export function NameTag({ name, mirrored = false, friend = false }: Props) {
   return (
     <span
-      className={`${styles.tag} ${mirrored ? styles.mirrored : ""}`}
+      className={`${styles.tag} ${mirrored ? styles.mirrored : ""} ${friend ? styles.friend : ""}`}
       aria-label={`Jogador ${name}`}
     >
       {name}

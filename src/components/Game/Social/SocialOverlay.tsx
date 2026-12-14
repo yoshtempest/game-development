@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useOnline } from "@/contexts/OnlineContext";
 import { usePlayer } from "@/contexts/PlayerContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { api } from "@/utils/api";
 import {
   useBattleSocket,
   type BattleSocketMessage,
@@ -32,6 +34,7 @@ export function SocialOverlay() {
   const navigate = useNavigate();
   const online = useOnline();
   const playerCtx = usePlayer();
+  const { user } = useAuth();
   const player = playerCtx.player;
   const location = useLocation();
   const { send, subscribe } = useBattleSocket(online.roomId, online.playerId);
@@ -52,6 +55,12 @@ export function SocialOverlay() {
     fromId: string;
     fromName: string;
     bestOf: PvpBestOf;
+  } | null>(null);
+  const [pendingFriendInvite, setPendingFriendInvite] = useState<{
+    fromId: string;
+    fromName: string;
+    fromUsername?: string;
+    fromTag?: string;
   } | null>(null);
   /** x1 que eu mandei e ainda espera resposta (o aceite chega sem `bestOf`). */
   const sentPvpRef = useRef<{ to: string; bestOf: PvpBestOf } | null>(null);
@@ -117,11 +126,29 @@ export function SocialOverlay() {
         },
       });
     });
+    const offFriendInvite = subscribe("friendInvite", (msg) => {
+      if (!forMe(msg)) return;
+      setPendingFriendInvite({
+        fromId: String(msg.from),
+        fromName: String((msg.fromName as string) ?? "Jogador"),
+        fromUsername: typeof msg.fromUsername === "string" ? msg.fromUsername : undefined,
+        fromTag: typeof msg.fromTag === "string" ? msg.fromTag : undefined,
+      });
+    });
+    const offFriendResponse = subscribe("friendResponse", (msg) => {
+      if (!forMe(msg)) return;
+      // se aceitou, garante amizade também do lado de quem enviou
+      if (msg.accept && typeof msg.fromUsername === "string" && typeof msg.fromTag === "string") {
+        void api.acceptFriendDirect(msg.fromUsername, msg.fromTag).catch(() => {});
+      }
+    });
     return () => {
       offPvpInvite();
       offGuildInvite();
       offGuildResponse();
       offPvpResponse();
+      offFriendInvite();
+      offFriendResponse();
     };
   }, [subscribe, playerId, setGuildId, navigate, inBattle]);
 
@@ -131,6 +158,7 @@ export function SocialOverlay() {
     setChoice(null);
     setPendingInvite(null);
     setPendingPvp(null);
+    setPendingFriendInvite(null);
     sentPvpRef.current = null;
   }, [inBattle]);
 
@@ -180,6 +208,18 @@ export function SocialOverlay() {
                 fromName: online.playerName,
               });
             } else if (idx === 1) {
+              if (user?.username && user?.tag) {
+                send({
+                  type: "friendInvite",
+                  to: choice.targetId,
+                  from: online.playerId,
+                  fromName: online.playerName,
+                  fromUsername: user.username,
+                  fromTag: user.tag,
+                });
+                setChoice(null);
+                return;
+              }
               setShowFriends(true);
               setChoice(null);
               return;
@@ -259,6 +299,28 @@ export function SocialOverlay() {
               });
             }
             setPendingPvp(null);
+          }}
+        />
+      )}
+
+      {pendingFriendInvite && (
+        <ChoiceBox
+          prompt={`${pendingFriendInvite.fromName} enviou um pedido de amizade`}
+          options={["Aceitar", "Recusar"]}
+          onSelect={(idx) => {
+            const accepted = idx === 0;
+            send({
+              type: "friendResponse",
+              to: pendingFriendInvite.fromId,
+              from: online.playerId,
+              accept: accepted,
+              fromUsername: user?.username,
+              fromTag: user?.tag,
+            });
+            if (accepted && pendingFriendInvite.fromUsername && pendingFriendInvite.fromTag) {
+              void api.acceptFriendDirect(pendingFriendInvite.fromUsername, pendingFriendInvite.fromTag).catch(() => {});
+            }
+            setPendingFriendInvite(null);
           }}
         />
       )}

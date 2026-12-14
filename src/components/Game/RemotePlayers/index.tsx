@@ -5,6 +5,8 @@ import type { OnlinePlayer } from "@/contexts/OnlineContext";
 import { Player } from "@/components/Game/Entities/Player";
 import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import type { CharacterId } from "@/data/characters/list";
+import { useAuth } from "@/contexts/AuthContext";
+import { api } from "@/utils/api";
 
 type Props = {
   TILE_SIZE: number;
@@ -14,6 +16,7 @@ type RemotePlayerProps = {
   player: OnlinePlayer;
   TILE_SIZE: number;
   PLAYER_SIZE: number;
+  isFriend: boolean;
 };
 
 /**
@@ -23,7 +26,7 @@ type RemotePlayerProps = {
  * `moving<Direction>` durante a mesma janela da transição CSS (300ms) e usamos
  * a direção real do deslocamento como fonte primária.
  */
-function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE }: RemotePlayerProps) {
+function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE, isFriend }: RemotePlayerProps) {
   const prevPosRef = useRef({ x: player.x ?? 0, y: player.y ?? 0 });
   const movingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -81,6 +84,7 @@ function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE }: RemotePlayerProps) {
       hasPeru={player.hasPeru ?? false}
       moving={moving}
       remoteName={player.name}
+      remoteFriend={isFriend}
     />
   );
 }
@@ -88,6 +92,35 @@ function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE }: RemotePlayerProps) {
 export function RemotePlayers({ TILE_SIZE }: Props) {
   const online = useOnline();
   const location = useLocation();
+  const { isAuthenticated } = useAuth();
+  const [friendKeys, setFriendKeys] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setFriendKeys(new Set());
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await api.getFriends();
+        if (cancelled) return;
+        const next = new Set<string>();
+        for (const f of res.friends ?? []) {
+          if (f.username && f.tag) next.add(`${f.username.toLowerCase()}#${f.tag}`);
+        }
+        setFriendKeys(next);
+      } catch {
+        // servidor opcional
+      }
+    };
+    void load();
+    const id = window.setInterval(() => { void load(); }, 8000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [isAuthenticated]);
 
   if (!online.connected || !online.room) return null;
 
@@ -102,14 +135,22 @@ export function RemotePlayers({ TILE_SIZE }: Props) {
 
   return (
     <>
-      {remotes.map((p) => (
-        <RemotePlayer
-          key={p.id}
-          player={p}
-          TILE_SIZE={TILE_SIZE}
-          PLAYER_SIZE={PLAYER_SIZE}
-        />
-      ))}
+      {remotes.map((p) => {
+        const key =
+          p.accountUsername && p.accountTag
+            ? `${p.accountUsername.toLowerCase()}#${p.accountTag}`
+            : null;
+        const isFriend = key ? friendKeys.has(key) : false;
+        return (
+          <RemotePlayer
+            key={p.id}
+            player={p}
+            TILE_SIZE={TILE_SIZE}
+            PLAYER_SIZE={PLAYER_SIZE}
+            isFriend={isFriend}
+          />
+        );
+      })}
     </>
   );
 }

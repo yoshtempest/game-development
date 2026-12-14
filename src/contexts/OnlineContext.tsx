@@ -36,6 +36,8 @@ export type OnlinePlayer = {
   moving?: boolean;
   hasPeru?: boolean;
   guildId?: string | null;
+  accountUsername?: string;
+  accountTag?: string;
   updatedAt: number;
 };
 
@@ -57,6 +59,8 @@ export type PlayerStatePatch = {
   moving?: boolean;
   hasPeru?: boolean;
   guildId?: string | null;
+  accountUsername?: string;
+  accountTag?: string;
 };
 
 type OnlineContextValue = {
@@ -95,6 +99,8 @@ const PLAYER_STATE_KEYS = [
   "moving",
   "hasPeru",
   "guildId",
+  "accountUsername",
+  "accountTag",
 ] as const satisfies readonly (keyof PlayerStatePatch)[];
 
 function readSession(key: string): string | null {
@@ -166,7 +172,7 @@ function pickPlayerState(msg: RoomMessage): PlayerStatePatch {
     } else if (key === "guildId" && (typeof value === "string" || value === null)) {
       patch.guildId = value;
     } else if (
-      (key === "scene" || key === "character" || key === "direction") &&
+      (key === "scene" || key === "character" || key === "direction" || key === "accountUsername" || key === "accountTag") &&
       typeof value === "string"
     ) {
       patch[key] = value;

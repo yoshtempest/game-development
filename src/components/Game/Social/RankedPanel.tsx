@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
 import { useAuth } from "@/contexts/AuthContext";
 import { api, type RankedLeague, type RankedMatch, type RankedPlayer } from "@/utils/api";
@@ -12,6 +13,7 @@ function leagueLabel(league: RankedLeague): string {
 }
 
 export function RankedPanel({ onClose }: Props) {
+  const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const [pdd, setPdd] = useState(0);
   const [league, setLeague] = useState<RankedLeague | null>(null);
@@ -77,7 +79,10 @@ export function RankedPanel({ onClose }: Props) {
       </div>
 
       {!isAuthenticated ? (
-        <p className={styles.friendMuted}>Faça login para usar a rankeada.</p>
+        <div className={styles.friendSection}>
+          <p className={styles.friendMuted}>Faça login para usar a rankeada.</p>
+          <button type="button" className={styles.friendBtn} onClick={() => void navigate("/login")}>Ir para Login</button>
+        </div>
       ) : (
         <>
           <p className={styles.friendMuted}>

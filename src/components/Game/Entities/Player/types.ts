@@ -19,6 +19,8 @@ export type Props = {
    * selo de profissão), que apareciam sobre o avatar do outro.
    */
   remoteName?: string;
+  /** Nick remoto pertence a um amigo (destacado em verde). */
+  remoteFriend?: boolean;
   /**
    * Pose de exploração. Sprite esperado em
    * `player/<personagem>/movement/<emote>.webp`; enquanto o arquivo não existir

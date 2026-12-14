@@ -170,6 +170,8 @@ export const api = {
     request<{ friends: FriendInfo[]; requests: FriendRequest[] }>("GET", "/friends"),
   sendFriendRequest: (username: string, tag: string) =>
     request<{ ok: boolean; accepted?: boolean }>("POST", "/friends/request", { username, tag }),
+  acceptFriendDirect: (username: string, tag: string) =>
+    request<{ ok: boolean }>("POST", "/friends/accept-direct", { username, tag }),
   acceptFriendRequest: (id: number) =>
     request<{ ok: boolean }>("POST", `/friends/requests/${id}/accept`),
   declineFriendRequest: (id: number) =>

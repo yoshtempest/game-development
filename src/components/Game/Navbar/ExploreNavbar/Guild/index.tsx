@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import { useGuild } from "@/hooks/guild/useGuild";
 import styles from "./styles.module.css";
 
 export function Guild() {
+  const navigate = useNavigate();
   const {
     isAuthenticated,
     guild,
@@ -43,6 +45,9 @@ export function Guild() {
       <div className={styles.container}>
         <h2 className={styles.title}>Guilda</h2>
         <p className={styles.muted}>Faça login para usar o sistema de guildas.</p>
+        <button type="button" className={styles.button} onClick={() => void navigate("/login")}>
+          Ir para Login
+        </button>
       </div>
     );
   }

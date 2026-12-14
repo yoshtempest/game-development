@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import { useFriends } from "@/hooks/social/useFriends";
 import { playerPath } from "@/utils/paths";
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export function FriendListPanel({ onClose }: Props) {
+  const navigate = useNavigate();
   const { isAuthenticated, user, friends, requests, error, setError, sendRequest, accept, decline } = useFriends();
   const [query, setQuery] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -50,7 +52,10 @@ export function FriendListPanel({ onClose }: Props) {
       </div>
 
       {!isAuthenticated ? (
-        <p className={styles.friendMuted}>Faça login para usar a lista de amigos.</p>
+        <div className={styles.friendSection}>
+          <p className={styles.friendMuted}>Faça login para usar a lista de amigos.</p>
+          <button type="button" className={styles.friendBtn} onClick={() => void navigate("/login")}>Ir para Login</button>
+        </div>
       ) : (
         <>
           <p className={styles.friendMuted}>Seu ID: {user?.username ?? "Jogador"}#{user?.tag ?? "------"}</p>

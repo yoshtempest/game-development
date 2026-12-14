@@ -157,4 +157,33 @@ router.post("/presence", authMiddleware, (req: Request, res: Response) => {
   res.json({ ok: true });
 });
 
+// Aceite direto (usado pelo fluxo em tempo real após os dois confirmarem).
+router.post("/accept-direct", authMiddleware, (req: Request, res: Response) => {
+  const userId = authUserId(req);
+  const username = String(req.body?.username ?? "").trim();
+  const tag = String(req.body?.tag ?? "").trim();
+  if (!username || !/^\d{6}$/.test(tag)) {
+    res.status(400).json({ error: "Nickname e hashtag inválidos" });
+    return;
+  }
+  const target = findUserByNameTag.get(username, tag) as { id: number } | undefined;
+  if (!target) {
+    res.status(404).json({ error: "Um jogador com esse nickname e hashtag não existe." });
+    return;
+  }
+  if (target.id === userId) {
+    res.status(400).json({ error: "Inválido" });
+    return;
+  }
+  const tx = db.transaction(() => {
+    insertFriendship.run(userId, target.id);
+    insertFriendship.run(target.id, userId);
+    // limpa pedidos pendentes entre os dois
+    db.prepare("UPDATE friend_requests SET status='accepted' WHERE ((from_user_id=? AND to_user_id=?) OR (from_user_id=? AND to_user_id=?)) AND status='pending'")
+      .run(userId, target.id, target.id, userId);
+  });
+  tx();
+  res.json({ ok: true });
+});
+
 export default router;
