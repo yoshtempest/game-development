@@ -2,6 +2,7 @@ import { type Request, type Response } from "express";
 import express from "express";
 import bcrypt from "bcryptjs";
 import {
+  db,
   insertUser,
   findUserByEmail,
   findUserByUsername,
@@ -45,7 +46,13 @@ router.post("/register", async (req: Request, res: Response) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const result = insertUser.run(username, email, hashedPassword);
+    const existsTag = db.prepare("SELECT 1 FROM users WHERE tag = ? LIMIT 1");
+    let tag = "";
+    for (let i = 0; i < 20; i++) {
+      tag = String(Math.floor(100000 + Math.random() * 900000));
+      if (!existsTag.get(tag)) break;
+    }
+    const result = insertUser.run(username, email, hashedPassword, tag);
 
     const token = signToken({
       userId: result.lastInsertRowid as number,
@@ -54,7 +61,7 @@ router.post("/register", async (req: Request, res: Response) => {
 
     res.status(201).json({
       token,
-      user: { id: result.lastInsertRowid as number, username, email },
+      user: { id: result.lastInsertRowid as number, username, email, tag },
     });
   } catch (err) {
     console.error("Register error:", err);
@@ -89,7 +96,7 @@ router.post("/login", async (req: Request, res: Response) => {
 
     res.json({
       token,
-      user: { id: user.id, username: user.username, email: user.email },
+      user: { id: user.id, username: user.username, email: user.email, tag: (user as UserRow & { tag?: string }).tag ?? null },
     });
   } catch (err) {
     console.error("Login error:", err);
@@ -111,6 +118,7 @@ router.get("/me", authMiddleware, (req: Request, res) => {
       id: user.id,
       username: user.username,
       email: user.email,
+      tag: (user as UserRow & { tag?: string }).tag ?? null,
       created_at: user.created_at,
     },
   });

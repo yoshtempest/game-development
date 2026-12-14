@@ -16,6 +16,7 @@ import { useRewards } from "@/hooks/rewards/useRewards";
 import { useDailyReward } from "@/hooks/rewards/useDailyReward";
 import { useMonthlyPass } from "@/hooks/monthlyPass/useMonthlyPass";
 import { useQuests } from "@/contexts/QuestContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { SIDE_QUESTS } from "@/data/quests/sidequests";
 import {
   getDeaths,
@@ -82,8 +83,10 @@ export function Player() {
     claim: claimPass,
   } = useMonthlyPass();
   const { quests } = useQuests();
+  const { user } = useAuth();
 
   const playerName = localStorage.getItem("playerName") || "Protagonista";
+  const playerTag = user?.tag ? `#${user.tag}` : null;
 
   const totalTitles = TITLE_IDS.length;
   const acquiredTitles = TITLE_IDS.filter(
@@ -191,7 +194,10 @@ export function Player() {
 
   return (
     <div className="containerOfNavbar">
-      <h2>{playerName}</h2>
+      <h2>
+        {playerName}
+        {playerTag && <span className={styles.playerTag}>{playerTag}</span>}
+      </h2>
 
       {subView === "rewards" ? (
         <PlayerRewards

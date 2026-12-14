@@ -52,12 +52,67 @@ async function request<T>(
 
 export type AuthResponse = {
   token: string;
-  user: { id: number; username: string; email: string };
+  user: { id: number; username: string; email: string; tag?: string | null };
 };
 
 export type SaveResponse = {
   data: unknown;
   updatedAt: string | null;
+};
+
+export type GuildMember = {
+  id: number;
+  username: string;
+  role: "owner" | "member" | string;
+  joined_at: string;
+};
+
+export type GuildInfo = {
+  id: number;
+  name: string;
+  owner_id: number;
+  created_at: string;
+};
+
+export type GuildMeResponse = {
+  guild: GuildInfo | null;
+  members?: GuildMember[];
+};
+
+export type GuildInvite = {
+  id: number;
+  guild_id: number;
+  inviter_id: number;
+  invitee_id: number;
+  status: string;
+  created_at: string;
+  guild_name: string;
+  inviter_name: string;
+};
+
+export type GuildMessage = {
+  id: number;
+  guild_id: number;
+  user_id: number;
+  text: string;
+  created_at: string;
+  username: string;
+};
+
+export type FriendInfo = {
+  id: number;
+  username: string;
+  tag: string | null;
+  online: boolean;
+  scene: string | null;
+  character: string | null;
+};
+
+export type FriendRequest = {
+  id: number;
+  created_at: string;
+  username: string;
+  tag: string | null;
 };
 
 export const api = {
@@ -72,7 +127,7 @@ export const api = {
     request<AuthResponse>("POST", "/auth/login", { email, password }),
 
   me: () =>
-    request<{ user: { id: number; username: string; email: string } }>(
+    request<{ user: { id: number; username: string; email: string; tag?: string | null } }>(
       "GET",
       "/auth/me",
     ),
@@ -81,4 +136,31 @@ export const api = {
 
   putSave: (data: unknown) =>
     request<{ success: boolean }>("PUT", "/save", { data }),
+
+  getGuild: () => request<GuildMeResponse>("GET", "/guilds/me"),
+  createGuild: (name: string) =>
+    request<GuildMeResponse & { guild: GuildInfo; members: GuildMember[] }>("POST", "/guilds", { name }),
+  leaveGuild: () => request<{ ok: boolean }>("POST", "/guilds/leave"),
+  inviteToGuild: (username: string) =>
+    request<{ ok: boolean }>("POST", "/guilds/invite", { username }),
+  getGuildInvites: () => request<{ invites: GuildInvite[] }>("GET", "/guilds/invites"),
+  acceptGuildInvite: (id: number) =>
+    request<{ ok: boolean }>("POST", `/guilds/invites/${id}/accept`),
+  declineGuildInvite: (id: number) =>
+    request<{ ok: boolean }>("POST", `/guilds/invites/${id}/decline`),
+  getGuildMessages: (afterId: number) =>
+    request<{ messages: GuildMessage[] }>("GET", `/guilds/messages?afterId=${afterId}`),
+  sendGuildMessage: (text: string) =>
+    request<{ ok: boolean; id: number }>("POST", "/guilds/messages", { text }),
+
+  getFriends: () =>
+    request<{ friends: FriendInfo[]; requests: FriendRequest[] }>("GET", "/friends"),
+  sendFriendRequest: (username: string, tag: string) =>
+    request<{ ok: boolean; accepted?: boolean }>("POST", "/friends/request", { username, tag }),
+  acceptFriendRequest: (id: number) =>
+    request<{ ok: boolean }>("POST", `/friends/requests/${id}/accept`),
+  declineFriendRequest: (id: number) =>
+    request<{ ok: boolean }>("POST", `/friends/requests/${id}/decline`),
+  updatePresence: (scene: string | null, character: string | null) =>
+    request<{ ok: boolean }>("POST", "/friends/presence", { scene, character }),
 };

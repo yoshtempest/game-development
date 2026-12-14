@@ -27,6 +27,7 @@ const SCREENS: Record<MenuScreen, LazyExoticComponent<ComponentType>> = {
   titles: lazyNamed(() => import("./Titles"), "TitlesScreen"),
   pets: lazyNamed(() => import("./Pets"), "Pets"),
   mercantile: lazyNamed(() => import("./Mercantile"), "Mercantile"),
+  guild: lazyNamed(() => import("./Guild"), "Guild"),
   saves: lazyNamed(() => import("./Saves"), "Saves"),
   config: lazyNamed(() => import("./Config"), "Config"),
 };

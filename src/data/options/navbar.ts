@@ -35,6 +35,7 @@ export const NAVBAR_OPTIONS = [
     label: "Mercantil",
     screen: "mercantile",
   },
+  { icon: navbarIconPath("status.webp"), label: "Guilda", screen: "guild" },
   { icon: navbarIconPath("saves.webp"), label: "Saves", screen: "saves" },
   {
     icon: navbarIconPath("configs.webp"),

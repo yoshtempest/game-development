@@ -1,0 +1,126 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12);
+  padding: var(--size-12);
+  color: var(--text-color);
+  height: 100%;
+  overflow: auto;
+}
+
+.title { margin: 0; font-size: var(--fs-18); }
+.subtitle { margin: 0; font-size: var(--fs-14); color: var(--text-color); }
+.muted { margin: 0; font-size: var(--fs-12); color: var(--white-60); }
+.error { margin: 0; font-size: var(--fs-12); color: #fca5a5; }
+.text { font-size: var(--fs-12); }
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-3);
+  background: rgba(8, 23, 47, 0.35);
+  min-width: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--size-12);
+  min-height: 0;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.memberRow, .inviteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-3);
+  background: rgba(255,255,255,0.03);
+}
+
+.badge {
+  font-size: var(--fs-10);
+  color: #93c5fd;
+}
+
+.input {
+  flex: 1;
+  min-width: 120px;
+  height: 32px;
+  padding: 0 var(--size-8);
+  border: 1px solid var(--white-20);
+  border-radius: var(--radius-3);
+  background: rgba(8, 23, 47, 0.7);
+  color: var(--text-color);
+  font-size: var(--fs-12);
+}
+
+.button, .buttonSecondary, .buttonDanger {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-3);
+  cursor: pointer;
+  font-size: var(--fs-12);
+  color: var(--text-color);
+}
+
+.button {
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.12);
+}
+.buttonSecondary {
+  border: 1px solid var(--white-20);
+  background: rgba(255,255,255,0.06);
+}
+.buttonDanger {
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.12);
+}
+.button:disabled, .buttonSecondary:disabled, .buttonDanger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 180px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--white-10);
+  border-radius: var(--radius-3);
+  background: rgba(0,0,0,0.2);
+}
+
+.msg { display: flex; gap: 6px; font-size: var(--fs-12); }
+.msgAuthor { color: #93c5fd; flex-shrink: 0; }
+.msgText { color: var(--text-color); word-break: break-word; }

@@ -15,6 +15,7 @@ import {
   type PvpBestOf,
 } from "@/hooks/battle/pvp/usePvpMatch";
 import { EnterListener, CancelListener } from "./listeners";
+import { FriendListPanel } from "./FriendListPanel";
 import styles from "./styles.module.css";
 
 type ChoiceState =
@@ -53,6 +54,7 @@ export function SocialOverlay() {
   } | null>(null);
   /** x1 que eu mandei e ainda espera resposta (o aceite chega sem `bestOf`). */
   const sentPvpRef = useRef<{ to: string; bestOf: PvpBestOf } | null>(null);
+  const [showFriends, setShowFriends] = useState(false);
 
   // Detecta jogador remoto à frente
   const frontTile = (() => {
@@ -175,6 +177,10 @@ export function SocialOverlay() {
                 from: online.playerId,
                 fromName: online.playerName,
               });
+            } else if (idx === 1) {
+              setShowFriends(true);
+              setChoice(null);
+              return;
             } else if (idx === 2) {
               setChoice({
                 kind: "pvpBestOf",
@@ -268,10 +274,21 @@ export function SocialOverlay() {
         />
       )}
 
+      <button
+        type="button"
+        className={styles.friendsButton}
+        onClick={() => setShowFriends((v) => !v)}
+      >
+        Amigos
+      </button>
+
+      {showFriends && <FriendListPanel onClose={() => setShowFriends(false)} />}
+
       <CancelListener
         onCancel={() => {
           setChoice(null);
           setPendingInvite(null);
+          setShowFriends(false);
         }}
       />
     </>

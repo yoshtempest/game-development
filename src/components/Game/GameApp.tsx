@@ -39,6 +39,7 @@ import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useHungerTimer } from "@/hooks/hunger/useHungerTimer";
+import { api } from "@/utils/api";
 import { useSleepTimer } from "@/hooks/sleep/useSleepTimer";
 import { useRegenTimer } from "@/hooks/player/useRegenTimer";
 import { useExploreLocation } from "@/hooks/scene/useExploreLocation";
@@ -74,6 +75,25 @@ export function GameApp() {
   useSleepTimer();
   useRegenTimer();
   useExploreLocation();
+
+  // Presença para friendlist (servidor opcional).
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    const ping = () => {
+      void api
+        .updatePresence(location.pathname, player.character)
+        .catch(() => {
+          if (cancelled) return;
+        });
+    };
+    ping();
+    const id = window.setInterval(ping, 20000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [isAuthenticated, location.pathname, player.character]);
 
   useEffect(() => {
     if (!connected) return;

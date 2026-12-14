@@ -5,6 +5,8 @@ import os from "node:os";
 import { WebSocketServer, WebSocket } from "ws";
 import authRoutes from "./routes/auth.js";
 import saveRoutes from "./routes/save.js";
+import guildRoutes from "./routes/guilds.js";
+import friendRoutes from "./routes/friends.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
@@ -14,6 +16,8 @@ app.use(express.json({ limit: "5mb" }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/save", saveRoutes);
+app.use("/api/guilds", guildRoutes);
+app.use("/api/friends", friendRoutes);
 
 // ---------------------------------------------------------------------------
 // Modo online (protótipo): salas em memória para jogadores na mesma rede.
