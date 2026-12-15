@@ -13,6 +13,7 @@ import {
 } from "@/gameRules/battle/mana";
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 import { SAMUEL_WEAPON_LABELS } from "@/data/characters/samurion/grimoire";
+import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
 import { getActiveAbility } from "@/data/characters/abilities";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import { getPetSkillIcon } from "@/data/characters/pets/petSkills";
@@ -57,7 +58,7 @@ export function BattleAbilities({
   scene,
   controlsDisabled,
   isBattleNavOpen,
-  isPvp: _isPvp,
+  pvpFriendly = false,
   domainClashActive = false,
   onDomainClashPress,
 }: Props) {
@@ -133,7 +134,11 @@ export function BattleAbilities({
 
   const battleMana = useBattleMana();
   const { progress } = useCharacterProgress();
-  const playerLevel = progress[player.character]?.level ?? 1;
+  // No x1 normal o nível continua valendo para os botões; na luta amistosa
+  // todos os jogadores são tratados como NV.100, então nada fica escondido.
+  const playerLevel = pvpFriendly
+    ? FRIENDLY_PVP_LEVEL
+    : (progress[player.character]?.level ?? 1);
 
   /**
    * Habilidade bloqueada por nível não aparece na barra: o botão e o slot
@@ -142,6 +147,8 @@ export function BattleAbilities({
    * PvP não ignora o nível aqui — a regra é: sem nível, não exibe.
    */
   function isLocked(abilityId: string): boolean {
+    // O x1 normal continua escondendo habilidade acima do nível do jogador;
+    // na luta amistosa o `playerLevel` já é 100, então tudo aparece.
     return !isAbilityUnlocked(player.character, abilityId, playerLevel, false);
   }
   const domainLocked = isLocked(

@@ -1,4 +1,8 @@
 import type { Props } from "./types";
+import {
+  FRIENDLY_PVP_LEVEL,
+  FRIENDLY_PVP_STATS,
+} from "@/gameRules/battle/friendlyPvp";
 import { useMemo } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
@@ -41,13 +45,29 @@ export function useBattleStats({
   npcPhase,
   npcStatMultiplier = 1,
   npcArmorBonus = 0,
+  friendlyLevel100 = false,
 }: Props) {
   const { player, playerClass } = usePlayer();
   const { progress } = useCharacterProgress();
   const { getBonus, getElementDamageBonus } = useTitles();
   const { getEquippedItem, equipmentRevision } = useEquipment();
 
-  const baseChar = progress[player.character];
+  const savedChar = progress[player.character];
+  // Luta amistosa: o NV.100 é um molde comum — ninguém leva nível, pontos ou
+  // fome do save para a arena. Equipamento/título seguem valendo (são parte
+  // da build), mas a base de stats é idêntica para os dois lados.
+  const baseChar = useMemo(
+    () =>
+      friendlyLevel100
+        ? {
+            ...savedChar,
+            level: FRIENDLY_PVP_LEVEL,
+            hunger: 100,
+            stats: FRIENDLY_PVP_STATS,
+          }
+        : savedChar,
+    [friendlyLevel100, savedChar],
+  );
 
   const equipment = useMemo(
     () => ({

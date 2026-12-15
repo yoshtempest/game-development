@@ -22,7 +22,12 @@ import styles from "./styles.module.css";
 type ChoiceState =
   | null
   | { kind: "interact"; targetId: string; targetName: string }
-  | { kind: "pvpBestOf"; targetId: string; targetName: string }
+  | {
+      kind: "pvpBestOf";
+      targetId: string;
+      targetName: string;
+      friendly: boolean;
+    }
   | { kind: "guildInvite"; fromId: string; fromName: string };
 
 /** Rota do duelo; o state leva oponente, lado e tamanho da série. */
@@ -53,6 +58,7 @@ export function SocialOverlay() {
     fromId: string;
     fromName: string;
     bestOf: PvpBestOf;
+    friendly: boolean;
   } | null>(null);
   const [pendingFriendInvite, setPendingFriendInvite] = useState<{
     fromId: string;
@@ -61,7 +67,11 @@ export function SocialOverlay() {
     fromTag?: string;
   } | null>(null);
   /** x1 que eu mandei e ainda espera resposta (o aceite chega sem `bestOf`). */
-  const sentPvpRef = useRef<{ to: string; bestOf: PvpBestOf } | null>(null);
+  const sentPvpRef = useRef<{
+    to: string;
+    bestOf: PvpBestOf;
+    friendly: boolean;
+  } | null>(null);
 
   // Detecta jogador remoto à frente
   const frontTile = (() => {
@@ -95,6 +105,7 @@ export function SocialOverlay() {
         fromId: String(msg.from),
         fromName: String((msg.fromName as string) ?? "Jogador"),
         bestOf: parsePvpBestOf(msg.bestOf),
+        friendly: msg.friendly === true,
       });
     });
     const offGuildInvite = subscribe("guildInvite", (msg) => {
@@ -119,6 +130,7 @@ export function SocialOverlay() {
           pvpOpponentId: sent.to,
           pvpSide: "left",
           pvpBestOf: sent.bestOf,
+          pvpFriendly: sent.friendly,
         },
       });
     });
@@ -194,7 +206,7 @@ export function SocialOverlay() {
       {choice?.kind === "interact" && (
         <ChoiceBox
           prompt={`Interagir com ${choice.targetName}`}
-          options={["Convidar para guilda", "Adicionar amigo", "Chamar pro x1"]}
+          options={["Convidar para guilda", "Adicionar amigo", "Chamar pro x1", "Luta amistosa"]}
           onSelect={(idx) => {
             if (idx === 0) {
               send({
@@ -216,11 +228,12 @@ export function SocialOverlay() {
               }
               setChoice(null);
               return;
-            } else if (idx === 2) {
+            } else if (idx === 2 || idx === 3) {
               setChoice({
                 kind: "pvpBestOf",
                 targetId: choice.targetId,
                 targetName: choice.targetName,
+                friendly: idx === 3,
               });
               return;
             }
@@ -231,19 +244,24 @@ export function SocialOverlay() {
 
       {choice?.kind === "pvpBestOf" && (
         <ChoiceBox
-          prompt={`x1 contra ${choice.targetName}`}
+          prompt={`${choice.friendly ? "Luta amistosa" : "x1"} contra ${choice.targetName}`}
           options={PVP_BEST_OF_OPTIONS.map((n) =>
             n === 1 ? "Melhor de 1" : `Melhor de ${n}`,
           )}
           onSelect={(idx) => {
             const bestOf = PVP_BEST_OF_OPTIONS[idx] ?? 1;
-            sentPvpRef.current = { to: choice.targetId, bestOf };
+            sentPvpRef.current = {
+              to: choice.targetId,
+              bestOf,
+              friendly: choice.friendly,
+            };
             send({
               type: "pvpInvite",
               to: choice.targetId,
               from: online.playerId,
               fromName: online.playerName,
               bestOf,
+              friendly: choice.friendly,
             });
             setChoice(null);
           }}
@@ -269,7 +287,9 @@ export function SocialOverlay() {
 
       {pendingPvp && (
         <ChoiceBox
-          prompt={`${pendingPvp.fromName} chamou você para um x1 (${
+          prompt={`${pendingPvp.fromName} chamou você para ${
+            pendingPvp.friendly ? "uma luta amistosa" : "um x1"
+          } (${
             pendingPvp.bestOf === 1
               ? "melhor de 1"
               : `melhor de ${pendingPvp.bestOf}`
@@ -288,6 +308,7 @@ export function SocialOverlay() {
                   pvpOpponentId: pendingPvp.fromId,
                   pvpSide: "right",
                   pvpBestOf: pendingPvp.bestOf,
+                  pvpFriendly: pendingPvp.friendly,
                 },
               });
             }

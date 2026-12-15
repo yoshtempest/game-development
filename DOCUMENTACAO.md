@@ -122,6 +122,7 @@ O escopo atual abrange:
 | RF45 | O duelo mostra o placar da série, o round atual e, no fim, vitória/derrota com as opções Revanche e Sair                                        | Média      |
 | RF46 | A revanche só começa quando os dois jogadores pedem                                                                                             | Média      |
 | RF47 | No co-op 2v1, quem cai vira espectador; a derrota só acontece quando os dois jogadores caem                                                     | Alta       |
+| RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

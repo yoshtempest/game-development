@@ -1,6 +1,7 @@
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { getRank, srcRank } from "@/gameRules/rank";
+import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
 import { getCharacterElementTypes } from "@/data/types/characterElementTypes";
 import { getNpcElementTypes } from "@/data/types/npcElementTypes";
 import { playerPath } from "@/utils/paths";
@@ -26,14 +27,17 @@ export function BattleHUD({
   machineGamaShieldMax,
   opponent = null,
   partner = null,
+  pvpFriendly = false,
 }: BattleHudProps) {
   const { player } = usePlayer();
   const { progress } = useCharacterProgress();
   const playerName = localStorage.getItem("playerName") || "Protagonista";
 
   // const characterColor = CHARACTERS.find((c) => c.image === player.character);
-  const playerRank = `${srcRank(getRank(progress[player.character]?.level ?? 1))}`;
-  const playerLevel = progress[player.character]?.level ?? 1;
+  const savedLevel = progress[player.character]?.level ?? 1;
+  const effectiveLevel = pvpFriendly ? FRIENDLY_PVP_LEVEL : savedLevel;
+  const playerRank = `${srcRank(getRank(effectiveLevel))}`;
+  const playerLevel = effectiveLevel;
 
   return (
     <>

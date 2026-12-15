@@ -62,6 +62,7 @@ export function useBattleScene({
   PLAYER_SIZE,
   dialogueOpen = false,
   coop,
+  pvpFriendly = false,
 }: BattleSceneProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -71,6 +72,7 @@ export function useBattleScene({
     npcLevelProp,
     isAlfa,
     playerCount,
+    pvpFriendly,
   });
 
   const {

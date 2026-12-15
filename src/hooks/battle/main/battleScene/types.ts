@@ -15,4 +15,6 @@ export type BattleSceneProps = {
   PLAYER_SIZE: number;
   dialogueOpen?: boolean;
   coop?: BattleCoop;
+  /** Luta amistosa: placa e habilidades tratam o nível como 100. */
+  pvpFriendly?: boolean;
 };

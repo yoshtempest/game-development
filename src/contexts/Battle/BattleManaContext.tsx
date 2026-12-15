@@ -13,6 +13,7 @@ import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { getMaxMana } from "@/gameRules/battle/mana";
+import { FRIENDLY_PVP_STATS } from "@/gameRules/battle/friendlyPvp";
 
 export type BattleManaApi = {
   playerMana: number;
@@ -28,7 +29,13 @@ type BattleManaContextType = {
 
 const BattleManaContext = createContext<BattleManaContextType>({ api: null });
 
-export function BattleManaProvider({ children }: { children: ReactNode }) {
+export function BattleManaProvider({
+  children,
+  pvpFriendly = false,
+}: {
+  children: ReactNode;
+  pvpFriendly?: boolean;
+}) {
   const { player } = usePlayer();
   const { progress } = useCharacterProgress();
   const { getTotalBonus } = useEquipment();
@@ -37,15 +44,16 @@ export function BattleManaProvider({ children }: { children: ReactNode }) {
   const maxMana = useMemo(() => {
     // Espírito total: stat + equipamento + título. Passar só o stat faria a
     // barra da batalha ignorar o que o menu de Status mostra.
+    const baseSpirit = pvpFriendly
+      ? FRIENDLY_PVP_STATS.spirit
+      : (progress[player.character]?.stats.spirit ?? 1);
     const spirit =
-      (progress[player.character]?.stats.spirit ?? 1) +
-      getTotalBonus(player.character).spirit +
-      getBonus().spirit;
+      baseSpirit + getTotalBonus(player.character).spirit + getBonus().spirit;
     return getMaxMana(player.character, spirit);
-  }, [player.character, progress, getTotalBonus, getBonus]);
+  }, [pvpFriendly, player.character, progress, getTotalBonus, getBonus]);
 
   const [playerMana, setPlayerManaState] = useState(() => {
-    const saved = progress[player.character]?.battleMana;
+    const saved = pvpFriendly ? null : progress[player.character]?.battleMana;
     return saved != null && saved > 0 ? Math.min(saved, maxMana) : maxMana;
   });
 

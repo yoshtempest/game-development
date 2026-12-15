@@ -94,6 +94,8 @@ export type Props = {
   controlsDisabled: boolean;
   isBattleNavOpen: boolean;
   isPvp: boolean;
+  /** Luta amistosa: todos os botões de habilidade liberados no NV.100. */
+  pvpFriendly?: boolean;
   /** Clash PvP de domínio ativo: libera só o botão de domínio para mash. */
   domainClashActive?: boolean;
   /** Clique/mash do domínio durante o clash. */

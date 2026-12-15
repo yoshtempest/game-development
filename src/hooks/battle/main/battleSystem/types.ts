@@ -71,6 +71,8 @@ export type BattleSystemProps = {
    */
   npcOverride?: PvpOpponentStats | null;
   isPvp?: boolean;
+  /** Luta amistosa: força os stats do jogador para o molde de NV.100. */
+  pvpFriendly?: boolean;
   weapon?: YvelWeapon;
   /** Passiva O Abençoado: quando retorna true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;

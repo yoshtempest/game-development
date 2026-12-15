@@ -31,6 +31,8 @@ export type Props = {
   pvpSide?: PvpSide;
   /** Tamanho da série do duelo. */
   pvpBestOf?: PvpBestOf;
+  /** Luta amistosa: ambos no nível 100 e com habilidades liberadas. */
+  pvpFriendly?: boolean;
 };
 
 export type BattleBackgroundProps = {

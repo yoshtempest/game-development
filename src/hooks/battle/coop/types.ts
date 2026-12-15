@@ -81,6 +81,8 @@ export type BattleCoop = {
   sendNpcHit: (hit: NpcHitIntent) => void;
   /** Duelo PvP: o NPC local é o proxy do oponente (sem IA, sem recompensa). */
   pvp: boolean;
+  /** Luta amistosa: iguala nível 100 e libera habilidades para ambos. */
+  pvpFriendly: boolean;
   pvpSide: PvpSide;
   /** Override do NPC no funil de dano enquanto o oponente for conhecido. */
   pvpOpponent: PvpOpponentStats | null;

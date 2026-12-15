@@ -121,6 +121,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcArmorBonus = 0,
     npcOverride = null,
     isPvp = false,
+    pvpFriendly = false,
     weapon,
     surviveLethalHitRef,
     lethalProtectionRef,
@@ -138,6 +139,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcPhase,
     npcStatMultiplier,
     npcArmorBonus,
+    friendlyLevel100: pvpFriendly,
   });
   const {
     player,

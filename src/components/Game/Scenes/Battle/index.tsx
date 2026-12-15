@@ -123,6 +123,7 @@ export function BattleScene(props: Props) {
     pvpOpponentId,
     pvpSide = "left",
     pvpBestOf = 1,
+    pvpFriendly = false,
   } = props;
 
   // A cutscene da TrueVandinha fornece o `dialogueOpen` que o `useBattleScene`
@@ -174,12 +175,14 @@ export function BattleScene(props: Props) {
       remoteAlive: battleNet.remoteAlive,
       sendNpcHit,
       pvp: isPvp,
+      pvpFriendly: isPvp && pvpFriendly,
       pvpSide,
       pvpOpponent,
       pvpDownRef,
     }),
     [
       isPvp,
+      pvpFriendly,
       pvpSide,
       pvpOpponent,
       coopActive,
@@ -788,6 +791,7 @@ export function BattleScene(props: Props) {
         isAlfa && npcType === "hungryDog"
           ? npc.ai?.hungryDog?.specialGauge
           : undefined,
+      pvpFriendly,
     }),
     [
       hudOpponent,
@@ -800,6 +804,7 @@ export function BattleScene(props: Props) {
       isAlfa,
       vastolordActive,
       babidiMachineGamaShield,
+      pvpFriendly,
       npc,
     ],
   );
@@ -1276,6 +1281,7 @@ export function BattleScene(props: Props) {
         controlsDisabled={controlsDisabled}
         isBattleNavOpen={isBattleNavOpen}
         isPvp={isPvp}
+        pvpFriendly={pvpFriendly}
         domainClashActive={domainClash.clashActive}
         onDomainClashPress={domainClash.mash}
       />

@@ -55,10 +55,12 @@ export default function BattlePage() {
     pvpOpponentId?: string;
     pvpSide?: PvpSide;
     pvpBestOf?: number;
+    pvpFriendly?: boolean;
   } | null;
   const pvpOpponentId = pvpState?.pvpOpponentId;
   const pvpSide: PvpSide = pvpState?.pvpSide === "right" ? "right" : "left";
   const pvpBestOf = parsePvpBestOf(pvpState?.pvpBestOf);
+  const pvpFriendly = isPvp && pvpState?.pvpFriendly === true;
   const npcLevel = (location.state as { npcLevel?: number } | null)?.npcLevel;
   const background =
     (originRoute ? getBattleBackgroundFromRoute(originRoute) : "") ||
@@ -81,7 +83,7 @@ export default function BattlePage() {
   }
 
   return (
-    <BattleProviders>
+    <BattleProviders pvpFriendly={pvpFriendly}>
       <BattleScene
         npcType={config.npcType}
         playerCount={playerCount}

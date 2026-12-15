@@ -15,6 +15,7 @@ import { useSettings } from "@/hooks/settings/useSetting";
 import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useNpcSetup } from "@/hooks/battle/npc/useSetup";
 import { getNpcStatMultiplier } from "@/gameRules/npc/npcStats";
+import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
 import {
   getNpcLevel,
   getBattleCompanions,
@@ -40,6 +41,8 @@ type Props = {
   npcLevelProp?: number;
   isAlfa: boolean;
   playerCount?: number;
+  /** Luta amistosa: nível efetivo fixo em 100 para gates de habilidade. */
+  pvpFriendly?: boolean;
 };
 
 export function useBattleStageSetup({
@@ -47,6 +50,7 @@ export function useBattleStageSetup({
   npcLevelProp,
   isAlfa,
   playerCount = 1,
+  pvpFriendly = false,
 }: Props) {
   const {
     player,
@@ -86,7 +90,9 @@ export function useBattleStageSetup({
     setBattleHP,
     setBattleMana,
   } = useCharacterProgress();
-  const playerLevel = progress[player.character]?.level ?? 1;
+  const playerLevel = pvpFriendly
+    ? FRIENDLY_PVP_LEVEL
+    : (progress[player.character]?.level ?? 1);
   const { getPetProgress } = usePetProgress();
   const { getEquippedInfo } = useEquipment();
   const { showHighlight: showHighlightEnabled } = useSettings();

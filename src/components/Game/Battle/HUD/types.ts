@@ -53,4 +53,6 @@ export type BattleHudProps = {
   machineGamaShieldMax?: number;
   opponent?: BattleHudOpponent | null;
   partner?: BattleHudPartner | null;
+  /** Luta amistosa: o painel do jogador mostra Nv.100 em vez do nível do save. */
+  pvpFriendly?: boolean;
 };
