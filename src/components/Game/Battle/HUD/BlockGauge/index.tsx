@@ -1,3 +1,4 @@
+import { formatCompactNumber } from "@/utils/formatCompactNumber";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -19,7 +20,7 @@ export function BlockGauge({ blockGauge, blockLimit }: Props) {
         }}
       />
       <div className={styles.text}>
-        block {blockGauge}/{blockLimit}
+        block {formatCompactNumber(blockGauge)}/{formatCompactNumber(blockLimit)}
       </div>
     </div>
   );

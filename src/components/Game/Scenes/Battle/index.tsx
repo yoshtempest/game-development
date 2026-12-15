@@ -1328,8 +1328,15 @@ export function BattleScene(props: Props) {
         guestHasSnapshot={guestHasSnapshot}
       />
 
-      {isPvp && domainClash.state.phase !== "idle" && (
-        <DomainClashOverlay clash={domainClash.state} playerId={online.playerId} onMash={domainClash.mash} />
+      {isPvp && (domainClash.state.phase !== "idle" || domainClash.pendingIncoming) && (
+        <DomainClashOverlay
+          clash={domainClash.state}
+          playerId={online.playerId}
+          pendingIncoming={domainClash.pendingIncoming}
+          canAcceptPending={domainClash.canAcceptPending}
+          onMash={domainClash.mash}
+          onAccept={domainClash.domainPress}
+        />
       )}
 
       {isPvp && (

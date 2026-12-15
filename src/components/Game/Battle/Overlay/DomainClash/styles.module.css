@@ -336,3 +336,89 @@
     animation: none;
   }
 }
+
+/* Pedido de domínio recebido (card do adversário) */
+.challengeStage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.challengeCard {
+  position: relative;
+  width: min(78vw, 980px);
+  height: min(62vh, 560px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  animation: challengeEnter 320ms cubic-bezier(0.16, 0.9, 0.2, 1) both;
+}
+
+.challengeGlow {
+  position: absolute;
+  inset: 10% 15%;
+  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--clash-accent, #fff) 35%, transparent), transparent 68%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.challengeArt {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.8));
+  user-select: none;
+}
+
+.challengeInfo {
+  position: absolute;
+  left: 6%;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+}
+
+.challengeLabel {
+  font-size: clamp(12px, 1.4vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.challengeName {
+  font-size: clamp(24px, 3.8vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--clash-accent, #fff);
+  text-transform: uppercase;
+}
+
+@keyframes challengeEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-6%) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challengeCard {
+    animation: none;
+  }
+}

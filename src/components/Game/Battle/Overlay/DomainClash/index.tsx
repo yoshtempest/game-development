@@ -1,15 +1,35 @@
 import { useEffect, useState } from "react";
-import type { DomainClashState } from "@/hooks/battle/pvp/usePvpDomainClash";
+import type {
+  DomainClashSide,
+  DomainClashState,
+} from "@/hooks/battle/pvp/usePvpDomainClash";
 import { DOMAIN_CLASH_MS } from "@/hooks/battle/pvp/usePvpDomainClash";
 import styles from "./styles.module.css";
+
+type PendingIncoming = {
+  clashId: string;
+  round: number;
+  initiatorId: string;
+  side: DomainClashSide;
+};
 
 type Props = {
   clash: DomainClashState;
   playerId: string;
+  pendingIncoming: PendingIncoming | null;
+  canAcceptPending: boolean;
   onMash: () => void;
+  onAccept: () => void;
 };
 
-export function DomainClashOverlay({ clash, playerId, onMash }: Props) {
+export function DomainClashOverlay({
+  clash,
+  playerId,
+  pendingIncoming,
+  canAcceptPending,
+  onMash,
+  onAccept,
+}: Props) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -17,6 +37,61 @@ export function DomainClashOverlay({ clash, playerId, onMash }: Props) {
     const id = window.setInterval(() => setNow(Date.now()), 100);
     return () => window.clearInterval(id);
   }, [clash.phase]);
+
+  // Pedido recebido: mostra o card do domínio adversário para dar tempo de reação.
+  if (pendingIncoming && clash.phase !== "active" && clash.phase !== "resolving") {
+    const side = pendingIncoming.side;
+    return (
+      <div className={styles.overlay} role="dialog" aria-label="Desafio de domínio">
+        <div className={styles.backdrop} />
+        <div className={styles.challengeStage}>
+          <div className={styles.challengeCard} style={{ ["--clash-accent" as string]: side.accent }}>
+            <div className={styles.challengeGlow} />
+            {side.art ? (
+              <img className={styles.challengeArt} src={side.art} alt={side.name} draggable={false} />
+            ) : null}
+            <div className={styles.challengeInfo}>
+              <span className={styles.challengeLabel}>Expansão de Domínio</span>
+              <strong className={styles.challengeName}>{side.name}</strong>
+            </div>
+          </div>
+        </div>
+        <div className={styles.hud}>
+          <div className={styles.title}>Domínio Inimigo!</div>
+          <div className={styles.hint}>
+            {canAcceptPending
+              ? "Ative sua expansão de domínio para entrar no choque!"
+              : "Você precisa de domínio carregado para aceitar o choque."}
+          </div>
+          {canAcceptPending && (
+            <button
+              type="button"
+              className={styles.mashButton}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                onAccept();
+              }}
+            >
+              ATIVAR DOMÍNIO
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Desafiante aguardando resposta: mostra o próprio card para feedback visual.
+  if (clash.phase === "challenging" && clash.initiatorId === playerId) {
+    return (
+      <div className={styles.overlay} role="dialog" aria-label="Aguardando choque de domínios">
+        <div className={styles.backdrop} />
+        <div className={styles.hud}>
+          <div className={styles.title}>Expansão de Domínio</div>
+          <div className={styles.hint}>Aguardando o oponente...</div>
+        </div>
+      </div>
+    );
+  }
 
   if (clash.phase !== "active" && clash.phase !== "resolving") return null;
   const { left, right } = clash;
