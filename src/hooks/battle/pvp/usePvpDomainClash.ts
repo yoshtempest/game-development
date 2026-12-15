@@ -543,7 +543,15 @@ export function usePvpDomainClash({
       const matchesPending =
         pending?.clashId === msg.clashId && pending.round === msgRound;
       if (!matchesCurrent && !matchesAccepted && !matchesPending) return;
+
+      const iAmInitiatorWaiting =
+        matchesCurrent && current.initiatorId === playerId;
       reset();
+      // Se eu desafiei e o oponente abortou (sem carga para aceitar/recusou),
+      // o domínio do desafiante deve ativar normalmente.
+      if (iAmInitiatorWaiting) {
+        rawPressRef.current();
+      }
     });
 
     const offMash = subscribe("pvpDomainClashMash", (msg) => {
