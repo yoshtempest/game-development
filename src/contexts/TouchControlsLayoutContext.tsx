@@ -22,6 +22,7 @@ type TouchControlsLayoutContextValue = {
   startEditing: () => void;
   stopEditing: () => void;
   setControlPosition: (id: TouchControlId, position: ControlPosition) => void;
+  resetLayout: () => void;
 };
 
 const TouchControlsLayoutContext =

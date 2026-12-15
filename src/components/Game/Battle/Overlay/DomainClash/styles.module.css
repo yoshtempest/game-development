@@ -5,77 +5,152 @@
   display: flex;
   align-items: stretch;
   justify-content: stretch;
-  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  user-select: none;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.96);
+  animation: clashBackdrop 260ms ease-out both;
+  z-index: 0;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(35, 35, 45, 0.9), rgba(5, 5, 10, 0.96));
+}
+
+/* Painel superior-direito: ocupa a região acima/à direita da diagonal. */
+.panelTop {
+  clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 62% 100%);
+  animation: panelTopEnter 520ms cubic-bezier(0.16, 0.9, 0.2, 1) 80ms both;
+}
+
+/* Painel inferior-esquerdo: ocupa a região abaixo/à esquerda da diagonal. */
+.panelBottom {
+  clip-path: polygon(0% 0%, 58% 0%, 84% 100%, 0% 100%);
+  animation: panelBottomEnter 520ms cubic-bezier(0.16, 0.9, 0.2, 1) 120ms both;
+}
+
+.panelTint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.35)),
+    radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--clash-accent, #fff) 18%, transparent), transparent 62%);
+  pointer-events: none;
+}
+
+.art {
+  position: absolute;
+  height: min(108%, 980px);
+  width: auto;
+  max-width: min(72vw, 980px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.75));
+  pointer-events: none;
   user-select: none;
 }
 
-.split {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  overflow: hidden;
+.artTop {
+  right: 2%;
+  bottom: -2%;
+  transform-origin: 70% 85%;
+  animation: artTopEnter 620ms cubic-bezier(0.16, 0.9, 0.2, 1) 140ms both;
 }
 
-.side {
-  position: relative;
-  min-width: 12%;
-  height: 100%;
-  background-color: rgba(10, 10, 20, 0.9);
-  background-position: center;
-  background-size: cover;
-  transition: width 90ms linear;
-  overflow: hidden;
-}
-
-.sideShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.15));
+.artBottom {
+  left: 2%;
+  bottom: -4%;
+  transform-origin: 30% 85%;
+  animation: artBottomEnter 620ms cubic-bezier(0.16, 0.9, 0.2, 1) 180ms both;
 }
 
 .sideInfo {
   position: absolute;
-  left: 50%;
-  bottom: 18%;
-  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  gap: 4px;
   color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
   pointer-events: none;
+  z-index: 4;
+}
+
+.sideInfoTop {
+  top: 10%;
+  right: 8%;
+  align-items: flex-end;
+  animation: hudFade 420ms ease-out 260ms both;
+}
+
+.sideInfoBottom {
+  bottom: 10%;
+  left: 8%;
+  align-items: flex-start;
+  animation: hudFade 420ms ease-out 300ms both;
 }
 
 .sideName {
-  font-size: clamp(14px, 2vw, 28px);
-  font-weight: 800;
+  font-size: clamp(16px, 2.4vw, 34px);
+  font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--clash-accent, #fff);
-  text-align: center;
+  text-align: inherit;
+  max-width: min(42vw, 560px);
 }
 
 .sideScore {
-  font-size: clamp(28px, 5vw, 64px);
-  line-height: 1;
+  font-size: clamp(34px, 5.5vw, 76px);
+  line-height: 0.95;
+  font-weight: 900;
 }
 
-.divider {
+/*
+ * Faixa diagonal preta espessa. Ela é um elemento próprio (não só a borda dos
+ * recortes) para ficar marcante e animar a revelação da divisão.
+ */
+.diagonalDivider {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  margin-left: -2px;
-  background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0.35), #fff);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
-  transition: left 90ms linear;
+  top: -12%;
+  bottom: -12%;
+  left: 50%;
+  width: clamp(22px, 3.2vw, 54px);
+  transform: translateX(-50%) rotate(23deg);
+  background: linear-gradient(
+    180deg,
+    #111 0%,
+    #000 18%,
+    #050505 50%,
+    #000 82%,
+    #111 100%
+  );
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.08),
+    0 0 28px rgba(0, 0, 0, 0.95),
+    0 0 60px rgba(0, 0, 0, 0.75);
+  z-index: 5;
+  animation: dividerReveal 460ms cubic-bezier(0.2, 0.9, 0.2, 1) 40ms both;
   pointer-events: none;
 }
 
 .hud {
   position: absolute;
-  top: 8%;
+  top: 7%;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -84,11 +159,13 @@
   gap: 10px;
   padding: 16px 20px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(0, 0, 0, 0.58);
   color: #fff;
   text-align: center;
-  z-index: 2;
+  z-index: 10;
   max-width: calc(100vw - 24px);
+  backdrop-filter: blur(2px);
+  animation: hudEnter 420ms ease-out 220ms both;
 }
 
 .title {
@@ -128,4 +205,134 @@
 .total {
   font-size: 12px;
   opacity: 0.75;
+}
+
+@keyframes clashBackdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes panelTopEnter {
+  0% {
+    opacity: 0;
+    transform: translate(8%, -5%) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes panelBottomEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-8%, 5%) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes artTopEnter {
+  0% {
+    opacity: 0;
+    transform: translate(10%, -4%) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes artBottomEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-10%, 4%) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes dividerReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(23deg) scaleY(0.2);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) rotate(23deg) scaleY(1);
+  }
+}
+
+@keyframes hudEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes hudFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .art {
+    height: min(92%, 760px);
+    max-width: 86vw;
+  }
+
+  .artTop {
+    right: -8%;
+  }
+
+  .artBottom {
+    left: -8%;
+  }
+
+  .sideInfoTop {
+    right: 5%;
+  }
+
+  .sideInfoBottom {
+    left: 5%;
+  }
+
+  .hud {
+    top: 4%;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panelTop,
+  .panelBottom,
+  .artTop,
+  .artBottom,
+  .diagonalDivider,
+  .hud,
+  .sideInfoTop,
+  .sideInfoBottom {
+    animation: none;
+  }
 }
