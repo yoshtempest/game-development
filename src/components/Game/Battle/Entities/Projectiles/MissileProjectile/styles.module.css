@@ -18,8 +18,8 @@
 
 .missile {
   z-index: 15;
-  width: 70px;
-  height: 70px;
+  width: auto;
+  height: 3vh;
   animation: blink 0.4s linear infinite;
 }
 
