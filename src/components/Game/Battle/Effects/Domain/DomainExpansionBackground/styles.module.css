@@ -85,3 +85,151 @@
     transform: translateY(115%);
   }
 }
+
+/* =========================
+   LINHAS DE MOVIMENTO (DOMÍNIO)
+========================= */
+/* Camada de energia sobre a arte do domínio. Não move a imagem: só as linhas
+   passam, criando sensação de background vivo. */
+.motion {
+  position: absolute;
+  inset: -15% -20%;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+.band {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  opacity: 0.28;
+  filter: blur(0.6px);
+  background: repeating-linear-gradient(
+    -12deg,
+    transparent 0 14px,
+    rgba(255, 255, 255, 0.04) 14px 16px,
+    rgba(255, 120, 120, 0.55) 16px 20px,
+    rgba(255, 255, 255, 0.08) 20px 22px,
+    transparent 22px 42px
+  );
+  transform: skewX(-18deg);
+  animation: domainBandMove 1800ms linear infinite;
+}
+
+.bandA {
+  top: -8%;
+  height: 34%;
+  animation-duration: 2200ms;
+}
+
+.bandB {
+  top: 30%;
+  height: 28%;
+  opacity: 0.2;
+  animation-duration: 1600ms;
+  animation-delay: -600ms;
+  background: repeating-linear-gradient(
+    -18deg,
+    transparent 0 18px,
+    rgba(255, 255, 255, 0.05) 18px 20px,
+    rgba(255, 210, 120, 0.45) 20px 24px,
+    transparent 24px 52px
+  );
+}
+
+.bandC {
+  bottom: -10%;
+  height: 36%;
+  animation-duration: 2600ms;
+  animation-delay: -1100ms;
+}
+
+.streak {
+  position: absolute;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 22px rgba(255, 80, 80, 0.75);
+  transform: skewX(-24deg);
+  opacity: 0;
+  animation: domainStreakMove 1400ms ease-out infinite;
+}
+
+.streakA {
+  top: 12%;
+  left: -15%;
+  width: 34%;
+  animation-duration: 1200ms;
+}
+
+.streakB {
+  top: 24%;
+  left: 35%;
+  width: 22%;
+  height: 2px;
+  animation-duration: 900ms;
+  animation-delay: -300ms;
+}
+
+.streakC {
+  top: 42%;
+  left: -10%;
+  width: 46%;
+  animation-duration: 1600ms;
+  animation-delay: -700ms;
+}
+
+.streakD {
+  top: 58%;
+  left: 45%;
+  width: 28%;
+  height: 2px;
+  animation-duration: 1100ms;
+  animation-delay: -500ms;
+}
+
+.streakE {
+  top: 72%;
+  left: -20%;
+  width: 40%;
+  animation-duration: 1500ms;
+  animation-delay: -900ms;
+}
+
+.streakF {
+  top: 84%;
+  left: 25%;
+  width: 30%;
+  height: 2px;
+  animation-duration: 1000ms;
+  animation-delay: -200ms;
+}
+
+@keyframes domainBandMove {
+  0% {
+    transform: translateX(-18%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(18%) skewX(-18deg);
+  }
+}
+
+@keyframes domainStreakMove {
+  0% {
+    transform: translateX(-35vw) skewX(-24deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(35vw) skewX(-24deg);
+    opacity: 0;
+  }
+}

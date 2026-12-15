@@ -108,6 +108,22 @@ export function DomainExpansionBackground({
       // desenham (senão a imagem intacta apareceria nas frestas).
       style={shattering ? undefined : { backgroundImage: `url(${src})` }}
     >
+      {/* Linhas de energia passando sobre o background: dão sensação de movimento
+          sem mover a arte do domínio. Ficam dentro do overlay (abaixo do HUD/
+          personagens) e herdam a pausa. Na quebra somem para não poluir os cacos. */}
+      {!shattering && (
+        <div className={styles.motion} aria-hidden="true">
+          <span className={`${styles.band} ${styles.bandA}`} />
+          <span className={`${styles.band} ${styles.bandB}`} />
+          <span className={`${styles.band} ${styles.bandC}`} />
+          <span className={`${styles.streak} ${styles.streakA}`} />
+          <span className={`${styles.streak} ${styles.streakB}`} />
+          <span className={`${styles.streak} ${styles.streakC}`} />
+          <span className={`${styles.streak} ${styles.streakD}`} />
+          <span className={`${styles.streak} ${styles.streakE}`} />
+          <span className={`${styles.streak} ${styles.streakF}`} />
+        </div>
+      )}
       {shattering &&
         SHARDS.map((shard, index) => (
           <span
