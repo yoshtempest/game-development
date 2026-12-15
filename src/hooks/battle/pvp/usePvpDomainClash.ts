@@ -407,11 +407,32 @@ export function usePvpDomainClash({
       const msgRound = Number(msg.round);
       if (msgRound !== roundRef.current) return;
       if (typeof msg.clashId !== "string") return;
-      const initiatorId = typeof msg.initiatorId === "string" ? msg.initiatorId : typeof msg.from === "string" ? msg.from : null;
+      const initiatorId =
+        typeof msg.initiatorId === "string"
+          ? msg.initiatorId
+          : typeof msg.from === "string"
+            ? msg.from
+            : null;
       if (!initiatorId) return;
       // Ignora se já existe clash/challenge local.
       const phase = stateRef.current.phase;
       if (phase === "active" || phase === "resolving" || phase === "challenging") return;
+
+      // Sem carga suficiente para disputar: não mostra o card e libera o domínio
+      // do iniciador imediatamente (evita espera inútil de timeout).
+      if (!canAcceptClash(chargesRef.current, maxChargesRef.current)) {
+        const opp = opponentIdRef.current;
+        if (opp) {
+          send({
+            type: "pvpDomainClashAbort",
+            to: opp,
+            round: msgRound,
+            clashId: msg.clashId,
+          });
+        }
+        return;
+      }
+
       if (challengeTimerRef.current) clearTimeout(challengeTimerRef.current);
       challengeTimerRef.current = setTimeout(() => {
         challengeTimerRef.current = null;
