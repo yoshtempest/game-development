@@ -33,13 +33,7 @@ import { getCoinReward } from "@/data/battle/lootbags";
 import type { LootBagContents } from "@/utils/types/battle/loot";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 
-function rollMultiple<T>(rollFn: () => T, rolls: number): T[] {
-  const results: T[] = [];
-  for (let i = 0; i < rolls; i++) {
-    results.push(rollFn());
-  }
-  return results;
-}
+import { rollMultiple, mergeItemDrop } from "./helpers";
 
 export type { EquipmentDropInfo };
 
@@ -95,12 +89,7 @@ export function useBattleRewards({
       () => rollMaterialDrops(npcClass, npcType, grantAddItem),
       dropRolls,
     ).flat()) {
-      const existing = itemDrops.find((d) => d.id === drop.id);
-      if (existing) {
-        existing.qty += drop.qty;
-      } else {
-        itemDrops.push({ ...drop });
-      }
+      mergeItemDrop(itemDrops, drop);
     }
 
     return itemDrops;

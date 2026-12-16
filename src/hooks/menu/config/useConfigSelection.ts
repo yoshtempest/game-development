@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useAudio } from "@/hooks/audio/useAudio";
-
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 import { usePWA } from "@/contexts/Navbar/PWAContext";
+import { useLatestRef } from "@/hooks/useLatestRef";
+
 import type { ConfigTab } from "@/data/config/tabs";
 import { CONFIG_TABS, CONFIG_TAB_COUNT } from "@/data/config/tabs";
-import { useLatestRef } from "@/hooks/useLatestRef";
+import { DIALOGUE_SPEED_LIST, type DialogueSpeed } from "@/utils/settings";
+
 import {
   DIFFICULTY,
   COLUMN_COUNT,
@@ -19,7 +22,6 @@ import {
   getColumnMaxIndex,
 } from "./configConstants";
 import { useConfigActions } from "./useConfigActions";
-import { DIALOGUE_SPEED_LIST, type DialogueSpeed } from "@/utils/settings";
 
 /**
  * Linhas da aba em lista (batalha/conteúdo), ou `null` na aba "geral", que é

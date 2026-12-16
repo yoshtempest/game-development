@@ -11,100 +11,17 @@ import {
 import { usePlayer } from "@/contexts/PlayerContext";
 import { CHARACTERS } from "@/data/characters/list";
 import type { Character } from "@/utils/types/player/player";
-import { slotKey } from "@/services/save/slotManager";
 
-const PLAY_TIME_KEY = () => slotKey("play_time");
-
-type PlayTimeData = Record<Character, number>;
-type BattleTimeData = Record<Character, number>;
-type VisitedData = Record<string, string[]>;
-
-type StoredData = {
-  playTime: PlayTimeData;
-  battleTime: BattleTimeData;
-  visited: VisitedData;
-  loginDays: number;
-  lastLoginDate: string;
-  firstLoginDate: string;
-};
-
-function loadData(): StoredData {
-  try {
-    const raw = localStorage.getItem(PLAY_TIME_KEY());
-    if (!raw) return createDefault();
-    const parsed = JSON.parse(raw) as Partial<StoredData>;
-    return {
-      playTime: normalizeRecord(parsed.playTime, 0),
-      battleTime: normalizeRecord(parsed.battleTime, 0),
-      visited: parsed.visited ?? {},
-      loginDays: parsed.loginDays ?? 0,
-      lastLoginDate: parsed.lastLoginDate ?? "",
-      firstLoginDate: parsed.firstLoginDate ?? "",
-    };
-  } catch {
-    return createDefault();
-  }
-}
-
-function saveData(data: StoredData): void {
-  try {
-    localStorage.setItem(PLAY_TIME_KEY(), JSON.stringify(data));
-  } catch {
-    // ignore
-  }
-}
-
-function createDefault(): StoredData {
-  return {
-    playTime: createRecord(0),
-    battleTime: createRecord(0),
-    visited: {},
-    loginDays: 0,
-    lastLoginDate: "",
-    firstLoginDate: "",
-  };
-}
-
-function createRecord(defaultVal: number): PlayTimeData {
-  const data = {} as PlayTimeData;
-  for (const char of CHARACTERS) {
-    data[char] = defaultVal;
-  }
-  return data;
-}
-
-function normalizeRecord(
-  raw: Partial<PlayTimeData> | undefined,
-  defaultVal: number,
-): PlayTimeData {
-  const data = createRecord(defaultVal);
-  if (raw) {
-    for (const char of CHARACTERS) {
-      if (typeof raw[char] === "number") {
-        data[char] = raw[char];
-      }
-    }
-  }
-  return data;
-}
-
-type PlayTimeStateContextType = {
-  playTime: PlayTimeData;
-  battleTime: BattleTimeData;
-  visited: VisitedData;
-  loginDays: number;
-  firstLoginDate: string;
-  getTotalPlayTime: () => number;
-  getTotalBattleTime: () => number;
-  getVisitedCount: (character: Character) => number;
-};
-
-type PlayTimeActionsContextType = {
-  addBattleTime: (character: Character, seconds: number) => void;
-  recordTile: (route: string, x: number, y: number) => void;
-};
-
-type ContextType = PlayTimeStateContextType & PlayTimeActionsContextType;
+import {
+  loadData,
+  saveData,
+  type StoredData,
+} from "./playTimeStorage";
+import type {
+  PlayTimeActionsContextType,
+  PlayTimeContextType,
+  PlayTimeStateContextType,
+} from "./playTimeTypes";
 
 const PlayTimeStateContext = createContext<PlayTimeStateContextType | null>(
   null,
@@ -283,7 +200,7 @@ export function usePlayTimeActions() {
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function usePlayTime(): ContextType {
+export function usePlayTime(): PlayTimeContextType {
   const state = usePlayTimeState();
   const actions = usePlayTimeActions();
   return useMemo(() => ({ ...state, ...actions }), [state, actions]);

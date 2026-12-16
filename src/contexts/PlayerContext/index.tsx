@@ -27,27 +27,21 @@ import { BATTLE_DEFAULT_STATE } from "@/gameRules/battle/defaultState";
 import { useBattleCollisionRef } from "@/hooks/battle/utilities/useBattleCollisionRef";
 import { CHARACTER_KEY, PLAYER_CLASS_KEY } from "@/data/storageKeys";
 import { slotKey } from "@/services/save/slotManager";
-import { isCharacter } from "@/data/characters/list";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { isMountablePet } from "@/data/characters/pets/petSkills";
 import { type PlayerContextType, PlayerStateContext, PlayerActionsContext } from "./types";
+import {
+  createActionsValue,
+  createInitialPlayer,
+  createStateValue,
+  readInitialPlayerClass,
+} from "./helpers";
 
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const { difficulty, setDifficulty } = useSettings();
 
-  const [player, setPlayer] = useState<Player>(() => {
-    const savedCharacter = localStorage.getItem(slotKey(CHARACTER_KEY));
-    return {
-      gridX: 6,
-      gridY: 11,
-      height: 0,
-      direction: "up",
-      character: isCharacter(savedCharacter) ? savedCharacter : "marshadow",
-      ...BATTLE_DEFAULT_STATE,
-      mode: "explore",
-    };
-  });
+  const [player, setPlayer] = useState<Player>(createInitialPlayer);
 
   const previousModeRef = useRef<PlayerMode>("explore");
   const battleTenacityRef = useRef(0);
@@ -117,12 +111,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const movementRef = useRef(movement);
   movementRef.current = movement;
 
-  const [playerClass, setPlayerClass] = useState<PlayerClass>(() => {
-    const saved = localStorage.getItem(slotKey(PLAYER_CLASS_KEY));
-    if (saved === "fracote" || saved === "idiota" || saved === "amostradinho")
-      return saved;
-    return null;
-  });
+  const [playerClass, setPlayerClass] =
+    useState<PlayerClass>(readInitialPlayerClass);
 
   useEffect(() => {
     if (playerClass)
@@ -364,12 +354,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   // ── Valores dos contextos ───────────────────────────────────────────
 
   const stateValue = useMemo(
-    () => ({ player, setPlayer, playerClass }),
+    () => createStateValue(player, setPlayer, playerClass),
     [player, setPlayer, playerClass],
   );
 
   const actionsValue = useMemo(
-    () => ({
+    () => createActionsValue({
       difficulty,
       setDifficulty,
 

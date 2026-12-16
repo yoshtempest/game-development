@@ -10,33 +10,13 @@ import {
   isSlotUsed,
   clearSlot,
   getUsedSlots,
-  ALL_SAVE_SLOTS,
   type SlotIndex,
 } from "@/services/save/slotManager";
 import type { SaveItem, ConfirmScreen } from "@/services/save/saveItem";
-import { loadGameForSlot } from "@/services/save/saveService";
-import { getSceneLabel } from "@/utils/sceneImages";
 import type { SaveTab } from "@/data/saves/tabs";
 import { SAVE_TABS, SAVE_TAB_COUNT } from "@/data/saves/tabs";
 
-/**
- * Route to resume after activating `slot`, mirroring the guards from
- * Home's continue flow. Returns null when the slot has no valid scene to
- * resume into (the boot flow falls back to /home).
- */
-function resumeRouteForSlot(slot: SlotIndex): string | null {
-  const lastRoute = loadGameForSlot(slot)?.lastRoute;
-  if (
-    !lastRoute ||
-    lastRoute === "/home" ||
-    lastRoute === "/combatTutorial" ||
-    lastRoute.startsWith("/replay") ||
-    lastRoute.includes("battle")
-  ) {
-    return null;
-  }
-  return lastRoute;
-}
+import { resumeRouteForSlot, buildSaveItems } from "./useSaveHelpers";
 
 /**
  * Controls for the save menu: slot list, slot switching, deletion and replays.
@@ -73,32 +53,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
 
   const items = useMemo((): SaveItem[] => {
     if (activeTab !== "saves") return [];
-
-    const list: SaveItem[] = [];
-
-    for (const slot of ALL_SAVE_SLOTS) {
-      if (isSlotUsed(slot)) {
-        const save = loadGameForSlot(slot);
-        const sceneLabel = save?.lastRoute
-          ? getSceneLabel(save.lastRoute)
-          : "Sem progresso";
-        const isActive = slot === activeSlot;
-        list.push({
-          key: `slot-${slot}`,
-          label: `Save ${slot + 1}: ${sceneLabel}${isActive ? " (Ativo)" : ""}`,
-          slot,
-        });
-
-      } else {
-        list.push({
-          key: `slot-${slot}`,
-          label: `Save ${slot + 1}: Vazio`,
-          slot,
-        });
-      }
-    }
-
-    return list;
+    return buildSaveItems(activeSlot);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refreshKey, activeSlot, activeTab]);
 

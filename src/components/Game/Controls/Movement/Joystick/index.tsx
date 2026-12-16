@@ -2,8 +2,14 @@ import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import type { GameControlLayer } from "@/utils/types/player/controls";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
+import {
+  clampToRadius,
+  getDirsFromOffset,
+  getKeyboardOffset,
+  type JoystickDir,
+} from "./joystickMath";
 
-type Dir = Direction;
+type Dir = JoystickDir;
 
 type Props = {
   activeControls: GameControlLayer;
@@ -20,19 +26,16 @@ export function JoystickMovement({
 }: Props) {
   const { highlightedControl } = useCombatTutorial();
   const activeDir = useRef<Set<Dir>>(new Set());
-
   const isDragging = useRef(false);
-
   const centerRef = useRef<HTMLDivElement | null>(null);
-
   const innerRef = useRef<HTMLDivElement | null>(null);
 
   const pressedRef = useLatestRef(pressed);
   const onPressRef = useLatestRef(onPressDir);
   const onReleaseRef = useLatestRef(onReleaseDir);
 
-  function execute(dir: Dir, pressed: boolean) {
-    if (pressed) {
+  function execute(dir: Dir, isPressed: boolean) {
+    if (isPressed) {
       onPressRef.current?.(dir);
       switch (dir) {
         case "up":
@@ -48,22 +51,23 @@ export function JoystickMovement({
           activeControls?.onRight?.();
           break;
       }
-    } else {
-      onReleaseRef.current?.(dir);
-      switch (dir) {
-        case "up":
-          activeControls?.onUpRelease?.();
-          break;
-        case "down":
-          activeControls?.onDownRelease?.();
-          break;
-        case "left":
-          activeControls?.onLeftRelease?.();
-          break;
-        case "right":
-          activeControls?.onRightRelease?.();
-          break;
-      }
+      return;
+    }
+
+    onReleaseRef.current?.(dir);
+    switch (dir) {
+      case "up":
+        activeControls?.onUpRelease?.();
+        break;
+      case "down":
+        activeControls?.onDownRelease?.();
+        break;
+      case "left":
+        activeControls?.onLeftRelease?.();
+        break;
+      case "right":
+        activeControls?.onRightRelease?.();
+        break;
     }
   }
 
@@ -74,23 +78,12 @@ export function JoystickMovement({
     if (!inner || !el) return;
 
     const maxRadius = el.offsetWidth / 2 - inner.offsetWidth / 2;
-    const p = pressedRef.current;
-
-    let dx = 0;
-    let dy = 0;
-    if (p.has("left")) dx -= 1;
-    if (p.has("right")) dx += 1;
-    if (p.has("up")) dy -= 1;
-    if (p.has("down")) dy += 1;
-
-    if (dx === 0 && dy === 0) {
+    const offset = getKeyboardOffset(pressedRef.current, maxRadius);
+    if (!offset) {
       inner.style.transform = "translate(0px, 0px)";
       return;
     }
-
-    const len = Math.sqrt(dx * dx + dy * dy);
-    const ratio = maxRadius / len;
-    inner.style.transform = `translate(${dx * ratio}px, ${dy * ratio}px)`;
+    inner.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
   }, [pressedRef]);
 
   useEffect(() => {
@@ -100,80 +93,43 @@ export function JoystickMovement({
   function updateDirection(clientX: number, clientY: number) {
     const el = centerRef.current;
     const inner = innerRef.current;
-
     if (!el || !inner) return;
 
     const rect = el.getBoundingClientRect();
-
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
-
-    let x = clientX - centerX;
-    let y = clientY - centerY;
-
     const maxRadius = rect.width / 2 - inner.offsetWidth / 2;
+    const clamped = clampToRadius(clientX - centerX, clientY - centerY, maxRadius);
 
-    const distance = Math.sqrt(x * x + y * y);
+    inner.style.transform = `translate(${clamped.x}px, ${clamped.y}px)`;
 
-    if (distance > maxRadius) {
-      const ratio = maxRadius / distance;
-
-      x *= ratio;
-      y *= ratio;
-    }
-
-    inner.style.transform = `translate(${x}px, ${y}px)`;
-
-    const deadzone = 15;
-
-    const newDir = new Set<Dir>();
-
-    if (y < -deadzone) newDir.add("up");
-    else if (y > deadzone) newDir.add("down");
-
-    if (x < -deadzone) newDir.add("left");
-    else if (x > deadzone) newDir.add("right");
+    const newDir = getDirsFromOffset(clamped.x, clamped.y, 15);
 
     activeDir.current.forEach((dir) => {
-      if (!newDir.has(dir)) {
-        execute(dir, false);
-      }
+      if (!newDir.has(dir)) execute(dir, false);
     });
-
     newDir.forEach((dir) => {
-      if (!activeDir.current.has(dir)) {
-        execute(dir, true);
-      }
+      if (!activeDir.current.has(dir)) execute(dir, true);
     });
-
     activeDir.current = new Set(newDir);
   }
 
   function handleStart(e: React.PointerEvent) {
     isDragging.current = true;
-
     const el = e.currentTarget as HTMLElement;
-
     el.setPointerCapture(e.pointerId);
-
     updateDirection(e.clientX, e.clientY);
   }
 
   function handleMove(e: React.PointerEvent) {
     if (!isDragging.current) return;
-
     updateDirection(e.clientX, e.clientY);
   }
 
   function handleEnd() {
     isDragging.current = false;
-
-    activeDir.current.forEach((dir) => {
-      execute(dir, false);
-    });
-
+    activeDir.current.forEach((dir) => execute(dir, false));
     activeDir.current.clear();
-
     syncInnerToKeyboard();
   }
 

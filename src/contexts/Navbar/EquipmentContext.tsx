@@ -9,13 +9,10 @@ import {
 } from "react";
 import type {
   Equipment,
-  EquipmentBonus,
   EquippedItemInfo,
 } from "@/utils/types/player/equipment";
-import { EQUIPMENT_SLOTS } from "@/data/equipment/definitions";
 import { getEquipmentById } from "@/data/equipment";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
-import { buildSetItemIds, addItemBonus } from "@/gameRules/battle/equipment";
 import {
   loadAllData,
   saveAllData,
@@ -36,58 +33,11 @@ import type {
   ProfessionWeaponTierId,
 } from "@/data/professions/weapons";
 
-type EquipmentContextType = {
-  /**
-   * Token opaco que troca de identidade a cada mutação de equipamento.
-   *
-   * Existe para quem lê equipamento por função que vai ao storage em vez
-   * de pelo estado do contexto (`gameRules/battle/equipment`): sem uma
-   * dependência que mude, o `useMemo` desses consumidores nunca invalida
-   * e o resultado congela até o personagem trocar.
-   */
-  equipmentRevision: object;
-  getEquippedItem: (
-    character: CharacterId,
-    slot: EquipmentSlot,
-  ) => Equipment | null;
-  getEquippedInfo: (
-    character: CharacterId,
-    slot: EquipmentSlot,
-  ) => EquippedItemInfo | null;
-  getEquippedAccessories: (character: CharacterId) => EquippedItemInfo[];
-  /**
-   * O tipo vem de `EquipmentBonus` em vez de uma lista escrita à mão: essa
-   * assinatura já divergiu do shape real quando `intelligence` virou
-   * `technique`/`spirit`, e nada reclamou porque o compilador comparava a
-   * assinatura com ela mesma.
-   */
-  getTotalBonus: (character: CharacterId) => EquipmentBonus;
-  getCollection: (character: CharacterId) => Record<string, number>;
-  getQuantityTotal: (character: CharacterId, id: EquipmentId) => number;
-  getQuantity: (
-    character: CharacterId,
-    id: EquipmentId,
-    enhance: number,
-  ) => number;
-  isOwned: (character: CharacterId, id: EquipmentId) => boolean;
-  equip: (character: CharacterId, id: EquipmentId, enhance?: number) => void;
-  unequip: (character: CharacterId, slot: EquipmentSlot) => void;
-  unequipAccessoryAtIndex: (character: CharacterId, index: number) => void;
-  addDrop: (character: CharacterId, id: EquipmentId, enhance?: number) => void;
-  fusePets: (
-    character: CharacterId,
-    petId: EquipmentId,
-    stars: number,
-  ) => boolean;
-  upgradeProfessionWeapon: (
-    character: CharacterId,
-    config: import("@/data/professions/weapons").ProfessionWeaponConfig,
-    fromTier: import("@/data/professions/weapons").ProfessionWeaponTierId,
-    toTier: import("@/data/professions/weapons").ProfessionWeaponTierId,
-  ) => boolean;
-  newlyUnlockedPetIds: string[];
-  acknowledgePets: (ids: string[]) => void;
-};
+import type { EquipmentContextType } from "./equipmentTypes";
+import {
+  computeTotalBonus,
+  sumItemQuantity,
+} from "./equipmentHelpers";
 
 /* eslint-disable react-refresh/only-export-components */
 
@@ -135,40 +85,7 @@ export function EquipmentProvider({ children }: { children: ReactNode }) {
   );
 
   const getTotalBonus = useCallback(
-    (character: CharacterId) => {
-      const data = getCharacterData(allData, character);
-
-      const setItemIds = buildSetItemIds(data.equipped);
-      // A anotação é o que faz o objeto ser checado: sem ela o literal é
-      // apenas inferido, uma chave morta como `intelligence` passava sem
-      // reclamar e `bonus.technique += n` viraria `undefined + n` em runtime.
-      const bonus: EquipmentBonus = {
-        hp: 0,
-        strength: 0,
-        technique: 0,
-        spirit: 0,
-        cooldownReduction: 0,
-        shield: 0,
-        vampirism: 0,
-        universalVampirism: 0,
-        reflect: 0,
-        tenacity: 0,
-        luck: 0,
-        maxHpDamage: 0,
-        trueDamage: 0,
-      };
-
-      for (const slot of EQUIPMENT_SLOTS) {
-        const info = data.equipped[slot];
-        if (!info) continue;
-        addItemBonus(bonus, info, setItemIds);
-      }
-      for (const info of data.equipped.accessories) {
-        addItemBonus(bonus, info, setItemIds);
-      }
-
-      return bonus;
-    },
+    (character: CharacterId) => computeTotalBonus(getCharacterData(allData, character)),
     [allData],
   );
 
@@ -180,16 +97,8 @@ export function EquipmentProvider({ children }: { children: ReactNode }) {
   );
 
   const getQuantityTotal = useCallback(
-    (character: CharacterId, id: EquipmentId): number => {
-      const collection = getCharacterData(allData, character).collection;
-      let total = 0;
-      for (const [key, qty] of Object.entries(collection)) {
-        if (key.startsWith(id + "+") || key === id) {
-          total += qty;
-        }
-      }
-      return total;
-    },
+    (character: CharacterId, id: EquipmentId): number =>
+      sumItemQuantity(getCharacterData(allData, character).collection, id),
     [allData],
   );
 

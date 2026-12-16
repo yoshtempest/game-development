@@ -15,13 +15,8 @@ import { useSettings } from "@/hooks/settings/useSetting";
 import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useNpcSetup } from "@/hooks/battle/npc/useSetup";
 import { getNpcStatMultiplier } from "@/gameRules/npc/npcStats";
-import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
-import {
-  getNpcLevel,
-  getBattleCompanions,
-  COMPANION_SPAWN_GAP,
-} from "@/data/npc";
-import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
+import { getNpcLevel } from "@/data/npc";
+import { getBattlePlayerLevel, getInitialCompanionSpawns } from "./useBattleStageSetupHelpers";
 import { useBattleRewards } from "@/hooks/battle/rewards/useRewards";
 import { useSummons } from "@/hooks/battle/summon/useSummons";
 import { useAllies } from "@/hooks/battle/summon/useAllies";
@@ -90,9 +85,7 @@ export function useBattleStageSetup({
     setBattleHP,
     setBattleMana,
   } = useCharacterProgress();
-  const playerLevel = pvpFriendly
-    ? FRIENDLY_PVP_LEVEL
-    : (progress[player.character]?.level ?? 1);
+  const playerLevel = getBattlePlayerLevel(pvpFriendly, progress[player.character]?.level);
   const { getPetProgress } = usePetProgress();
   const { getEquippedInfo } = useEquipment();
   const { showHighlight: showHighlightEnabled } = useSettings();
@@ -241,8 +234,8 @@ export function useBattleStageSetup({
   useEffect(() => {
     if (companionsSpawnedRef.current) return;
     companionsSpawnedRef.current = true;
-    for (const companion of getBattleCompanions(npcType)) {
-      summonNpc(companion, BATTLE_SPAWN.npc.x - COMPANION_SPAWN_GAP);
+    for (const companion of getInitialCompanionSpawns(npcType)) {
+      summonNpc(companion.type, companion.x);
     }
   }, [npcType, summonNpc]);
 

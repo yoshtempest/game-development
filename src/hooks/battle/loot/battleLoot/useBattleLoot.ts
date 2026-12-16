@@ -1,27 +1,23 @@
 import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { placeLootBags } from "@/gameRules/battle/loot/buildLootBags";
 import { BATTLE_LOOT_WINDOW_MS } from "@/data/battle/lootbags";
-import { clampX } from "@/gameRules/movement/clampX";
 import type { BattleLootBag, LootBagContents } from "@/utils/types/battle/loot";
 
-const TICK_MS = 20;
-const PLAYER_PICKUP_RADIUS = 70;
-const PET_BAG_REACH = 45;
-const PET_FETCH_SPEED = 250;
-const BAG_MARGIN = 40;
-const PICKUP_DELAY_MS = 900;
-const DROP_DURATION_MS = 800;
-const DROP_ARC_HEIGHT = 80;
-
-function speedStep(speed: number, tickMs: number) {
-  return speed / (1000 / tickMs);
-}
-
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3);
-}
+import {
+  TICK_MS,
+  PET_BAG_REACH,
+  PET_FETCH_SPEED,
+  PICKUP_DELAY_MS,
+  speedStep,
+  toInitialBag,
+  isDropAnimating,
+  stepDropAnimation,
+  isWithinPickupRadius,
+  getNearestOpenBag,
+} from "./helpers";
 
 export function useBattleLoot({
   playerX,
@@ -67,21 +63,7 @@ export function useBattleLoot({
       const now = Date.now();
       lastTickRef.current = now;
       startedAtRef.current = now;
-      setBags(
-        placeLootBags(contents, spawnX, spawnY).map((b) => {
-          const targetX = clampX(b.targetX, BAG_MARGIN);
-          const targetY = Math.max(BAG_MARGIN, b.targetY);
-          return {
-            ...b,
-            targetX,
-            targetY,
-            x: spawnX,
-            y: spawnY,
-            dropStartAt: now,
-            dropDuration: DROP_DURATION_MS,
-          };
-        }),
-      );
+      setBags(placeLootBags(contents, spawnX, spawnY).map((b) => toInitialBag(b, spawnX, spawnY, now)));
       isActiveRef.current = true;
       setIsActive(true);
     },
@@ -115,25 +97,8 @@ export function useBattleLoot({
       lastTickRef.current = now;
 
       // 0) animação das lootbags saindo do inimigo: sobem em arco e caem no alvo
-      if (bagsRef.current.some((b) => now - b.dropStartAt < b.dropDuration)) {
-        setBags((prev) =>
-          prev.map((b) => {
-            const elapsed = now - b.dropStartAt;
-            if (elapsed >= b.dropDuration) {
-              return { ...b, x: b.targetX, y: b.targetY };
-            }
-            const t = elapsed / b.dropDuration;
-            const eased = easeOutCubic(t);
-            return {
-              ...b,
-              x: b.dropStartX + (b.targetX - b.dropStartX) * eased,
-              y:
-                b.dropStartY +
-                (b.targetY - b.dropStartY) * eased -
-                DROP_ARC_HEIGHT * Math.sin(Math.PI * t),
-            };
-          }),
-        );
+      if (bagsRef.current.some((b) => isDropAnimating(b, now))) {
+        setBags((prev) => prev.map((b) => stepDropAnimation(b, now)));
       }
 
       const px = playerXRef.current;
@@ -147,15 +112,8 @@ export function useBattleLoot({
       // 1) jogador coleta lootbags pisando por cima (após delay inicial)
       if (pickupReady) {
         for (const bag of openBags) {
-          if (
-            fetchPhaseRef.current === "dragBack" &&
-            targetBagIdRef.current === bag.id
-          ) {
-            continue;
-          }
-          if (Math.hypot(bag.x - px, bag.y - py) <= PLAYER_PICKUP_RADIUS) {
-            collectBag(bag.id);
-          }
+          if (fetchPhaseRef.current === "dragBack" && targetBagIdRef.current === bag.id) continue;
+          if (isWithinPickupRadius(bag, px, py)) collectBag(bag.id);
         }
       }
 
@@ -169,19 +127,11 @@ export function useBattleLoot({
             fetchPhaseRef.current === "idle" &&
             bagsRef.current.some((b) => b.state === "open")
           ) {
-            const candidates = bagsRef.current.filter(
-              (b) => b.state === "open",
-            );
-            const target = candidates.reduce<BattleLootBag>(
-              (best, b) =>
-                Math.hypot(b.x - petState.x, b.y - petState.y) <
-                Math.hypot(best.x - petState.x, best.y - petState.y)
-                  ? b
-                  : best,
-              candidates[0]!,
-            );
-            targetBagIdRef.current = target.id;
-            fetchPhaseRef.current = "toBag";
+            const target = getNearestOpenBag(bagsRef.current, petState.x, petState.y);
+            if (target) {
+              targetBagIdRef.current = target.id;
+              fetchPhaseRef.current = "toBag";
+            }
           }
 
           if (
@@ -230,10 +180,7 @@ export function useBattleLoot({
               (b) => b.id === targetBagIdRef.current,
             );
             if (dragBag) {
-              if (
-                Math.hypot(dragBag.x - px, dragBag.y - py) <=
-                PLAYER_PICKUP_RADIUS
-              ) {
+              if (isWithinPickupRadius(dragBag, px, py)) {
                 collectBag(dragBag.id);
                 fetchPhaseRef.current = "idle";
                 targetBagIdRef.current = null;

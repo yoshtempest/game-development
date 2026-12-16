@@ -8,7 +8,7 @@ import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressConte
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useDashDetection } from "./dashDetection/useDashDetection";
 
-type Dir = "up" | "down" | "left" | "right";
+import { DIR_KEYS, type Dir } from "./useKeyboardMovementHelpers";
 
 export function useKeyboardMovement() {
   const {
@@ -136,20 +136,6 @@ export function useKeyboardMovement() {
   const { tryDashRef } = useDashDetection(dashRefs);
 
   useEffect(() => {
-    const DIR_KEYS: Record<string, Dir> = {
-      ArrowUp: "up",
-      w: "up",
-      W: "up",
-      ArrowDown: "down",
-      s: "down",
-      S: "down",
-      ArrowLeft: "left",
-      a: "left",
-      A: "left",
-      ArrowRight: "right",
-      d: "right",
-      D: "right",
-    };
 
     function onKeyDown(e: KeyboardEvent) {
       const dir = DIR_KEYS[e.key];

@@ -25,10 +25,8 @@ export const ATTACK_SOUNDS: Partial<
 
   babidi: {
     volume: 1,
-    sounds: [
-      charactersSoundPath("babidi/shot.mp3"),
-      charactersSoundPath("babidi/missile.mp3"),
-    ],
+    // missile.mp3 fica fora do pool aleatório: só toca quando o míssil é disparado.
+    sounds: [charactersSoundPath("babidi/shot.mp3")],
   },
 
   srGuaxinim: {

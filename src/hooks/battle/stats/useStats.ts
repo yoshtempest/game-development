@@ -1,8 +1,5 @@
 import type { Props } from "./types";
-import {
-  FRIENDLY_PVP_LEVEL,
-  FRIENDLY_PVP_STATS,
-} from "@/gameRules/battle/friendlyPvp";
+import { getBaseCharForBattle } from "./helpers";
 import { useMemo } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";

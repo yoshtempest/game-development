@@ -4,30 +4,36 @@ import type {
   RaparigaState,
 } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+
 import { useGroundItems } from "@/contexts/Item/GroundItemContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-// flags not needed
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
-import { npcPath } from "@/utils/paths";
 import { useToast } from "@/contexts/ToastContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
+
 import { raparigaDialogue } from "@/data/dialogues/cafeteria/rapariga";
 import { raparigaAdoptionCutscene } from "@/data/dialogues/cafeteria/raparigaAdoption";
+import { npcPath } from "@/utils/paths";
 import type { DialogueSystem } from "@/utils/types/sceneHooks";
-import { useLocation } from "react-router-dom";
 
-const FOOD_PLATE_SPOIL_MS = 60_000; // 1 minuto
-const RAPARIGA_CHECK_INTERVAL_MS = 2_000; // 5 segundos
-const RAPARIGA_SPAWN_CHANCE = 0.05; // 100%
-const RAPARIGA_EAT_DURATION_MS = 60_000; // 1 minuto
-const STEP_MS = 300; // Igual ao Janderson
-const TURN_MS = 300;
+import {
+  FOOD_PLATE_SPOIL_MS,
+  RAPARIGA_CHECK_INTERVAL_MS,
+  RAPARIGA_SPAWN_CHANCE,
+  RAPARIGA_EAT_DURATION_MS,
+  STEP_MS,
+  TURN_MS,
+  buildRaparigaRoute,
+  buildLeaveRoute,
+  getRaparigaWalkSprite,
+} from "./helpers";
 
+/** Encontro da Rapariga atraída por um prato de comida deixado no chão. */
 export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   const { player } = usePlayer();
   const { hasItem, removeItem } = useInventory();
-  // (flags not used)
   const { getLootAt, removeItem: removeGroundItem } = useGroundItems();
   const { addDrop, isOwned, getEquippedInfo } = useEquipment();
   const { showToast } = useToast();
@@ -37,16 +43,12 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   const [raparigaState, setRaparigaState] = useState<RaparigaState>("idle");
   const [raparigaPos, setRaparigaPos] = useState({ gridX: 0, gridY: 0 });
   const [raparigaSprite, setRaparigaSprite] = useState("");
-  const [raparigaFacing, setRaparigaFacing] = useState<
-    "left" | "right" | "up" | "down"
-  >("down");
+  const [raparigaFacing, setRaparigaFacing] = useState<"left" | "right" | "up" | "down">("down");
   const [raparigaFlipX, setRaparigaFlipX] = useState(false);
   const [showChoiceBox, setShowChoiceBox] = useState(false);
-  const [cameraTarget, setCameraTarget] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
+  const [cameraTarget, setCameraTarget] = useState<{ x: number; y: number } | null>(null);
   const [blockMovement, setBlockMovement] = useState(false);
+
   const removeControlsRef = useRef<(() => void) | null>(null);
   const dialogueSystemRef = useRef<DialogueSystem | null>(null);
   const shouldUnlockRef = useRef(false);
@@ -58,11 +60,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   const stateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const plateLocationRef = useRef<{
-    locationId: string;
-    x: number;
-    y: number;
-  } | null>(null);
+  const plateLocationRef = useRef<{ locationId: string; x: number; y: number } | null>(null);
   const isProcessingRef = useRef(false);
 
   const raparigaStateRef = useRef<RaparigaState>("idle");
@@ -99,22 +97,8 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     }
     setCameraTarget(null);
     setBlockMovement(false);
-    // Anda de volta para fora da tela
-    const leaveRoute: RouteStep[] = [];
-    const currentX = raparigaPosRef.current.gridX;
-    const currentY = raparigaPosRef.current.gridY;
 
-    for (let x = Math.floor(currentX); x >= -2; x--) {
-      leaveRoute.push({
-        gridX: x,
-        gridY: currentY,
-        ms: STEP_MS,
-        facing: "left",
-        flipX: false,
-      });
-    }
-
-    routeRef.current = leaveRoute;
+    routeRef.current = buildLeaveRoute(raparigaPosRef.current.gridX, raparigaPosRef.current.gridY);
     stepIndexRef.current = 0;
     setRaparigaState("leaving");
     walkLeaveRoute();
@@ -158,19 +142,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     setRaparigaFacing(step.facing);
     setRaparigaFlipX(step.flipX);
     setCameraTarget({ x: step.gridX, y: step.gridY });
-
-    // Atualiza sprite baseado na direção e se está movendo
-    // (Rapariga só tem movingLeft e movingUp; flipX cuida de espelhar)
-    const isMoving = step.ms === STEP_MS;
-    const spriteBase =
-      step.facing === "right" || step.facing === "left"
-        ? isMoving
-          ? "movingLeft"
-          : "left"
-        : isMoving
-          ? "movingUp"
-          : "up";
-    setRaparigaSprite(npcPath(`/rapariga/${spriteBase}.webp`));
+    setRaparigaSprite(getRaparigaWalkSprite(step.facing, step.ms === STEP_MS));
 
     stepIndexRef.current++;
 
@@ -212,169 +184,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
       });
       removeControlsRef.current = removeControls;
 
-      // Calcula rota até o prato (estilo Janderson)
-      const route: RouteStep[] = [];
-
-      const dx = plateX - startX;
-      const dy = plateY - startY;
-
-      if (Math.abs(dx) > Math.abs(dy)) {
-        // Movimento horizontal primeiro
-        if (dx > 0) {
-          route.push({
-            gridX: startX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "right",
-            flipX: true,
-          });
-          const steps = Math.floor(plateX - startX);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX + i,
-              gridY: startY,
-              ms: STEP_MS,
-              facing: "right",
-              flipX: true,
-            });
-          }
-        } else {
-          route.push({
-            gridX: startX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "left",
-            flipX: false,
-          });
-          const steps = Math.floor(startX - plateX);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX - i,
-              gridY: startY,
-              ms: STEP_MS,
-              facing: "left",
-              flipX: false,
-            });
-          }
-        }
-        // Depois vertical
-        if (dy > 0) {
-          route.push({
-            gridX: plateX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "down",
-            flipX: false,
-          });
-          const steps = Math.floor(plateY - startY);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: plateX,
-              gridY: startY + i,
-              ms: STEP_MS,
-              facing: "down",
-              flipX: false,
-            });
-          }
-        } else if (dy < 0) {
-          route.push({
-            gridX: plateX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "up",
-            flipX: false,
-          });
-          const steps = Math.floor(startY - plateY);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: plateX,
-              gridY: startY - i,
-              ms: STEP_MS,
-              facing: "up",
-              flipX: false,
-            });
-          }
-        }
-      } else {
-        // Movimento vertical primeiro
-        if (dy > 0) {
-          route.push({
-            gridX: startX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "down",
-            flipX: false,
-          });
-          const steps = Math.floor(plateY - startY);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX,
-              gridY: startY + i,
-              ms: STEP_MS,
-              facing: "down",
-              flipX: false,
-            });
-          }
-        } else if (dy < 0) {
-          route.push({
-            gridX: startX,
-            gridY: startY,
-            ms: TURN_MS,
-            facing: "up",
-            flipX: false,
-          });
-          const steps = Math.floor(startY - plateY);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX,
-              gridY: startY - i,
-              ms: STEP_MS,
-              facing: "up",
-              flipX: false,
-            });
-          }
-        }
-        // Depois horizontal
-        if (dx > 0) {
-          route.push({
-            gridX: startX,
-            gridY: plateY,
-            ms: TURN_MS,
-            facing: "right",
-            flipX: true,
-          });
-          const steps = Math.floor(plateX - startX);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX + i,
-              gridY: plateY,
-              ms: STEP_MS,
-              facing: "right",
-              flipX: true,
-            });
-          }
-        } else if (dx < 0) {
-          route.push({
-            gridX: startX,
-            gridY: plateY,
-            ms: TURN_MS,
-            facing: "left",
-            flipX: false,
-          });
-          const steps = Math.floor(startX - plateX);
-          for (let i = 1; i <= steps; i++) {
-            route.push({
-              gridX: startX - i,
-              gridY: plateY,
-              ms: STEP_MS,
-              facing: "left",
-              flipX: false,
-            });
-          }
-        }
-      }
-
-      routeRef.current = route;
+      routeRef.current = buildRaparigaRoute({ x: startX, y: startY }, { x: plateX, y: plateY });
       stepIndexRef.current = 0;
 
       // Começa a andar
@@ -386,8 +196,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   // Verifica se tem foodPlate no chão (não estragado) a cada 5s
   useEffect(() => {
     const checkForFoodPlate = () => {
-      if (raparigaStateRef.current !== "idle" || isProcessingRef.current)
-        return;
+      if (raparigaStateRef.current !== "idle" || isProcessingRef.current) return;
 
       const currentLocation =
         (player as { locationId?: string }).locationId ??
@@ -417,8 +226,6 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   }, [getLootAt, location.pathname, startRaparigaEncounter, player]);
 
   walkRouteRef.current = walkRoute;
-
-  // showChoiceBoxUI removido - ChoiceBox aberta via interactRapariga
 
   /**
    * Conversa da Rapariga no prato de comida. Quando o jogador dá o segundo
