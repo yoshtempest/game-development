@@ -20,7 +20,7 @@ export function BlockGauge({ blockGauge, blockLimit }: Props) {
         }}
       />
       <div className={styles.text}>
-        block {formatCompactNumber(blockGauge)}/{formatCompactNumber(blockLimit)}
+        {formatCompactNumber(blockGauge)}/{formatCompactNumber(blockLimit)}
       </div>
     </div>
   );
