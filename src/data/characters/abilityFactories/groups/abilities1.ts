@@ -1,48 +1,9 @@
-import type { CharacterId } from "@/data/characters/list";
 import type { ActiveAbility } from "@/utils/types/player/abilities";
+import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
+import { STACK_EXPLOSION_COOLDOWN_MS, LaricellBiteConstants, LaricellEarringsConstants, LaricellIceWallConstants, LaricellSmokeConstants, LaricellVampireConstants } from "@/data/characters/laricell/laricell";
 
-import { DOMAIN_EXPANSIONS } from "@/data/characters/domainExpansions";
-import {
-  KILLER_QUEEN_COOLDOWN_MS,
-} from "@/data/characters/srGuaxinim/srGuaxinim";
-import {
-  STACK_EXPLOSION_COOLDOWN_MS,
-  LaricellBiteConstants,
-  LaricellEarringsConstants,
-  LaricellIceWallConstants,
-  LaricellSmokeConstants,
-  LaricellVampireConstants,
-} from "@/data/characters/laricell/laricell";
-import { YVEL_WEAPONS } from "@/data/characters/yvel/yvelWeapons";
-import {
-  DRIKA_ARMS,
-  DRIKA_SIGILO_HP_COST_RATIO,
-} from "@/data/characters/drika/drikaArms";
-import { BabidiBombDropConstants } from "@/data/characters/babidi";
-import {
-  BLINK_ENERGY_COST,
-  CURSED_ENERGY_HEAL_RATIO,
-  DIVERGENT_FIST_COST,
-  PURPLE_SPHERE_ENERGY_PERCENT,
-  RED_SPHERE_ENERGY_PERCENT,
-} from "@/gameRules/battle/cursedEnergy";
-import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
-
-/**
- * Fábrica genérica de habilidade ativa.
- *
- * Existe para que `kind` nunca seja escrito à mão nos registros e para que os
- * campos obrigatórios (`id`, `name`, `description`) sejam cobrados no ponto de
- * criação. Campos opcionais ficam com `ActiveAbility` — sem defaults escondidos
- * que mudariam o balanceamento de quem já existia.
- */
 import { createActiveAbility } from "../base";
 
-export function createActiveAbility(
-  def: Omit<ActiveAbility, "kind">,
-): ActiveAbility {
-  return { kind: "active", ...def };
-}
 
 /**
  * Killer Queen do SrGuaxinim: o special dele virou habilidade própria. A coreografia
@@ -58,6 +19,7 @@ export function killerQueenAbility(): ActiveAbility {
   });
 }
 
+
 /**
  * Explosão de Stacks da Laricell: o dano é `stacks * 5` (ver
  * `calculateSpecialHitDamage`) e o efeito/visual continuam no `laricellBehavior`;
@@ -72,6 +34,7 @@ export function stackExplosionAbility(): ActiveAbility {
   });
 }
 
+
 /** Parede de Gelo da Laricell (A1): barreira que bloqueia NPC e projéteis. */
 export function laricellIceWallAbility(): ActiveAbility {
   return createActiveAbility({
@@ -82,6 +45,7 @@ export function laricellIceWallAbility(): ActiveAbility {
     requires: "indisponível na Forma Vampira",
   });
 }
+
 
 /** Brincos Explosivos da Laricell (A2): explosão em área com pavio. */
 export function laricellEarringsAbility(): ActiveAbility {
@@ -95,6 +59,7 @@ export function laricellEarringsAbility(): ActiveAbility {
   });
 }
 
+
 /** Bomba de Fumaça da Laricell (A3): cega os inimigos. */
 export function laricellSmokeBombAbility(): ActiveAbility {
   return createActiveAbility({
@@ -106,6 +71,7 @@ export function laricellSmokeBombAbility(): ActiveAbility {
   });
 }
 
+
 /** Forma Vampira da Laricell (A4): troca A1–A3 pela Mordida e ganha vampirismo. */
 export function laricellVampireFormAbility(): ActiveAbility {
   return createActiveAbility({
@@ -113,5 +79,18 @@ export function laricellVampireFormAbility(): ActiveAbility {
     name: "Forma Vampira",
     description: `Desperta a linhagem vampira por ${LaricellVampireConstants.DURATION_MS / 1000}s: +${LaricellVampireConstants.UNIVERSAL_VAMPIRISM}% de vampirismo universal e as habilidades viram a Mordida. Cooldown de ${LaricellVampireConstants.COOLDOWN_MS / 1000}s.`,
     cooldownMs: LaricellVampireConstants.COOLDOWN_MS,
+  });
+}
+
+
+/** Mordida da Laricell: só existe enquanto a Forma Vampira dura. */
+export function laricellBiteAbility(): ActiveAbility {
+  return createActiveAbility({
+    id: "vampireBite",
+    name: "Mordida",
+    description: `Morde o inimigo à frente (${LaricellBiteConstants.MULTIPLIER}x de dano mágico); a cura vem do vampirismo da forma. Cooldown de ${LaricellBiteConstants.COOLDOWN_MS / 1000}s.`,
+    cooldownMs: LaricellBiteConstants.COOLDOWN_MS,
+    damageType: "magical",
+    requires: "Forma Vampira ativa",
   });
 }

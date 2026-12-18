@@ -1,23 +1,13 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router";
 import { loadReplays, deleteReplay } from "@/data/replays";
-import { getNpcDisplayName } from "@/data/npc";
-import { formatDuration } from "@/utils/formatDuration";
 import type { ReplayData } from "@/utils/types/replay";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
-import { CHARACTERS } from "@/data/options/characters";
-import { playerPath, npcPath } from "@/utils/paths";
+import { ReplayCard } from "./ReplayCard";
+import { ReplayDeleteConfirm, ReplayEmptyState } from "./ReplayStates";
 import styles from "./styles.module.css";
-
-const CHARACTER_NAME_MAP = Object.fromEntries(
-  CHARACTERS.map((c) => [c.image, c.name]),
-);
-
-function getPlayerDisplayName(characterId: string): string {
-  return CHARACTER_NAME_MAP[characterId] ?? characterId;
-}
 
 type Props = {
   isOnTab: boolean;
@@ -99,123 +89,47 @@ export function ReplayList({ isOnTab }: Props) {
   );
 
   if (replays.length === 0) {
-    return (
-      <div className={styles.empty}>
-        <p>Nenhum replay salvo.</p>
-        <p className={styles.hint}>Salve um replay após vencer uma batalha!</p>
-      </div>
-    );
+    return <ReplayEmptyState />;
   }
 
   if (confirmDelete) {
+    const replayId = confirmDelete;
     return (
-      <div className={styles.confirmBox}>
-        <p>Excluir replay?</p>
-        <div className={styles.confirmActions}>
-          <button
-            className={`${styles.confirmBtn} ${styles.confirmDanger}`}
-            onClick={() => {
-              deleteReplay(confirmDelete);
-              setReplays(loadReplays());
-              setConfirmDelete(null);
-              setSelectedIndex(0);
-            }}
-          >
-            Sim, excluir
-          </button>
-          <button
-            className={styles.confirmBtn}
-            onClick={() => {
-              setConfirmDelete(null);
-            }}
-          >
-            Não, voltar
-          </button>
-        </div>
-      </div>
+      <ReplayDeleteConfirm
+        onConfirm={() => {
+          deleteReplay(replayId);
+          setReplays(loadReplays());
+          setConfirmDelete(null);
+          setSelectedIndex(0);
+        }}
+        onCancel={() => setConfirmDelete(null)}
+      />
     );
   }
 
   return (
     <div className={styles.container}>
       <div ref={listRef} className={styles.list}>
-        {replays.map((r, i) => {
-          const isSelected = i === selectedIndex;
-          const date = new Date(r.date);
-          const dateStr = date.toLocaleDateString("pt-BR");
-          const timeStr = date.toLocaleTimeString("pt-BR", {
-            hour: "2-digit",
-            minute: "2-digit",
-          });
-          return (
-            <div
-              key={r.id}
-              className={`${styles.card} ${isSelected ? styles.selected : ""}`}
-              onClick={() => {
-                if (isSelected) {
-                  playSelect();
-                  watchReplay(r.id);
-                } else {
-                  playMove();
-                  setSelectedIndex(i);
-                }
-              }}
-            >
-              <div className={styles.cardSprites}>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={playerPath(`/${r.playerCharacter}/face.webp`)}
-                  alt=""
-                  className={styles.sprite}
-                />
-                <span className={styles.vsText}>VS</span>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={npcPath(`/${r.npcType}/face.webp`)}
-                  alt=""
-                  className={styles.sprite}
-                />
-              </div>
-              <div className={styles.cardInfo}>
-                <span className={styles.cardTitle}>
-                  {getPlayerDisplayName(r.playerCharacter)} - nv.
-                  {r.playerLevel ?? r.npcLevel} VS{" "}
-                  {getNpcDisplayName(r.npcType)} - nv.{r.npcLevel}
-                </span>
-                <span className={styles.cardMeta}>
-                  {formatDuration(r.duration)}
-                </span>
-                <span className={styles.cardDate}>
-                  {dateStr} {timeStr}
-                </span>
-              </div>
-              {isSelected && (
-                <div
-                  className={styles.cardActions}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    className={styles.actionBtn}
-                    onClick={() => {
-                      sessionStorage.setItem("replayTarget", r.id);
-                      void navigate("/");
-                    }}
-                  >
-                    Assistir
-                  </button>
-                  <button
-                    className={`${styles.actionBtn} ${styles.actionDanger}`}
-                    onClick={() => setConfirmDelete(r.id)}
-                  >
-                    Excluir
-                  </button>
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {replays.map((r, i) => (
+          <ReplayCard
+            key={r.id}
+            replay={r}
+            isSelected={i === selectedIndex}
+            onActivate={() => {
+              playMove();
+              setSelectedIndex(i);
+            }}
+            onWatch={() => {
+              playSelect();
+              watchReplay(r.id);
+            }}
+            onWatchDirect={() => {
+              sessionStorage.setItem("replayTarget", r.id);
+              void navigate("/");
+            }}
+            onRequestDelete={() => setConfirmDelete(r.id)}
+          />
+        ))}
       </div>
     </div>
   );

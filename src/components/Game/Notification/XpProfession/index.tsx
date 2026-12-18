@@ -1,30 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Medal } from "lucide-react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useProfessionProgress } from "@/contexts/Progress/ProfessionProgressContext";
-import { PROFESSIONS } from "@/data/professions";
-import {
-  DEFAULT_PROFESSION_PROFICIENCY,
-  getProfessionXPToNextLevel,
-} from "@/gameRules/professions/proficiency";
-import type {
-  CharacterProficiencies,
-  ProfessionId,
-} from "@/utils/types/player/profession";
-import styles from "./styles.module.css";
-
-type Segment = {
-  from: number;
-  to: number;
-  duration: number;
-  level: number;
-};
-
-const HIDE_DELAY = 1800;
-
-function getProfessionName(professionId: ProfessionId) {
-  return PROFESSIONS.find((p) => p.id === professionId)?.name ?? professionId;
-}
+import type { CharacterProficiencies } from "@/utils/types/player/profession";
+import { XpBar } from "./XpBar";
+import { buildSegments, findChangedProfession, getProfessionName, HIDE_DELAY } from "./helpers";
 
 export function XpProfessionNotification() {
   const { player } = usePlayer();
@@ -65,74 +44,24 @@ export function XpProfessionNotification() {
     }
     prevProficienciesRef.current = charProficiencies;
 
-    let changedId: ProfessionId | null = null;
-    let changedBefore = DEFAULT_PROFESSION_PROFICIENCY;
-    let changedAfter = DEFAULT_PROFESSION_PROFICIENCY;
+    const changed = findChangedProfession(prev, charProficiencies);
+    if (!changed) return;
 
-    for (const [id, value] of Object.entries(charProficiencies)) {
-      if (!value) continue;
-      const before = prev[id as ProfessionId];
-      if (!before || before.xp !== value.xp || before.level !== value.level) {
-        changedId = id as ProfessionId;
-        changedBefore = before ?? DEFAULT_PROFESSION_PROFICIENCY;
-        changedAfter = value;
-      }
-    }
-
-    if (!changedId) return;
-
-    const oldXP = changedBefore.xp;
-    const oldLevel = changedBefore.level;
-    const newXP = changedAfter.xp;
-    const newLevel = changedAfter.level;
+    const oldLevel = changed.before.level;
+    const newLevel = changed.after.level;
+    const levelsGained = newLevel - oldLevel;
 
     if (animRef.current) cancelAnimationFrame(animRef.current);
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
 
-    const segments: Segment[] = [];
-    const levelsGained = newLevel - oldLevel;
-
-    if (levelsGained === 0) {
-      const xpNeeded = getProfessionXPToNextLevel(oldLevel);
-      segments.push({
-        from: xpNeeded > 0 ? (oldXP / xpNeeded) * 100 : 0,
-        to: xpNeeded > 0 ? (newXP / xpNeeded) * 100 : 0,
-        duration: 1500,
-        level: newLevel,
-      });
-    } else {
-      const firstXpNeeded = getProfessionXPToNextLevel(oldLevel);
-      segments.push({
-        from: firstXpNeeded > 0 ? (oldXP / firstXpNeeded) * 100 : 0,
-        to: 100,
-        duration: 800,
-        level: oldLevel,
-      });
-
-      for (let i = 1; i < levelsGained; i++) {
-        segments.push({
-          from: 0,
-          to: 100,
-          duration: 400,
-          level: oldLevel + i,
-        });
-      }
-
-      const lastXpNeeded = getProfessionXPToNextLevel(newLevel);
-      segments.push({
-        from: 0,
-        to: lastXpNeeded > 0 ? (newXP / lastXpNeeded) * 100 : 0,
-        duration: 800,
-        level: newLevel,
-      });
-    }
+    const segments = buildSegments(changed);
 
     let segIdx = 0;
     let segStart = 0;
 
     setVisible(true);
     setShowArrow(levelsGained > 0);
-    setProfessionName(getProfessionName(changedId));
+    setProfessionName(getProfessionName(changed.id));
     setDisplayLevel(segments[0]!.level);
     setDisplayPct(segments[0]!.from);
 
@@ -175,29 +104,12 @@ export function XpProfessionNotification() {
 
   if (!visible) return null;
 
-  const xpNeeded = getProfessionXPToNextLevel(displayLevel);
-
   return (
-    <div className={styles.container}>
-      <div className="barNotification">
-        <div
-          className={styles.fill}
-          style={{ width: `${Math.min(100, displayPct)}%` }}
-        />
-        <span className="labelNotification">
-          {professionName} Nv.{displayLevel} —{" "}
-          {Math.round(xpNeeded > 0 ? (displayPct / 100) * xpNeeded : 0)}/
-          {xpNeeded} XP
-        </span>
-      </div>
-      <div className={styles.icon}>
-        <Medal size={20} />
-      </div>
-      {showArrow && (
-        <div className={styles.arrow}>
-          <ArrowUp size={20} />
-        </div>
-      )}
-    </div>
+    <XpBar
+      professionName={professionName}
+      displayLevel={displayLevel}
+      displayPct={displayPct}
+      showArrow={showArrow}
+    />
   );
 }

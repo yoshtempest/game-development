@@ -1,55 +1,13 @@
 import type { CharacterId } from "@/data/characters/list";
 import type { ActiveAbility } from "@/utils/types/player/abilities";
-
 import { DOMAIN_EXPANSIONS } from "@/data/characters/domainExpansions";
-import {
-  KILLER_QUEEN_COOLDOWN_MS,
-} from "@/data/characters/srGuaxinim/srGuaxinim";
-import {
-  STACK_EXPLOSION_COOLDOWN_MS,
-  LaricellBiteConstants,
-  LaricellEarringsConstants,
-  LaricellIceWallConstants,
-  LaricellSmokeConstants,
-  LaricellVampireConstants,
-} from "@/data/characters/laricell/laricell";
 import { YVEL_WEAPONS } from "@/data/characters/yvel/yvelWeapons";
-import {
-  DRIKA_ARMS,
-  DRIKA_SIGILO_HP_COST_RATIO,
-} from "@/data/characters/drika/drikaArms";
-import { BabidiBombDropConstants } from "@/data/characters/babidi";
-import {
-  BLINK_ENERGY_COST,
-  CURSED_ENERGY_HEAL_RATIO,
-  DIVERGENT_FIST_COST,
-  PURPLE_SPHERE_ENERGY_PERCENT,
-  RED_SPHERE_ENERGY_PERCENT,
-} from "@/gameRules/battle/cursedEnergy";
+import { DRIKA_ARMS, DRIKA_SIGILO_HP_COST_RATIO } from "@/data/characters/drika/drikaArms";
+import { DIVERGENT_FIST_COST } from "@/gameRules/battle/cursedEnergy";
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
 
-/**
- * Fábrica genérica de habilidade ativa.
- *
- * Existe para que `kind` nunca seja escrito à mão nos registros e para que os
- * campos obrigatórios (`id`, `name`, `description`) sejam cobrados no ponto de
- * criação. Campos opcionais ficam com `ActiveAbility` — sem defaults escondidos
- * que mudariam o balanceamento de quem já existia.
- */
 import { createActiveAbility } from "../base";
 
-
-/** Mordida da Laricell: só existe enquanto a Forma Vampira dura. */
-export function laricellBiteAbility(): ActiveAbility {
-  return createActiveAbility({
-    id: "vampireBite",
-    name: "Mordida",
-    description: `Morde o inimigo à frente (${LaricellBiteConstants.MULTIPLIER}x de dano mágico); a cura vem do vampirismo da forma. Cooldown de ${LaricellBiteConstants.COOLDOWN_MS / 1000}s.`,
-    cooldownMs: LaricellBiteConstants.COOLDOWN_MS,
-    damageType: "magical",
-    requires: "Forma Vampira ativa",
-  });
-}
 
 /**
  * Expansão de Domínio do efeito base (`burst`): nome/descrição saem do registro
@@ -67,6 +25,7 @@ export function domainBurstAbility(characterId: CharacterId): ActiveAbility {
   });
 }
 
+
 /**
  * Expansão de Domínio do natsuki (`kind: "muryokusho"`): o dreno é 0,2% da vida
  * MÁXIMA direto no HP, a cada 50ms — não passa pelo funil de armadura, então
@@ -82,6 +41,7 @@ export function muryokushoAbility(characterId: CharacterId): ActiveAbility {
   });
 }
 
+
 export function hakaiAbility(characterId: CharacterId): ActiveAbility {
   const def = DOMAIN_EXPANSIONS[characterId];
   return createActiveAbility({
@@ -91,6 +51,7 @@ export function hakaiAbility(characterId: CharacterId): ActiveAbility {
     damageType: "true",
   });
 }
+
 
 /**
  * Unlimited Blade Works do yvel (`kind: "unlimitedBladeWorks"`): não causa
@@ -106,6 +67,7 @@ export function unlimitedBladeWorksAbility(): ActiveAbility {
   });
 }
 
+
 /** Sigilo da Drika: troca o braço em uso, pagando 5% da vida atual. */
 /** Sigilo da Drika: troca o braço em uso, pagando parte da vida atual. */
 export function sigiloAbility(): ActiveAbility {
@@ -116,6 +78,7 @@ export function sigiloAbility(): ActiveAbility {
   });
 }
 
+
 /** Troca de arma do Yvel: cada arma tem alcance e sprite próprios. */
 export function weaponSwitchAbility(): ActiveAbility {
   return createActiveAbility({
@@ -123,5 +86,17 @@ export function weaponSwitchAbility(): ActiveAbility {
     name: "Trocar Arma",
     description: `Troca a arma aleatoriamente entre ${YVEL_WEAPONS.length} armas, cada uma com seu próprio alcance.`,
     cost: YVEL_WEAPON_SWITCH_MANA_COST,
+  });
+}
+
+
+/** Punho Divergente do Natsuki: garante duas instâncias no próximo soco. */
+export function divergentFistAbility(): ActiveAbility {
+  return createActiveAbility({
+    id: "divergentFist",
+    name: "Punho Divergente",
+    description:
+      "O próximo golpe passa a ser um soco com 100% de chance de causar 2 instâncias de dano.",
+    cost: DIVERGENT_FIST_COST,
   });
 }

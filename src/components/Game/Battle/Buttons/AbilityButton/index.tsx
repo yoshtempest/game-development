@@ -1,10 +1,14 @@
-import type { CSSProperties } from "react";
-
-import styles from "./styles.module.css";
 import type { Props } from "./types";
 import { CooldownOverlay } from "@/components/Game/Battle/Overlay/Cooldown";
 import { ReadyBurst } from "./ReadyBurst";
 import { useCooldownReturn } from "./useCooldownReturn";
+import { getAbilityClass, getBaseClasses, getButtonStyle } from "./helpers";
+import {
+  AbilityLabel,
+  CooldownBadge,
+  CostBadge,
+  CountBadges,
+} from "./parts";
 
 /**
  * Botão base unificado para todas as habilidades de batalha.
@@ -17,6 +21,10 @@ import { useCooldownReturn } from "./useCooldownReturn";
  * - `combo`: Ação de combo (sem cooldown, apenas visual)
  * - `custom`: Totalmente customizado (usa classes do próprio botão)
  */
+
+// Legado: o container de combo usa esta classe literal, fora do CSS module.
+const COMBO_CONTAINER_CLASS = '$c("container")';
+
 export function AbilityButton({
   type,
   ready = true,
@@ -58,74 +66,27 @@ export function AbilityButton({
     remaining,
   });
 
-  // Helper para pegar classe customizada ou padrão
-  const c = (key: keyof CustomAbilityClasses) =>
-    customClasses?.[key] ?? styles[key];
-
-  // Conteúdo do label
-  const renderLabel = () => (
-    <span className={`${c("abilityLabel")} ${c("label")}`}>
-      {icon}
-      {label ?? name?.toUpperCase()}
-    </span>
-  );
-
-  // Cooldown badge
-  const renderCooldown = () => {
-    if (type !== "standard" || !showCooldown) return null;
-    if (ready || remaining <= 0) return null;
-    const text = cooldownText ?? `${remaining.toFixed(1)}s`;
-    return <span className={c("cooldown")}>{text}</span>;
-  };
-
-  // Cost/value badge
-  const renderCost = () => {
-    if (type === "count" && costText)
-      return <span className={c("cost")}>{costText}</span>;
-    if (type === "hold" && valueText)
-      return <span className={c("value")}>{valueText}</span>;
-    if (type === "hold" && costText)
-      return <span className={c("cost")}>{costText}</span>;
-    return null;
-  };
-
-  // Dynamic label for count type
+  const baseClasses = getBaseClasses({
+    type,
+    ready,
+    disabled,
+    full,
+    className,
+    customClasses,
+    extraProps,
+    locked,
+  });
+  const inlineStyle = getButtonStyle({
+    style,
+    image,
+    imagePosition,
+    imageSize,
+    type,
+    accent,
+    background,
+  });
   const charges = extraProps?.charges as number | undefined;
 
-  // Dynamic label for count type
-
-  const baseClasses = [
-    c("button"),
-    type !== "combo" && "abilityButton",
-    type === "standard" && ready ? c("ready") : "",
-    type === "custom" && extraProps?.active ? c("active") : "",
-    type === "custom" && extraProps?.depleted ? c("depleted") : "",
-    full ? c("full") : "",
-    locked ? "abilityDisabled" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const inlineStyle: CSSProperties = {
-    ...style,
-
-    ...(image && {
-      backgroundImage: `url("${image}")`,
-      backgroundSize: imageSize,
-      backgroundPosition: imagePosition,
-      backgroundRepeat: "no-repeat",
-    }),
-
-    ...(type === "domain" && {
-      "--domain-accent": accent,
-      ...(background && {
-        backgroundImage: `url("${background}")`,
-      }),
-    }),
-  };
-
-  // Hold behavior (pointer capture)
   if (type === "hold") {
     return (
       <button
@@ -147,19 +108,34 @@ export function AbilityButton({
         }}
         onPointerCancel={onRelease}
       >
-        {valueText && <span className={c("value")}>{valueText}</span>}
-        {renderLabel()}
-        {renderCost()}
+        {valueText && (
+          <span className={getAbilityClass("value", customClasses)}>
+            {valueText}
+          </span>
+        )}
+        <AbilityLabel
+          icon={icon}
+          text={label ?? name?.toUpperCase()}
+          customClasses={customClasses}
+        />
+        <CostBadge
+          type={type}
+          costText={costText}
+          valueText={valueText}
+          customClasses={customClasses}
+        />
         {renderExtra?.beforeLabel}
       </button>
     );
   }
 
-  // Combo type (different structure)
   if (type === "combo") {
     return (
-      <div className={`$c("container") ${className ?? ""}`}>
-        <button className={c("button")} onPointerDown={onClick}>
+      <div className={`${COMBO_CONTAINER_CLASS} ${className ?? ""}`}>
+        <button
+          className={getAbilityClass("button", customClasses)}
+          onPointerDown={onClick}
+        >
           {icon}
         </button>
       </div>
@@ -178,14 +154,25 @@ export function AbilityButton({
       {cooldown.cooling && <CooldownOverlay progress={cooldown.progress} />}
       {cooldown.flash && <ReadyBurst />}
       {renderExtra?.beforeLabel}
-      {type === "count" && (
-        <span className={c("count")}>
-          {count}/{maxCount}
-        </span>
+      <CountBadges
+        showCount={type === "count"}
+        count={count}
+        maxCount={maxCount}
+        charges={charges}
+        customClasses={customClasses}
+      />
+      {type === "standard" && showCooldown && !ready && !(remaining <= 0) && (
+        <CooldownBadge
+          text={cooldownText ?? `${remaining.toFixed(1)}s`}
+          customClasses={customClasses}
+        />
       )}
-      {charges && <span className={c("charges")}>{charges}x</span>}
-      {renderCooldown()}
-      {renderCost()}
+      <CostBadge
+        type={type}
+        costText={costText}
+        valueText={valueText}
+        customClasses={customClasses}
+      />
       {renderExtra?.afterLabel}
       {renderExtra?.afterCooldown}
     </button>

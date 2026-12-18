@@ -1,54 +1,40 @@
 import {
   CONTENT_DOWNLOAD_HEADER,
-  CONTENT_MANIFEST_FILE,
   CONTENT_PACKS,
   getContentCacheName,
-  getPackIdForAssetPath,
 } from "@/data/content/packs";
-import type { ContentPackDef, ContentPackId } from "@/data/content/packs";
+import type { ContentPackId } from "@/data/content/packs";
+import { downloadMissingFiles, getCachedUrls } from "./contentPack/cache";
+import { loadContentManifest } from "./contentPack/manifest";
+import {
+  getContentPackStatus,
+} from "./contentPack/types";
+import type {
+  ContentPackInfo,
+  ContentStorageEstimate,
+  DownloadProgress,
+  Manifest,
+} from "./contentPack/types";
 
-export type ContentPackStatus = "installed" | "partial" | "pending";
-
-export type ContentPackInfo = ContentPackDef & {
-  status: ContentPackStatus;
-  totalFiles: number;
-  totalBytes: number;
-  cachedFiles: number;
-  cachedBytes: number;
-};
-
-export type ContentManifestFile = { url: string; size: number };
-
-export type ContentStorageEstimate = { usage: number; quota: number };
-
-/** Progresso do download em arquivos (não bytes: é o que o loop conhece). */
-export type DownloadProgress = { done: number; total: number };
-
-/**
- * Arquivos em paralelo por download. Seis é o limite de conexões por origem
- * do HTTP/1.1; acima disso as requisições só enfileiram no browser e travam
- * o carregamento dos sprites da cena atual.
- */
-const DOWNLOAD_CONCURRENCY = 6;
+export type {
+  ContentPackStatus,
+  ContentPackInfo,
+  ContentStorageEstimate,
+  DownloadProgress,
+} from "./contentPack/types";
 
 /**
- * Pacotes de conteúdo offline sobre o Cache Storage.
- *
- * Cada pacote é um cache próprio (`content-<id>`) preenchido a partir do
- * `content-manifest.json` do build; o service worker consulta esses caches
- * antes da rede. O estado (instalado/parcial/pendente) é sempre derivado do
- * cache, nunca guardado em `localStorage`: o browser pode despejar o Cache
- * Storage sozinho sob pressão de espaço, e um flag salvo à parte mentiria.
- *
- * `cacheStorage`, `fetcher` e `baseUrl` entram pelo constructor para o
- * serviço não depender de `window` e poder rodar com dublês.
+ * Pacotes de conteúdo offline sobre o Cache Storage. O estado é sempre
+ * derivado do cache, nunca de `localStorage`: o browser pode despejar o Cache
+ * Storage sob pressão de espaço. `cacheStorage`, `fetcher` e `baseUrl` entram
+ * pelo constructor para o serviço não depender de `window`.
  */
 export class ContentPackService {
   private readonly cacheStorage: CacheStorage;
   private readonly fetcher: typeof fetch;
   private readonly baseUrl: string;
   private readonly origin: string;
-  private manifest: Map<ContentPackId, ContentManifestFile[]> | null = null;
+  private manifest: Manifest | null = null;
 
   constructor(
     cacheStorage: CacheStorage,
@@ -62,33 +48,14 @@ export class ContentPackService {
     this.origin = origin;
   }
 
-  /**
-   * Lê o manifesto uma vez por instância. A URL vira absoluta via `new URL`
-   * para casar exatamente com a chave que o browser usa quando o jogo pede o
-   * mesmo arquivo por `<img src>` (espaço e acento já percent-encoded).
-   */
-  async loadManifest(): Promise<Map<ContentPackId, ContentManifestFile[]>> {
+  async loadManifest(): Promise<Manifest> {
     if (this.manifest) return this.manifest;
-
-    const res = await this.fetcher(`${this.baseUrl}${CONTENT_MANIFEST_FILE}`, {
-      cache: "no-cache",
-    });
-    if (!res.ok) throw new Error(`manifesto indisponível (${res.status})`);
-    const data = (await res.json()) as {
-      files: { path: string; size: number }[];
-    };
-
-    const grouped = new Map<ContentPackId, ContentManifestFile[]>();
-    for (const file of data.files) {
-      const id = getPackIdForAssetPath(file.path);
-      const url = new URL(`${this.baseUrl}assets/${file.path}`, this.origin)
-        .href;
-      const list = grouped.get(id) ?? [];
-      list.push({ url, size: file.size });
-      grouped.set(id, list);
-    }
-    this.manifest = grouped;
-    return grouped;
+    this.manifest = await loadContentManifest(
+      this.fetcher,
+      this.baseUrl,
+      this.origin,
+    );
+    return this.manifest;
   }
 
   async listPacks(): Promise<ContentPackInfo[]> {
@@ -97,7 +64,7 @@ export class ContentPackService {
 
     for (const def of CONTENT_PACKS) {
       const files = manifest.get(def.id) ?? [];
-      const cached = await this.getCachedUrls(def.id);
+      const cached = await getCachedUrls(this.cacheStorage, def.id);
       let cachedFiles = 0;
       let cachedBytes = 0;
       let totalBytes = 0;
@@ -111,7 +78,7 @@ export class ContentPackService {
 
       result.push({
         ...def,
-        status: getStatus(cachedFiles, files.length),
+        status: getContentPackStatus(cachedFiles, files.length),
         totalFiles: files.length,
         totalBytes,
         cachedFiles,
@@ -122,10 +89,8 @@ export class ContentPackService {
   }
 
   /**
-   * Baixa só o que falta no pacote, então retomar um download interrompido
-   * (aba fechada, rede caiu) não repete o que já foi gravado. Arquivo que
-   * falhar fica de fora e o pacote termina como "parcial", não como erro: o
-   * resto do conteúdo continua útil offline.
+   * Baixa só o que falta no pacote; retomar um download interrompido não
+   * repete o que já foi gravado.
    */
   async download(
     id: ContentPackId,
@@ -133,35 +98,20 @@ export class ContentPackService {
     onProgress: (progress: DownloadProgress) => void,
   ): Promise<void> {
     const manifest = await this.loadManifest();
-    const cached = await this.getCachedUrls(id);
+    const cached = await getCachedUrls(this.cacheStorage, id);
     const missing = (manifest.get(id) ?? []).filter((f) => !cached.has(f.url));
     const cache = await this.cacheStorage.open(getContentCacheName(id));
 
-    let done = 0;
-    let next = 0;
-    onProgress({ done, total: missing.length });
-
-    const worker = async (): Promise<void> => {
-      while (next < missing.length && !signal.aborted) {
-        const file = missing[next];
-        next += 1;
-        if (!file) continue;
-        try {
-          const res = await this.fetcher(file.url, {
-            signal,
-            headers: { [CONTENT_DOWNLOAD_HEADER]: "1" },
-          });
-          if (res.ok) await cache.put(file.url, res);
-        } catch {
-          if (signal.aborted) return;
-        }
-        done += 1;
-        onProgress({ done, total: missing.length });
-      }
-    };
-
-    await Promise.all(
-      Array.from({ length: DOWNLOAD_CONCURRENCY }, () => worker()),
+    await downloadMissingFiles(
+      missing,
+      cache,
+      (url, init) =>
+        this.fetcher(url, {
+          ...init,
+          headers: { [CONTENT_DOWNLOAD_HEADER]: "1" },
+        }),
+      signal,
+      (done, total) => onProgress({ done, total }),
     );
   }
 
@@ -169,11 +119,7 @@ export class ContentPackService {
     await this.cacheStorage.delete(getContentCacheName(id));
   }
 
-  /**
-   * Quanto a origem inteira ocupa (pacotes + cache de runtime + precache).
-   * `null` quando o browser não expõe a API — a tela some com o total em vez
-   * de mostrar zero.
-   */
+  /** Quanto a origem inteira ocupa; `null` se o browser não expõe a API. */
   async estimate(): Promise<ContentStorageEstimate | null> {
     if (typeof navigator === "undefined" || !navigator.storage?.estimate) {
       return null;
@@ -182,11 +128,7 @@ export class ContentPackService {
     return { usage, quota };
   }
 
-  /**
-   * Pede armazenamento persistente antes do primeiro download. Sem isso o
-   * browser trata o Cache Storage como "best effort" e pode apagar centenas
-   * de MB baixados de propósito na primeira faxina de espaço.
-   */
+  /** Pede persistência antes do primeiro download. */
   async requestPersistence(): Promise<void> {
     if (typeof navigator === "undefined" || !navigator.storage?.persist) return;
     try {
@@ -195,17 +137,4 @@ export class ContentPackService {
       return;
     }
   }
-
-  private async getCachedUrls(id: ContentPackId): Promise<Set<string>> {
-    const name = getContentCacheName(id);
-    if (!(await this.cacheStorage.has(name))) return new Set();
-    const keys = await (await this.cacheStorage.open(name)).keys();
-    return new Set(keys.map((req) => req.url));
-  }
-}
-
-function getStatus(cached: number, total: number): ContentPackStatus {
-  if (total > 0 && cached >= total) return "installed";
-  if (cached > 0) return "partial";
-  return "pending";
 }
