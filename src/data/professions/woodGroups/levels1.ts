@@ -1,0 +1,98 @@
+export const woodEntries1 = [
+  {
+    level: 0,
+    commonId: "ash_wood",
+    rareId: "jonik_ash_wood",
+    rareChance: 0.05,
+  },
+  {
+    level: 5,
+    commonId: "hazel_wood",
+    rareId: "babezel_wood",
+    rareChance: 0.05,
+  },
+  {
+    level: 10,
+    commonId: "chestnut_wood",
+    rareId: "rare_chestnut_wood",
+    rareChance: 0.05,
+  },
+  {
+    level: 15,
+    commonId: "apiwood",
+    rareId: "premier_api_wood",
+    rareChance: 0.05,
+  },
+  {
+    level: 20,
+    commonId: "birch_wood",
+    rareId: "rare_birch_wood",
+    rareChance: 0.06,
+  },
+  {
+    level: 25,
+    commonId: "baobab_wood",
+    rareId: "rare_baobab_wood",
+    rareChance: 0.06,
+  },
+  {
+    level: 30,
+    commonId: "weeping_willow_wood",
+    rareId: "rare_weeping_willow_wood",
+    rareChance: 0.06,
+  },
+  {
+    level: 35,
+    commonId: "citronana_wood",
+    rareId: "rare_citronana_wood",
+    rareChance: 0.06,
+  },
+  {
+    level: 40,
+    commonId: "baby_redwood_wood",
+    rareId: "rare_baby_redwood_wood",
+    rareChance: 0.06,
+  },
+  {
+    level: 45,
+    commonId: "pooplar_wood",
+    rareId: "rare_pooplar_wood",
+    rareChance: 0.07,
+  },
+  {
+    level: 50,
+    commonId: "hornbeam_wood",
+    rareId: "rare_hornbeam_wood",
+    rareChance: 0.07,
+  },
+  {
+    level: 55,
+    commonId: "tadbole_wood",
+    rareId: "rare_tadbole_wood",
+    rareChance: 0.07,
+  },
+  {
+    level: 60,
+    commonId: "climbing_tree",
+    rareId: "rare_climbing_tree",
+    rareChance: 0.07,
+  },
+  {
+    level: 65,
+    commonId: "frozen_wood",
+    rareId: "rare_frozen_wood",
+    rareChance: 0.07,
+  },
+  {
+    level: 70,
+    commonId: "yew_wood",
+    rareId: "rare_yew_wood",
+    rareChance: 0.07,
+  },
+  {
+    level: 75,
+    commonId: "prickly_wood",
+    rareId: "rare_prickly_wood",
+    rareChance: 0.08,
+  },
+] as const;

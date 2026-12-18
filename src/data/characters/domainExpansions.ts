@@ -66,98 +66,14 @@ export type DomainExpansionForm = "vastolord";
  */
 export const DOMAIN_SHATTER_MS = ONE_THOUSAND_FIVE_HUNDRED_MS;
 
-export const DOMAIN_EXPANSIONS: Record<CharacterId, DomainExpansionDefinition> =
-  {
-    marshadow: {
-      name: "Mugetsu",
-      description:
-        "Teleporta para a ponta mais próxima do mapa e varre tudo, causando 100% da vida máxima a quem atravessa.",
-      accent: "#8b5cf6",
-      kind: "mugetsu",
-      hasBackgroundArt: true,
-    },
-    drika: {
-      name: "Tribunal Sem Fim",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#f59e0b",
-      kind: "burst",
-    },
-    yvel: {
-      name: "Unlimited Blade Works",
-      description:
-        "Abre o arsenal infinito: por um tempo, escolha qualquer arma a qualquer momento, sem custo de mana. A batalha pausa enquanto você escolhe.",
-      accent: "#f97316",
-      kind: "unlimitedBladeWorks",
-    },
-    samurion: {
-      name: "Poço dos Gigantes",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#a16207",
-      kind: "burst",
-    },
-    srGuaxinim: {
-      name: "Abismo Carmesim",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#ef4444",
-      kind: "burst",
-      hasBackgroundArt: true,
-    },
-    yra: {
-      name: "Maré Abissal",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#06b6d4",
-      kind: "burst",
-    },
-    babidi: {
-      name: "Machine Gama",
-      description:
-        "Invoca a Machine Gama: o jogador assume a entidade, que dispara mísseis teleguiados ao inimigo.",
-      accent: "#d946ef",
-      kind: "machineGama",
-      hasBackgroundArt: true,
-    },
-    natsuki: {
-      name: "Muryōkūsho",
-      description:
-        "Expande um domínio que congela o mundo e drena 0,2% da vida máxima de todos os inimigos a cada 50ms, por 5s.",
-      accent: "#3b82f6",
-      kind: "muryokusho",
-      hasBackgroundArt: true,
-    },
-    laricell: {
-      name: "Campo Fulminante",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#eab308",
-      kind: "burst",
-    },
-    camyKaze: {
-      name: "Horizonte Rubro",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#ec4899",
-      kind: "burst",
-    },
-    ematron: {
-      name: "Hakai",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#14b8a6",
-      kind: "hakai",
-      hasBackgroundArt: true,
-    },
-    levi: {
-      name: "Explosão Galática",
-      description:
-        "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
-      accent: "#52525b",
-      kind: "burst",
-    },
-  };
+import { domainExpansions1 } from "./domainGroups/expansions1";
+import { domainExpansions2 } from "./domainGroups/expansions2";
+
+/** Domínios divididos por personagem e remontados no registro único. */
+export const DOMAIN_EXPANSIONS: Record<CharacterId, DomainExpansionDefinition> = {
+  ...domainExpansions1,
+  ...domainExpansions2,
+};
 
 /**
  * Fator do dano especial do domínio da Forma Vastolord no NPC principal.

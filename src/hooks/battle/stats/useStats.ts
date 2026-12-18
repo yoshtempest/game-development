@@ -49,21 +49,12 @@ export function useBattleStats({
   const { getBonus, getElementDamageBonus } = useTitles();
   const { getEquippedItem, equipmentRevision } = useEquipment();
 
-  const savedChar = progress[player.character];
   // Luta amistosa: o NV.100 é um molde comum — ninguém leva nível, pontos ou
   // fome do save para a arena. Equipamento/título seguem valendo (são parte
   // da build), mas a base de stats é idêntica para os dois lados.
   const baseChar = useMemo(
-    () =>
-      friendlyLevel100
-        ? {
-            ...savedChar,
-            level: FRIENDLY_PVP_LEVEL,
-            hunger: 100,
-            stats: FRIENDLY_PVP_STATS,
-          }
-        : savedChar,
-    [friendlyLevel100, savedChar],
+    () => getBaseCharForBattle(friendlyLevel100, progress[player.character]),
+    [friendlyLevel100, player.character, progress],
   );
 
   const equipment = useMemo(

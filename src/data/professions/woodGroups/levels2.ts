@@ -1,0 +1,93 @@
+export const woodEntries2 = [
+  {
+    level: 80,
+    commonId: "mosscandel_wood",
+    rareId: "rare_mosscandel_wood",
+    rareChance: 0.08,
+  },
+  {
+    level: 85,
+    commonId: "marmalot_wood",
+    rareId: "rare_marmalot_wood",
+    rareChance: 0.08,
+  },
+  {
+    level: 90,
+    commonId: "elderberry_wood",
+    rareId: "rare_elderberry_wood",
+    rareChance: 0.08,
+  },
+  {
+    level: 95,
+    commonId: "sylvan_wood",
+    rareId: "rare_sylvan_wood",
+    rareChance: 0.08,
+  },
+  {
+    level: 100,
+    commonId: "dry_wood",
+    rareId: "rare_dry_wood",
+    rareChance: 0.09,
+  },
+  {
+    level: 105,
+    commonId: "cherry_tree_wood",
+    rareId: "rare_cherry_tree_wood",
+    rareChance: 0.09,
+  },
+  {
+    level: 110,
+    commonId: "divi_divi_wood",
+    rareId: "divi_up_wood",
+    rareChance: 0.09,
+  },
+  {
+    level: 115,
+    commonId: "kokonut_wood",
+    rareId: "rare_kokonut_wood",
+    rareChance: 0.09,
+  },
+  {
+    level: 120,
+    commonId: "mahogany_wood",
+    rareId: "rare_mahogany_wood",
+    rareChance: 0.09,
+  },
+  {
+    level: 125,
+    commonId: "bramble_wood",
+    rareId: "rare_bramble_wood",
+    rareChance: 0.1,
+  },
+  {
+    level: 130,
+    commonId: "carya_wood",
+    rareId: "rare_carya_wood",
+    rareChance: 0.1,
+  },
+  {
+    level: 135,
+    commonId: "twisted_seaweed_wood",
+    rareId: "rare_twisted_seaweed_wood",
+    rareChance: 0.1,
+  },
+  {
+    level: 140,
+    commonId: "despair_tree_wood",
+    rareId: "desolation_wood",
+    rareChance: 0.1,
+  },
+  {
+    level: 145,
+    commonId: "nonbeeching_wood",
+    rareId: "madness_wood",
+    rareChance: 0.1,
+  },
+  {
+    level: 150,
+    commonId: "astracacia",
+    rareId: "moon_of_changing_eras",
+    rareChance: 0.1,
+  },
+  { level: 155, commonId: "luzyl", rareId: "lazu_luzyl", rareChance: 0.1 },
+] as const;

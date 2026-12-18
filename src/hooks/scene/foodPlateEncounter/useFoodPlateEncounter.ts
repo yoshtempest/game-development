@@ -24,7 +24,6 @@ import {
   RAPARIGA_SPAWN_CHANCE,
   RAPARIGA_EAT_DURATION_MS,
   STEP_MS,
-  TURN_MS,
   buildRaparigaRoute,
   buildLeaveRoute,
   getRaparigaWalkSprite,

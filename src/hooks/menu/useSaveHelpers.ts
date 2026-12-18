@@ -1,5 +1,6 @@
 import type { SlotIndex } from "@/services/save/slotManager";
-import { loadGameForSlot, isSlotUsed, ALL_SAVE_SLOTS, getActiveSlot } from "@/services/save/slotManager";
+import { isSlotUsed, ALL_SAVE_SLOTS, getActiveSlot } from "@/services/save/slotManager";
+import { loadGameForSlot } from "@/services/save/saveService";
 import type { SaveItem } from "@/services/save/saveItem";
 import { getSceneLabel } from "@/utils/sceneImages";
 

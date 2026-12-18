@@ -10,138 +10,15 @@ type ChestDropTable = {
   petDropChance: number;
 };
 
+import { chestTables1 } from "./tables/tables1";
+import { chestTables2 } from "./tables/tables2";
+
+/** Tabelas de baú divididas por raridade e remontadas aqui. */
 export const CHEST_DROP_TABLES: Record<NPCClass, ChestDropTable> = {
-  common: {
-    materialWeights: {
-      hungry_essence: 70,
-      figurant_totem: 30,
-      xp_potion_common: 15,
-    },
-    equipmentRankWeights: {
-      1: 50,
-      2: 30,
-      3: 13,
-      4: 5,
-      5: 2,
-      6: 0,
-      7: 0,
-      8: 0,
-      9: 0,
-      0: 0,
-      EX: 0,
-    },
-    petDropChance: 0.01,
-  },
-  rare: {
-    materialWeights: { rare_scale: 60, goat_horn: 40, xp_potion_rare: 12 },
-    equipmentRankWeights: {
-      1: 15,
-      2: 30,
-      3: 25,
-      4: 15,
-      5: 10,
-      6: 4,
-      7: 1,
-      8: 0,
-      9: 0,
-      0: 0,
-      EX: 0,
-    },
-    petDropChance: 0.03,
-  },
-  epic: {
-    materialWeights: { epic_core: 100, xp_potion_epic: 10 },
-    equipmentRankWeights: {
-      1: 5,
-      2: 10,
-      3: 20,
-      4: 20,
-      5: 20,
-      6: 12,
-      7: 8,
-      8: 4,
-      9: 1,
-      0: 0,
-      EX: 0,
-    },
-    petDropChance: 0.07,
-  },
-  boss: {
-    materialWeights: { boss_soul: 100, xp_potion_boss: 8 },
-    equipmentRankWeights: {
-      1: 0,
-      2: 5,
-      3: 10,
-      4: 15,
-      5: 20,
-      6: 18,
-      7: 15,
-      8: 12,
-      9: 5,
-      0: 0,
-      EX: 0,
-    },
-    petDropChance: 0.12,
-  },
-  legendary: {
-    materialWeights: { legendary_fragment: 100, xp_potion_legendary: 5 },
-    equipmentRankWeights: {
-      1: 0,
-      2: 0,
-      3: 2,
-      4: 5,
-      5: 10,
-      6: 15,
-      7: 20,
-      8: 18,
-      9: 15,
-      0: 10,
-      EX: 5,
-    },
-    petDropChance: 0.2,
-  },
-  supreme: {
-    materialWeights: {
-      boss_soul: 60,
-      legendary_fragment: 100,
-      xp_potion_legendary: 5,
-    },
-    equipmentRankWeights: {
-      1: 0,
-      2: 0,
-      3: 0,
-      4: 0,
-      5: 5,
-      6: 10,
-      7: 15,
-      8: 20,
-      9: 25,
-      0: 15,
-      EX: 10,
-    },
-    petDropChance: 0.3,
-  },
-  omega: {
-    materialWeights: {
-      legendary_fragment: 100,
-      xp_potion_legendary: 10,
-    },
-    equipmentRankWeights: {
-      1: 0,
-      2: 0,
-      3: 0,
-      4: 0,
-      5: 0,
-      6: 5,
-      7: 10,
-      8: 15,
-      9: 25,
-      0: 25,
-      EX: 20,
-    },
-    petDropChance: 0.5,
-  },
+  ...chestTables1,
+  ...chestTables2,
 };
+
 
 export type ChestDropResult = {
   materials: Array<{ id: string; name: string; qty: number }>;
