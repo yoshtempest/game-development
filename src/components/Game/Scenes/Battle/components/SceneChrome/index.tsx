@@ -1,0 +1,183 @@
+import type { ComponentProps } from "react";
+import { memo } from "react";
+import { BattleHUD } from "@/components/Game/Battle/HUD";
+import { ComboDisplay } from "@/components/Game/Battle/Effects/ComboDisplay";
+import { StatusEffects } from "@/components/Game/Battle/Effects/StatusEffects";
+import { BattleIntro } from "@/components/Game/Battle/Modal/Intro";
+import { TimeRewindOverlay } from "@/components/Game/Battle/Effects/SrGuaxinim/TimeRewindOverlay";
+import { DomainBurstOverlay } from "@/components/Game/Battle/Effects/Domain/DomainBurstOverlay";
+import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
+import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
+import { AlfaAbility } from "@/components/Game/Battle/Effects/Ability/AlfaAbility";
+import {
+  RemoteDomainBackground,
+  RemoteScreenOverlays,
+} from "@/components/Game/Battle/RemoteVisuals";
+import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
+import { BattleBackground } from "../Background";
+
+const MemoBattleHUD = memo(BattleHUD);
+
+type Props = {
+  effectiveBackground: string | undefined;
+  zoom: number;
+  adjustedBgX: number;
+  adjustedBgY: number;
+  shake: { x: number; y: number };
+  tvFlash: boolean;
+  domainBackgroundActive: boolean;
+  domainExpansionArt: string | undefined;
+  domainShattering: boolean;
+  battlePaused: boolean;
+  remoteVisuals: RemoteBattleVisuals | null;
+  battleHudProps: ComponentProps<typeof BattleHUD>;
+  hudPartner: ComponentProps<typeof BattleHUD>["partner"];
+  comboCount: number;
+  comboRank: string;
+  comboProgress: number;
+  nextRank: string | null;
+  showIntro: boolean;
+  isTraining: boolean | undefined;
+  playerCharacter: ComponentProps<typeof BattleHUD>["playerCharacter"];
+  npcType: string;
+  introAudioSrc: string | undefined;
+  skipIntro: () => void;
+  navigate: (delta: number) => void;
+  isAlfa: boolean;
+  rewinding: boolean;
+  timePoliceVisible: boolean;
+  domainBurstActive: boolean;
+  domainName: string;
+  domainAccent: string;
+  specialIntroAbility: ComponentProps<typeof SpecialIntro>["ability"];
+  specialIntroActive: boolean;
+  specialIntroCharacter: ComponentProps<typeof SpecialIntro>["character"];
+  specialIntroForm: ComponentProps<typeof SpecialIntro>["form"];
+  alfaDigActive: boolean;
+};
+
+/**
+ * Camadas que ficam acima do fundo e abaixo/ao lado do mapa: HUD, intro da
+ * batalha, domínio e efeitos de tela. A ordem dos filhos é a ordem de z-index
+ * da cena, então o `BattleScene` só monta os props e delega o JSX aqui.
+ */
+export function BattleSceneChrome({
+  effectiveBackground,
+  zoom,
+  adjustedBgX,
+  adjustedBgY,
+  shake,
+  tvFlash,
+  domainBackgroundActive,
+  domainExpansionArt,
+  domainShattering,
+  battlePaused,
+  remoteVisuals,
+  battleHudProps,
+  hudPartner,
+  comboCount,
+  comboRank,
+  comboProgress,
+  nextRank,
+  showIntro,
+  isTraining,
+  playerCharacter,
+  npcType,
+  introAudioSrc,
+  skipIntro,
+  navigate,
+  isAlfa,
+  rewinding,
+  timePoliceVisible,
+  domainBurstActive,
+  domainName,
+  domainAccent,
+  specialIntroAbility,
+  specialIntroActive,
+  specialIntroCharacter,
+  specialIntroForm,
+  alfaDigActive,
+}: Props) {
+  return (
+    <>
+      <BattleBackground
+        effectiveBackground={effectiveBackground}
+        zoom={zoom}
+        adjustedBgX={adjustedBgX}
+        adjustedBgY={adjustedBgY}
+        shake={shake}
+        tvFlash={tvFlash}
+      />
+      {/* Preenchimento do domínio: PRIMEIRO filho do `.Master`, para pintar
+          como o `backgroundImage` da batalha — acima do fundo, abaixo de todo
+          o resto (HUD do jogador e do NPC, ComboDisplay, SceneMap, intros) por
+          ordem de DOM + z-index 0. Posicionado com `inset: 0`. A quebra do
+          vidro (quando sobra inimigo) também mora aqui. */}
+      <DomainExpansionBackground
+        active={domainBackgroundActive}
+        src={domainExpansionArt}
+        shattering={domainShattering}
+        paused={battlePaused}
+      />
+      <RemoteDomainBackground
+        visuals={remoteVisuals}
+        localActive={domainBackgroundActive}
+        paused={battlePaused}
+      />
+
+      <MemoBattleHUD {...battleHudProps} partner={hudPartner} />
+      <ComboDisplay
+        count={comboCount}
+        rank={comboRank}
+        progress={comboProgress}
+        nextRank={nextRank}
+      />
+      <StatusEffects />
+      {showIntro && !isTraining && (
+        <BattleIntro
+          playerCharacter={playerCharacter}
+          npcType={npcType}
+          introAudioSrc={introAudioSrc}
+          onSkip={skipIntro}
+          onFlee={() => navigate(-1)}
+          isAlfa={isAlfa}
+        />
+      )}
+
+      <TimeRewindOverlay
+        active={rewinding}
+        timePoliceVisible={timePoliceVisible}
+      />
+
+      <DomainBurstOverlay
+        active={domainBurstActive}
+        name={domainName}
+        accent={domainAccent}
+        paused={battlePaused}
+      />
+
+      {/* Renderizado antes do `.SceneMap`: fica acima do fundo da batalha,
+          mas abaixo do jogador/NPCs (que são filhos do SceneMap). A Expansão
+          de Domínio é especial: ela tem intro própria (varredura) e o
+          SpecialIntro fica restrito às habilidades normais. */}
+      {specialIntroAbility === "domainExpansion" ? (
+        <DomainExpansionIntro
+          active={specialIntroActive}
+          character={specialIntroCharacter}
+          paused={battlePaused}
+        />
+      ) : (
+        <SpecialIntro
+          active={specialIntroActive}
+          character={specialIntroCharacter}
+          ability={specialIntroAbility}
+          form={specialIntroForm}
+          paused={battlePaused}
+        />
+      )}
+
+      <RemoteScreenOverlays visuals={remoteVisuals} paused={battlePaused} />
+      <AlfaAbility active={alfaDigActive} npcType={npcType} />
+    </>
+  );
+}

@@ -5,10 +5,7 @@ import { useGameControls } from "@/contexts/GameControlsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 import { findFlyingPortal } from "@/legacy/babidiPortals/gameRules/portalFlight";
-import {
-  bodyHeight,
-  resolvePortalY,
-} from "@/legacy/babidiPortals/gameRules/portalGeometry";
+import { resolvePortalY } from "@/legacy/babidiPortals/gameRules/portalGeometry";
 import {
   clampPortalX,
   cyclePortalSelection,
@@ -18,13 +15,13 @@ import {
   BABIDI_PORTAL_KINDS,
   BabidiPortalConstants,
 } from "@/legacy/babidiPortals/constants";
-import { PORTAL_TIME_ID } from "@/legacy/babidiPortals/hooks/usePortalLocks";
+import {
+  buildPortalControlLayer,
+  createFlyingPortal,
+  portalCostFor,
+} from "./portalFlowActions";
 
-import type { GameControlLayer } from "@/utils/types/player/controls";
-import type {
-  BabidiPortal,
-  BabidiPortalGhost,
-} from "@/legacy/babidiPortals/types";
+import type { BabidiPortalGhost } from "@/legacy/babidiPortals/types";
 import type {
   PortalDirection,
   PortalFlowPhase,
@@ -137,27 +134,19 @@ export function usePortalFlow({
     }
 
     const mana = battleManaRef.current;
-    const max = mana?.playerMaxMana ?? 0;
-    const cost = Math.ceil(max * BabidiPortalConstants.COST_RATIO);
+    const cost = portalCostFor(mana?.playerMaxMana ?? 0);
     if (cost > 0 && mana && !mana.consumeMana(cost)) {
       endFlow();
       return;
     }
 
-    const handY = player.y - bodyHeight(PLAYER_SIZE) * 0.55;
-    const portal: BabidiPortal = {
-      id: `${PORTAL_TIME_ID}-${counterRef.current++}`,
-      kind: target.kind,
-      phase: "flying",
-      x: player.x,
-      y: handY,
-      startX: player.x,
-      startY: handY,
-      targetX: target.x,
-      targetY: target.y,
-      startTime: Date.now(),
+    const portal = createFlyingPortal(
+      target,
+      player,
+      PLAYER_SIZE,
+      counterRef.current++,
       cost,
-    };
+    );
 
     commitPortals([...portalsRef.current, portal]);
     playSoundRef.current("openPortal");
@@ -216,47 +205,12 @@ export function usePortalFlow({
     engageLocks(now);
     playSoundRef.current("blink");
 
-    const layer: GameControlLayer = {
-      onConfirm: () => {
-        confirmInputRef.current();
-        return true;
-      },
-      onConfirmRelease: () => {},
-      onCancel: () => {
-        cancelInputRef.current();
-        return true;
-      },
-      onCancelRelease: () => {},
-      onLeft: () => {
-        handleDirRef.current("left", true);
-        return true;
-      },
-      onRight: () => {
-        handleDirRef.current("right", true);
-        return true;
-      },
-      onUp: () => {
-        handleDirRef.current("up", true);
-        return true;
-      },
-      onDown: () => {
-        handleDirRef.current("down", true);
-        return true;
-      },
-      onLeftRelease: () => {
-        handleDirRef.current("left", false);
-      },
-      onRightRelease: () => {
-        handleDirRef.current("right", false);
-      },
-      onUpRelease: () => {
-        handleDirRef.current("up", false);
-      },
-      onDownRelease: () => {
-        handleDirRef.current("down", false);
-      },
-      blockGlobalOpen: true,
-    };
+    const layer = buildPortalControlLayer({
+      confirm: () => confirmInputRef.current(),
+      cancel: () => cancelInputRef.current(),
+      direction: (direction, pressed) =>
+        handleDirRef.current(direction, pressed),
+    });
 
     layerRemoveRef.current = pushControlsRef.current(layer);
   }

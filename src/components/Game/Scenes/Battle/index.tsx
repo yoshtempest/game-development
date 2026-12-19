@@ -1,5 +1,4 @@
 import { BattleHUD } from "@/components/Game/Battle/HUD";
-import { GameMap } from "@/components/Game/Map/Game";
 import { useOnline } from "@/contexts/OnlineContext";
 import { useBattleNet } from "@/hooks/battle/useBattleNet";
 import { useOnlineBattle } from "@/hooks/battle/useOnlineBattle";
@@ -12,22 +11,9 @@ import { useBattleCamera } from "@/hooks/battle/camera/useBattleCamera";
 import { BattleBackground } from "./components/Background";
 import { BattleAbilities } from "./components/Abilities";
 import { BattleModals } from "./components/Modals";
-import { BattleEntities } from "@/components/Game/Battle/Entities";
-import { PlayerBattle } from "@/components/Game/Entities/Player/Battle";
-import type { CharacterId } from "@/data/characters/list";
-import { BattleMap } from "@/components/Game/Map/Battle";
-import { DamageNumbers } from "@/components/Game/Battle/Effects/DamageNumbers";
-import { LootPickup } from "@/components/Game/Battle/Effects/LootPickup";
-import { ComboDisplay } from "@/components/Game/Battle/Effects/ComboDisplay";
 import { StatusEffects } from "@/components/Game/Battle/Effects/StatusEffects";
+import { ComboDisplay } from "@/components/Game/Battle/Effects/ComboDisplay";
 import { BattleIntro } from "@/components/Game/Battle/Modal/Intro";
-import { ChargeParticles } from "@/components/Game/Battle/Effects/ChargeParticles";
-import { KokusenAnimation } from "@/components/Game/Battle/Effects/Natsuki/KokusenAnimation";
-import { DivergentFistAnimation } from "@/components/Game/Battle/Effects/Natsuki/DivergentFistAnimation";
-import { BlackFlashAnimation } from "@/components/Game/Battle/Effects/Natsuki/BlackFlashAnimation";
-import { RewindResurrectionAnimation } from "@/components/Game/Battle/Effects/SrGuaxinim/RewindResurrection";
-import { VastolordTimer } from "@/components/Game/Battle/Effects/Marshadow/VastolordTimer";
-import { SkipAnimationButton } from "@/components/Game/Battle/SkipAnimationButton";
 import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
 import { DomainExpansionBackground } from "@/components/Game/Battle/Effects/Domain/DomainExpansionBackground";
@@ -35,8 +21,6 @@ import { TimeRewindOverlay } from "@/components/Game/Battle/Effects/SrGuaxinim/T
 import { DomainBurstOverlay } from "@/components/Game/Battle/Effects/Domain/DomainBurstOverlay";
 import { AlfaAbility } from "@/components/Game/Battle/Effects/Ability/AlfaAbility";
 import { TransformationAura } from "@/components/Game/Battle/Effects/TransformationAura";
-import { JumpIndicator } from "@/components/Game/Battle/Jump/indicator";
-import { JumpDangerZone } from "@/components/Game/Battle/Jump/dangerZone";
 import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleAudio } from "@/hooks/battle/useBattleAudio";
@@ -63,11 +47,9 @@ import { DomainClashOverlay } from "@/components/Game/Battle/Overlay/DomainClash
 import {
   RemoteDomainBackground,
   RemoteScreenOverlays,
-  RemoteWorldEffects,
 } from "@/components/Game/Battle/RemoteVisuals";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import { useBattleVisualsSync } from "@/hooks/battle/visuals/useBattleVisualsSync";
-import { omitKeys } from "@/utils/omitKeys";
 import {
   usePvpOpponentStats,
   usePvpProxy,
@@ -75,40 +57,15 @@ import {
 import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
 import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
-import { DrikaSigiloOverlay } from "@/components/Game/Battle/Overlay/DrikaSigilo";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
 import { getOpponentOutroResult } from "@/gameRules/battle/outro";
 import { playerAbilityPath } from "@/utils/paths";
 
 import type { Props } from "./types";
 import type { BattleCoop, NpcHitIntent } from "@/hooks/battle/coop/types";
+import { buildRemoteBattleVisuals } from "./components/visuals";
+import { BattleWorld } from "./components/World";
 
-const MemoBattleEntities = memo(BattleEntities);
-
-/**
- * Props do `BattleEntities` que pertencem à cena local (NPC, inimigos, loot,
- * layout, callbacks). O resto é o que as habilidades do jogador geram e vai
- * para o outro cliente.
- */
-const LOCAL_SCENE_ENTITY_KEYS = [
-  "npc",
-  "player",
-  "battle",
-  "npcType",
-  "summons",
-  "coffins",
-  "lootBags",
-  "npcClass",
-  "TILE_SIZE",
-  "PLAYER_SIZE",
-  "isAlfa",
-  "killerQueenSprite",
-  "onBabidiShieldEnd",
-  "hideMainNpc",
-  "npcBleeding",
-  "purpleHole",
-  "npcOutroResult",
-] as const;
 const MemoBattleHUD = memo(BattleHUD);
 
 export function BattleScene(props: Props) {
@@ -823,68 +780,40 @@ export function BattleScene(props: Props) {
   // continuam nos caminhos de cada modo (snapshot/hit no co-op, proxy no PvP).
   const npcHeight =
     TILE_SIZE * getBossSizeMultiplier(npcType, battle.npcPhase, isAlfa);
-  const buildVisuals = (): RemoteBattleVisuals => {
-    const localPlayerProps = battleEntitiesProps.player;
-    const effects = omitKeys(battleEntitiesProps, LOCAL_SCENE_ENTITY_KEYS);
-    return {
-      entities: {
-        ...effects,
-        player: {
-          x: localPlayerProps.x,
-          y: localPlayerProps.y,
-          state: localPlayerProps.state,
-          battleDirection: localPlayerProps.battleDirection,
-          character: localPlayerProps.character,
-          grabbedUntil: localPlayerProps.grabbedUntil,
-        },
-        battle: {
-          piercings: battle.piercings,
-          isExploding: battle.isExploding,
-        },
-        killerQueenSrc: killerQueen
-          ? killerQueenSprite(killerQueen.sprite)
-          : null,
-      },
-      scene: {
-        specialIntro: {
-          active: specialIntroActive,
-          character: specialIntroCharacter,
-          ability: specialIntroAbility ?? null,
-          form: specialIntroForm,
-        },
-        domain: {
-          burstActive: domainBurstActive,
-          backgroundActive: domainBackgroundActive,
-          shattering: domainShattering,
-          art: domainExpansionArt ?? null,
-        },
-        kokusen: { active: kokusenActive, frame: kokusenFrame },
-        divergentFistFrame,
-        blackFlash: { active: blackFlashActive, variant: blackFlashVariant },
-        target: { x: npc.x, y: npc.y, height: npcHeight },
-        sigilo: { pentagramVisible, selectedArmIcon },
-        charge: {
-          particles: charge.particles,
-          chargeReady: charge.chargeReady,
-          isCharging: charge.isCharging,
-        },
-        machineGama: babidiMachineGama,
-        vitals: {
-          hp: battle.playerHP,
-          maxHp: battle.playerMaxHp,
-          name: online.playerName,
-        },
-        damageNumbers: coopActive ? battle.damageNumbers : [],
-      },
-    };
-  };
   const remoteVisuals = useBattleVisualsSync<RemoteBattleVisuals>({
     enabled:
       online.connected && (coopActive || isPvp) && battleNet.remoteId != null,
     remoteId: battleNet.remoteId,
     send: battleSocketSend,
     subscribe: battleNet.subscribe,
-    build: buildVisuals,
+    build: () =>
+      buildRemoteBattleVisuals({
+        battleEntitiesProps,
+        battle,
+        killerQueen,
+        killerQueenSprite,
+        npc,
+        npcHeight,
+        specialIntroActive,
+        specialIntroCharacter,
+        specialIntroAbility,
+        specialIntroForm,
+        domainBurstActive,
+        domainBackgroundActive,
+        domainShattering,
+        domainExpansionArt,
+        kokusenActive,
+        kokusenFrame,
+        divergentFistFrame,
+        blackFlashActive,
+        blackFlashVariant,
+        pentagramVisible,
+        selectedArmIcon,
+        charge,
+        babidiMachineGama,
+        playerName: online.playerName,
+        coopActive,
+      }),
   });
 
   const remoteVitals = remoteVisuals?.scene.vitals ?? null;
@@ -931,6 +860,48 @@ export function BattleScene(props: Props) {
               interpolatedRemoteSnapshot.player.character ?? remoteCharacter,
           }
         : null;
+
+  const worldProps = {
+    map,
+    TILE_SIZE,
+    MAP_COLS,
+    MAP_ROWS,
+    PLAYER_SIZE,
+    worldOffsetX,
+    worldOffsetY,
+    zoom,
+    shake,
+    cameraFocus: camera.focus,
+    battleScaleX,
+    battleScaleY,
+    battleEntitiesProps,
+    remoteVisuals,
+    secondPlayer,
+    onlineConnected: online.connected,
+    remoteName,
+    npc,
+    npcType,
+    battle,
+    isAlfa,
+    player,
+    damageTargets,
+    pentagramVisible,
+    selectedArmIcon,
+    charge,
+    kokusenActive,
+    kokusenFrame,
+    divergentFistFrame,
+    blackFlashActive,
+    blackFlashVariant,
+    rewindResurrection,
+    lootNotifications,
+    vastolordActive,
+    vastolordRemainingMs,
+    transformationFrame,
+    skipVastolordTransform,
+    honoredSequence,
+    skipHonoredOne,
+  };
 
   return (
     <div
@@ -1022,152 +993,7 @@ export function BattleScene(props: Props) {
       <RemoteScreenOverlays visuals={remoteVisuals} paused={battlePaused} />
       <AlfaAbility active={alfaDigActive} npcType={npcType} />
 
-      <div className="SceneMap">
-        <GameMap
-          TILE_SIZE={TILE_SIZE}
-          cols={MAP_COLS}
-          rows={MAP_ROWS}
-          cameraX={worldOffsetX + shake.x}
-          cameraY={worldOffsetY + shake.y}
-          zoom={zoom}
-          focusX={camera.focus.x}
-          focusY={camera.focus.y}
-        >
-          {map && <BattleMap map={map} />}
-
-          {npcType === "slimita" &&
-            (battle.npcPhase ?? 1) >= 2 &&
-            npc.jumpLandingX != null && (
-              <JumpDangerZone landingX={npc.jumpLandingX} />
-            )}
-
-          <MemoBattleEntities {...battleEntitiesProps} />
-
-          <RemoteWorldEffects
-            visuals={remoteVisuals}
-            position={secondPlayer}
-            localPlayer={player}
-            npc={npc}
-            npcType={npcType}
-            npcPhase={battle.npcPhase}
-            isNpcDying={battle.isNpcDying}
-            TILE_SIZE={TILE_SIZE}
-            PLAYER_SIZE={PLAYER_SIZE}
-            nameTag={remoteName}
-          />
-          {online.connected && secondPlayer && !remoteVisuals && (
-            <PlayerBattle
-              character={(secondPlayer.character as CharacterId) ?? "drika"}
-              x={secondPlayer.x}
-              y={secondPlayer.y}
-              PLAYER_SIZE={PLAYER_SIZE}
-              state={(secondPlayer.state as PlayerState) ?? "idle"}
-              direction={(secondPlayer.direction as Direction) ?? "down"}
-              nameTag={remoteName}
-            />
-          )}
-
-          <DrikaSigiloOverlay
-            character={player.character}
-            playerX={player.x}
-            playerY={player.y}
-            pentagramVisible={pentagramVisible}
-            selectedArmIcon={selectedArmIcon}
-          />
-
-          <ChargeParticles
-            particles={charge.particles}
-            playerX={player.x}
-            playerY={player.y}
-            chargeReady={charge.chargeReady}
-            isCharging={charge.isCharging}
-          />
-
-          {npc.jumpLandingX != null &&
-            !(npcType === "slimita" && (battle.npcPhase ?? 1) >= 2) && (
-              <JumpIndicator landingX={npc.jumpLandingX} />
-            )}
-
-          <DamageNumbers
-            numbers={battle.damageNumbers}
-            scaleX={battleScaleX}
-            scaleY={battleScaleY}
-            targets={damageTargets}
-          />
-          {remoteVisuals && (
-            <DamageNumbers
-              numbers={remoteVisuals.scene.damageNumbers}
-              scaleX={battleScaleX}
-              scaleY={battleScaleY}
-              targets={[
-                ...damageTargets,
-                {
-                  x: secondPlayer?.x ?? remoteVisuals.entities.player.x,
-                  y: secondPlayer?.y ?? remoteVisuals.entities.player.y,
-                  h: PLAYER_SIZE / PLAYER_SPRITE_DIVISOR,
-                },
-              ]}
-            />
-          )}
-
-          <LootPickup
-            notifications={lootNotifications}
-            scaleX={battleScaleX}
-            scaleY={battleScaleY}
-          />
-
-          <KokusenAnimation
-            active={kokusenActive}
-            frame={kokusenFrame}
-            npcX={npc.x}
-            npcY={npc.y}
-            npcHeight={
-              TILE_SIZE *
-              getBossSizeMultiplier(npcType, battle.npcPhase, isAlfa)
-            }
-          />
-
-          <DivergentFistAnimation
-            frame={divergentFistFrame}
-            npcX={npc.x}
-            npcY={npc.y}
-            npcHeight={
-              TILE_SIZE *
-              getBossSizeMultiplier(npcType, battle.npcPhase, isAlfa)
-            }
-          />
-
-          <BlackFlashAnimation
-            active={blackFlashActive}
-            variant={blackFlashVariant}
-            playerX={player.x}
-            playerY={player.y}
-          />
-
-          <RewindResurrectionAnimation
-            resurrection={rewindResurrection}
-            PLAYER_SIZE={PLAYER_SIZE}
-          />
-
-          {vastolordActive && (
-            <>
-              <VastolordTimer remainingMs={vastolordRemainingMs} />
-              {transformationFrame != null && (
-                <SkipAnimationButton
-                  onSkip={skipVastolordTransform}
-                  label="transformação Vastolord"
-                />
-              )}
-            </>
-          )}
-          {honoredSequence && (
-            <SkipAnimationButton
-              onSkip={skipHonoredOne}
-              label="O mais honrado"
-            />
-          )}
-        </GameMap>
-      </div>
+      <BattleWorld {...worldProps} />
       <TransformationAura active={vastolordActive} paused={battlePaused} />
       <BattleModals
         showClear={showClear}

@@ -3,12 +3,12 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { isMovementLocked } from "@/gameRules/movement/state";
-import { isPlayerRestrained } from "@/gameRules/battle/playerStates";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useDashDetection } from "./dashDetection/useDashDetection";
 
 import { DIR_KEYS, type Dir } from "./useKeyboardMovementHelpers";
+import { createMovementControls } from "./movementControls";
 
 export function useKeyboardMovement() {
   const {
@@ -162,110 +162,41 @@ export function useKeyboardMovement() {
     };
   }, [faceRef, isBattleRef, isLockedRef, pressRef, releaseRef]);
 
-  const isGrabbed = () => isPlayerRestrained(playerRef.current);
-
+  // A camada de controle é construída fora do hook (`movementControls.ts`);
+  // aqui só ficam o empilhamento e o cleanup na desmontagem.
   useEffect(() => {
-    const controls = {
-      onUp: () => {
-        if (isLockedRef.current) return;
-        if (isGrabbed()) return;
-        if (isUpHeldRef.current) {
-          if (isBattleRef.current) moveUpBattleRef.current();
-          // Explore: não move imediatamente no repeat do keydown — o intervalo
-          // (300ms) já cuida dos passos subsequentes para não andar rápido demais.
-          return;
-        }
-        isUpHeldRef.current = true;
-        if (isBattleRef.current) moveUpBattleRef.current();
-        else {
-          moveUpRef.current();
-          startMoveUpExploreRef.current();
-        }
-      },
-      onUpRelease: () => {
-        isUpHeldRef.current = false;
-        stopMoveUpExploreRef.current();
-      },
+    const { layer, cleanup } = createMovementControls({
+      isLockedRef,
+      isBattleRef,
+      playerRef,
+      isUpHeldRef,
+      isDownHeldRef,
+      isLeftHeldRef,
+      isRightHeldRef,
+      moveUpRef,
+      moveDownRef,
+      moveUpBattleRef,
+      toggleCrouchRef,
+      moveLeftRef,
+      moveRightRef,
+      startMoveLeftRef,
+      stopMoveLeftRef,
+      startMoveRightRef,
+      stopMoveRightRef,
+      startMoveUpExploreRef,
+      stopMoveUpExploreRef,
+      startMoveDownExploreRef,
+      stopMoveDownExploreRef,
+      startMoveLeftExploreRef,
+      stopMoveLeftExploreRef,
+      startMoveRightExploreRef,
+      stopMoveRightExploreRef,
+      tryDashRef,
+    });
 
-      onDown: () => {
-        if (isLockedRef.current) return;
-        if (isGrabbed()) return;
-        if (isDownHeldRef.current) {
-          if (isBattleRef.current) toggleCrouchRef.current();
-          // Explore: não move imediatamente no repeat do keydown.
-          return;
-        }
-        isDownHeldRef.current = true;
-        if (isBattleRef.current) toggleCrouchRef.current();
-        else {
-          moveDownRef.current();
-          startMoveDownExploreRef.current();
-        }
-      },
-      onDownRelease: () => {
-        isDownHeldRef.current = false;
-        stopMoveDownExploreRef.current();
-      },
-
-      onLeft: () => {
-        if (isLockedRef.current) return;
-        if (isGrabbed()) return;
-        if (isLeftHeldRef.current) {
-          if (isBattleRef.current) startMoveLeftRef.current();
-          // Explore: não move imediatamente no repeat do keydown.
-          return;
-        }
-        isLeftHeldRef.current = true;
-        if (isBattleRef.current) {
-          tryDashRef.current("left", startMoveLeftRef);
-        } else {
-          moveLeftRef.current();
-          startMoveLeftExploreRef.current();
-        }
-      },
-      onLeftRelease: () => {
-        isLeftHeldRef.current = false;
-        stopMoveLeftRef.current();
-        stopMoveLeftExploreRef.current();
-      },
-
-      onRight: () => {
-        if (isLockedRef.current) return;
-        if (isGrabbed()) return;
-        if (isRightHeldRef.current) {
-          if (isBattleRef.current) startMoveRightRef.current();
-          // Explore: não move imediatamente no repeat do keydown.
-          return;
-        }
-        isRightHeldRef.current = true;
-        if (isBattleRef.current) {
-          tryDashRef.current("right", startMoveRightRef);
-        } else {
-          moveRightRef.current();
-          startMoveRightExploreRef.current();
-        }
-      },
-      onRightRelease: () => {
-        isRightHeldRef.current = false;
-        stopMoveRightRef.current();
-        stopMoveRightExploreRef.current();
-      },
-    };
-
-    const remove = pushControlsRef.current(controls);
-    const stopMoveUpExplore = stopMoveUpExploreRef.current;
-    const stopMoveDownExplore = stopMoveDownExploreRef.current;
-    const stopMoveLeftExplore = stopMoveLeftExploreRef.current;
-    const stopMoveRightExplore = stopMoveRightExploreRef.current;
+    const remove = pushControlsRef.current(layer);
     return () => {
-      isUpHeldRef.current = false;
-      isDownHeldRef.current = false;
-      isLeftHeldRef.current = false;
-      isRightHeldRef.current = false;
-      stopMoveUpExplore();
-      stopMoveDownExplore();
-      stopMoveLeftExplore();
-      stopMoveRightExplore();
+      cleanup();
       remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -8,7 +8,6 @@ import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { useFlags } from "@/contexts/FlagContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
-import { CHEST_DROP_CHANCE, KEY_DROP_CHANCE } from "@/data/battle/drops";
 import { calculateXP } from "@/gameRules/battle/calculateXp";
 import {
   PET_XP_MULTIPLIER,
@@ -18,22 +17,18 @@ import {
   getUnlockedCharacters,
   distributeSharedXp,
 } from "@/gameRules/rewards/sharedXp";
-import {
-  rollEquipmentDrops,
-  rollMaterialDrops,
-  rollChestDrop,
-  rollKeyDrop,
-  rollPetDrop,
-  rollNpcCardDrop,
-} from "./drops";
 import { buildLootBags } from "@/gameRules/battle/loot/buildLootBags";
-import { getMahoragaDharmaDrop } from "@/gameRules/battle/loot/mahoragaDrop";
-import { ITEMS } from "@/data/items";
 import { getCoinReward } from "@/data/battle/lootbags";
 import type { LootBagContents } from "@/utils/types/battle/loot";
-import type { InventoryItem } from "@/utils/types/player/inventory";
 
-import { rollMultiple, mergeItemDrop } from "./helpers";
+import {
+  collectCardDrop,
+  collectChestAndKeyDrops,
+  collectDharmaDrop,
+  collectEquipmentDrops,
+  collectMaterialDrops,
+  collectPetDrop,
+} from "./collectors";
 
 export type { EquipmentDropInfo };
 
@@ -58,117 +53,15 @@ export function useBattleRewards({
   const coinReward: number = getCoinReward(npcClass, npcLevel);
   const dropRolls = isAlfa ? 2 : 1;
 
-  function collectEquipmentDrops(
-    grantAddDrop: (
-      character: CharacterId,
-      id: EquipmentId,
-      enhance?: number,
-    ) => void,
-  ) {
-    const equipmentDrops: EquipmentDropInfo[] = rollMultiple(
-      () =>
-        rollEquipmentDrops(npcClass, grantAddDrop, player.character, luckBonus),
-      dropRolls,
-    ).flat();
-
-    if (Math.random() < luckBonus) {
-      equipmentDrops.push(
-        ...rollEquipmentDrops(npcClass, grantAddDrop, player.character, 0),
-      );
-    }
-
-    return equipmentDrops;
-  }
-
-  function collectMaterialDrops(
-    grantAddItem: (item: InventoryItem) => boolean,
-  ) {
-    const itemDrops: ItemDropInfo[] = [];
-
-    for (const drop of rollMultiple(
-      () => rollMaterialDrops(npcClass, npcType, grantAddItem),
-      dropRolls,
-    ).flat()) {
-      mergeItemDrop(itemDrops, drop);
-    }
-
-    return itemDrops;
-  }
-
-  function collectChestAndKeyDrops(
-    grantAddItem: (item: InventoryItem) => boolean,
-  ) {
-    let chestDrop: ChestKeyDropInfo | null = null;
-    let keyDrop: ChestKeyDropInfo | null = null;
-
-    rollMultiple(() => {
-      if (!chestDrop) {
-        chestDrop = rollChestDrop(
-          npcClass,
-          grantAddItem,
-          CHEST_DROP_CHANCE[npcClass],
-        );
-      }
-      if (!keyDrop) {
-        keyDrop = rollKeyDrop(
-          npcClass,
-          grantAddItem,
-          KEY_DROP_CHANCE[npcClass],
-        );
-      }
-      return null;
-    }, dropRolls);
-
-    return { chestDrop, keyDrop };
-  }
-
-  function collectPetDrop(
-    grantAddDrop: (
-      character: CharacterId,
-      id: EquipmentId,
-      enhance?: number,
-    ) => void,
-  ) {
-    let petDrop: EquipmentDropInfo | null = null;
-    const petDropBonus = getPetDropBonus();
-
-    rollMultiple(() => {
-      if (!petDrop)
-        petDrop = rollPetDrop(
-          npcType,
-          grantAddDrop,
-          player.character,
-          petDropBonus,
-        );
-      return petDrop;
-    }, dropRolls);
-
-    return petDrop;
-  }
-
-  function collectCardDrop(grantAddItem: (item: InventoryItem) => boolean) {
-    let cardDrop: ItemDropInfo | null = null;
-
-    rollMultiple(() => {
-      if (!cardDrop) cardDrop = rollNpcCardDrop(npcType, grantAddItem);
-      return cardDrop;
-    }, dropRolls);
-
-    return cardDrop;
-  }
-
-  /**
-   * Drop garantido do Mahoraga (esfera do Dharma → leme). Fica fora do
-   * `rollMultiple` de propósito: a issue pede **um** drop por vitória com 100%
-   * de chance, então bônus de rolagem extra não pode duplicar a esfera.
-   */
-  function collectDharmaDrop(): ItemDropInfo | null {
-    if (npcType !== "mahoraga") return null;
-    const id = getMahoragaDharmaDrop(inventoryItems);
-    if (!id) return null;
-    const def = ITEMS[id];
-    return { id, name: def.name, image: def.image, qty: 1 };
-  }
+  const collectorDeps = {
+    npcClass,
+    npcType,
+    character: player.character,
+    dropRolls,
+    luckBonus,
+    petDropBonus: getPetDropBonus(),
+    inventoryItems,
+  };
 
   function giveXp(amount: number) {
     if (sharedXp) {
@@ -213,17 +106,17 @@ export function useBattleRewards({
     const noopAddItem = () => false;
     const noopAddDrop = () => {};
 
-    const equipmentDrops = collectEquipmentDrops(noopAddDrop);
-    const itemDrops = collectMaterialDrops(noopAddItem);
-    const { chestDrop, keyDrop } = collectChestAndKeyDrops(noopAddItem);
+    const equipmentDrops = collectEquipmentDrops(collectorDeps, noopAddDrop);
+    const itemDrops = collectMaterialDrops(collectorDeps, noopAddItem);
+    const { chestDrop, keyDrop } = collectChestAndKeyDrops(collectorDeps, noopAddItem);
 
-    const petDrop = collectPetDrop(noopAddDrop);
+    const petDrop = collectPetDrop(collectorDeps, noopAddDrop);
     if (petDrop) equipmentDrops.push(petDrop);
 
-    const cardDrop = collectCardDrop(noopAddItem);
+    const cardDrop = collectCardDrop(collectorDeps, noopAddItem);
     if (cardDrop) itemDrops.push(cardDrop);
 
-    const dharmaDrop = collectDharmaDrop();
+    const dharmaDrop = collectDharmaDrop(collectorDeps);
     if (dharmaDrop) itemDrops.push(dharmaDrop);
 
     return buildLootBags({

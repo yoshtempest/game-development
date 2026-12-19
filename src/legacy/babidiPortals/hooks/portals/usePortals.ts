@@ -8,8 +8,11 @@ import {
   advancePortalFlight,
   findFlyingPortal,
 } from "@/legacy/babidiPortals/gameRules/portalFlight";
-import { buildTravelLockSpec } from "@/legacy/babidiPortals/gameRules/portalWarpRules";
 import { BabidiPortalConstants } from "@/legacy/babidiPortals/constants";
+import {
+  lastPlacedPortalIndex,
+  runPortalTick,
+} from "./portalTick";
 import { usePortalFlow } from "@/legacy/babidiPortals/hooks/portalFlow/usePortalFlow";
 import { usePortalLocks } from "@/legacy/babidiPortals/hooks/usePortalLocks";
 import { usePortalTravel } from "@/legacy/babidiPortals/hooks/portalTravel/usePortalTravel";
@@ -117,14 +120,7 @@ export function useBabidiPortals({
 
   function undoLast() {
     const list = portalsRef.current;
-    let index = -1;
-    for (let i = list.length - 1; i >= 0; i--) {
-      const portal = list[i];
-      if (portal && portal.phase === "placed") {
-        index = i;
-        break;
-      }
-    }
+    const index = lastPlacedPortalIndex(list);
     if (index < 0) return;
 
     const removed = list[index];
@@ -220,50 +216,29 @@ export function useBabidiPortals({
       return;
     }
 
-    const flyingBefore = findFlyingPortal(portalsRef.current) !== null;
-    if (flyingBefore) {
-      const next = portalsRef.current.map((portal) =>
-        advancePortalFlight(portal, now),
-      );
-      commitPortals(next);
-    }
-
-    const flying = findFlyingPortal(portalsRef.current);
-
-    if (flying) {
-      setFocus({ x: flying.x, y: flying.y });
-    } else if (focusingRef.current) {
-      setFocus(null);
-    }
-    focusingRef.current = flying !== null;
-
-    if (flowRef.current === "positioning") moveGhost();
-
-    if (flowRef.current === "idle" && !flying) runTeleports(now);
-    updatePlayerTravel(now);
-    updateTravel();
-
-    // Fluxo/voo: o mundo para inteiro (o player está montando o par).
-    // Travessia: só quem está caindo congela — o resto do mundo segue.
-    const playerTraveling = playerTravelRef.current !== null;
-    const traveling = playerTraveling || travelRef.current.length > 0;
-    if (flowRef.current !== "idle" || flying) {
-      engageLocks(now);
-    } else if (traveling) {
-      engageTravelLocks(
-        now,
-        buildTravelLockSpec(
-          travelRef.current,
-          playerTraveling,
-          summonsRef.current,
-          alliesRef.current,
-        ),
-      );
-    } else {
-      releaseLocks();
-    }
-
-    updateLanding(now);
+    // O corpo do tick (voo, foco, travessia e travas) vive em `portalTick.ts`.
+    runPortalTick({
+      now,
+      portalsRef,
+      commitPortals,
+      advance: advancePortalFlight,
+      findFlying: findFlyingPortal,
+      setFocus,
+      focusingRef,
+      flow: flowRef.current,
+      moveGhost,
+      runTeleports,
+      updatePlayerTravel,
+      updateTravel,
+      updateLanding,
+      playerTraveling: playerTravelRef.current !== null,
+      travelRef,
+      summons: summonsRef.current,
+      allies: alliesRef.current,
+      engageLocks,
+      engageTravelLocks,
+      releaseLocks,
+    });
   }
 
   const tickRef = useLatestRef(tick);
