@@ -29,9 +29,32 @@ export const ATTACK_SOUNDS: Partial<
     sounds: [charactersSoundPath("babidi/attack.mp3")],
   },
 
+  natsuki: {
+    volume: 0.5,
+    sounds: [
+      charactersSoundPath("punch.mp3"),
+      charactersSoundPath("kick.mp3")
+    ],
+  },
+
+  ematron: {
+    volume: 0.5,
+    sounds: [
+      charactersSoundPath("punch.mp3"),
+      charactersSoundPath("kick.mp3")
+    ],
+  },
+
+  yvel: {
+    volume: 0.5,
+    sounds: [
+      charactersSoundPath("punch.mp3"),
+      charactersSoundPath("kick.mp3")
+    ],
+  },
+
   laricell: {
     volume: 1,
-    // missile.mp3 fica fora do pool aleatório: só toca quando o míssil é disparado.
     sounds: [charactersSoundPath("laricell/attack.mp3")],
   },
 
