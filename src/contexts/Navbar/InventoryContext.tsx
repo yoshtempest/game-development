@@ -15,12 +15,15 @@ import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useToast } from "@/contexts/ToastContext";
 
 import { INVENTORY_KEY } from "@/data/storageKeys";
-import { ITEMS } from "@/data/items";
-import { itemPath } from "@/utils/paths";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
 import { useToggle } from "@/hooks/useToggle";
 import { useQueuedSounds } from "@/hooks/audio/useQueuedSounds";
 import { InventoryService } from "@/services/inventory";
+import {
+  buildGiveItemToast,
+  buildNpcGiveItemToast,
+  buildPickupToast,
+} from "./inventoryHelpers";
 
 type InventoryContextType = {
   items: InventoryItem[];
@@ -101,14 +104,8 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
       // cheia não notifica). Só coleta no explore liga a flag — ver
       // AddItemOptions.
       if (options?.showToast && result.added) {
-        const itemData = ITEMS[item.id];
-        if (itemData) {
-          const qty = item.qty ?? 1;
-          showToast({
-            icon: itemData.image ?? itemPath(`${item.id}.webp`),
-            text: `Você pegou ${itemData.name}${qty > 1 ? ` x${qty}` : ""}!`,
-          });
-        }
+        const toast = buildPickupToast(item.id, item.qty ?? 1);
+        if (toast) showToast(toast);
       }
 
       return result.added;
@@ -131,18 +128,15 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
   /** Entrega item a NPC: remove do inventário e exibe toast. */
   const giveItem = useCallback(
     (id: ItemId, npcName = "um NPC", qty = 1) => {
-      const itemData = ITEMS[id];
       const result = inventoryService.removeItem(
         latestItemsRef.current,
         id,
         qty,
       );
       commit(result.items, result.sound);
-      if (result.removed && itemData) {
-        showToast({
-          icon: itemData.image ?? itemPath(`${id}.webp`),
-          text: `Você entregou ${itemData.name} para ${npcName}.`,
-        });
+      if (result.removed) {
+        const toast = buildGiveItemToast(id, npcName);
+        if (toast) showToast(toast);
       }
     },
     [inventoryService, commit, showToast],
@@ -151,16 +145,13 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
   /** NPC entrega item ao jogador: adiciona ao inventário e exibe toast com imagem do NPC. */
   const npcGiveItem = useCallback(
     (itemId: ItemId, npcName: string, npcImage?: string) => {
-      const itemData = ITEMS[itemId];
       const result = inventoryService.addItem(latestItemsRef.current, {
         id: itemId,
       });
       commit(result.items, result.sound);
-      if (result.added && itemData) {
-        showToast({
-          icon: npcImage ?? itemData.image ?? itemPath(`${itemId}.webp`),
-          text: `${npcName} lhe entregou ${itemData.name}.`,
-        });
+      if (result.added) {
+        const toast = buildNpcGiveItemToast(itemId, npcName, npcImage);
+        if (toast) showToast(toast);
       }
     },
     [inventoryService, commit, showToast],

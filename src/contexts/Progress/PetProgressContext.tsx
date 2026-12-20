@@ -12,13 +12,9 @@ import {
   PET_DEFAULT_PROGRESS,
   normalizePetProgress,
 } from "@/data/characters/pets/petProgress";
-import {
-  getPetXPToNextLevel,
-  getPetClass,
-} from "@/utils/character/petProgress";
+import { getPetClass } from "@/utils/character/petProgress";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
 import { useQueuedSounds } from "@/hooks/audio/useQueuedSounds";
-import { PET_MAX_LEVEL } from "@/data/characters/pets/petProgress";
 import {
   PET_AFFINITY_DEFAULT_ENTRY,
   normalizePetAffinity,
@@ -30,6 +26,7 @@ import {
   applyPetting,
   getLocalDateKey,
 } from "@/gameRules/pets/affinity";
+import { applyPetXP } from "./petProgressHelpers";
 
 /** Resultado de `petPet`, para o menu escolher a mensagem e o som. */
 export type PetPettingOutcome = "affinityUp" | "maxAffinity" | "dailyLimit";
@@ -83,26 +80,15 @@ export function PetProgressProvider({ children }: { children: ReactNode }) {
         clear();
 
         const current = prev[petId]?.[stars] ?? PET_DEFAULT_PROGRESS;
-        const petClass = getPetClass(petId);
-
-        let newXP = current.xp + amount;
-        let newLevel = current.level;
-
-        while (newLevel < PET_MAX_LEVEL) {
-          const xpNeeded = getPetXPToNextLevel(newLevel, petClass);
-          if (newXP < xpNeeded) break;
-          newXP -= xpNeeded;
-          newLevel++;
-          push("levelUp");
-        }
-
-        if (newLevel >= PET_MAX_LEVEL) newXP = 0;
+        const next = applyPetXP(current, amount, getPetClass(petId), () =>
+          push("levelUp"),
+        );
 
         return {
           ...prev,
           [petId]: {
             ...prev[petId],
-            [stars]: { level: newLevel, xp: newXP },
+            [stars]: next,
           },
         };
       });

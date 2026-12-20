@@ -19,6 +19,12 @@ import type {
   Tombstone,
   TombstonesSaveData,
 } from "@/utils/types/npc/tombstone";
+import {
+  appendFadingTombstone,
+  normalizeTombstones,
+  removeTombstoneEntry,
+  upsertTombstone,
+} from "./tombstoneHelpers";
 
 type ContextType = {
   /** Guarda posição/direção do jogador no início de uma batalha de encontro. */
@@ -37,29 +43,6 @@ type ContextType = {
 };
 
 const TombstoneContext = createContext<ContextType | null>(null);
-
-function isValidTombstone(value: unknown): value is Tombstone {
-  if (!value || typeof value !== "object") return false;
-  const t = value as Partial<Tombstone>;
-  return (
-    typeof t.id === "string" &&
-    typeof t.locationId === "string" &&
-    typeof t.x === "number" &&
-    typeof t.y === "number" &&
-    (t.variant === "front" || t.variant === "back" || t.variant === "side") &&
-    typeof t.npcType === "string"
-  );
-}
-
-function normalizeTombstones(data: TombstonesSaveData): TombstonesSaveData {
-  const safe: TombstonesSaveData = {};
-  for (const [locationId, entries] of Object.entries(data ?? {})) {
-    if (!Array.isArray(entries)) continue;
-    const valid = entries.filter(isValidTombstone);
-    if (valid.length > 0) safe[locationId] = valid;
-  }
-  return safe;
-}
 
 export function TombstoneProvider({ children }: { children: ReactNode }) {
   const [tombsByLocation, setTombsByLocation] =
@@ -106,15 +89,9 @@ export function TombstoneProvider({ children }: { children: ReactNode }) {
       if (!tombstone) return;
 
       // se já existe lápide no mesmo tile, a nova substitui a antiga
-      setTombsByLocation((prev) => ({
-        ...prev,
-        [pending.locationId]: [
-          ...(prev[pending.locationId] ?? []).filter(
-            (entry) => entry.id !== tombstone.id,
-          ),
-          tombstone,
-        ],
-      }));
+      setTombsByLocation((prev) =>
+        upsertTombstone(prev, pending.locationId, tombstone),
+      );
     },
     [setTombsByLocation],
   );
@@ -134,25 +111,18 @@ export function TombstoneProvider({ children }: { children: ReactNode }) {
       );
       if (!tombstone) return false;
 
-      setTombsByLocation((prev) => ({
-        ...prev,
-        [locationId]: (prev[locationId] ?? []).filter(
-          (entry) => entry.id !== id,
-        ),
-      }));
-      setFadingByLocation((prev) => ({
-        ...prev,
-        [locationId]: [...(prev[locationId] ?? []), tombstone],
-      }));
+      setTombsByLocation((prev) =>
+        removeTombstoneEntry(prev, locationId, id),
+      );
+      setFadingByLocation((prev) =>
+        appendFadingTombstone(prev, locationId, tombstone),
+      );
 
       const timer = setTimeout(() => {
         timersRef.current.delete(timer);
-        setFadingByLocation((prev) => ({
-          ...prev,
-          [locationId]: (prev[locationId] ?? []).filter(
-            (entry) => entry.id !== id,
-          ),
-        }));
+        setFadingByLocation((prev) =>
+          removeTombstoneEntry(prev, locationId, id),
+        );
       }, TOMBSTONE_FADE_MS);
       timersRef.current.add(timer);
 

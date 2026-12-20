@@ -15,13 +15,10 @@ import { useFlags } from "@/contexts/FlagContext";
 
 import { useClassSelection } from "@/hooks/menu/useClassSelection";
 
-import Talking from "@/components/Game/Interactions/Talking";
-import { MessageCard } from "@/components/Game/Interactions/MessageCard";
 import { sceneBackgrounds } from "@/data/scene/background";
-import { ImageModal } from "@/components/Game/Interactions/ImageModal";
 
-import styles from "./styles.module.css";
 import { JANDERSON_IDLE_SPRITE, useJandersonExit } from "./useJandersonExit";
+import { PcRoomOverlays } from "./components/PcRoomOverlays";
 
 type Props = {
   sceneId: SceneId;
@@ -177,64 +174,26 @@ export function PcRoomScene({ sceneId }: Props) {
         })}
       />
 
-      {/* 🧠 MODAL (continua fora do SceneBase) */}
-      {showClassModal && (
-        <div className={`overlay ${styles.classModal}`}>
-          <h1>Escolha sua classe</h1>
-
-          <div className={styles.classList}>
-            {classes.map((cls, index) => (
-              <div
-                key={cls}
-                className={`${styles.classItem} ${
-                  index === selectedIndex ? styles.selected : ""
-                }`}
-                onClick={() => activateIndex(index)}
-              >
-                {index === selectedIndex && <span className="cursor">▼</span>}
-
-                <h3>{cls}</h3>
-
-                {cls === "fracote" && <p>-1 no deliciômetro</p>}
-                {cls === "idiota" && <p>-8% dano recebido</p>}
-                {cls === "amostradinho" && <p>+1% dano causado</p>}
-              </div>
-            ))}
-          </div>
-
-          <p>
-            Sua classe influencia todos os personagens e pode ser alterada
-            futuramente
-          </p>
-        </div>
-      )}
-
-      {/* 💬 popup */}
-      {popup && <Talking name="Sistema" message={popup} />}
-
-      {imageSrc && (
-        <ImageModal
-          src={imageSrc}
-          message={imageMessage ?? undefined}
-          name={imageName ?? undefined}
-          onClose={() => {
-            setImageSrc(null);
-            setImageMessage(null);
-            setImageName(null);
-            setImageMusic(null);
-          }}
-        />
-      )}
-
-      {messageCardConfig && (
-        <MessageCard
-          title={messageCardConfig.title}
-          subtitle={messageCardConfig.subtitle}
-          description={messageCardConfig.description}
-          numberedCount={messageCardConfig.numberedCount}
-          onClose={() => setMessageCardConfig(null)}
-        />
-      )}
+      <PcRoomOverlays
+        showClassModal={showClassModal}
+        classes={classes}
+        selectedIndex={selectedIndex}
+        activateIndex={activateIndex}
+        popup={popup}
+        image={
+          imageSrc
+            ? { src: imageSrc, message: imageMessage, name: imageName }
+            : null
+        }
+        onCloseImage={() => {
+          setImageSrc(null);
+          setImageMessage(null);
+          setImageName(null);
+          setImageMusic(null);
+        }}
+        messageCardConfig={messageCardConfig}
+        onCloseMessageCard={() => setMessageCardConfig(null)}
+      />
     </>
   );
 }

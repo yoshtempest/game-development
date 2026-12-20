@@ -7,10 +7,10 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
-import { ITEMS } from "@/data/items";
 import { useQuestItems } from "./useQuestItems";
 import type { QuestTab } from "@/utils/types/player/quest";
 import { QUEST_TABS, TAB_COUNT } from "@/data/quests/tabs";
+import { findQuestForCard, grantQuestReward } from "./questMenuActions";
 
 const COLS = 3;
 
@@ -83,32 +83,18 @@ export function useQuestMenu(
     }
 
     const cardIndex = index - TAB_COUNT;
-    const quest = quests.find((q) => q.id === visibleQuests[cardIndex]?.id);
+    const quest = findQuestForCard(quests, visibleQuests, cardIndex);
     if (!quest) return false;
     if (!quest.completed || quest.claimed) return false;
 
-    if (quest.rewardsType === "xp" && quest.rewards) {
-      addXP(player.character, quest.rewards);
-      claimQuest(quest.id);
-    }
-
-    if (quest.rewardsType === "coin" && quest.rewards) {
-      addCoins(player.character, quest.rewards);
-      claimQuest(quest.id);
-    }
-
-    if (quest.rewardsType === "hyperCoin" && quest.rewards) {
-      addHyperCoins(player.character, quest.rewards);
-      claimQuest(quest.id);
-    }
-
-    if (quest.rewardsType === "item" && quest.rewardItemId) {
-      const itemDef = ITEMS[quest.rewardItemId];
-      if (itemDef) {
-        addItem({ id: itemDef.id });
-      }
-      claimQuest(quest.id);
-    }
+    grantQuestReward(quest, {
+      character: player.character,
+      addXP,
+      addCoins,
+      addHyperCoins,
+      addItem,
+      claimQuest,
+    });
 
     return true;
   }

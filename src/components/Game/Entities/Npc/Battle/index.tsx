@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { npcPath, npcPathProjectile } from "@/utils/paths";
 import {
   getSpritePath,
@@ -9,20 +8,26 @@ import { ProjectileConstants } from "@/data/projectile";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { getViewportSize } from "@/utils/viewport";
-import {
-  MARSHADOW_CUT_IN_ENEMIE_SRC,
-  BLOOD_ICON_SRC,
-} from "@/data/characters/marshadow/marshadowCutIn";
 import { useHitFlash } from "@/hooks/battle/visuals/useHitFlash";
 import { usePushedPose } from "@/hooks/battle/visuals/usePushedPose";
 import { hasPushedSprite } from "@/data/npc";
-import {
-  isPetFollowSpritePath,
-  petBattleFollowSpritePath,
-} from "@/utils/character/petVisuals";
+import { isPetFollowSpritePath } from "@/utils/character/petVisuals";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
-
+import {
+  NpcBloodIcon,
+  NpcCutInEffect,
+  NpcPiercings,
+  NpcShadowSprite,
+} from "./NpcBattleEffects";
+import {
+  computeFlipX,
+  isPetArtSprite,
+  resolveNpcBattleSprite,
+  resolveNpcBattleSrc,
+  resolveNpcFallbackSprite,
+} from "./spriteHelpers";
+import { useEffect, useRef, useState } from "react";
 
 const HIT_FLASH_CLASS = ["", styles.hitFlashA, styles.hitFlashB] as const;
 
@@ -98,28 +103,26 @@ export function NPCBattle({
 
   const showPushed =
     isPushed && !isAlfa && !isDying && hasPushedSprite(npcType);
-  // Pet: a prioridade é a arte de `follow/` (a mesma que acompanha o jogador
-  // na exploração); se o pet não tiver essa pasta, cai na arte de batalha.
-  const followPath =
-    isPet && followUnavailableFor !== npcType
-      ? petBattleFollowSpritePath(npcType, direction, state)
-      : null;
-  const basePath =
-    followPath ??
-    getSpritePath(
-      npcType,
-      showPushed ? "pushed" : state,
-      npcPhase,
-      isAlfa,
-    );
+  const { basePath } = resolveNpcBattleSprite({
+    npcType,
+    state,
+    npcPhase,
+    isAlfa,
+    isPet,
+    followUnavailableFor,
+    showPushed,
+    direction,
+  });
 
-  const src = isExploding
-    ? npcPathProjectile("/explosion.webp")
-    : outroResult
-      ? npcPath(`/${npcType}/${outroResult}.webp`)
-      : isHungryDeathRunning
-        ? npcPath(`/hungryDeath/run${runFrame + 1}.webp`)
-        : `${basePath}`;
+  const src = resolveNpcBattleSrc({
+    isExploding,
+    outroResult,
+    isHungryDeathRunning,
+    runFrame,
+    basePath,
+    npcPathProjectile,
+    npcPath,
+  });
 
   // Alguns bosses não possuem o sprite resolvido (ex.: idle.webp na 2ª fase).
   // Fazemos fallback em runtime: idle.webp → default.webp → walk.webp.
@@ -131,16 +134,8 @@ export function NPCBattle({
   // Arte de `follow/`/`default.webp` do pet é desenhada virada para a direita;
   // a arte de NPC é desenhada virada para a esquerda. O espelhamento segue a
   // origem do arquivo que está na tela, inclusive depois de um fallback.
-  const isPetArt =
-    isPetFollowSpritePath(resolvedSrc) ||
-    (isPet && resolvedSrc.endsWith("/default.webp"));
-  const flipX = isPetArt
-    ? direction === "left"
-      ? -1
-      : 1
-    : direction === "right"
-      ? -1
-      : 1;
+  const isPetArt = isPetArtSprite(resolvedSrc, isPet);
+  const flipX = computeFlipX(isPetArt, direction);
 
   const handleSpriteError = () => {
     if (isPetFollowSpritePath(resolvedSrc)) {
@@ -155,14 +150,7 @@ export function NPCBattle({
       );
       return;
     }
-    setResolvedSrc((prev) => {
-      // Fallback genérico: qualquer sprite ausente → default.webp → walk.webp.
-      if (prev.endsWith("/walk.webp")) return prev;
-      if (prev.endsWith("/default.webp")) {
-        return prev.replace(/default\.webp$/, "walk.webp");
-      }
-      return prev.replace(/[^/]+$/, "default.webp");
-    });
+    setResolvedSrc((prev) => resolveNpcFallbackSprite(prev));
   };
 
   // ── Sprite do outro ───────────────────────────────────────────────────────
@@ -183,43 +171,19 @@ export function NPCBattle({
   const holeX = direction === "right" ? 28 : 72;
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
-  const groundY = 550;
-
   return (
     <>
       {!isHidden && (
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            width: TILE_SIZE * sizeMultiplier,
-            height: TILE_SIZE * sizeMultiplier,
-            left: x * scaleX,
-            top: groundY * scaleY,
-            transform: "translate(-50%, -100%)",
-            zIndex: 8,
-            pointerEvents: "none",
-          }}
-        >
-          <img
-            loading="lazy"
-            decoding="async"
-            src={resolvedSrc}
-            style={{
-              // Mesma caixa do sprite: a sombra acompanha a proporção da arte.
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              objectPosition: "bottom center",
-              position: "absolute",
-              inset: 0,
-              filter: "brightness(0)",
-              opacity: shadow.opacity,
-              transform: `scaleX(${flipX}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
-              transformOrigin: "bottom center",
-            }}
-          />
-        </div>
+        <NpcShadowSprite
+          x={x}
+          TILE_SIZE={TILE_SIZE}
+          sizeMultiplier={sizeMultiplier}
+          scaleX={scaleX}
+          scaleY={scaleY}
+          flipX={flipX}
+          shadow={shadow}
+          resolvedSrc={resolvedSrc}
+        />
       )}
       <div
         style={{
@@ -278,62 +242,17 @@ export function NPCBattle({
           />
         )}
 
-        {/* 🗡️ PIERCINGS */}
-        {piercings.map((p) => (
-          <img
-            loading="lazy"
-            decoding="async"
-            key={p.id}
-            src={npcPathProjectile("/piercing.webp")}
-            style={{
-              position: "absolute",
-              width: TILE_SIZE * 0.4,
-              height: TILE_SIZE * 0.4,
-              left: "50%",
-              top: "50%",
-              transform: `translate(${p.x}px, ${p.y}px)`,
-              pointerEvents: "none",
-            }}
-          />
-        ))}
+        <NpcPiercings piercings={piercings} TILE_SIZE={TILE_SIZE} />
 
-        {/* ✂️ CUT-IN ENEMIE do marshadow: strike sobre o NPC (1s, ângulo aleatório) */}
         {cutInEnemie && (
-          <img
-            loading="lazy"
-            decoding="async"
-            key={cutInEnemie.key}
-            src={MARSHADOW_CUT_IN_ENEMIE_SRC}
-            style={{
-              position: "absolute",
-              width: TILE_SIZE * sizeMultiplier * 0.5,
-              left: "50%",
-              top: TILE_SIZE * 0.35,
-              transform: `translate(-50%, -50%) rotate(${cutInEnemie.rotation}deg)`,
-              pointerEvents: "none",
-              zIndex: 3,
-            }}
+          <NpcCutInEffect
+            cutIn={cutInEnemie}
+            TILE_SIZE={TILE_SIZE}
+            sizeMultiplier={sizeMultiplier}
           />
         )}
 
-        {/* 🩸 BLOOD ICON: NPC em sangramento mostra o ícone acima da imagem */}
-        {npcBleeding && (
-          <img
-            loading="lazy"
-            decoding="async"
-            src={BLOOD_ICON_SRC}
-            style={{
-              position: "absolute",
-              width: TILE_SIZE * 0.1,
-              height: TILE_SIZE * 0.1,
-              left: "50%",
-              top: -TILE_SIZE * 0.45,
-              transform: "translateX(-50%)",
-              pointerEvents: "none",
-              zIndex: 3,
-            }}
-          />
-        )}
+        {npcBleeding && <NpcBloodIcon TILE_SIZE={TILE_SIZE} />}
       </div>
     </>
   );

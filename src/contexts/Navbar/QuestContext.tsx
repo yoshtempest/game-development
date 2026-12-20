@@ -9,19 +9,15 @@ import {
 import type { ReactNode } from "react";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useToast } from "@/contexts/ToastContext";
-import { DAILY_QUEST_POOL, WEEKLY_QUEST_POOL } from "@/data/quests";
-import {
-  getTodayDate,
-  getWeekStart,
-  generateQuestsFromPool,
-} from "@/data/quests/generation";
-import {
-  QUESTS_KEY,
-  DAILY_QUEST_DATE_KEY,
-  WEEKLY_QUEST_DATE_KEY,
-} from "@/data/storageKeys";
-import { slotKey } from "@/services/save/slotManager";
+import { QUESTS_KEY } from "@/data/storageKeys";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
+import {
+  applyDailyWeeklyProgress,
+  applyQuestProgress,
+  claimQuestById,
+  generateDailyWeeklyQuests,
+  insertQuest,
+} from "./questHelpers";
 
 type Props = {
   children: ReactNode;
@@ -62,54 +58,17 @@ export function QuestProvider({ children }: Props) {
   questsRef.current = quests;
 
   const generateDailyWeekly = useCallback(() => {
-    const todayDate = getTodayDate();
-    const weekStart = getWeekStart();
-    const savedDailyDate = localStorage.getItem(slotKey(DAILY_QUEST_DATE_KEY));
-    const savedWeeklyDate = localStorage.getItem(
-      slotKey(WEEKLY_QUEST_DATE_KEY),
-    );
-
-    const current = questsRef.current;
-    const hasDaily = current.some((q) => q.frequency === "daily");
-    const hasWeekly = current.some((q) => q.frequency === "weekly");
-
-    const needsDailyReset = savedDailyDate !== todayDate || !hasDaily;
-    const needsWeeklyReset = savedWeeklyDate !== weekStart || !hasWeekly;
-
-    if (!needsDailyReset && !needsWeeklyReset) return;
-
-    const filtered = current.filter(
-      (q) => q.frequency !== "daily" && q.frequency !== "weekly",
-    );
-
-    if (needsDailyReset) {
-      localStorage.setItem(slotKey(DAILY_QUEST_DATE_KEY), todayDate);
-      const dailyQuests = generateQuestsFromPool(DAILY_QUEST_POOL, "daily");
-      filtered.push(...dailyQuests);
-    }
-
-    if (needsWeeklyReset) {
-      localStorage.setItem(slotKey(WEEKLY_QUEST_DATE_KEY), weekStart);
-      const weeklyQuests = generateQuestsFromPool(WEEKLY_QUEST_POOL, "weekly");
-      filtered.push(...weeklyQuests);
-    }
-
-    setQuests(filtered);
+    const next = generateDailyWeeklyQuests(questsRef.current);
+    if (next) setQuests(next);
   }, [setQuests]);
 
   const addQuest = useCallback(
     (newQuest: Quest) => {
       setQuests((prev) => {
-        const exists = prev.find((q) => q.id === newQuest.id);
-        if (exists) return prev;
+        const result = insertQuest(prev, newQuest);
+        if (!result.changed) return prev;
         pendingQuestSoundRef.current = true;
-        return [
-          ...prev,
-          {
-            ...newQuest,
-            claimed: false,
-          },
-        ];
+        return result.quests;
       });
       // Toast de nova missão: imagem do NPC + nome da missão
       showToast({
@@ -123,23 +82,10 @@ export function QuestProvider({ children }: Props) {
   const updateProgress = useCallback(
     (id: string, value: number) => {
       setQuests((prev) => {
-        let changed = false;
-        const next = prev.map((q) => {
-          if (q.id !== id) return q;
-
-          const newProgress = Math.min(q.progress + value, q.counter);
-          if (newProgress === q.progress) return q;
-          changed = true;
-
-          return {
-            ...q,
-            progress: newProgress,
-            completed: newProgress >= q.counter,
-          };
-        });
-        if (!changed) return prev;
+        const result = applyQuestProgress(prev, id, value);
+        if (!result.changed) return prev;
         pendingQuestSoundRef.current = true;
-        return next;
+        return result.quests;
       });
     },
     [setQuests],
@@ -148,10 +94,10 @@ export function QuestProvider({ children }: Props) {
   const claimQuest = useCallback(
     (id: string) => {
       setQuests((prev) => {
-        const target = prev.find((q) => q.id === id);
-        if (!target || target.claimed) return prev;
+        const result = claimQuestById(prev, id);
+        if (!result.changed) return prev;
         pendingQuestSoundRef.current = true;
-        return prev.map((q) => (q.id === id ? { ...q, claimed: true } : q));
+        return result.quests;
       });
     },
     [setQuests],
@@ -160,25 +106,10 @@ export function QuestProvider({ children }: Props) {
   const progressDailyWeekly = useCallback(
     (type: string, value: number) => {
       setQuests((prev) => {
-        let changed = false;
-        const next = prev.map((q) => {
-          if (q.frequency !== "daily" && q.frequency !== "weekly") return q;
-          if (q.progressType !== type) return q;
-          if (q.completed) return q;
-
-          const newProgress = Math.min(q.progress + value, q.counter);
-          if (newProgress === q.progress) return q;
-          changed = true;
-
-          return {
-            ...q,
-            progress: newProgress,
-            completed: newProgress >= q.counter,
-          };
-        });
-        if (!changed) return prev;
+        const result = applyDailyWeeklyProgress(prev, type, value);
+        if (!result.changed) return prev;
         pendingQuestSoundRef.current = true;
-        return next;
+        return result.quests;
       });
     },
     [setQuests],

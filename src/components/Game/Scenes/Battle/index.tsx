@@ -1,27 +1,11 @@
-import { BattleHUD } from "@/components/Game/Battle/HUD";
 import { useOnline } from "@/contexts/OnlineContext";
 import { useBattleNet } from "@/hooks/battle/useBattleNet";
 import { useOnlineBattle } from "@/hooks/battle/useOnlineBattle";
-import Talking from "@/components/Game/Interactions/Talking";
 import { useTrueVandinhaCutscene } from "@/hooks/battle/useTrueVandinhaCutscene";
 import type { TrueVandinhaCutsceneApi } from "@/hooks/battle/useTrueVandinhaCutscene";
 import { useGameLayout } from "@/hooks/game/useGameLayout";
 import { useBattleScene } from "@/hooks/battle/main/battleScene/useScene";
 import { useBattleCamera } from "@/hooks/battle/camera/useBattleCamera";
-import { BattleBackground } from "./components/Background";
-import { BattleAbilities } from "./components/Abilities";
-import { BattleModals } from "./components/Modals";
-import { StatusEffects } from "@/components/Game/Battle/Effects/StatusEffects";
-import { ComboDisplay } from "@/components/Game/Battle/Effects/ComboDisplay";
-import { BattleIntro } from "@/components/Game/Battle/Modal/Intro";
-import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
-import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
-import { DomainExpansionBackground } from "@/components/Game/Battle/Effects/Domain/DomainExpansionBackground";
-import { TimeRewindOverlay } from "@/components/Game/Battle/Effects/SrGuaxinim/TimeRewindOverlay";
-import { DomainBurstOverlay } from "@/components/Game/Battle/Effects/Domain/DomainBurstOverlay";
-import { AlfaAbility } from "@/components/Game/Battle/Effects/Ability/AlfaAbility";
-import { TransformationAura } from "@/components/Game/Battle/Effects/TransformationAura";
-import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleAudio } from "@/hooks/battle/useBattleAudio";
 import {
@@ -30,24 +14,10 @@ import {
 } from "@/hooks/battle/useBattleViewport";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
-import { SigiloSelector } from "@/components/Game/Battle/SigiloSelector";
-import { YvelArsenal } from "@/components/Game/Battle/YvelArsenal";
-import { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
-import { RemoteResultOverlay } from "@/components/Game/Battle/Overlay/RemoteResult";
-import { ConnectionOverlay } from "@/components/Game/Battle/Overlay/Connection";
-import { OnlineBattleOverlay } from "@/components/Game/Battle/Overlay/OnlineBattle";
-import { CoopSpectatorOverlay } from "@/components/Game/Battle/Overlay/CoopSpectator";
-import { PvpMatchOverlay } from "@/components/Game/Battle/Overlay/PvpMatch";
-import { DomainClashOverlay } from "@/components/Game/Battle/Overlay/DomainClash";
-import {
-  RemoteDomainBackground,
-  RemoteScreenOverlays,
-} from "@/components/Game/Battle/RemoteVisuals";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import { useBattleVisualsSync } from "@/hooks/battle/visuals/useBattleVisualsSync";
 import {
@@ -65,8 +35,9 @@ import type { Props } from "./types";
 import type { BattleCoop, NpcHitIntent } from "@/hooks/battle/coop/types";
 import { buildRemoteBattleVisuals } from "./components/visuals";
 import { BattleWorld } from "./components/World";
-
-const MemoBattleHUD = memo(BattleHUD);
+import { BattleSceneChrome } from "./components/SceneChrome";
+import { BattleSceneOverlays } from "./components/SceneOverlays";
+import { useBattleEntitiesProps } from "./hooks/useBattleEntitiesProps";
 
 export function BattleScene(props: Props) {
   const {
@@ -583,135 +554,69 @@ export function BattleScene(props: Props) {
 
   // Grupos de props memoizados: estabilizam a identidade dos objetos passados aos
   // filhos pesados, evitando re-render quando apenas estado não relacionado muda.
-  const battleEntitiesProps = useMemo(
-    () => ({
-      hideMainNpc: isPvp,
-      npc,
-      player,
-      battle,
-      npcType,
-      summons,
-      allies,
-      coffins,
-      pet,
-      TILE_SIZE,
-      PLAYER_SIZE,
-      grabFlipped,
-      isAlfa,
-      playerProjectile,
-      killerQueen,
-      bombTargets,
-      killerQueenSprite,
-      bombSprite,
-      explosionSprite,
-      extraPunches,
-      extraPunchSprite,
-      weapon: player.character === "drika" ? drikaArm : yvelWeapon,
-      sigiloPhase: player.character === "drika" ? sigiloPhase : undefined,
-      playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
-      transformationFrame,
-      blinkVisual,
-      lootBags,
-      npcClass,
-      ematronClone,
-      babidiClones,
-      genkiDamaVisual,
-      vastolordLaser,
-      kamehameha,
-      granReyCeroEffect,
-      cutInEnemie: battle.cutInEnemie,
-      npcBleeding: battle.npcBleeding,
-      preAtomic: specialIntroActive,
-      outroExpression,
-      npcOutroResult,
-      hidePlayer: rewindResurrection != null,
-      atomicHalo,
-      atomicExplosion,
-      atomicCuts,
-      atomicFlash,
-      mugetsuSweep,
-      mugetsuBlink,
-      disintegrating,
-      babidiEnergyProjectiles,
-      babidiMissileProjectiles,
-      fishingNet,
-      laricellVisual: laricell.visual,
-      petSkillVisual,
-      babidiBombDrop,
-      babidiAttackVariant,
-      babidiMachineGamaControl,
-      babidiToxicFormActive,
-      babidiShieldSides,
-      onBabidiShieldEnd,
-      sphere,
-      purpleHole,
-      hakai,
-      divergentFistActive,
-    }),
-    [
-      isPvp,
-      npc,
-      player,
-      battle,
-      npcType,
-      summons,
-      allies,
-      coffins,
-      pet,
-      TILE_SIZE,
-      PLAYER_SIZE,
-      grabFlipped,
-      isAlfa,
-      playerProjectile,
-      killerQueen,
-      bombTargets,
-      killerQueenSprite,
-      bombSprite,
-      explosionSprite,
-      extraPunches,
-      extraPunchSprite,
-      yvelWeapon,
-      drikaArm,
-      sigiloPhase,
-      vastolordActive,
-      transformationFrame,
-      blinkVisual,
-      lootBags,
-      npcClass,
-      ematronClone,
-      babidiClones,
-      genkiDamaVisual,
-      vastolordLaser,
-      kamehameha,
-      granReyCeroEffect,
-      specialIntroActive,
-      outroExpression,
-      npcOutroResult,
-      rewindResurrection,
-      atomicHalo,
-      atomicExplosion,
-      atomicCuts,
-      atomicFlash,
-      mugetsuSweep,
-      mugetsuBlink,
-      disintegrating,
-      babidiEnergyProjectiles,
-      babidiMissileProjectiles,
-      fishingNet,
-      laricell.visual,
-      petSkillVisual,
-      babidiBombDrop,
-      babidiAttackVariant,
-      babidiMachineGamaControl,
-      babidiToxicFormActive,
-      babidiShieldSides,
-      onBabidiShieldEnd,
-      sphere,
-      purpleHole,
-      hakai,
-      divergentFistActive,
-    ],
-  );
+  const battleEntitiesProps = useBattleEntitiesProps({
+    hideMainNpc: isPvp,
+    npc,
+    player,
+    battle,
+    npcType,
+    summons,
+    allies,
+    coffins,
+    pet,
+    TILE_SIZE,
+    PLAYER_SIZE,
+    grabFlipped,
+    isAlfa,
+    playerProjectile,
+    killerQueen,
+    bombTargets,
+    killerQueenSprite,
+    bombSprite,
+    explosionSprite,
+    extraPunches,
+    extraPunchSprite,
+    drikaArm,
+    yvelWeapon,
+    sigiloPhase,
+    vastolordActive,
+    transformationFrame,
+    blinkVisual,
+    lootBags,
+    npcClass,
+    ematronClone,
+    babidiClones,
+    genkiDamaVisual,
+    vastolordLaser,
+    kamehameha,
+    granReyCeroEffect,
+    specialIntroActive,
+    outroExpression,
+    npcOutroResult,
+    hidePlayer: rewindResurrection != null,
+    atomicHalo,
+    atomicExplosion,
+    atomicCuts,
+    atomicFlash,
+    mugetsuSweep,
+    mugetsuBlink,
+    disintegrating,
+    babidiEnergyProjectiles,
+    babidiMissileProjectiles,
+    fishingNet,
+    laricellVisual: laricell.visual,
+    petSkillVisual,
+    babidiBombDrop,
+    babidiAttackVariant,
+    babidiMachineGamaControl,
+    babidiToxicFormActive,
+    babidiShieldSides,
+    onBabidiShieldEnd,
+    sphere,
+    purpleHole,
+    hakai,
+    divergentFistActive,
+  });
 
   const opponentName = pvpOpponentLabel;
   const opponentCharacterRaw = battleNet.remotePlayer?.character;
@@ -903,6 +808,217 @@ export function BattleScene(props: Props) {
     skipHonoredOne,
   };
 
+  const chromeProps = {
+    effectiveBackground,
+    zoom,
+    adjustedBgX,
+    adjustedBgY,
+    shake,
+    tvFlash,
+    domainBackgroundActive,
+    domainExpansionArt,
+    domainShattering,
+    battlePaused,
+    remoteVisuals,
+    battleHudProps,
+    hudPartner,
+    comboCount,
+    comboRank,
+    comboProgress,
+    nextRank,
+    showIntro,
+    isTraining,
+    playerCharacter: player.character,
+    npcType,
+    introAudioSrc: props.introAudioSrc,
+    skipIntro,
+    navigate,
+    isAlfa,
+    rewinding,
+    timePoliceVisible,
+    domainBurstActive,
+    domainName: domainConfig.name,
+    domainAccent: domainConfig.accent,
+    specialIntroAbility,
+    specialIntroActive,
+    specialIntroCharacter,
+    specialIntroForm,
+    alfaDigActive,
+  };
+
+  const battleModalsProps = {
+    showClear,
+    isTraining: isTraining ?? false,
+    showOutro,
+    showNpcOutro,
+    hasBattleOutro,
+    handleCloseOutro,
+    handleCloseNpcOutro,
+    isPvp,
+    playerCharacter: player.character,
+    showHighlight,
+    highlightData,
+    handleCloseHighlight,
+    showVictory,
+    npcType,
+    npcLevel,
+    xpReward: isBattleGuest ? (remoteRewards?.xpReward ?? xpReward) : xpReward,
+    lastRewards: isBattleGuest
+      ? ((remoteRewards?.lastRewards as typeof lastRewards) ?? lastRewards)
+      : lastRewards,
+    handleContinue: handleContinueSync,
+    skipVictoryDelay,
+    victoryElapsed,
+    bestTime,
+    getReplayData,
+    isAlfa,
+    titleProgressSnapshot: titleProgressSnapshotRef.current,
+    showDefeat,
+    handleRetry: handleRetrySync,
+    navigate,
+    defeatProgress,
+    defeatElapsed,
+    showRetry,
+  };
+
+  const abilitiesProps = {
+    scene: {
+      player,
+      battle,
+      triggerAbilityCameraFocus,
+      petSkill,
+      pet,
+      switchWeapon,
+      yvelWeapon,
+      samuelWeapon,
+      grimoirePress,
+      yvelBladeWorks,
+      openSigilo,
+      sphere,
+      bluePress,
+      blueUsable,
+      redPress,
+      redUsable,
+      purplePress,
+      purpleUsable,
+      activateDivergentFist,
+      divergentFistActive,
+      blink,
+      convertCursedEnergy,
+      honoredOneActive,
+      atomicPress,
+      atomicUsable,
+      atomicRemaining,
+      granReyCeroPress,
+      granReyCeroUsable,
+      granReyCeroRemaining,
+      bankaiPress,
+      bankaiUsable,
+      bankaiRemaining,
+      vastolordActive,
+      vastolordLaserPress,
+      vastolordLaserUsable,
+      vastolordLaserStacks,
+      activeAbilityPress,
+      laricell,
+      activeAbilityUsable,
+      activeAbilityRemaining,
+      babidiBombDropPress,
+      babidiBombDropUsable,
+      babidiBombDropRemaining,
+      babidiToxicFormPress,
+      babidiToxicFormUsable,
+      babidiToxicFormRemaining,
+      fishingNetPress,
+      fishingNetUsable,
+      fishingNetRemaining,
+      babidiMachineGamaControl,
+      babidiMachineGamaSelfDestruct,
+      domainExpansionPress: isPvp
+        ? domainClash.domainPress
+        : domainExpansionPress,
+      domainExpansionUsable: isPvp
+        ? domainClash.domainUsable
+        : domainExpansionUsable,
+      clonePress,
+      cloneRelease,
+      cloneUsable,
+      kiChargePress,
+      kiChargeRelease,
+      kiChargeUsable,
+      genkiDamaPress,
+      genkiDamaRelease,
+      genkiDamaUsable,
+      kamehamehaPress,
+      kamehamehaUsable,
+    },
+    controlsDisabled,
+    isBattleNavOpen,
+    isPvp,
+    pvpFriendly,
+    domainClashActive: domainClash.clashActive,
+    onDomainClashPress: domainClash.mash,
+  };
+
+  const overlaysProps = {
+    vastolordActive,
+    battlePaused,
+    battleModalsProps,
+    abilitiesProps,
+    babidiMachineGama,
+    isTraining: isTraining ?? false,
+    navigate,
+    cutsceneOpen: tvCutsceneOpen,
+    cutsceneDialogue: tvCutscene.dialogue
+      ? {
+          name: tvCutscene.dialogue.name,
+          message: tvCutscene.dialogue.message,
+          src: tvCutscene.dialogue.src,
+          soundSrc: tvCutscene.dialogue.soundSrc,
+          onNext: tvCutscene.next,
+        }
+      : null,
+    yvelArsenalProps: {
+      open: yvelBladeWorks.selectorOpen,
+      currentWeapon: yvelWeapon,
+      accent: domainConfig.accent,
+      title: domainConfig.name,
+      onSelect: yvelBladeWorks.selectWeapon,
+      onClose: yvelBladeWorks.closeSelector,
+    },
+    sigiloSelectorProps: {
+      open: !!sigiloOpen,
+      currentArm: drikaArm,
+      onSelect: (arm: Parameters<typeof selectSigiloArm>[0]) =>
+        selectSigiloArm?.(arm),
+      onClose: () => closeSigilo?.(),
+    },
+    remoteResultVisible: !isBattleHost && !!remoteResult,
+    remoteResult,
+    coopSpectatorVisible: coopSpectator && !showVictory && !showDefeat,
+    connectionVisible:
+      online.connected && !isBattleHost && !battleSocketConnected,
+    reconnecting: battleSocketReconnecting,
+    isBattleGuest,
+    guestHasSnapshot,
+    domainClashVisible:
+      isPvp &&
+      (domainClash.state.phase !== "idle" || !!domainClash.pendingIncoming),
+    domainClashProps: {
+      clash: domainClash.state,
+      playerId: online.playerId,
+      pendingIncoming: domainClash.pendingIncoming,
+      canAcceptPending: domainClash.canAcceptPending,
+      onMash: domainClash.mash,
+      onAccept: domainClash.domainPress,
+    },
+    pvpMatchVisible: isPvp,
+    pvpMatchProps: {
+      match: pvpMatch,
+      opponentName: pvpOpponentLabel,
+    },
+  };
+
   return (
     <div
       className={`Master ${className ?? ""}`}
@@ -914,266 +1030,10 @@ export function BattleScene(props: Props) {
         shake,
       })}
     >
-      <BattleBackground
-        effectiveBackground={effectiveBackground}
-        zoom={zoom}
-        adjustedBgX={adjustedBgX}
-        adjustedBgY={adjustedBgY}
-        shake={shake}
-        tvFlash={tvFlash}
-      />
-      {/* Preenchimento do domínio: PRIMEIRO filho do `.Master`, para pintar
-          como o `backgroundImage` da batalha — acima do fundo, abaixo de todo
-          o resto (HUD do jogador e do NPC, ComboDisplay, SceneMap, intros) por
-          ordem de DOM + z-index 0. Posicionado com `inset: 0`. A quebra do
-          vidro (quando sobra inimigo) também mora aqui. */}
-      <DomainExpansionBackground
-        active={domainBackgroundActive}
-        src={domainExpansionArt}
-        shattering={domainShattering}
-        paused={battlePaused}
-      />
-      <RemoteDomainBackground
-        visuals={remoteVisuals}
-        localActive={domainBackgroundActive}
-        paused={battlePaused}
-      />
-
-      <MemoBattleHUD {...battleHudProps} partner={hudPartner} />
-      <ComboDisplay
-        count={comboCount}
-        rank={comboRank}
-        progress={comboProgress}
-        nextRank={nextRank}
-      />
-      <StatusEffects />
-      {showIntro && !isTraining && (
-        <BattleIntro
-          playerCharacter={player.character}
-          npcType={npcType}
-          introAudioSrc={props.introAudioSrc}
-          onSkip={skipIntro}
-          onFlee={() => navigate(-1)}
-          isAlfa={isAlfa}
-        />
-      )}
-
-      <TimeRewindOverlay
-        active={rewinding}
-        timePoliceVisible={timePoliceVisible}
-      />
-
-      <DomainBurstOverlay
-        active={domainBurstActive}
-        name={domainConfig.name}
-        accent={domainConfig.accent}
-        paused={battlePaused}
-      />
-
-      {/* Renderizado antes do `.SceneMap`: fica acima do fundo da batalha,
-          mas abaixo do jogador/NPCs (que são filhos do SceneMap). A Expansão
-          de Domínio é especial: ela tem intro própria (varredura) e o
-          SpecialIntro fica restrito às habilidades normais. */}
-      {specialIntroAbility === "domainExpansion" ? (
-        <DomainExpansionIntro
-          active={specialIntroActive}
-          character={specialIntroCharacter}
-          paused={battlePaused}
-        />
-      ) : (
-        <SpecialIntro
-          active={specialIntroActive}
-          character={specialIntroCharacter}
-          ability={specialIntroAbility}
-          form={specialIntroForm}
-          paused={battlePaused}
-        />
-      )}
-
-      <RemoteScreenOverlays visuals={remoteVisuals} paused={battlePaused} />
-      <AlfaAbility active={alfaDigActive} npcType={npcType} />
+      <BattleSceneChrome {...chromeProps} />
 
       <BattleWorld {...worldProps} />
-      <TransformationAura active={vastolordActive} paused={battlePaused} />
-      <BattleModals
-        showClear={showClear}
-        isTraining={isTraining ?? false}
-        showOutro={showOutro}
-        showNpcOutro={showNpcOutro}
-        hasBattleOutro={hasBattleOutro}
-        handleCloseOutro={handleCloseOutro}
-        handleCloseNpcOutro={handleCloseNpcOutro}
-        isPvp={isPvp}
-        playerCharacter={player.character}
-        showHighlight={showHighlight}
-        highlightData={highlightData}
-        handleCloseHighlight={handleCloseHighlight}
-        showVictory={showVictory}
-        npcType={npcType}
-        npcLevel={npcLevel}
-        xpReward={
-          isBattleGuest ? (remoteRewards?.xpReward ?? xpReward) : xpReward
-        }
-        lastRewards={
-          isBattleGuest
-            ? ((remoteRewards?.lastRewards as typeof lastRewards) ??
-              lastRewards)
-            : lastRewards
-        }
-        handleContinue={handleContinueSync}
-        skipVictoryDelay={skipVictoryDelay}
-        victoryElapsed={victoryElapsed}
-        bestTime={bestTime}
-        getReplayData={getReplayData}
-        isAlfa={isAlfa}
-        titleProgressSnapshot={titleProgressSnapshotRef.current}
-        showDefeat={showDefeat}
-        handleRetry={handleRetrySync}
-        navigate={navigate}
-        defeatProgress={defeatProgress}
-        defeatElapsed={defeatElapsed}
-        showRetry={showRetry}
-      />
-
-      <ComboAction />
-
-      <BattleAbilities
-        scene={{
-          player,
-          battle,
-          triggerAbilityCameraFocus,
-          petSkill,
-          pet,
-          switchWeapon,
-          yvelWeapon,
-          samuelWeapon,
-          grimoirePress,
-          yvelBladeWorks,
-          openSigilo,
-          sphere,
-          bluePress,
-          blueUsable,
-          redPress,
-          redUsable,
-          purplePress,
-          purpleUsable,
-          activateDivergentFist,
-          divergentFistActive,
-          blink,
-          convertCursedEnergy,
-          honoredOneActive,
-          atomicPress,
-          atomicUsable,
-          atomicRemaining,
-          granReyCeroPress,
-          granReyCeroUsable,
-          granReyCeroRemaining,
-          bankaiPress,
-          bankaiUsable,
-          bankaiRemaining,
-          vastolordActive,
-          vastolordLaserPress,
-          vastolordLaserUsable,
-          vastolordLaserStacks,
-          activeAbilityPress,
-          laricell,
-          activeAbilityUsable,
-          activeAbilityRemaining,
-          babidiBombDropPress,
-          babidiBombDropUsable,
-          babidiBombDropRemaining,
-          babidiToxicFormPress,
-          babidiToxicFormUsable,
-          babidiToxicFormRemaining,
-          fishingNetPress,
-          fishingNetUsable,
-          fishingNetRemaining,
-          babidiMachineGamaControl,
-          babidiMachineGamaSelfDestruct,
-          domainExpansionPress: isPvp ? domainClash.domainPress : domainExpansionPress,
-          domainExpansionUsable: isPvp ? domainClash.domainUsable : domainExpansionUsable,
-          clonePress,
-          cloneRelease,
-          cloneUsable,
-          kiChargePress,
-          kiChargeRelease,
-          kiChargeUsable,
-          genkiDamaPress,
-          genkiDamaRelease,
-          genkiDamaUsable,
-          kamehamehaPress,
-          kamehamehaUsable,
-        }}
-        controlsDisabled={controlsDisabled}
-        isBattleNavOpen={isBattleNavOpen}
-        isPvp={isPvp}
-        pvpFriendly={pvpFriendly}
-        domainClashActive={domainClash.clashActive}
-        onDomainClashPress={domainClash.mash}
-      />
-
-      <BabidiMachineGama machineGama={babidiMachineGama} />
-      {isTraining && <TrainingOverlay onLeave={() => navigate(-1)} />}
-
-      {tvCutsceneOpen && tvCutscene.dialogue && (
-        <Talking
-          name={tvCutscene.dialogue.name}
-          message={tvCutscene.dialogue.message}
-          src={tvCutscene.dialogue.src}
-          soundSrc={tvCutscene.dialogue.soundSrc}
-          onNext={tvCutscene.next}
-        />
-      )}
-
-      <YvelArsenal
-        open={yvelBladeWorks.selectorOpen}
-        currentWeapon={yvelWeapon}
-        accent={domainConfig.accent}
-        title={domainConfig.name}
-        onSelect={yvelBladeWorks.selectWeapon}
-        onClose={yvelBladeWorks.closeSelector}
-      />
-
-      <SigiloSelector
-        open={!!sigiloOpen}
-        currentArm={drikaArm}
-        onSelect={(arm) => selectSigiloArm?.(arm)}
-        onClose={() => closeSigilo?.()}
-      />
-
-      <RemoteResultOverlay
-        visible={!isBattleHost && !!remoteResult}
-        result={remoteResult}
-      />
-
-      <CoopSpectatorOverlay
-        visible={coopSpectator && !showVictory && !showDefeat}
-      />
-
-      <ConnectionOverlay
-        visible={online.connected && !isBattleHost && !battleSocketConnected}
-        reconnecting={battleSocketReconnecting}
-      />
-
-      <OnlineBattleOverlay
-        isBattleGuest={isBattleGuest}
-        guestHasSnapshot={guestHasSnapshot}
-      />
-
-      {isPvp && (domainClash.state.phase !== "idle" || domainClash.pendingIncoming) && (
-        <DomainClashOverlay
-          clash={domainClash.state}
-          playerId={online.playerId}
-          pendingIncoming={domainClash.pendingIncoming}
-          canAcceptPending={domainClash.canAcceptPending}
-          onMash={domainClash.mash}
-          onAccept={domainClash.domainPress}
-        />
-      )}
-
-      {isPvp && (
-        <PvpMatchOverlay match={pvpMatch} opponentName={pvpOpponentLabel} />
-      )}
+      <BattleSceneOverlays {...overlaysProps} />
 
       {props.children}
     </div>

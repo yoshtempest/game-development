@@ -10,15 +10,14 @@ import {
   enhanceFromPetStars,
 } from "@/data/characters/pets/petProgress";
 import { canPetEvolve } from "@/gameRules/pets/evolution";
-import type { PetPettingOutcome } from "@/contexts/Progress/PetProgressContext";
 import type { PetEntry } from "@/hooks/menu/pets/menu/types";
 import type { EquippedItemInfo } from "@/utils/types/player/equipment";
-
-const PETTING_MESSAGES: Record<PetPettingOutcome, string> = {
-  affinityUp: "Seu pet gostou do carinho! +1 afinidade",
-  maxAffinity: "Seu pet já te adora ao máximo!",
-  dailyLimit: "Seu pet já recebeu carinho hoje. Volte amanhã!",
-};
+import {
+  PETTING_MESSAGES,
+  canFusePet,
+  highestEligibleStarFor,
+  ownedPetQtyByStar,
+} from "./petDetailHelpers";
 
 type Props = {
   entry: PetEntry;
@@ -62,10 +61,7 @@ export function usePetDetail({ entry, onClose }: Props) {
   const affinity = getPetAffinity(entry.id);
 
   function highestEligibleStar(): number {
-    for (let s = PET_STAR_MAX - 1; s >= 1; s--) {
-      if ((entryRef.current.qtyByStar[s - 1] ?? 0) >= 2) return s;
-    }
-    return 0;
+    return highestEligibleStarFor(entryRef.current);
   }
 
   function getPetStats(stars: number) {
@@ -79,7 +75,7 @@ export function usePetDetail({ entry, onClose }: Props) {
 
   /** Pets abaixo de Lendário não evoluem (#503), mesmo com cópias de sobra. */
   function canFuse(): boolean {
-    return !evolutionLocked && highestEligibleStar() > 0;
+    return canFusePet(entryRef.current, evolutionLocked);
   }
 
   function petCurrentPet() {
@@ -91,7 +87,7 @@ export function usePetDetail({ entry, onClose }: Props) {
   }
 
   function ownedQtyByStar(star: number): number {
-    return entryRef.current.qtyByStar[star - 1] ?? 0;
+    return ownedPetQtyByStar(entryRef.current, star);
   }
 
   function equipPet() {

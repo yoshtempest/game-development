@@ -17,12 +17,10 @@ import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncou
 import { useMahoragaEncounter } from "@/hooks/events/useMahoragaEncounter";
 import { useContainer } from "@/hooks/container/useContainer";
 
-import { Container } from "@/components/Game/Map/Container";
-import Talking from "@/components/Game/Interactions/Talking";
 import { INTERACTION_LABELS } from "@/data/messages";
 import { useFoodPlateEncounter } from "@/hooks/scene/foodPlateEncounter/useFoodPlateEncounter";
-import type { DialogueSystem } from "@/utils/types/sceneHooks";
-import { RaparigaEncounter } from "@/components/Game/Scenes/Objects/RaparigaEncounter";
+import { CafeteriaOverlays } from "./components/CafeteriaOverlays";
+import { buildSceneWithRapariga } from "./sceneWithRapariga";
 
 type Props = {
   sceneId: SceneId;
@@ -34,31 +32,10 @@ export function CafeteriaScene({ sceneId }: Props) {
   // Food plate encounter system
   const foodPlateEncounter = useFoodPlateEncounter();
 
-  const sceneWithRapariga = useMemo(() => {
-    if (!scene) return null;
-    if (foodPlateEncounter.raparigaState === "idle") return scene;
-    return {
-      ...scene,
-      npcs: [
-        ...(scene.npcs ?? []),
-        {
-          id: "rapariga-encounter",
-          src: foodPlateEncounter.raparigaSprite,
-          gridX: foodPlateEncounter.raparigaPos.gridX,
-          gridY: foodPlateEncounter.raparigaPos.gridY,
-          flipX: foodPlateEncounter.raparigaFlipX,
-          direction: foodPlateEncounter.raparigaFacing,
-          size: 1.7,
-          interaction: (dialogueSystem: DialogueSystem) => {
-            if (foodPlateEncounter.raparigaState === "eating") {
-              // Dispara o diálogo da Rapariga; a ChoiceBox aparece após a 3ª fala
-              foodPlateEncounter.startRaparigaDialogue(dialogueSystem);
-            }
-          },
-        },
-      ],
-    };
-  }, [scene, foodPlateEncounter]);
+  const sceneWithRapariga = useMemo(
+    () => buildSceneWithRapariga(scene, foodPlateEncounter),
+    [scene, foodPlateEncounter],
+  );
 
   const { addItem, hasItem, removeItem, giveItem, npcGiveItem } =
     useInventory();
@@ -198,34 +175,11 @@ export function CafeteriaScene({ sceneId }: Props) {
         cameraTargetOverride={foodPlateEncounter.cameraTarget}
       />
 
-      {popup && <Talking name="Sistema" message={popup} />}
-
-      <RaparigaEncounter
-        raparigaState={foodPlateEncounter.raparigaState}
-        showChoiceBox={foodPlateEncounter.showChoiceBox}
-        handleChoice={foodPlateEncounter.handleChoice}
-      />
-
-      <Container
-        isOpen={fridge.isOpen}
-        label={CAFETERIA_FRIDGE.label}
-        cols={CAFETERIA_FRIDGE.cols}
-        size={CAFETERIA_FRIDGE.size}
-        slots={fridge.slots}
-        selectedIndex={fridge.selectedIndex}
-        onPickupSlot={fridge.pickAt}
-        onClose={fridge.close}
-      />
-
-      <Container
-        isOpen={stove.isOpen}
-        label={CAFETERIA_STOVE.label}
-        cols={CAFETERIA_STOVE.cols}
-        size={CAFETERIA_STOVE.size}
-        slots={stove.slots}
-        selectedIndex={stove.selectedIndex}
-        onPickupSlot={stove.pickAt}
-        onClose={stove.close}
+      <CafeteriaOverlays
+        popup={popup}
+        foodPlateEncounter={foodPlateEncounter}
+        fridge={fridge}
+        stove={stove}
       />
     </>
   );

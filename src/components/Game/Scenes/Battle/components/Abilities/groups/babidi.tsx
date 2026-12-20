@@ -1,0 +1,114 @@
+import { BombButton } from "@/components/Game/Battle/Buttons/Babidi/Bomb";
+import { NetButton } from "@/components/Game/Battle/Buttons/Babidi/Net";
+import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import type { AbilityGroupProps } from "./types";
+
+/** Botões do Babidi: bomba, rede, forma tóxica e autodestruição da Gama. */
+export function BabidiGroup({
+  scene,
+  abilitySlotsRef,
+  controlsDisabled,
+  isLocked,
+}: AbilityGroupProps) {
+  const {
+    player,
+    babidiBombDropPress,
+    babidiBombDropUsable,
+    babidiBombDropRemaining,
+    babidiToxicFormPress,
+    babidiToxicFormUsable,
+    babidiToxicFormRemaining,
+    fishingNetPress,
+    fishingNetUsable,
+    fishingNetRemaining,
+    babidiMachineGamaControl,
+    babidiMachineGamaSelfDestruct,
+  } = scene;
+  if (player.character !== "babidi") return null;
+
+  const bombUnlocked = !isLocked("dimensionalPortal");
+  const netUnlocked = !isLocked("fishingNet");
+  const toxicFormUnlocked = !isLocked("toxicForm");
+
+  if (bombUnlocked) {
+    abilitySlotsRef.current.push({
+      click: babidiBombDropPress,
+      disabled: controlsDisabled || !babidiBombDropUsable,
+      hold: false,
+      abilityId: "dimensionalPortal",
+      remaining: babidiBombDropRemaining,
+    });
+  }
+  if (netUnlocked) {
+    abilitySlotsRef.current.push({
+      click: fishingNetPress,
+      disabled: controlsDisabled || !fishingNetUsable,
+      hold: false,
+      abilityId: "fishingNet",
+      remaining: fishingNetRemaining,
+    });
+  }
+  if (toxicFormUnlocked) {
+    abilitySlotsRef.current.push({
+      click: babidiToxicFormPress,
+      disabled: controlsDisabled || !babidiToxicFormUsable,
+      hold: false,
+      abilityId: "toxicForm",
+      remaining: babidiToxicFormRemaining,
+    });
+  }
+
+  return (
+    <>
+      {bombUnlocked && (
+        <BombButton
+          ready={babidiBombDropUsable}
+          remaining={babidiBombDropRemaining}
+          disabled={controlsDisabled || !babidiBombDropUsable}
+          onClick={babidiBombDropPress}
+        />
+      )}
+      {netUnlocked && (
+        <NetButton
+          ready={fishingNetUsable}
+          remaining={fishingNetRemaining}
+          disabled={controlsDisabled || !fishingNetUsable}
+          onClick={fishingNetPress}
+        />
+      )}
+      {toxicFormUnlocked && (
+        <GenericAbilityButton
+          characterId="babidi"
+          abilityId="toxicForm"
+          accent="#6cff3a"
+          ready={babidiToxicFormUsable}
+          remaining={babidiToxicFormRemaining}
+          disabled={controlsDisabled || !babidiToxicFormUsable}
+          onClick={babidiToxicFormPress}
+        />
+      )}
+      {babidiMachineGamaControl &&
+        (() => {
+          // O botão do Machine Gama é sempre usável (a própria condição é o
+          // gate), mas ocupa lugar na barra: sem slot aqui os índices seguintes
+          // (domínio) passam a apontar para o botão errado no clique e no
+          // atalho.
+          abilitySlotsRef.current.push({
+            click: babidiMachineGamaSelfDestruct,
+            disabled: false,
+            hold: false,
+            abilityId: "machineGamaSelfDestruct",
+          });
+          return (
+            <GenericAbilityButton
+              characterId="babidi"
+              abilityId="machineGamaSelfDestruct"
+              ready={true}
+              disabled={false}
+              onClick={babidiMachineGamaSelfDestruct}
+            />
+          );
+        })()}
+    </>
+  );
+}

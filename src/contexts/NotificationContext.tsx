@@ -12,21 +12,20 @@ import {
 import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 
 import {
-  LAST_PLAYED_KEY,
-  LAST_REMINDER_KEY,
-  NOTIFICATIONS_ENABLED_KEY,
-} from "@/data/storageKeys";
-import {
   isNotificationSupported,
-  PLAY_REMINDER_HOURS,
-  readTimestamp,
   REMINDER_CHECK_INTERVAL_MS,
   showLocalNotification,
-  writeTimestamp,
 } from "@/utils/notifications";
+import {
+  readEnabled,
+  readPermission,
+  shouldSendPlayReminder,
+  stampLastPlayedIfVisible,
+  writeEnabled,
+  type NotificationPermissionState,
+} from "./Notification/helpers";
 
-export type NotificationPermissionState =
-  NotificationPermission | "unsupported";
+export type { NotificationPermissionState };
 
 type NotificationContextType = {
   enabled: boolean;
@@ -37,28 +36,6 @@ type NotificationContextType = {
 const NotificationContext = createContext<NotificationContextType | null>(
   null,
 );
-
-const REMINDER_MS = PLAY_REMINDER_HOURS * 60 * 60 * 1000;
-
-function readEnabled(): boolean {
-  try {
-    return localStorage.getItem(NOTIFICATIONS_ENABLED_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function writeEnabled(value: boolean): void {
-  try {
-    localStorage.setItem(NOTIFICATIONS_ENABLED_KEY, value ? "1" : "0");
-  } catch {
-    return;
-  }
-}
-
-function readPermission(): NotificationPermissionState {
-  return isNotificationSupported() ? Notification.permission : "unsupported";
-}
 
 /**
  * Notificações locais do PWA (lembrete de jogar e aviso de atualização).
@@ -86,31 +63,17 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const active = enabled && permission === "granted";
 
   useEffect(() => {
-    function stampIfVisible() {
-      if (document.visibilityState === "visible") {
-        writeTimestamp(LAST_PLAYED_KEY, Date.now());
-      }
-    }
-
-    stampIfVisible();
-    document.addEventListener("visibilitychange", stampIfVisible);
+    stampLastPlayedIfVisible();
+    document.addEventListener("visibilitychange", stampLastPlayedIfVisible);
     return () =>
-      document.removeEventListener("visibilitychange", stampIfVisible);
+      document.removeEventListener("visibilitychange", stampLastPlayedIfVisible);
   }, []);
 
   useEffect(() => {
     if (!active) return;
 
     function checkReminder() {
-      if (document.visibilityState !== "hidden") return;
-      const lastPlayed = readTimestamp(LAST_PLAYED_KEY);
-      if (lastPlayed === null) return;
-      const now = Date.now();
-      if (now - lastPlayed < REMINDER_MS) return;
-      const lastReminder = readTimestamp(LAST_REMINDER_KEY);
-      if (lastReminder !== null && lastReminder > lastPlayed) return;
-
-      writeTimestamp(LAST_REMINDER_KEY, now);
+      if (!shouldSendPlayReminder(Date.now())) return;
       void showLocalNotification(
         "Jomasio Adventures",
         "Sentimos sua falta! Volte para continuar sua aventura.",

@@ -1,18 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
-import {
-  circularNext,
-  circularPrev,
-  gridMove,
-} from "@/gameRules/menu/navigation";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useItemEffect } from "@/hooks/items/useItemEffect";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useAudio } from "@/hooks/audio/useAudio";
-import { resolveAsset } from "@/utils/paths";
-import { INVENTORY_GRID_COLUMNS } from "@/data/inventory/tabs";
 import type { FilterConfig } from "@/utils/types/inventory/filterConfig";
+import { playPooledSFX } from "./inventorySfx";
+import { buildInventoryControls } from "./inventoryControls";
 
 export function useInventoryMenu(
   isOpen: boolean,
@@ -34,18 +29,7 @@ export function useInventoryMenu(
   const sfxPoolRef = useRef(new Map<string, HTMLAudioElement>());
 
   const playSFX = (src: string, volume = 1) => {
-    const resolved = resolveAsset(src);
-    let audio = sfxPoolRef.current.get(resolved);
-
-    if (!audio) {
-      audio = new Audio(resolved);
-      sfxPoolRef.current.set(resolved, audio);
-    }
-
-    audio.pause();
-    audio.currentTime = 0;
-    audio.volume = volume * (sfxVolumeRef.current / 100);
-    audio.play().catch(() => {});
+    playPooledSFX(sfxPoolRef.current, src, volume, () => sfxVolumeRef.current);
   };
 
   const { getEffect } = useItemEffect({ playSFX });
@@ -99,119 +83,20 @@ export function useInventoryMenu(
   useEffect(() => {
     if (!isOpen) return;
 
-    // A barra de filtros agora é horizontal: esquerda/direita trocam de filtro
-    // e para baixo devolve o foco ao grid.
-    const cycleFilter = (dir: 1 | -1) => {
-      const cfg = filterConfigRef.current;
-      if (!cfg) return;
-      playMoveRef.current();
-      const idx = cfg.labels.findIndex((label) => label.type === cfg.active);
-      const nextIdx =
-        dir === 1
-          ? circularNext(idx, cfg.labels.length)
-          : circularPrev(idx, cfg.labels.length);
-      cfg.onChange(cfg.labels[nextIdx]!.type);
-    };
-
-    const controls = {
-      onUp: () => {
-        if (filterFocusedRef.current) {
-          playMoveRef.current();
-          onFocusTabsRef.current();
-          return;
-        }
-
-        const row = Math.floor(
-          selectedIndexRef.current / INVENTORY_GRID_COLUMNS,
-        );
-        if ((row === 0 || navLength === 0) && filterConfigRef.current) {
-          if (chestReadyRef.current) {
-            playMoveRef.current();
-            onFocusChestRef.current();
-            return;
-          }
-          playMoveRef.current();
-          setFilterFocused(true);
-          return;
-        }
-
-        if (navLength === 0) return;
-        playMoveRef.current();
-        setSelectedIndex((prev) =>
-          gridMove(prev, INVENTORY_GRID_COLUMNS, "up", navLength),
-        );
-      },
-
-      onDown: () => {
-        if (filterFocusedRef.current) {
-          playMoveRef.current();
-          setFilterFocused(false);
-          setSelectedIndex(0);
-          return;
-        }
-
-        if (navLength === 0) return;
-        playMoveRef.current();
-        setSelectedIndex((prev) =>
-          gridMove(prev, INVENTORY_GRID_COLUMNS, "down", navLength),
-        );
-      },
-
-      onLeft: () => {
-        if (filterFocusedRef.current) {
-          cycleFilter(-1);
-          return;
-        }
-
-        if (navLength === 0) {
-          if (filterConfigRef.current) {
-            playMoveRef.current();
-            setFilterFocused(true);
-          } else if (chestReadyRef.current) {
-            playMoveRef.current();
-            onFocusChestRef.current();
-          }
-          return;
-        }
-
-        playMoveRef.current();
-
-        // Coluna esquerda devolve o foco para as abas superiores.
-        if (selectedIndexRef.current % INVENTORY_GRID_COLUMNS === 0) {
-          onFocusTabsRef.current();
-          return;
-        }
-
-        setSelectedIndex((prev) =>
-          gridMove(prev, INVENTORY_GRID_COLUMNS, "left", navLength),
-        );
-      },
-
-      onRight: () => {
-        if (filterFocusedRef.current) {
-          cycleFilter(1);
-          return;
-        }
-
-        if (navLength === 0) return;
-        playMoveRef.current();
-        setSelectedIndex((prev) =>
-          gridMove(prev, INVENTORY_GRID_COLUMNS, "right", navLength),
-        );
-      },
-
-      onConfirm: () => {
-        if (filterFocusedRef.current) {
-          playSelectRef.current();
-          return true;
-        }
-
-        playSelectRef.current();
-        return handleUseItemRef.current(selectedIndexRef.current);
-      },
-
-      blockGlobalOpen: true,
-    };
+    const controls = buildInventoryControls({
+      navLength,
+      selectedIndexRef,
+      filterFocusedRef,
+      filterConfigRef,
+      chestReadyRef,
+      onFocusChestRef,
+      onFocusTabsRef,
+      playMoveRef,
+      playSelectRef,
+      handleUseItemRef,
+      setFilterFocused,
+      setSelectedIndex,
+    });
 
     const remove = pushControlsRef.current(controls);
     return () => remove();

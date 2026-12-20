@@ -8,13 +8,18 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import {
   PROFESSION_WEAPON_TIERS,
   getProfessionWeaponId,
-  getProfessionWeaponConfig,
   type ProfessionWeaponConfig,
 } from "@/data/professions/weapons";
 import { canCraft, getMaterialCount } from "@/gameRules/professions/craft";
 import type { ProfessionInfo } from "@/utils/types/player/profession";
+import {
+  PROFESSION_TIER_COUNT,
+  canCraftProfessionTier,
+  getHighestOwnedProfessionTier,
+  isProfessionTierOwned,
+} from "./professionDetailHelpers";
 
-const TIER_COUNT = PROFESSION_WEAPON_TIERS.length;
+const TIER_COUNT = PROFESSION_TIER_COUNT;
 
 type Props = {
   profession: ProfessionInfo;
@@ -48,43 +53,19 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
   const onCloseRef = useLatestRef(onClose);
 
   function isTierOwned(tierIndex: number): boolean {
-    const tier = PROFESSION_WEAPON_TIERS[tierIndex];
-    if (!tier) return false;
-    return isOwnedAny(getProfessionWeaponId(config, tier.id));
+    return isProfessionTierOwned(config, tierIndex, isOwnedAny);
   }
 
   function getHighestOwnedTierIndex(): number {
-    let max = -1;
-    for (let i = TIER_COUNT - 1; i >= 0; i--) {
-      if (isTierOwned(i)) {
-        max = i;
-        break;
-      }
-    }
-    if (equippedWeaponId) {
-      const weaponConfig = getProfessionWeaponConfig(equippedWeaponId);
-      if (weaponConfig && weaponConfig === config) {
-        for (let i = TIER_COUNT - 1; i >= 0; i--) {
-          if (
-            getProfessionWeaponId(config, PROFESSION_WEAPON_TIERS[i]!.id) ===
-            equippedWeaponId
-          ) {
-            if (i > max) max = i;
-            break;
-          }
-        }
-      }
-    }
-    return max;
+    return getHighestOwnedProfessionTier(
+      config,
+      equippedWeaponId,
+      isTierOwned,
+    );
   }
 
   function canCraftTier(tierIndex: number): boolean {
-    if (tierIndex === 0) {
-      return canCraft(profession.recipe, count);
-    }
-    const prevTier = PROFESSION_WEAPON_TIERS[tierIndex - 1];
-    if (!prevTier) return false;
-    return count(config.materialId) >= prevTier.materialQty;
+    return canCraftProfessionTier(profession, config, tierIndex, count);
   }
 
   function craftTier(tierIndex: number) {

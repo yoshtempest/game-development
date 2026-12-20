@@ -3,9 +3,7 @@ import { useEffect, useState } from "react";
 import {
   basicComboSpritePath,
   idleFrameSprite,
-  playerAbilityPath,
   resolveBattleSprite,
-  resolveDivergentFistSprite,
 } from "@/utils/paths";
 import { resolveSpriteState } from "@/gameRules/battle/playerStates";
 import {
@@ -15,62 +13,16 @@ import {
 import { getIdleFrames, IDLE_FRAME_MS } from "@/data/sprites/idleFrames";
 
 import { resolvePlayerSprite } from "@/components/Game/Entities/Player/Battle/utils/resolvePlayerSprite";
+
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
-
-/**
- * Sprites do Modo Tóxico que já falharam ao carregar nesta sessão.
- *
- * A arte de `babidi/inFight/toxicForm/` ainda não existe para todo estado:
- * lembrar a falha evita um 404 (e um frame de imagem quebrada) a cada troca
- * de estado — depois da primeira falha o estado vai direto para o sprite
- * normal com o tint verde de placeholder. É por sessão de propósito: a arte
- * adicionada depois aparece no próximo reload, sem precisar de flag.
- */
-const MISSING_TOXIC_SPRITES = new Set<string>();
-
-/**
- * Sprites do Punho Divergente que já deram 404 nesta sessão. A pasta do
- * natsuki não cobre todo estado (não tem `jump.webp`, por exemplo), e um arquivo
- * removido depois do mapeamento não pode piscar a imagem quebrada a cada frame.
- * Guardar a falha evita repetir o 404; o fallback é o sprite normal do estado.
- */
-const MISSING_DIVERGENT_FIST_SPRITES = new Set<string>();
-
-/**
- * Estados do básico que continuam usando `divergentFist/` depois que o golpe
- * conectou. O dano sendo aplicado no próprio press (e não no fim da animação)
- * faz `divergentFistActive` cair antes do `punch.webp` aparecer; sem esta trava a
- * sequência `prePunch` → `punch` seria interrompida pelo sprite normal.
- */
-const DIVERGENT_FIST_ATTACK_STATES: ReadonlySet<PlayerState> = new Set([
-  "preAttack",
-  "attack",
-  "punch",
-  "crit",
-  "preKick",
-  "kick",
-  "blockAttack",
-  "fallingAttack",
-]);
-
-/**
- * Caminho esperado do sprite do Modo Tóxico: a mesma árvore de `inFight/`
- * (`withGun/`, `withMissile/`, `landing.webp`…) espelhada sob
- * `inFight/toxicForm/`, para a arte nova entrar sem mudar código.
- */
-function toBabidiToxicSprite(src: string): string | null {
-  const marker = "/babidi/inFight/";
-  if (!src.includes(marker)) return null;
-  return src.replace(marker, `${marker}toxicForm/`);
-}
-/**
- * Sprites de postura do combo básico que já deram 404. Os assets `attackN.webp`
- * ainda não existem para a maioria dos personagens (issue #380); sem este
- * cache cada golpe tentaria o arquivo de novo e piscaria a imagem quebrada
- * antes do fallback. É global ao módulo porque a ausência do arquivo não muda
- * durante a sessão.
- */
-const missingComboSprites = new Set<string>();
+import {
+  DIVERGENT_FIST_ATTACK_STATES,
+  MISSING_DIVERGENT_FIST_SPRITES,
+  MISSING_TOXIC_SPRITES,
+  getBattleFallbackState,
+  missingComboSprites,
+  resolveBattleBaseSprite,
+} from "./battleSpriteHelpers";
 
 interface UseBattleSpriteParams {
   character: CharacterId;
@@ -155,64 +107,17 @@ export function useBattleSprite({
   const usableComboSrc =
     comboSrc && !missingComboSprites.has(comboSrc) ? comboSrc : null;
 
-  let baseSrc = usableComboSrc ?? plainSrc;
-
-  if (character === "babidi" && babidiMachineGamaControl) {
-    const mgState = resolvedState;
-    const file =
-      mgState === "idleCrounched"
-        ? "idleCrounched.webp"
-        : mgState === "walkCrounched"
-          ? "walkCrounched.webp"
-          : mgState === "walk"
-            ? "walk.webp"
-            : mgState === "run" || mgState === "preRun"
-              ? "run.webp"
-              : mgState === "preJump"
-                ? "preJump.webp"
-                : mgState === "jump"
-                  ? "jump.webp"
-                  : mgState === "falling"
-                    ? "falling.webp"
-                    : mgState === "preAttack"
-                      ? "preAttack.webp"
-                      : mgState === "attack" ||
-                          mgState === "ability" ||
-                          mgState === "preAbility"
-                        ? "attack.webp"
-                        : "idle.webp";
-    baseSrc = playerAbilityPath(
-      "babidi",
-      "domainExpansion",
-      `machineGama/${file}`,
-    );
-  }
-
-  const toxicRequested =
-    character === "babidi" && babidiToxicForm && !babidiMachineGamaControl;
-  const toxicCandidate = toxicRequested ? toBabidiToxicSprite(baseSrc) : null;
-  const toxicPlaceholder =
-    toxicRequested &&
-    (toxicCandidate === null || MISSING_TOXIC_SPRITES.has(toxicCandidate));
-  if (toxicCandidate !== null && !toxicPlaceholder) {
-    baseSrc = toxicCandidate;
-  }
-
-  // Punho Divergente: a pasta própria só é usada nos estados que têm arte.
-  // Sem sprite mapeado (jump/falling/blocked…), `plainSrc` já é o fallback
-  // normal da pasta do estado.
-  const requestedDivergentSprite =
-    character === "natsuki" && useDivergentSprites && !outroExpression
-      ? resolveDivergentFistSprite(resolvedState)
-      : null;
-  const divergentCandidate =
-    requestedDivergentSprite !== null &&
-    !MISSING_DIVERGENT_FIST_SPRITES.has(requestedDivergentSprite)
-      ? requestedDivergentSprite
-      : null;
-  if (divergentCandidate !== null) {
-    baseSrc = divergentCandidate;
-  }
+  const { baseSrc, toxicCandidate, toxicPlaceholder, divergentCandidate } =
+    resolveBattleBaseSprite({
+      character,
+      resolvedState,
+      plainSrc,
+      usableComboSrc,
+      babidiMachineGamaControl,
+      babidiToxicForm,
+      divergentSpritesActive: useDivergentSprites,
+      outroExpression,
+    });
 
   // Sequência idle do personagem (e forma):1 frame = parado, >1 = animado.
   const idleFrames = getIdleFrames(character, form);
@@ -306,12 +211,7 @@ export function useBattleSprite({
       return;
     }
 
-    const fallbackState =
-      resolvedState === "preRun"
-        ? "run"
-        : resolvedState === "preJump"
-          ? "jump"
-          : null;
+    const fallbackState = getBattleFallbackState(resolvedState);
 
     if (!fallbackState) {
       return;
