@@ -225,8 +225,8 @@ export function useNpcAI({
   const onRamPushPlayerRef = useLatestRef(onRamPushPlayer);
 
   const onProjectileDestroyed = useCallback(() => {
-    playSound("smash");
-    logPlay("smash");
+    playSound("projectileHit");
+    logPlay("projectileHit");
   }, [playSound]);
   const onGroundPaperHitRef = useLatestRef(onGroundPaperHit);
   const onPaperExplodeRef = useLatestRef(onPaperExplode);
