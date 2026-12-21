@@ -1,0 +1,114 @@
+import { BlinkAfterimage } from "@/components/Game/Battle/Effects/Natsuki/BlinkAfterimage";
+import { DomainExpansionEffects } from "@/components/Game/Battle/Effects/Domain/DomainExpansion";
+import { AtomicEffects } from "@/components/Game/Battle/Effects/Marshadow/Atomic";
+import { MugetsuDisintegration } from "@/components/Game/Battle/Effects/Marshadow/MugetsuDisintegration";
+import { EmatronClone } from "./Ematron/Clone";
+import { GenkiDama } from "./Ematron/GenkiDama";
+import { Kamehameha } from "./Ematron/Kamehameha";
+import { GranReyCero } from "./Marshadow/GranReyCero";
+import { VastolordLaser } from "./Marshadow/VastolordLaser";
+import type { BattleEntitiesProps } from "./types";
+
+type Props = BattleEntitiesProps & {
+  battleScaleX: number;
+  battleScaleY: number;
+  bossSizeMultiplier: number;
+};
+
+/** Efeitos visuais de habilidades por personagem (atomic, mugetsu, clones...). */
+export function BattleCharacterEffects({
+  npcType,
+  player,
+  TILE_SIZE,
+  PLAYER_SIZE,
+  battleScaleX,
+  battleScaleY,
+  bossSizeMultiplier,
+  atomicExplosion = null,
+  atomicCuts = [],
+  mugetsuSweep = null,
+  disintegrating = [],
+  blinkVisual = null,
+  ematronClone = null,
+  genkiDamaVisual = null,
+  vastolordLaser = null,
+  kamehameha = null,
+  granReyCeroEffect = null,
+}: Props) {
+  return (
+    <>
+      <AtomicEffects
+        explosion={atomicExplosion}
+        cuts={atomicCuts}
+        TILE_SIZE={TILE_SIZE}
+        mainNpcType={npcType}
+        bossSizeMultiplier={bossSizeMultiplier}
+      />
+
+      {mugetsuSweep && (
+        <DomainExpansionEffects
+          sweep={mugetsuSweep}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {disintegrating.length > 0 && (
+        <MugetsuDisintegration
+          targets={disintegrating}
+          sweep={mugetsuSweep}
+          TILE_SIZE={TILE_SIZE}
+        />
+      )}
+
+      {blinkVisual && player.character === "natsuki" && (
+        <BlinkAfterimage
+          visual={blinkVisual}
+          PLAYER_SIZE={PLAYER_SIZE}
+          character={player.character}
+        />
+      )}
+
+      {ematronClone && player.character === "ematron" && (
+        <EmatronClone clone={ematronClone} PLAYER_SIZE={PLAYER_SIZE} />
+      )}
+
+      {genkiDamaVisual && player.character === "ematron" && (
+        <GenkiDama
+          visual={genkiDamaVisual}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {vastolordLaser && player.character === "marshadow" && (
+        <VastolordLaser
+          beam={vastolordLaser}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {kamehameha && player.character === "ematron" && (
+        <Kamehameha
+          effect={kamehameha}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {granReyCeroEffect && player.character === "marshadow" && (
+        <GranReyCero
+          tipX={granReyCeroEffect.tipX}
+          tipY={granReyCeroEffect.tipY}
+          dirX={granReyCeroEffect.dirX}
+          fading={granReyCeroEffect.fading}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+    </>
+  );
+}

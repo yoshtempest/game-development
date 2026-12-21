@@ -1,0 +1,93 @@
+import type { ReactNode } from "react";
+
+import { NameTag } from "@/components/Game/Entities/NameTag";
+import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
+import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
+
+import { AtomicHalo } from "./AtomicHalo";
+import { BabidiShield } from "./BabidiShield";
+import { ChargingKiEffect } from "./ChargingKiEffect";
+import { HealEffect } from "./HealEffect";
+import { StatusOverlay } from "./StatusOverlay";
+import type { getPlayerDimensions } from "./utils/getPlayerDimensions";
+import type { PlayerBattleProps } from "./types";
+
+type Props = {
+  isChargingKi: boolean;
+  scaledDimensions: ReturnType<typeof getPlayerDimensions>;
+  sprite: ReactNode;
+  character: PlayerBattleProps["character"];
+  state: PlayerBattleProps["state"];
+  activeStatuses: NonNullable<PlayerBattleProps["activeStatuses"]>;
+  babidiShieldSides: NonNullable<PlayerBattleProps["babidiShieldSides"]>;
+  onBabidiShieldEnd: PlayerBattleProps["onBabidiShieldEnd"];
+  atomicHalo: boolean;
+  nameTag: PlayerBattleProps["nameTag"];
+  levelUpParticles: boolean;
+};
+
+/** Efeitos sobrepostos ao sprite do jogador dentro da caixa de batalha. */
+export function PlayerOverlayEffects({
+  isChargingKi,
+  scaledDimensions,
+  sprite,
+  character,
+  state,
+  activeStatuses,
+  babidiShieldSides,
+  onBabidiShieldEnd,
+  atomicHalo,
+  nameTag,
+  levelUpParticles,
+}: Props) {
+  return (
+    <>
+      {isChargingKi && (
+        <ChargingKiEffect
+          width={scaledDimensions.chargingEffectWidth}
+          height={scaledDimensions.chargingEffectHeight}
+        />
+      )}
+
+      {sprite}
+
+      {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
+        <HealEffect strong={state === "heal2"} />
+      )}
+
+      <StatusOverlay statuses={activeStatuses} />
+
+      {/* Bloqueio do babidi: um shield por lado atacado, remontado a cada golpe
+          (nonce) para repetir o blink. O `key` por lado+nonce é o que garante
+          que dois lados coexistam sem que um roube a animação do outro. */}
+      {onBabidiShieldEnd && babidiShieldSides.left > 0 && (
+        <BabidiShield
+          key={`babidi-shield-left-${babidiShieldSides.left}`}
+          side="left"
+          nonce={babidiShieldSides.left}
+          onEnd={onBabidiShieldEnd}
+        />
+      )}
+
+      {onBabidiShieldEnd && babidiShieldSides.right > 0 && (
+        <BabidiShield
+          key={`babidi-shield-right-${babidiShieldSides.right}`}
+          side="right"
+          nonce={babidiShieldSides.right}
+          onEnd={onBabidiShieldEnd}
+        />
+      )}
+
+      {atomicHalo && character === "marshadow" && <AtomicHalo />}
+
+      {nameTag && <NameTag name={nameTag} />}
+
+      {levelUpParticles && (
+        <LevelUpParticles
+          character={character}
+          size={Math.round(scaledDimensions.height)}
+        />
+      )}
+    </>
+  );
+}

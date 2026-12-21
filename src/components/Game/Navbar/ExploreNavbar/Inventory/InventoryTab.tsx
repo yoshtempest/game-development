@@ -12,16 +12,11 @@ import styles from "./styles.module.css";
 import { ITEMS } from "@/data/items";
 import { CHEST_OPENED_SPRITES } from "@/data/items/chests/chestItems";
 import { FilterBar } from "./FilterBar";
-import { ListItem } from "./ListItem";
 import { RewardsView } from "./RewardsView";
 import { ChestOpeningAnimation } from "./ChestOpeningAnimation";
 import { useItemEffect } from "@/hooks/items/useItemEffect";
 import { FILTER_LABELS } from "@/data/inventory/labels";
-import {
-  getItemOriginInfo,
-  isProfessionItem,
-} from "@/data/inventory/itemInfo";
-import { INVENTORY_GRID_COLUMNS } from "@/data/inventory/tabs";
+import { getItemOriginInfo } from "@/data/inventory/itemInfo";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { CHARACTERS } from "@/data/characters/list";
 import type { InventoryItem } from "@/utils/types/player/inventory";
@@ -35,8 +30,15 @@ import { DropItem } from "./DropItem";
 import { isDroppable } from "@/data/items/droppable";
 import { useGroundItems } from "@/contexts/Item/GroundItemContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-
-const CURRENCY_IDS = ["kwanzas", "hypercoin"] as const;
+import { InventoryGrid } from "./InventoryGrid";
+import { InventoryDetails } from "./InventoryDetails";
+import {
+  CURRENCY_IDS,
+  buildCurrencyItems,
+  buildListItems,
+  filterInventoryItems,
+  getInventorySlotsLabel,
+} from "./inventoryTabHelpers";
 
 type Props = {
   isActive: boolean;
@@ -75,10 +77,7 @@ export function InventoryTab({
   );
 
   const currencyItems = useMemo<InventoryItem[]>(
-    () => [
-      { id: "kwanzas", qty: totalCoins },
-      { id: "hypercoin", qty: totalHyperCoins },
-    ],
+    () => buildCurrencyItems(totalCoins, totalHyperCoins),
     [totalCoins, totalHyperCoins],
   );
 
@@ -87,16 +86,10 @@ export function InventoryTab({
     [currencyItems, items],
   );
 
-  const filteredItems = useMemo(() => {
-    if (filterType === "all") return itemsWithCurrency;
-    if (filterType === "profession") {
-      return itemsWithCurrency.filter((item) => isProfessionItem(item.id));
-    }
-    return itemsWithCurrency.filter((item) => {
-      const itemData = item ? ITEMS[item.id] : null;
-      return itemData?.type === filterType;
-    });
-  }, [filterType, itemsWithCurrency]);
+  const filteredItems = useMemo(
+    () => filterInventoryItems(itemsWithCurrency, filterType),
+    [filterType, itemsWithCurrency],
+  );
 
   const filterConfig = useMemo<FilterConfig | null>(
     () => ({
@@ -296,17 +289,14 @@ export function InventoryTab({
   }
 
   const currencyCount = (totalCoins > 0 ? 1 : 0) + (totalHyperCoins > 0 ? 1 : 0);
-  const totalUsed = items.length + currencyCount;
-  const slotsLabel =
-    maxSlots === Infinity ? `${totalUsed} / ∞` : `${totalUsed} / ${maxSlots}`;
-
-  const listItems =
-    filterType === "all"
-      ? (Array.from({ length: maxSlots }, (_, i) => {
-          if (i < CURRENCY_IDS.length) return currencyItems[i];
-          return items[i - CURRENCY_IDS.length];
-        }) as (typeof items)[number][])
-      : filteredItems;
+  const slotsLabel = getInventorySlotsLabel(items.length, currencyCount, maxSlots);
+  const listItems = buildListItems(
+    filterType,
+    items,
+    currencyItems,
+    filteredItems,
+    maxSlots,
+  );
 
   return (
     <div className={`${styles.tabContent} ${styles.container}`}>
@@ -320,51 +310,21 @@ export function InventoryTab({
         />
       </div>
 
-      <ul
-        ref={listRef}
-        className={styles.list}
-        style={{
-          gridTemplateColumns: `repeat(${INVENTORY_GRID_COLUMNS}, minmax(0, 1fr))`,
-        }}
-      >
-        {listItems.map((item, index) =>
-          item ? (
-            <ListItem
-              key={index}
-              item={item}
-              isSelected={index === selectedIndex}
-              rejected={index === rejectedIndex}
-              onClick={() => handleItemClick(index)}
-            />
-          ) : (
-            <li key={index} className={`InventoryItem ${styles.cell}`} />
-          ),
-        )}
-      </ul>
+      <InventoryGrid
+        listRef={listRef}
+        listItems={listItems}
+        selectedIndex={selectedIndex}
+        rejectedIndex={rejectedIndex}
+        onItemClick={handleItemClick}
+      />
 
       {/* Painel do selecionado: descrição e origem (profissão ou classe) ficam
           aqui para que o grid mostre só ícone e nome. */}
-      <div className={styles.details}>
-        {selectedItem && originInfo && (
-          <>
-            <img
-              loading="lazy"
-              decoding="async"
-              className={styles.detailsIcon}
-              src={originInfo.icon}
-              alt=""
-            />
-            <div className={styles.detailsText}>
-              <span className={styles.detailsLabel}>{originInfo.label}</span>
-              {selectedItemData?.description && (
-                <span className={styles.description}>
-                  {selectedItemData.description}
-                </span>
-              )}
-            </div>
-          </>
-        )}
-      </div>
+      <InventoryDetails
+        selectedItem={selectedItem}
+        originInfo={originInfo}
+        description={selectedItemData?.description}
+      />
 
       {dropItem && (
         <DropItem

@@ -1,23 +1,22 @@
 import type { Props } from "./types";
 import { getBaseCharForBattle } from "./helpers";
+import {
+  buildBattleVampirism,
+  buildTotalBattleArmor,
+  calculateNpcArmor,
+  calculatePlayerMaxHp,
+  getBattleEquipmentBundle,
+} from "./statsCalculations";
 import { useMemo } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
-import {
-  getEquipmentStatsBonus,
-  getWeaponCritRate,
-  getTotalArmor,
-} from "@/gameRules/battle/equipment";
 import { getTenacityReduction } from "@/gameRules/battle/tenacity";
-import { addArmor, scaleArmor } from "@/gameRules/battle/damage/armor";
-import type { VampirismStats } from "@/gameRules/battle/vampirism/applyVampirism";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
 import { getMaxSpecial } from "@/gameRules/battle/special";
 import { getRankMultiplier } from "@/gameRules/rank";
 import { combatService } from "@/services/combat";
-import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import { buildCharacterStats } from "@/hooks/battle/buildCharacterStats";
 
 /**
@@ -58,11 +57,8 @@ export function useBattleStats({
   );
 
   const equipment = useMemo(
-    () => ({
-      bonus: getEquipmentStatsBonus(player.character),
-      weaponCritRate: getWeaponCritRate(player.character),
-      armor: getTotalArmor(player.character, baseChar.stats.resistance),
-    }),
+    () =>
+      getBattleEquipmentBundle(player.character, baseChar.stats.resistance),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [player.character, baseChar.stats.resistance, equipmentRevision],
   );
@@ -75,22 +71,15 @@ export function useBattleStats({
   }, [getBonus]);
 
   const totalArmor = useMemo(
-    () =>
-      addArmor(equipment.armor, {
-        physical: titleBonus.armor,
-        magical: titleBonus.armor,
-      }),
+    () => buildTotalBattleArmor(equipment.armor, titleBonus.armor),
     [equipment.armor, titleBonus.armor],
   );
   const totalShield = equipmentBonus.shield + titleBonus.shield;
   // Os dois modelos andam juntos: um stat novo sem o outro quebrar na
   // hora de aplicar é pior que os dois na mesma struct.
-  const vampirism = useMemo<VampirismStats>(
-    () => ({
-      vampirism: equipmentBonus.vampirism,
-      universalVampirism: equipmentBonus.universalVampirism,
-    }),
-    [equipmentBonus.vampirism, equipmentBonus.universalVampirism],
+  const vampirism = useMemo(
+    () => buildBattleVampirism(equipmentBonus),
+    [equipmentBonus],
   );
   const totalReflect = equipmentBonus.reflect;
 
@@ -130,9 +119,9 @@ export function useBattleStats({
     [baseChar, equipmentBonus, titleBonus, rankMultiplier],
   );
 
-  const playerMaxHp = useMemo(() => {
-    return 90 + char.stats.hp * 10;
-  }, [char.stats.hp]);
+  const playerMaxHp = useMemo(() => calculatePlayerMaxHp(char.stats.hp), [
+    char.stats.hp,
+  ]);
 
   const npcBaseStats = useMemo(
     () =>
@@ -148,30 +137,27 @@ export function useBattleStats({
    */
   const npcDamage = npcBaseStats.damage;
 
-  const npcArmor = useMemo<DamageArmor>(() => {
-    const stats = getNpcStats(
+  const npcArmor = useMemo(
+    () =>
+      calculateNpcArmor(
+        npcLevel,
+        npcClass,
+        difficulty,
+        npcStatMultiplier,
+        npcType,
+        npcPhase,
+        npcArmorBonus,
+      ),
+    [
+      npcType,
       npcLevel,
       npcClass,
       difficulty,
+      npcPhase,
       npcStatMultiplier,
-      npcType,
-    );
-    // A fase 2 engrossa o boss nas duas colunas; o buff de armadura do goat
-    // também, senão ele protegeria só de um tipo de golpe.
-    const phaseArmor = scaleArmor(stats.armor, npcPhase === 2 ? 1.5 : 1);
-    return addArmor(phaseArmor, {
-      physical: npcArmorBonus,
-      magical: npcArmorBonus,
-    });
-  }, [
-    npcType,
-    npcLevel,
-    npcClass,
-    difficulty,
-    npcPhase,
-    npcStatMultiplier,
-    npcArmorBonus,
-  ]);
+      npcArmorBonus,
+    ],
+  );
 
   const HITS_TO_SPECIAL = getMaxSpecial();
 

@@ -9,7 +9,6 @@ import {
   type ReactNode,
 } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { CHARACTERS } from "@/data/characters/list";
 import type { Character } from "@/utils/types/player/player";
 
 import {
@@ -17,6 +16,14 @@ import {
   saveData,
   type StoredData,
 } from "./playTimeStorage";
+import {
+  addCharacterBattleTime,
+  addVisitedTile,
+  applyDailyLogin,
+  incrementCharacterPlayTime,
+  totalBattleTime,
+  totalPlayTime,
+} from "./playTimeMutations";
 import type {
   PlayTimeActionsContextType,
   PlayTimeContextType,
@@ -56,14 +63,7 @@ export function PlayTimeProvider({ children }: { children: ReactNode }) {
       const char = currentCharRef.current;
       ticks += 1;
 
-      const updated = {
-        ...dataRef.current,
-        playTime: {
-          ...dataRef.current.playTime,
-          [char]: dataRef.current.playTime[char] + 1,
-        },
-      };
-
+      const updated = incrementCharacterPlayTime(dataRef.current, char);
       dataRef.current = updated;
       setData(updated);
 
@@ -78,20 +78,12 @@ export function PlayTimeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const today = new Date().toISOString().slice(0, 10);
-    const stored = loadData();
-    if (stored.lastLoginDate === today) return;
+    const result = applyDailyLogin(dataRef.current, today);
+    if (!result.changed) return;
 
-    const current = dataRef.current;
-    const isFirstLogin = current.loginDays === 0;
-    const updated = {
-      ...current,
-      loginDays: current.loginDays + 1,
-      lastLoginDate: today,
-      firstLoginDate: isFirstLogin ? today : current.firstLoginDate,
-    };
-    dataRef.current = updated;
-    setData(updated);
-    saveData(updated);
+    dataRef.current = result.data;
+    setData(result.data);
+    saveData(result.data);
   }, []);
 
   const commit = useCallback((updated: StoredData) => {
@@ -103,14 +95,7 @@ export function PlayTimeProvider({ children }: { children: ReactNode }) {
   // ACTIONS (estáveis — não re-renderizam quem só as usa)
   const addBattleTime = useCallback(
     (character: Character, seconds: number) => {
-      const updated = {
-        ...dataRef.current,
-        battleTime: {
-          ...dataRef.current.battleTime,
-          [character]: dataRef.current.battleTime[character] + seconds,
-        },
-      };
-      commit(updated);
+      commit(addCharacterBattleTime(dataRef.current, character, seconds));
     },
     [commit],
   );
@@ -118,36 +103,20 @@ export function PlayTimeProvider({ children }: { children: ReactNode }) {
   const recordTile = useCallback(
     (route: string, x: number, y: number) => {
       const char = currentCharRef.current;
-      const key = `${route}:${x},${y}`;
-      const charVisited = dataRef.current.visited[char] ?? [];
-      if (charVisited.includes(key)) return;
-
-      commit({
-        ...dataRef.current,
-        visited: {
-          ...dataRef.current.visited,
-          [char]: [...charVisited, key],
-        },
-      });
+      const updated = addVisitedTile(dataRef.current, char, route, x, y);
+      if (updated === dataRef.current) return;
+      commit(updated);
     },
     [commit],
   );
 
   // STATE (ticka a cada segundo)
   const getTotalPlayTime = useCallback((): number => {
-    let total = 0;
-    for (const char of CHARACTERS) {
-      total += data.playTime[char];
-    }
-    return total;
+    return totalPlayTime(data);
   }, [data]);
 
   const getTotalBattleTime = useCallback((): number => {
-    let total = 0;
-    for (const char of CHARACTERS) {
-      total += data.battleTime[char];
-    }
-    return total;
+    return totalBattleTime(data);
   }, [data]);
 
   const getVisitedCount = useCallback(

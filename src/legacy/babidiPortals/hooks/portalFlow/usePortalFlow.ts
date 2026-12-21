@@ -5,11 +5,8 @@ import { useGameControls } from "@/contexts/GameControlsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 import { findFlyingPortal } from "@/legacy/babidiPortals/gameRules/portalFlight";
-import { resolvePortalY } from "@/legacy/babidiPortals/gameRules/portalGeometry";
 import {
-  clampPortalX,
   cyclePortalSelection,
-  freeGhostY,
 } from "@/legacy/babidiPortals/gameRules/portalPlacementRules";
 import {
   BABIDI_PORTAL_KINDS,
@@ -20,6 +17,7 @@ import {
   createFlyingPortal,
   portalCostFor,
 } from "./portalFlowActions";
+import { createPortalGhost, stepPortalGhost } from "./portalFlowGhost";
 
 import type { BabidiPortalGhost } from "@/legacy/babidiPortals/types";
 import type {
@@ -90,17 +88,14 @@ export function usePortalFlow({
 
   function confirmSelection() {
     const kind = BABIDI_PORTAL_KINDS[selectRef.current] ?? "default";
-    const x = clampPortalX(player.x);
-    const y = resolvePortalY(
+    const nextGhost = createPortalGhost(
       kind,
-      x,
-      player.y,
-      player.groundY,
+      player,
       obstaclesRef.current,
     );
     flowRef.current = "positioning";
-    ghostRef.current = { kind, x, y };
-    setGhost({ kind, x, y });
+    ghostRef.current = nextGhost;
+    setGhost(nextGhost);
     setSelection(null);
     playSoundRef.current("selectMenu");
   }
@@ -108,22 +103,15 @@ export function usePortalFlow({
   function moveGhost() {
     const current = ghostRef.current;
     if (!current) return;
-    const dir = dirRef.current;
-    const dx = (dir.right ? 1 : 0) - (dir.left ? 1 : 0);
-    const dy = (dir.down ? 1 : 0) - (dir.up ? 1 : 0);
-    if (dx === 0 && dy === 0) return;
-
-    const x = clampPortalX(current.x + dx * BabidiPortalConstants.MOVE_PX);
-    const freeY = freeGhostY(current.kind, current.y, dy);
-    const y = resolvePortalY(
-      current.kind,
-      x,
-      freeY,
-      player.groundY,
+    const nextGhost = stepPortalGhost(
+      current,
+      dirRef.current,
+      player,
       obstaclesRef.current,
     );
-    ghostRef.current = { kind: current.kind, x, y };
-    setGhost({ kind: current.kind, x, y });
+    if (!nextGhost) return;
+    ghostRef.current = nextGhost;
+    setGhost(nextGhost);
   }
 
   function placePortal() {

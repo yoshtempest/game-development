@@ -8,7 +8,6 @@ import type { BattleLootBag, LootBagContents } from "@/utils/types/battle/loot";
 
 import {
   TICK_MS,
-  PET_BAG_REACH,
   PET_FETCH_SPEED,
   PICKUP_DELAY_MS,
   speedStep,
@@ -16,8 +15,8 @@ import {
   isDropAnimating,
   stepDropAnimation,
   isWithinPickupRadius,
-  getNearestOpenBag,
 } from "./helpers";
+import { runPetFetchStep, type PetFetchPhase } from "./petFetch";
 
 export function useBattleLoot({
   playerX,
@@ -50,7 +49,7 @@ export function useBattleLoot({
   const lastTickRef = useRef(0);
   const startedAtRef = useRef(0);
 
-  const fetchPhaseRef = useRef<"idle" | "toBag" | "dragBack">("idle");
+  const fetchPhaseRef = useRef<PetFetchPhase>("idle");
   const targetBagIdRef = useRef<number | null>(null);
 
   const start = useCallback(
@@ -123,94 +122,18 @@ export function useBattleLoot({
       if (pickupReady) {
         const petState = petRef.current;
         if (petState) {
-          if (
-            fetchPhaseRef.current === "idle" &&
-            bagsRef.current.some((b) => b.state === "open")
-          ) {
-            const target = getNearestOpenBag(bagsRef.current, petState.x, petState.y);
-            if (target) {
-              targetBagIdRef.current = target.id;
-              fetchPhaseRef.current = "toBag";
-            }
-          }
-
-          if (
-            fetchPhaseRef.current === "toBag" &&
-            targetBagIdRef.current != null
-          ) {
-            const targetBag = bagsRef.current.find(
-              (b) => b.id === targetBagIdRef.current && b.state === "open",
-            );
-            if (!targetBag) {
-              fetchPhaseRef.current = "idle";
-              targetBagIdRef.current = null;
-            } else {
-              const dx = targetBag.x - petState.x;
-              const dy = targetBag.y - petState.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist <= PET_BAG_REACH) {
-                setBags((prev) =>
-                  prev.map((b) =>
-                    b.id === targetBag.id ? { ...b, state: "beingDragged" } : b,
-                  ),
-                );
-                fetchPhaseRef.current = "dragBack";
-                setPet((prev) => (prev ? { ...prev, state: "idle" } : prev));
-              } else {
-                const nextX =
-                  dist <= step ? targetBag.x : petState.x + (dx / dist) * step;
-                const nextY =
-                  dist <= step ? targetBag.y : petState.y + (dy / dist) * step;
-                setPet({
-                  ...petState,
-                  x: nextX,
-                  y: nextY,
-                  direction: dx > 0 ? "right" : "left",
-                  state: "walk",
-                });
-              }
-            }
-          }
-
-          if (
-            fetchPhaseRef.current === "dragBack" &&
-            targetBagIdRef.current != null
-          ) {
-            const dragBag = bagsRef.current.find(
-              (b) => b.id === targetBagIdRef.current,
-            );
-            if (dragBag) {
-              if (isWithinPickupRadius(dragBag, px, py)) {
-                collectBag(dragBag.id);
-                fetchPhaseRef.current = "idle";
-                targetBagIdRef.current = null;
-                setPet((prev) => (prev ? { ...prev, state: "idle" } : prev));
-              } else {
-                const dx = px - petState.x;
-                const dy = py - petState.y;
-                const dist = Math.hypot(dx, dy);
-                const nextX =
-                  dist <= step ? px : petState.x + (dx / dist) * step;
-                const nextY =
-                  dist <= step ? py : petState.y + (dy / dist) * step;
-                setPet({
-                  ...petState,
-                  x: nextX,
-                  y: nextY,
-                  direction: dx > 0 ? "right" : "left",
-                  state: "walk",
-                });
-                setBags((prev) =>
-                  prev.map((b) =>
-                    b.id === dragBag.id ? { ...b, x: nextX, y: nextY } : b,
-                  ),
-                );
-              }
-            } else {
-              fetchPhaseRef.current = "idle";
-              targetBagIdRef.current = null;
-            }
-          }
+          runPetFetchStep({
+            bags: bagsRef.current,
+            pet: petState,
+            playerX: px,
+            playerY: py,
+            step,
+            fetchPhaseRef,
+            targetBagIdRef,
+            setPet,
+            setBags,
+            collectBag,
+          });
         }
       }
 

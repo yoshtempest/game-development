@@ -1,4 +1,3 @@
-import { NameTag } from "@/components/Game/Entities/NameTag";
 import styles from "./styles.module.css";
 import type { PlayerBattleProps } from "./types";
 import { useBattleSprite } from "./hooks/useBattleSprite";
@@ -7,14 +6,10 @@ import { useSrGuaxinimSeeingSound } from "./hooks/useSrGuaxinimSeeingSound";
 import { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
-import { ChargingKiEffect } from "./ChargingKiEffect";
 import { BattleSprite } from "./BattleSprite";
-import { AtomicHalo } from "./AtomicHalo";
-import { HealEffect } from "./HealEffect";
-import { BabidiShield } from "./BabidiShield";
-import { StatusOverlay } from "./StatusOverlay";
+import { PlayerShadow } from "./PlayerShadow";
+import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
-import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
@@ -162,33 +157,15 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   return (
     <>
-      <div
-        aria-hidden
-        style={{
-          position: "absolute",
-          width: scaledDimensions.width,
-          height: scaledDimensions.height,
-          left: x * dimensions.scaleX,
-          top: groundY * dimensions.scaleY,
-          transform: "translate(-50%, -100%)",
-          zIndex: 9,
-          pointerEvents: "none",
-        }}
-      >
-        <img
-          loading="lazy"
-          decoding="async"
-          src={src}
-          style={{
-            width: "100%",
-            height: "100%",
-            filter: "brightness(0)",
-            opacity: shadow.opacity,
-            transform: `scaleX(${direction === "left" ? -1 : 1}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
-            transformOrigin: "bottom center",
-          }}
-        />
-      </div>
+      <PlayerShadow
+        x={x}
+        groundY={groundY}
+        direction={direction}
+        src={src}
+        dimensions={dimensions}
+        scaledDimensions={scaledDimensions}
+        shadow={shadow}
+      />
       <div
         style={{
           position: "absolute",
@@ -201,52 +178,19 @@ export function PlayerBattle(props: PlayerBattleProps) {
           overflow: "visible",
         }}
       >
-        {isChargingKi && (
-          <ChargingKiEffect
-            width={scaledDimensions.chargingEffectWidth}
-            height={scaledDimensions.chargingEffectHeight}
-          />
-        )}
-
-        {sprite}
-
-        {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
-          <HealEffect strong={state === "heal2"} />
-        )}
-
-        <StatusOverlay statuses={activeStatuses} />
-
-        {/* Bloqueio do babidi: um shield por lado atacado, remontado a cada golpe
-            (nonce) para repetir o blink. O `key` por lado+nonce é o que garante
-            que dois lados coexistam sem que um roube a animação do outro. */}
-        {onBabidiShieldEnd && babidiShieldSides.left > 0 && (
-          <BabidiShield
-            key={`babidi-shield-left-${babidiShieldSides.left}`}
-            side="left"
-            nonce={babidiShieldSides.left}
-            onEnd={onBabidiShieldEnd}
-          />
-        )}
-
-        {onBabidiShieldEnd && babidiShieldSides.right > 0 && (
-          <BabidiShield
-            key={`babidi-shield-right-${babidiShieldSides.right}`}
-            side="right"
-            nonce={babidiShieldSides.right}
-            onEnd={onBabidiShieldEnd}
-          />
-        )}
-
-        {atomicHalo && character === "marshadow" && <AtomicHalo />}
-
-        {nameTag && <NameTag name={nameTag} />}
-
-        {levelUpParticles && (
-          <LevelUpParticles
-            character={character}
-            size={Math.round(scaledDimensions.height)}
-          />
-        )}
+        <PlayerOverlayEffects
+          isChargingKi={isChargingKi}
+          scaledDimensions={scaledDimensions}
+          sprite={sprite}
+          character={character}
+          state={state}
+          activeStatuses={activeStatuses}
+          babidiShieldSides={babidiShieldSides}
+          onBabidiShieldEnd={onBabidiShieldEnd}
+          atomicHalo={atomicHalo}
+          nameTag={nameTag}
+          levelUpParticles={levelUpParticles}
+        />
       </div>
     </>
   );

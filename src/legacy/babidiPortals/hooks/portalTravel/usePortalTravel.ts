@@ -2,10 +2,8 @@ import type { Props } from "./types";
 import { useRef, useState } from "react";
 
 import {
-  advanceEntityTravel,
   groundFallTargetY,
   isPlayerTravelDone,
-  landingGround,
 } from "@/legacy/babidiPortals/gameRules/portalTravelRules";
 import { groundUnder } from "@/legacy/babidiPortals/gameRules/portalGeometry";
 import { BabidiPortalConstants } from "@/legacy/babidiPortals/constants";
@@ -13,6 +11,12 @@ import {
   selectEntityWarp,
   selectProjectileWarp,
 } from "./warpSelection";
+import {
+  advancePortalTravels,
+  getPetWarpPosition,
+  startEntityPortalTravel,
+  writeTravelEntity,
+} from "./entityTravel";
 
 import type {
   BabidiPortal,
@@ -21,7 +25,6 @@ import type {
 import type {
   EntityTravel,
   PlayerTravel,
-  PortalTravelGroup,
   PortalWarp,
 } from "@/legacy/babidiPortals/portals";
 
@@ -65,29 +68,13 @@ export function usePortalTravel({
   const landingUntilRef = useRef(0);
   const landingShownRef = useRef(false);
 
+  const writers = { npc, setSummons, setAllies, setPet };
+
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   /** Decide a travessia de uma entidade (seleção pura em `warpSelection`). */
   function pickWarp(id: string, x: number, feetY: number): PortalWarp | null {
     return selectEntityWarp(id, x, feetY, portalsRef, disarmedRef);
-  }
-
-  /** Escreve a posição de uma entidade não-player, pelo grupo a que pertence. */
-  function writeEntity(
-    group: PortalTravelGroup,
-    id: string,
-    x: number,
-    y: number,
-  ) {
-    if (group === "npc") {
-      npc.updateNpc({ x, y });
-    } else if (group === "summon") {
-      setSummons((prev) => prev.map((s) => (s.id === id ? { ...s, x, y } : s)));
-    } else if (group === "ally") {
-      setAllies((prev) => prev.map((s) => (s.id === id ? { ...s, x, y } : s)));
-    } else {
-      setPet((prev) => (prev ? { ...prev, x, y } : prev));
-    }
   }
 
   /** Há uma queda em curso para essa chave de travessia? */
@@ -161,64 +148,36 @@ export function usePortalTravel({
     teleportPlayer(travel.dest, now);
   }
 
-  /**
-   * Inicia a travessia de uma entidade não-player. Portal terrestre na origem =
-   * queda simulada (o AI **dessa entidade** fica congelado pelo efeito de
-   * travessia e esta queda escreve x/y); os demais cruzam na hora e, se o
-   * destino estiver suspenso, caem até o chão.
-   */
   function startEntityWarp(
-    group: PortalTravelGroup,
+    group: "npc" | "summon" | "ally",
     id: string,
     key: string,
     fromX: number,
     fromY: number,
     warp: PortalWarp,
   ) {
-    if (warp.source.kind === "ground") {
-      travelRef.current.push({
-        key,
-        group,
-        id,
-        dest: warp.dest,
-        phase: "descend",
-        x: fromX,
-        y: fromY,
-        vy: 0,
-        targetY: groundFallTargetY(warp.source),
-      });
-      return;
-    }
-    writeEntity(group, id, warp.dest.x, warp.dest.y);
-    playSoundRef.current("portalTeleport");
-    const ground = landingGround(warp.dest, obstaclesRef.current);
-    if (ground !== null) {
-      travelRef.current.push({
-        key,
-        group,
-        id,
-        dest: warp.dest,
-        phase: "land",
-        x: warp.dest.x,
-        y: warp.dest.y,
-        vy: 0,
-        targetY: ground,
-      });
-    }
+    startEntityPortalTravel({
+      writers,
+      group,
+      id,
+      key,
+      fromX,
+      fromY,
+      warp,
+      obstacles: obstaclesRef.current,
+      playSound: () => playSoundRef.current("portalTeleport"),
+      pushTravel: (travel) => travelRef.current.push(travel),
+    });
   }
 
   /** Avança as quedas em curso; a travessia cruza ao fim do afundamento. */
   function updateTravel() {
-    const list = travelRef.current;
-    if (list.length === 0) return;
-    const remaining: EntityTravel[] = [];
-    for (const travel of list) {
-      const step = advanceEntityTravel(travel, obstaclesRef.current);
-      writeEntity(travel.group, travel.id, step.x, step.y);
-      if (step.crossed) playSoundRef.current("portalTeleport");
-      if (step.next) remaining.push(step.next);
-    }
-    travelRef.current = remaining;
+    travelRef.current = advancePortalTravels({
+      travels: travelRef.current,
+      obstacles: obstaclesRef.current,
+      writers,
+      playSound: () => playSoundRef.current("portalTeleport"),
+    });
   }
 
   function runTeleports(now: number) {
@@ -258,11 +217,8 @@ export function usePortalTravel({
     if (currentPet) {
       const petWarp = pickWarp("pet", currentPet.x, currentPet.y);
       if (petWarp) {
-        const petY = Math.max(
-          petWarp.dest.y,
-          groundUnder(petWarp.dest, obstaclesRef.current),
-        );
-        writeEntity("pet", "pet", petWarp.dest.x, petY);
+        const position = getPetWarpPosition(petWarp, obstaclesRef.current);
+        writeTravelEntity(writers, "pet", "pet", position.x, position.y);
         playSoundRef.current("portalTeleport");
       }
     }

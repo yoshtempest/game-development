@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
@@ -16,7 +16,10 @@ import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useNpcSetup } from "@/hooks/battle/npc/useSetup";
 import { getNpcStatMultiplier } from "@/gameRules/npc/npcStats";
 import { getNpcLevel } from "@/data/npc";
-import { getBattlePlayerLevel, getInitialCompanionSpawns } from "./useBattleStageSetupHelpers";
+import { getBattlePlayerLevel } from "./useBattleStageSetupHelpers";
+import { useStageBattleInfo } from "./useStageBattleInfo";
+import { useStagePauseTracking } from "./useStagePauseTracking";
+import { useStageSummonSetup } from "./useStageSummonSetup";
 import { useBattleRewards } from "@/hooks/battle/rewards/useRewards";
 import { useSummons } from "@/hooks/battle/summon/useSummons";
 import { useAllies } from "@/hooks/battle/summon/useAllies";
@@ -25,8 +28,6 @@ import { getPetSkillDefinition } from "@/data/characters/pets/petSkills";
 import { getEquipmentStatsBonus } from "@/gameRules/battle/equipment";
 import { combatService } from "@/services/combat";
 import { loadBestTime } from "@/utils/bestTime";
-import { buildSummonWrapper } from "@/gameRules/battle/petSkill/buildSummonWrapper";
-import { useBattleInfo } from "@/contexts/Battle/BattleInfoContext";
 import { useBattleIntro } from "@/hooks/battle/modals/useIntro";
 import type { ReplayData } from "@/utils/types/replay";
 import type { RewindResurrection } from "@/utils/types/battle/rewind";
@@ -122,18 +123,8 @@ export function useBattleStageSetup({
   const [victoryElapsed, setVictoryElapsed] = useState(0);
   const [bestTime, setBestTime] = useState(loadBestTime(npcType));
 
-  const prevModeRef = useRef(player.mode);
-  const pauseStartRef = useRef(0);
-  const pauseDurationRef = useRef(0);
-
-  useEffect(() => {
-    if (prevModeRef.current !== "menu" && player.mode === "menu") {
-      pauseStartRef.current = Date.now();
-    } else if (prevModeRef.current === "menu" && player.mode !== "menu") {
-      pauseDurationRef.current += Date.now() - pauseStartRef.current;
-    }
-    prevModeRef.current = player.mode;
-  }, [player.mode]);
+  const { prevModeRef, pauseStartRef, pauseDurationRef } =
+    useStagePauseTracking(player.mode);
 
   const { showIntro, skipIntro } = useBattleIntro();
 
@@ -148,31 +139,7 @@ export function useBattleStageSetup({
     npcStatMultiplier,
   );
 
-  const battleInfoCtx = useBattleInfo();
-  const battleInfoCtxRef = useLatestRef(battleInfoCtx);
-
-  useEffect(() => {
-    const battleInfo = battleInfoCtxRef.current;
-    battleInfo?.setBattleInfo({
-      npcType,
-      npcLevel,
-      npcClass: npcData.class,
-      npcHp: npcStats.hp,
-      npcDamage: npcStats.damage,
-      npcArmor: npcStats.armor,
-    });
-    return () => {
-      battleInfo?.clearBattleInfo();
-    };
-  }, [
-    npcType,
-    npcLevel,
-    npcData.class,
-    npcStats.hp,
-    npcStats.damage,
-    npcStats.armor,
-    battleInfoCtxRef,
-  ]);
+  useStageBattleInfo({ npcType, npcLevel, npcData, npcStats });
 
   const equipmentBonus = getEquipmentStatsBonus(player.character);
   const totalLuck =
@@ -211,45 +178,16 @@ export function useBattleStageSetup({
     clearCoffins,
   } = useCoffinAnimation();
 
-  const coffinStartedRef = useRef(false);
-  const summonNpcRef = useLatestRef(summonNpc);
-
-  const alfaSummonsSpawnedRef = useRef(false);
-  useEffect(() => {
-    // O alfa hungryDog usa o cenário "invocação": os aliados surgem correndo
-    // pela direita durante a intro (2s), então não spawna summons no início.
-    if (!isAlfa || npcType === "hungryDog" || alfaSummonsSpawnedRef.current)
-      return;
-    alfaSummonsSpawnedRef.current = true;
-    summonNpc(npcType);
-    summonNpc(npcType);
-  }, [isAlfa, npcType, summonNpc]);
-
-  /**
-   * Companheiros (`BATTLE_COMPANIONS`) entram junto com o NPC principal, uma
-   * vez por montagem — o retry respawna no `useDefeatFlow`, depois do
-   * `clearSummons`.
-   */
-  const companionsSpawnedRef = useRef(false);
-  useEffect(() => {
-    if (companionsSpawnedRef.current) return;
-    companionsSpawnedRef.current = true;
-    for (const companion of getInitialCompanionSpawns(npcType)) {
-      summonNpc(companion.type, companion.x);
-    }
-  }, [npcType, summonNpc]);
-
-  const onSummonWrapperRef = useLatestRef(
-    buildSummonWrapper({
+  const { coffinStartedRef, summonNpcRef, onSummonWrapperRef } =
+    useStageSummonSetup({
+      isAlfa,
       npcType,
       npcPhaseRef,
-      coffinStartedRef,
       playSound,
       beginCoffinSequence,
       player,
-      summonNpcRef,
-    }),
-  );
+      summonNpc,
+    });
 
   const charProgress = progress[player.character];
   const xpNeeded = getXPToNextLevel(charProgress.level);

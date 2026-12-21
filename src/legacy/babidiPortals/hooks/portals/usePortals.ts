@@ -13,6 +13,7 @@ import {
   lastPlacedPortalIndex,
   runPortalTick,
 } from "./portalTick";
+import { createUndoLastPortal, getPortalUsage } from "./portalState";
 import { usePortalFlow } from "@/legacy/babidiPortals/hooks/portalFlow/usePortalFlow";
 import { usePortalLocks } from "@/legacy/babidiPortals/hooks/usePortalLocks";
 import { usePortalTravel } from "@/legacy/babidiPortals/hooks/portalTravel/usePortalTravel";
@@ -118,19 +119,14 @@ export function useBabidiPortals({
     setPortals(next);
   }, []);
 
-  function undoLast() {
-    const list = portalsRef.current;
-    const index = lastPlacedPortalIndex(list);
-    if (index < 0) return;
-
-    const removed = list[index];
-    if (!removed) return;
-
-    commitPortals(list.filter((_, i) => i !== index));
-    disarmedRef.current.clear();
-    if (removed.cost > 0) battleManaRef.current?.restoreMana(removed.cost);
-    playSoundRef.current("closeMenu");
-  }
+  const undoLast = createUndoLastPortal({
+    portalsRef,
+    disarmedRef,
+    battleManaRef,
+    playSoundRef,
+    commitPortals,
+    lastPlacedIndex: lastPlacedPortalIndex,
+  });
 
   const {
     travelRef,
@@ -160,11 +156,11 @@ export function useBabidiPortals({
 
   // ── API (antes do fluxo: o clique lê `usableRef`) ──────────────────────────
 
-  const maxMana = battleManaRef.current?.playerMaxMana ?? 0;
-  const portalCost = Math.ceil(maxMana * BabidiPortalConstants.COST_RATIO);
-  const hasEnergy = (battleManaRef.current?.playerMana ?? 0) >= portalCost;
-  const full = portals.length >= BabidiPortalConstants.MAX_PORTALS;
-  const usable = full || (guardUsable && hasEnergy);
+  const { portalCost, usable } = getPortalUsage(
+    battleManaRef,
+    portals.length,
+    guardUsable,
+  );
   const usableRef = useLatestRef(usable);
 
   const { ghost, selection, flowRef, endFlow, moveGhost, click, pick } =

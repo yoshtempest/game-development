@@ -35,6 +35,7 @@ import type {
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
+import type { NatsukiSphere } from "@/utils/types/character/natsuki";
 
 export type BattleEntitiesBattle = {
   piercings: { id: number; x: number; y: number }[];
@@ -177,4 +178,8 @@ export type Props = {
    * nos estados que têm arte. Viaja no `battleVisuals` para o outro cliente.
    */
   divergentFistActive?: boolean;
+};
+
+export type BattleEntitiesProps = Props & {
+  sphere?: NatsukiSphere | null;
 };

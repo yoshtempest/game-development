@@ -15,7 +15,6 @@ import {
   GAMEROOM_GAME_SLUG,
   GameRoomChannel,
   type ChannelStatus,
-  type RoomEvent,
   type RoomSeat,
 } from "@/services/gameroom";
 
@@ -34,13 +33,13 @@ export type {
 import {
   buildRoom,
   getLocalPlayerId,
-  pickPlayerState,
   PLAYER_STATE_INTERVAL_MS,
   readSeat,
   readSession,
   writeSeat,
   writeSession,
 } from "./onlineHelpers";
+import { bindOnlineChannel } from "./onlineChannelSubscriptions";
 
 const OnlineContext = createContext<OnlineContextValue | null>(null);
 
@@ -139,37 +138,34 @@ export function OnlineProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const offStatus = channel.subscribeStatus(() => setStatus(channel.status));
-    const offRoom = channel.subscribeRoom((event: RoomEvent) => {
-      if (event.type === "player_left") delete statesRef.current[event.player_id];
-      rebuild();
-      if (event.type === "player_joined" || event.type === "player_reconnected") {
-        announceSelf();
-      }
+    return bindOnlineChannel(channel, {
+      onStatus: () => setStatus(channel.status),
+      onRoomEvent: (event) => {
+        if (event.type === "player_left") {
+          delete statesRef.current[event.player_id];
+        }
+        rebuild();
+        if (
+          event.type === "player_joined" ||
+          event.type === "player_reconnected"
+        ) {
+          announceSelf();
+        }
+      },
+      onSeatLost: clearSeat,
+      onPlayerState: (from, patch) => {
+        statesRef.current[from] = {
+          ...statesRef.current[from],
+          ...patch,
+          updatedAt: Date.now(),
+        };
+        rebuild();
+      },
+      onRoomInfo: (name) => {
+        roomNameRef.current = name;
+        rebuild();
+      },
     });
-    const offLost = channel.subscribeSeatLost(() => clearSeat());
-    const offState = channel.subscribe("playerState", (msg) => {
-      const from = typeof msg.from === "string" ? msg.from : null;
-      if (!from) return;
-      statesRef.current[from] = {
-        ...statesRef.current[from],
-        ...pickPlayerState(msg),
-        updatedAt: Date.now(),
-      };
-      rebuild();
-    });
-    const offInfo = channel.subscribe("roomInfo", (msg) => {
-      if (msg.from !== channel.room?.host_id || typeof msg.name !== "string") return;
-      roomNameRef.current = msg.name.slice(0, 30);
-      rebuild();
-    });
-    return () => {
-      offStatus();
-      offRoom();
-      offLost();
-      offState();
-      offInfo();
-    };
   }, [announceSelf, channel, clearSeat, rebuild]);
 
   useEffect(() => {

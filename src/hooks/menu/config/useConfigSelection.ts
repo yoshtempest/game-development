@@ -11,28 +11,11 @@ import { usePWA } from "@/contexts/Navbar/PWAContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 import type { ConfigTab } from "@/data/config/tabs";
-import { CONFIG_TABS, CONFIG_TAB_COUNT } from "@/data/config/tabs";
 import { DIALOGUE_SPEED_LIST, type DialogueSpeed } from "@/utils/settings";
 
-import {
-  DIFFICULTY,
-  COLUMN_COUNT,
-  BATTLE_COUNT,
-  CONTENT_COUNT,
-  getColumnMaxIndex,
-} from "./configConstants";
+import { DIFFICULTY } from "./configConstants";
+import { createConfigControls } from "./configControls";
 import { useConfigActions } from "./useConfigActions";
-
-/**
- * Linhas da aba em lista (batalha/conteúdo), ou `null` na aba "geral", que é
- * uma grade de colunas. As duas abas em lista compartilham a mesma navegação:
- * ↑/↓ percorrem as linhas, ← volta para as abas.
- */
-function getListRowCount(tab: ConfigTab): number | null {
-  if (tab === "batalha") return BATTLE_COUNT;
-  if (tab === "conteudo") return CONTENT_COUNT;
-  return null;
-}
 
 export function useConfigSelection(
   isActive: boolean,
@@ -230,151 +213,26 @@ export function useConfigSelection(
   useEffect(() => {
     if (!isActive) return;
 
-    const controls = {
-      onRight: () => {
-        if (screenRef.current !== "menu") return;
-        playMoveRef.current();
-
-        if (isOnTabRef.current) {
-          setActiveTab((prev) => {
-            const currentIdx = CONFIG_TABS.indexOf(prev);
-            return CONFIG_TABS[(currentIdx + 1) % CONFIG_TAB_COUNT]!;
-          });
-          return;
-        }
-
-        if (getListRowCount(activeTabRef.current) !== null) return;
-
-        setSelectedColumn((prev) => (prev + 1) % COLUMN_COUNT);
-        setSelectedIndex(0);
-      },
-
-      onLeft: () => {
-        if (screenRef.current !== "menu") return;
-        playMoveRef.current();
-
-        if (isOnTabRef.current) {
-          setActiveTab((prev) => {
-            const currentIdx = CONFIG_TABS.indexOf(prev);
-            return CONFIG_TABS[
-              (currentIdx - 1 + CONFIG_TAB_COUNT) % CONFIG_TAB_COUNT
-            ]!;
-          });
-          return;
-        }
-
-        if (getListRowCount(activeTabRef.current) !== null) {
-          setIsOnTab(true);
-          return;
-        }
-
-        if (selectedColumnRef.current === 0) {
-          setIsOnTab(true);
-          return;
-        }
-
-        setSelectedColumn((prev) => prev - 1);
-        setSelectedIndex(0);
-      },
-
-      onDown: () => {
-        if (screenRef.current !== "menu") return;
-        playMoveRef.current();
-
-        if (isOnTabRef.current) {
-          setIsOnTab(false);
-          setSelectedColumn(0);
-          setSelectedIndex(0);
-          return;
-        }
-
-        const col = selectedColumnRef.current;
-
-        const listRows = getListRowCount(activeTabRef.current);
-        if (listRows !== null) {
-          setSelectedIndex((prev) => (prev + 1) % listRows);
-          return;
-        }
-
-        // Coluna 0 (tab geral) = card único de dificuldade: setas ciclam.
-        if (col === 0) {
-          cycleDifficulty(1);
-          return;
-        }
-
-        // Coluna 1 (tab geral) = card único de velocidade de diálogo: setas ciclam.
-        if (col === 1) {
-          cycleDialogueSpeed(1);
-          return;
-        }
-
-        if (col === 3) {
-          setSfxVolumeRef.current(Math.min(sfxVolume + 10, 100));
-          return;
-        }
-
-        if (col === 4) {
-          setBgmVolumeRef.current(Math.min(bgmVolume + 10, 100));
-          return;
-        }
-
-        const maxIndex = getColumnMaxIndex(col);
-        setSelectedIndex((prev) => (prev + 1) % maxIndex);
-      },
-
-      onUp: () => {
-        if (screenRef.current !== "menu") return;
-        playMoveRef.current();
-
-        if (isOnTabRef.current) return;
-
-        if (getListRowCount(activeTabRef.current) !== null) {
-          if (selectedIndexRef.current === 0) {
-            setIsOnTab(true);
-            return;
-          }
-          setSelectedIndex((prev) => prev - 1);
-          return;
-        }
-
-        const col = selectedColumnRef.current;
-
-        // Coluna 0 (tab geral) = card único de dificuldade: setas ciclam.
-        if (col === 0) {
-          cycleDifficulty(-1);
-          return;
-        }
-
-        // Coluna 1 (tab geral) = card único de velocidade de diálogo: setas ciclam.
-        if (col === 1) {
-          cycleDialogueSpeed(-1);
-          return;
-        }
-
-        if (col === 3) {
-          setSfxVolumeRef.current(Math.max(sfxVolume - 10, 0));
-          return;
-        }
-
-        if (col === 4) {
-          setBgmVolumeRef.current(Math.max(bgmVolume - 10, 0));
-          return;
-        }
-
-        if (selectedIndexRef.current === 0) {
-          setIsOnTab(true);
-          return;
-        }
-
-        setSelectedIndex((prev) => prev - 1);
-      },
-
-      onConfirm: handleConfirm,
-
-      onCancel: handleCancel,
-
-      blockGlobalOpen: true,
-    };
+    const controls = createConfigControls({
+      sfxVolume,
+      bgmVolume,
+      screenRef,
+      isOnTabRef,
+      activeTabRef,
+      selectedColumnRef,
+      selectedIndexRef,
+      playMoveRef,
+      setActiveTab,
+      setIsOnTab,
+      setSelectedColumn,
+      setSelectedIndex,
+      setSfxVolumeRef,
+      setBgmVolumeRef,
+      cycleDifficulty,
+      cycleDialogueSpeed,
+      handleConfirm,
+      handleCancel,
+    });
 
     const remove = pushControlsRef.current(controls);
 

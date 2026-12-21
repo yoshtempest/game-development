@@ -13,21 +13,27 @@ import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { useToast } from "@/contexts/ToastContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 
-import { raparigaDialogue } from "@/data/dialogues/cafeteria/rapariga";
-import { raparigaAdoptionCutscene } from "@/data/dialogues/cafeteria/raparigaAdoption";
 import { npcPath } from "@/utils/paths";
 import type { DialogueSystem } from "@/utils/types/sceneHooks";
 
 import {
   FOOD_PLATE_SPOIL_MS,
   RAPARIGA_CHECK_INTERVAL_MS,
-  RAPARIGA_SPAWN_CHANCE,
   RAPARIGA_EAT_DURATION_MS,
   STEP_MS,
   buildRaparigaRoute,
   buildLeaveRoute,
   getRaparigaWalkSprite,
 } from "./helpers";
+import {
+  findFreshFoodPlate,
+  resolveCurrentLocation,
+  shouldSpawnRapariga,
+} from "./foodPlateLoot";
+import {
+  raparigaGoodSprite,
+  startRaparigaEncounterDialogue,
+} from "./raparigaDialogueFlow";
 
 /** Encontro da Rapariga atraída por um prato de comida deixado no chão. */
 export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
@@ -105,7 +111,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
 
   const onReachedPlate = useCallback(() => {
     // Troca para good.webp
-    setRaparigaSprite(npcPath("/rapariga/good.webp"));
+    setRaparigaSprite(raparigaGoodSprite());
     setRaparigaFlipX(false);
     setRaparigaState("eating");
     setCameraTarget(null);
@@ -197,24 +203,19 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     const checkForFoodPlate = () => {
       if (raparigaStateRef.current !== "idle" || isProcessingRef.current) return;
 
-      const currentLocation =
-        (player as { locationId?: string }).locationId ??
-        (player as { sceneId?: string }).sceneId ??
-        location.pathname;
+      const currentLocation = resolveCurrentLocation(
+        player as unknown as { locationId?: string; sceneId?: string },
+        location.pathname,
+      );
       if (!currentLocation) return;
 
-      const loots = getLootAt(currentLocation);
-
-      const foodPlateLoot = loots.find((loot) =>
-        loot.items.some(
-          (item) =>
-            item.id === "foodPlate" &&
-            item.droppedAt != null &&
-            Date.now() - item.droppedAt < FOOD_PLATE_SPOIL_MS,
-        ),
+      const foodPlateLoot = findFreshFoodPlate(
+        getLootAt(currentLocation),
+        Date.now(),
+        FOOD_PLATE_SPOIL_MS,
       );
 
-      if (foodPlateLoot && Math.random() < RAPARIGA_SPAWN_CHANCE) {
+      if (foodPlateLoot && shouldSpawnRapariga()) {
         isProcessingRef.current = true;
         startRaparigaEncounter(foodPlateLoot);
       }
@@ -235,45 +236,23 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
    */
   const startRaparigaDialogue = useCallback(
     (dialogueSystem: DialogueSystem) => {
-      if (stateTimerRef.current) {
-        clearTimeout(stateTimerRef.current);
-        stateTimerRef.current = null;
-      }
-      setRaparigaState("talking");
-      shouldUnlockRef.current = false;
-      dialogueSystemRef.current = dialogueSystem;
-
-      const dialogues = raparigaDialogue.map((line, idx) => {
-        if (idx === 2) {
-          return {
-            ...line,
-            onConfirm: () => {
-              setShowChoiceBox(true);
-              return false;
-            },
-          };
-        }
-        return line;
-      });
-
-      const alreadyOwned =
-        isOwned(player.character, "pet_rapariga") ||
-        getEquippedInfo(player.character, "pet")?.id === "pet_rapariga";
-
-      dialogueSystem.start(dialogues, () => {
-        if (!shouldUnlockRef.current) {
-          leaveRaparigaRef.current();
-          return;
-        }
-        if (alreadyOwned) {
-          addDrop(player.character, "pet_rapariga");
-          leaveRaparigaRef.current();
-          return;
-        }
-        dialogueSystem.start(raparigaAdoptionCutscene, () => {
-          addDrop(player.character, "pet_rapariga");
-          leaveRaparigaRef.current();
-        });
+      startRaparigaEncounterDialogue({
+        dialogueSystem,
+        dialogueSystemRef,
+        character: player.character,
+        shouldUnlockRef,
+        clearStateTimer: () => {
+          if (stateTimerRef.current) {
+            clearTimeout(stateTimerRef.current);
+            stateTimerRef.current = null;
+          }
+        },
+        setRaparigaState,
+        setShowChoiceBox,
+        isOwned,
+        getEquippedInfo,
+        addDrop,
+        leaveRapariga: () => leaveRaparigaRef.current(),
       });
     },
     [addDrop, isOwned, getEquippedInfo, player.character],

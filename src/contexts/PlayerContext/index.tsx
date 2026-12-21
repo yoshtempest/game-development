@@ -1,8 +1,6 @@
 import {
-  useContext,
   useState,
   useEffect,
-  useCallback,
   useMemo,
   useRef,
   type ReactNode,
@@ -10,11 +8,8 @@ import {
 import { usePlayerMovement } from "@/hooks/player/usePlayerMovement";
 import { useBattleMovement } from "@/hooks/battle/player/useMovement";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import {
-  EXPLORE_MOVE_INTERVAL,
-  type BlockedTile,
-} from "@/gameRules/movement/explore";
-import type { CollisionParams } from "@/utils/types/battle/collision";
+import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
+import type { BlockedTile } from "@/gameRules/movement/explore";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
@@ -23,19 +18,29 @@ import { usePlayerAnimation } from "@/hooks/battle/player/usePlayerAnimation";
 import { useBasicCombo } from "@/hooks/battle/player/basicCombo/useBasicCombo";
 import { useEmatronCombo } from "@/hooks/battle/player/characters/ematron/useCombo";
 import { useTimeScale } from "@/hooks/battle/time/useTimeScale";
-import { BATTLE_DEFAULT_STATE } from "@/gameRules/battle/defaultState";
 import { useBattleCollisionRef } from "@/hooks/battle/utilities/useBattleCollisionRef";
-import { CHARACTER_KEY, PLAYER_CLASS_KEY } from "@/data/storageKeys";
+import { PLAYER_CLASS_KEY } from "@/data/storageKeys";
 import { slotKey } from "@/services/save/slotManager";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { isMountablePet } from "@/data/characters/pets/petSkills";
-import { type PlayerContextType, PlayerStateContext, PlayerActionsContext } from "./types";
+import { PlayerStateContext, PlayerActionsContext } from "./types";
 import {
   createActionsValue,
   createInitialPlayer,
   createStateValue,
   readInitialPlayerClass,
 } from "./helpers";
+import { usePlayerMovementActions } from "./usePlayerMovementActions";
+import { usePlayerOperations } from "./usePlayerOperations";
+
+export {
+  // eslint-disable-next-line react-refresh/only-export-components
+  usePlayer,
+  // eslint-disable-next-line react-refresh/only-export-components
+  usePlayerActions,
+  // eslint-disable-next-line react-refresh/only-export-components
+  usePlayerState,
+} from "./hooks";
 
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
@@ -158,185 +163,69 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const battleRef = useRef(battle);
   battleRef.current = battle;
 
-  // ── Ações estáveis (useCallback + ref) ──────────────────────────────
+  const {
+    moveUp,
+    moveDown,
+    moveLeft,
+    moveRight,
+    face,
+    startMoveUpExplore,
+    stopMoveUpExplore,
+    startMoveDownExplore,
+    stopMoveDownExplore,
+    startMoveLeftExplore,
+    stopMoveLeftExplore,
+    startMoveRightExplore,
+    stopMoveRightExplore,
+    clearAllIntervals,
+    moveUpBattle,
+    startMoveLeft,
+    stopMoveLeft,
+    startMoveRight,
+    stopMoveRight,
+    blockStart,
+    blockEnd,
+    toggleCrouch,
+    attack,
+    startAbility,
+    dash,
+    setPlayerState,
+  } = usePlayerMovementActions(movementRef, battleRef);
 
-  const moveUp = useCallback(() => movementRef.current.moveUp(), []);
-  const moveDown = useCallback(() => movementRef.current.moveDown(), []);
-  const moveLeft = useCallback(() => movementRef.current.moveLeft(), []);
-  const moveRight = useCallback(() => movementRef.current.moveRight(), []);
-  const face = useCallback(
-    (direction: Direction) => movementRef.current.face(direction),
-    [],
-  );
-  const startMoveUpExplore = useCallback(
-    () => movementRef.current.startMoveUpExplore(),
-    [],
-  );
-  const stopMoveUpExplore = useCallback(
-    () => movementRef.current.stopMoveUpExplore(),
-    [],
-  );
-  const startMoveDownExplore = useCallback(
-    () => movementRef.current.startMoveDownExplore(),
-    [],
-  );
-  const stopMoveDownExplore = useCallback(
-    () => movementRef.current.stopMoveDownExplore(),
-    [],
-  );
-  const startMoveLeftExplore = useCallback(
-    () => movementRef.current.startMoveLeftExplore(),
-    [],
-  );
-  const stopMoveLeftExplore = useCallback(
-    () => movementRef.current.stopMoveLeftExplore(),
-    [],
-  );
-  const startMoveRightExplore = useCallback(
-    () => movementRef.current.startMoveRightExplore(),
-    [],
-  );
-  const stopMoveRightExplore = useCallback(
-    () => movementRef.current.stopMoveRightExplore(),
-    [],
-  );
-  const clearAllIntervals = useCallback(
-    () => movementRef.current.clearAllIntervals(),
-    [],
-  );
-
-  const moveUpBattle = useCallback(() => battleRef.current.moveUpBattle(), []);
-  const startMoveLeft = useCallback(
-    () => battleRef.current.startMoveLeft(),
-    [],
-  );
-  const stopMoveLeft = useCallback(() => battleRef.current.stopMoveLeft(), []);
-  const startMoveRight = useCallback(
-    () => battleRef.current.startMoveRight(),
-    [],
-  );
-  const stopMoveRight = useCallback(
-    () => battleRef.current.stopMoveRight(),
-    [],
-  );
-  const blockStart = useCallback(() => battleRef.current.blockStart(), []);
-  const blockEnd = useCallback(() => battleRef.current.blockEnd(), []);
-  const toggleCrouch = useCallback(() => battleRef.current.toggleCrouch(), []);
-  const attack = useCallback(() => battleRef.current.attack(), []);
-  const startAbility = useCallback(() => battleRef.current.startAbility(), []);
-  const dash = useCallback(
-    (direction: "left" | "right") => battleRef.current.dash(direction),
-    [],
-  );
-  const setPlayerState = useCallback(
-    (state: PlayerState) => battleRef.current.setPlayerState(state),
-    [],
-  );
-
-  const setBattleCollision = useCallback(
-    (params: CollisionParams) => {
-      battleCollisionRef.current = params;
-    },
-    [battleCollisionRef],
-  );
-
-  const setBlockedTiles = useCallback((tiles: BlockedTile[]) => {
-    blockedTilesRef.current = tiles;
-  }, []);
+  const {
+    setBattleCollision,
+    setBlockedTiles,
+    setMap,
+    setHeightMap,
+    chooseClass,
+    openInventory,
+    openNavbar,
+    setMode,
+    setEmote,
+    restoreMode,
+    resetBattleState,
+    setPosition,
+    setCharacter,
+  } = usePlayerOperations({
+    setPlayer,
+    playerModeRef,
+    previousModeRef,
+    setCurrentMap,
+    setCurrentHeightMap,
+    setPlayerClass,
+    battleCollisionRef,
+    blockedTilesRef,
+    toggleInventory,
+    toggleNavbar,
+  });
 
   useEffect(() => {
     if (player.mode !== "explore") clearAllIntervals();
   }, [player.mode, clearAllIntervals]);
 
-  const setMap = useCallback((map: number[][]) => {
-    setCurrentMap(map);
-  }, []);
-
-  const setHeightMap = useCallback((heightMap: number[][]) => {
-    setCurrentHeightMap(heightMap);
-  }, []);
-
-  const chooseClass = useCallback((cls: PlayerClass) => {
-    setPlayerClass(cls);
-  }, []);
-
-  const openInventory = useCallback(() => {
-    if (playerModeRef.current !== "explore") return;
-    toggleInventory();
-  }, [toggleInventory]);
-
-  const openNavbar = useCallback(() => {
-    const mode = playerModeRef.current;
-    if (mode !== "explore" && mode !== "menu") return;
-    toggleNavbar();
-  }, [toggleNavbar]);
-
-  const setMode = useCallback(
-    (mode: PlayerMode) => {
-      setPlayer((p) => ({
-        ...p,
-        mode,
-        ...(mode === "battle" && p.mode !== "battle"
-          ? { ...BATTLE_DEFAULT_STATE, emote: undefined }
-          : {}),
-      }));
-      if (mode === "menu" && playerModeRef.current !== "menu") {
-        previousModeRef.current = playerModeRef.current;
-      }
-    },
-    [setPlayer],
-  );
-
-  const setEmote = useCallback(
-    (emote: ExploreEmote | null) => {
-      setPlayer((p) =>
-        p.mode === "battle" ? p : { ...p, emote: emote ?? undefined },
-      );
-    },
-    [setPlayer],
-  );
-
-  const restoreMode = useCallback(() => {
-    // Nunca derrubar o mode "battle": fechar uma navbar da exploração durante
-    // o início de uma batalha não pode reverter o mode da cena de luta.
-    setPlayer((p) =>
-      p.mode === "battle" ? p : { ...p, mode: previousModeRef.current },
-    );
-  }, [setPlayer]);
-
   useEffect(() => {
     registerModeHandlers({ restoreMode, setMode });
   }, [registerModeHandlers, restoreMode, setMode]);
-
-  const resetBattleState = useCallback(() => {
-    setPlayer((p) => ({ ...p, ...BATTLE_DEFAULT_STATE }));
-  }, [setPlayer]);
-
-  const setPosition = useCallback(
-    (
-      x: number,
-      y: number,
-      direction: Player["direction"] = "down",
-      height?: number,
-    ) => {
-      setPlayer((prev) => ({
-        ...prev,
-        gridX: x,
-        gridY: y,
-        direction,
-        ...(height !== undefined ? { height } : {}),
-      }));
-    },
-    [setPlayer],
-  );
-
-  const setCharacter = useCallback(
-    (character: Player["character"]) => {
-      localStorage.setItem(slotKey(CHARACTER_KEY), character);
-      setPlayer((prev) => ({ ...prev, character }));
-    },
-    [setPlayer],
-  );
 
   const { getEquippedInfo } = useEquipment();
 
@@ -501,25 +390,4 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       </PlayerActionsContext.Provider>
     </PlayerStateContext.Provider>
   );
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function usePlayerState() {
-  const ctx = useContext(PlayerStateContext);
-  if (!ctx) throw new Error("usePlayerState precisa do PlayerProvider");
-  return ctx;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function usePlayerActions() {
-  const ctx = useContext(PlayerActionsContext);
-  if (!ctx) throw new Error("usePlayerActions precisa do PlayerProvider");
-  return ctx;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function usePlayer(): PlayerContextType {
-  const state = usePlayerState();
-  const actions = usePlayerActions();
-  return useMemo(() => ({ ...state, ...actions }), [state, actions]);
 }
