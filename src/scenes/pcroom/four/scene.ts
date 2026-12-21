@@ -10,6 +10,7 @@ export const fourScene: SceneConfig = {
   map: pcsRoomThree,
   scaleFix: 2,
   events: pcRoomFourEvents,
+  autoStartDialogue: true,
   audio: { src: MUSICS.monkeyCircle },
   npcs: pcRoomFourNpcs,
 };

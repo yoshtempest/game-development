@@ -11,5 +11,6 @@ export const fiveScene: SceneConfig = {
   scaleFix: 2,
   events: pcRoomFiveEvents,
   audio: { src: MUSICS.monkeyCircle },
+  autoStartDialogue: true,
   npcs: pcRoomFiveNpcs,
 };

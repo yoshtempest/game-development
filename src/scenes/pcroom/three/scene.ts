@@ -10,6 +10,7 @@ export const threeScene: SceneConfig = {
   dialogueData: getPcRoomThreeDialogue,
   map: pcsRoomThree,
   scaleFix: 2,
+  autoStartDialogue: true,
   events: pcRoomThreeEvents,
   audio: { src: MUSICS.monkeyCircle },
   npcs: pcRoomThreeNpcs,
