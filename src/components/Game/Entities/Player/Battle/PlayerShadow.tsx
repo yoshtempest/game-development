@@ -41,11 +41,11 @@ export function PlayerShadow({
         decoding="async"
         src={src}
         style={{
-          width: "100%",
+          width: "80%",
           height: "100%",
           objectFit: "fill",
           filter: "brightness(0)",
-          opacity: shadow.opacity,
+          opacity: shadow.opacity - 0.1,
           transform: `
             scaleX(${direction === "left" ? -1 : 1})
             translate(${shadow.offsetX}px, ${shadow.offsetY}px)

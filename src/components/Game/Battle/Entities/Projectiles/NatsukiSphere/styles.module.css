@@ -11,6 +11,16 @@
   width: var(--fs-32);
   height: auto;
   display: block;
+  transform-origin: center;
+  animation: sphereRotation 0.3s linear infinite;
+  border: 1px solid rgb(13, 88, 187);
+  border-radius: 20%;
+
+  background:
+    repeating-conic-gradient(
+      rgba(230, 6, 6, 0.808) 0deg 8deg,
+      transparent 8deg 120deg
+    ) border-box;
 }
 
 .silhouette {
@@ -18,4 +28,14 @@
   filter: brightness(10);
   inset: 0;
   mix-blend-mode: screen;
+}
+
+@keyframes sphereRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }

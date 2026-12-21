@@ -42,7 +42,7 @@ export function computeEntityShadow(
     offsetX: normX * 16,
     offsetY: 4 + normY * 5,
     scaleX: 0.85 + normY * 0.15,
-    scaleY: 0.70,
+    scaleY: 0.60,
     skewX: normX * -10,
     opacity: 0.35 - distance * 0.12,
   };
