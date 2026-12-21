@@ -39,11 +39,11 @@ export function computeEntityShadow(
   const distance = Math.min(1, Math.hypot(normX, normY));
 
   return {
-    offsetX: normX * 24,
-    offsetY: 6 + normY * 8,
-    scaleX: 1 + normY * 0.35,
-    scaleY: 0.32,
-    skewX: normX * -14,
-    opacity: 0.42 - distance * 0.18,
+    offsetX: normX * 16,
+    offsetY: 4 + normY * 5,
+    scaleX: 0.85 + normY * 0.15,
+    scaleY: 0.70,
+    skewX: normX * -10,
+    opacity: 0.35 - distance * 0.12,
   };
 }

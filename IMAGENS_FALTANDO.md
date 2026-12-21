@@ -165,10 +165,8 @@ Origem: issue #230, conferida arquivo por arquivo — 145 ainda faltam.
 - [ ] `/assets/player/lucas/weapon_rolling_pin.webp`
 - [ ] `/assets/player/lucaua/specialBackground.webp`
 - [ ] `/assets/player/marcelo/specialBackground.webp`
-- [ ] `/assets/player/mayra/face.webp`
 - [ ] `/assets/player/mayra/specialBackground.webp`
 - [ ] `/assets/player/riquelme/specialBackground.webp`
-- [ ] `/assets/player/samuel/face.webp`
 - [ ] `/assets/player/samuel/specialBackground.webp`
 
 ## 2. Esperadas pelas mecânicas novas (criadas nesta rodada)

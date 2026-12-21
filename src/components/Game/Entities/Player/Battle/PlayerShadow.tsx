@@ -43,9 +43,16 @@ export function PlayerShadow({
         style={{
           width: "100%",
           height: "100%",
+          objectFit: "fill",
           filter: "brightness(0)",
           opacity: shadow.opacity,
-          transform: `scaleX(${direction === "left" ? -1 : 1}) translate(${shadow.offsetX}px, ${shadow.offsetY}px) scaleX(${shadow.scaleX}) scaleY(${shadow.scaleY}) skewX(${shadow.skewX}deg)`,
+          transform: `
+            scaleX(${direction === "left" ? -1 : 1})
+            translate(${shadow.offsetX}px, ${shadow.offsetY}px)
+            scaleX(${shadow.scaleX})
+            scaleY(${shadow.scaleY})
+            skewX(${shadow.skewX}deg)
+          `,
           transformOrigin: "bottom center",
         }}
       />

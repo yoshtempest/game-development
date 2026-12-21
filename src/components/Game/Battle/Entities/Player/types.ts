@@ -30,6 +30,8 @@ export type Props = {
   babidiAttackVariant?: BabidiAttackVariant;
   /** Controle do Machine Gama pelo jogador após a expansão de domínio. */
   babidiMachineGamaControl?: boolean;
+  /** Modo Tóxico do babidi em curso. */
+  babidiToxicForm?: boolean;
   /** Nonces dos shields de bloqueio do babidi por lado (`0` = inativo). */
   babidiShieldSides?: BabidiShieldSides;
   /** Encerra o shield de um lado quando ele termina o fade-out. */
@@ -39,4 +41,6 @@ export type Props = {
   /** Partículas de level-up do personagem local; o avatar remoto não as tem. */
   levelUpParticles?: boolean;
   nameTag?: string;
+  /** Punho Divergente do natsuki: sprite de `habilities/divergentFist/`. */
+  divergentFistActive?: boolean;
 };
