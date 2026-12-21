@@ -34,8 +34,10 @@ function resolvePortrait(
   kind: unknown,
   base: string,
   pose: string | undefined,
+  expression: DialogueExpression | undefined,
 ): string {
-  const path = `${base}/${pose ?? "right"}.webp`;
+  const selectedImage = expression ?? pose ?? "right";
+  const path = `${base}/${selectedImage}.webp`;
   return kind === "player" ? playerPath(path) : npcPath(path);
 }
 
@@ -63,6 +65,7 @@ function fromSpeaker(entry: SpeakerEntry, o: SpeakerOverrides): Dialogue {
       "kind" in entry ? entry.kind : undefined,
       entry.base,
       o.pose ?? entry.pose,
+      o.expression,
     ),
     name: o.name ?? entry.name,
     message,
