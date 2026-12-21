@@ -12,14 +12,12 @@
   height: auto;
   display: block;
   transform-origin: center;
-  animation: sphereRotation 0.3s linear infinite;
-  border: 1px solid rgb(13, 88, 187);
-  border-radius: 20%;
+  animation: sphereRotation 0.2s linear infinite;
 
   background:
     repeating-conic-gradient(
-      rgba(230, 6, 6, 0.808) 0deg 8deg,
-      transparent 8deg 120deg
+      var(--sphere-border-color) 0deg 12deg,
+      transparent 8deg 20deg
     ) border-box;
 }
 

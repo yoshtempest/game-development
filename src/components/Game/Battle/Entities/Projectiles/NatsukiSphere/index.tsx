@@ -8,6 +8,17 @@ type Props = {
   battleScaleY: number;
 };
 
+function sphereBorderColor(variant: NatsukiSphere["variant"]): string {
+  switch (variant) {
+    case "blue":
+      return "#168BFF";
+    case "red":
+      return "#FF3030";
+    case "purple":
+      return "#B44AFF";
+  }
+}
+
 /** Sprite da esfera pelo variant (blue/red/purple). */
 function sphereSrc(variant: NatsukiSphere["variant"]): string {
   switch (variant) {
@@ -23,6 +34,7 @@ function sphereSrc(variant: NatsukiSphere["variant"]): string {
 export function NatsukiSphere({ sphere, battleScaleX, battleScaleY }: Props) {
   if (!sphere) return null;
 
+  const borderColor = sphereBorderColor(sphere.variant);
   // ── Junção da purple: a blue e a red convergem até a cabeça ──────────────
   // Mesmo desenho do `SpecialProjectile` (blue à esquerda/red à direita
   // conforme a mira); a esfera formada só aparece quando a fase vira
@@ -73,11 +85,12 @@ export function NatsukiSphere({ sphere, battleScaleX, battleScaleY }: Props) {
     <div
       className={styles.container}
       style={{
+        "--sphere-border-color": borderColor,
         left: `${sphere.x * battleScaleX}px`,
         top: `${sphere.y * battleScaleY}px`,
         transform: `translateX(-30%) translateY(-160%) scale(${sphere.scale})`,
         opacity: sphere.opacity,
-      }}
+      } as React.CSSProperties}
     >
       <img
         loading="lazy"
