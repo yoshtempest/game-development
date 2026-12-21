@@ -1,7 +1,7 @@
 export const jailsonOneEvents: SceneEvent[] = [
   {
     type: "conditional",
-    condition: { notHasQuest: "give_orange_juice" },
+    condition: { notHasQuest: "give_orange_juice", hasQuest: "x1_slimita" },
     then: [{ type: "giveQuest", questId: "give_orange_juice" }],
   },
   {

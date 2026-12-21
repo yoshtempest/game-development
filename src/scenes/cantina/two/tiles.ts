@@ -11,7 +11,7 @@ import { hasAnyQuest, hasQuest } from "@/scenes/shared/helpers";
 import { BLOCKED_MESSAGES } from "@/data/messages";
 
 export const cantinaTwoTiles = [
-  createDoorTile(2, 2, HALL_ROUTES.CENTER_ONE),
+  createDoorTile(17, 12, HALL_ROUTES.CENTER_ONE),
   createConditionalTile(
     12,
     2,
@@ -40,7 +40,7 @@ export const cantinaTwoTiles = [
       blockedMessage: BLOCKED_MESSAGES.LOCKED_DOOR,
     },
   ),
-  createConditionalTile(17, 12, (_player, quests) => {
+  createConditionalTile(2, 2, (_player, quests) => {
     if (
       hasAnyQuest(quests, [
         "encounter_deise",

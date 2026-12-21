@@ -13,7 +13,7 @@ export const cantinaOneTiles = [
     3,
     (_player, quests) => {
       if (hasQuest(quests, "explore_jorjao")) {
-        return HALL_ROUTES.CENTER_ONE;
+        return HALL_ROUTES.ONE;
       }
       return null;
     },
@@ -26,7 +26,7 @@ export const cantinaOneTiles = [
     3,
     (_player, quests) => {
       if (hasQuest(quests, "explore_jorjao")) {
-        return HALL_ROUTES.CENTER_ONE;
+        return HALL_ROUTES.ONE;
       }
       return null;
     },
