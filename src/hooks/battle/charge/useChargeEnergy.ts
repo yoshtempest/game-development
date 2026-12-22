@@ -46,6 +46,9 @@ export function useChargeEnergy({
   const { playSound, stopSound } = useSoundEffects();
   const particlesHook = useChargeParticles();
 
+  const chargeSound: SoundId =
+    player.character === "ematron" ? "chargingKi" : "chargingAttack";
+
   const chargeStartRef = useRef(0);
   const isHoldingRef = useRef(false);
 
@@ -67,8 +70,8 @@ export function useChargeEnergy({
     isHoldingRef.current = true;
     chargeStartRef.current = Date.now();
     particlesHook.start();
-    playSound("chargingAttack", true);
-    logPlay("chargingAttack", true);
+    playSound(chargeSound, true);
+    logPlay(chargeSound, true);
     setPlayerState("charging");
     if (freezesWorld) {
       timeRef.current = applyTime(
@@ -82,8 +85,8 @@ export function useChargeEnergy({
     if (!isHoldingRef.current) return;
     isHoldingRef.current = false;
     particlesHook.stop();
-    stopSound("chargingAttack");
-    logStop("chargingAttack");
+    stopSound(chargeSound);
+    logStop(chargeSound);
     if (freezesWorld) {
       timeRef.current = clearTime(timeRef.current, YVEL_CHARGE_FREEZE_TIME_ID);
     }

@@ -34,7 +34,7 @@ export function resolvePlayerSprite({
   hakai = false,
   sigiloPhase,
 }: ResolvePlayerSpriteParams): string {
-  const resolvedState = resolveSpriteState(state);
+  const resolvedState = resolveSpriteState(state, character, form);
 
   // Fim da batalha: o sprite na arena vira o mesmo retrato que o BattleOutro
   // exibe (`expressions/victory|defeat.webp`). Vence qualquer outro override

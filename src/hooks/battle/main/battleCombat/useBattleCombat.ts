@@ -19,7 +19,6 @@ import { useStatusDots } from "@/hooks/battle/effects/statusDots/useStatusDots";
 import { useTrainingEffects } from "@/hooks/battle/effects/useTrainingEffects";
 import { useSrGuaxinimBattle } from "@/hooks/battle/player/characters/srGuaxinim/battle/useSrGuaxinimBattle";
 import { useEmatronClone } from "@/hooks/battle/player/characters/ematron/clone/useClone";
-import { useEmatronKiCharge } from "@/hooks/battle/player/characters/ematron/kiCharge/useKiCharge";
 import { useEmatronGenkiDama } from "@/hooks/battle/player/characters/ematron/genkiDama/useGenkiDama";
 import { useVastolordLaser } from "@/hooks/battle/player/characters/marshadow/vastolordLaser/useVastolordLaser";
 import { useKamehameha } from "@/hooks/battle/player/characters/ematron/kamehameha/useKamehameha";
@@ -933,22 +932,6 @@ export function useBattleCombat({
     battleEndedRef: battle.isEnding,
   });
 
-  const {
-    press: kiChargePress,
-    release: kiChargeRelease,
-    canUse: kiChargeUsable,
-  } = useEmatronKiCharge({
-    player,
-    setPlayer,
-    battleManaRef,
-    freezeActionsUntilRef,
-    isPausedRef,
-    playSound,
-    onUsed: onAbilityUsed,
-    disabledRef: cloneDisabledRef,
-    battleEndedRef: battle.isEnding,
-  });
-
   const handleGenkiDamaExplodeRef = useLatestRef(handleGenkiDamaExplode);
 
   const {
@@ -1699,9 +1682,6 @@ export function useBattleCombat({
     clonePress,
     cloneRelease,
     cloneUsable,
-    kiChargePress,
-    kiChargeRelease,
-    kiChargeUsable,
     genkiDamaVisual,
     genkiDamaPress,
     genkiDamaRelease,
