@@ -1,3 +1,4 @@
+import { BattleHudFrame } from "@/components/Game/Battle/HUD/Frame";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { getRank, srcRank } from "@/gameRules/rank";
@@ -90,6 +91,8 @@ export function BattleHUD({
           specialGauge={npcSpecialGauge}
         />
       )}
+
+      <BattleHudFrame />
 
       {summons && summons.length > 0 && (
         <SummonHUDList summons={summons} npcType={npcType} />
