@@ -15,6 +15,8 @@ export type BattleCameraParams = {
       x: number;
     }>;
   };
+  /** Parceiro vivo que o espectador do co-op acompanha (issue #550). */
+  spectatorFocus?: { x: number; y: number } | null;
   cameraFocus?: { entity?: string; zoom?: number } | null;
   sphereFocus?: { x: number; y: number } | null;
   mugetsuSweep?: { x: number } | null;
