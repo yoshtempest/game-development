@@ -1,6 +1,4 @@
 .iceWall,
-.earrings,
-.earringsExplosion,
 .smoke,
 .vampireAura,
 .bite {
@@ -11,8 +9,6 @@
 }
 
 .iceWall img,
-.earrings img,
-.earringsExplosion img,
 .smoke img,
 .vampireAura img,
 .bite img {
@@ -34,33 +30,10 @@
   animation: iceRise 200ms ease-out both;
 }
 
-.earrings {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fde68a, #ca8a04);
-  box-shadow: 0 0 10px #facc15;
-  animation: earringsPulse 200ms ease-in-out infinite alternate;
-}
-
-.earringsExplosion {
-  width: 340px;
-  height: 340px;
-  transform: translate(-50%, -70%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(254 240 138 / 0.95),
-    rgb(249 115 22 / 0.6) 55%,
-    transparent 70%
-  );
-  animation: earringsBoom 400ms ease-out both;
-}
-
 .smoke {
   width: 260px;
-  height: 260px;
-  transform: translate(-50%, -80%);
+  aspect-ratio: 486 / 270;
+  transform: translate(-50%, -85%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -69,6 +42,7 @@
     transparent 75%
   );
   filter: blur(2px);
+  animation: smokeSpread 300ms ease-out both;
 }
 
 .vampireAura {
@@ -93,4 +67,45 @@
   background: none;
   box-shadow: none;
   filter: none;
+}
+
+.smokeBomb {
+  position: absolute;
+  z-index: 17;
+  width: 24px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Da mão ao chão: o x anda por igual e o y acelera, como numa queda. */
+.smokeBombFlying {
+  animation:
+    smokeBombX var(--flight-ms) linear both,
+    smokeBombY var(--flight-ms) ease-in both,
+    smokeBombSpin var(--flight-ms) linear both;
+}
+
+@keyframes smokeBombX {
+  to {
+    left: var(--target-x);
+  }
+}
+
+@keyframes smokeBombY {
+  to {
+    top: var(--target-y);
+  }
+}
+
+@keyframes smokeBombSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(540deg);
+  }
+}
+
+@keyframes smokeSpread {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -85%) scale(0.3);
+  }
 }

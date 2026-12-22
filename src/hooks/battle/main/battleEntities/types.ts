@@ -3,6 +3,7 @@ import type { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
 import type { useBattleStageSetup } from "@/hooks/battle/useBattleStageSetup";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
+import type { NpcBlind } from "@/utils/types/battle/npcControl";
 import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 /**
@@ -31,6 +32,7 @@ export type BattleEntitiesProps = {
   isPausedRef: RefObject<boolean>;
   lootActiveRef: RefObject<boolean>;
   honoredFleeRef: RefObject<boolean>;
+  npcBlindRef: RefObject<NpcBlind | null>;
   /** Fim da raiz do NPC principal (ms). */
   npcRootedUntilRef: RefObject<number>;
   /** Fim da raiz de cada summon enraizado (id → ms). */

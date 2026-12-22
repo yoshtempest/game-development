@@ -30,9 +30,9 @@ const BITE_VISIBLE_MS = THREE_HUNDRED_MS;
  * A forma não cura por conta própria: ela só liga a flag que o
  * `useBattleSystem` soma ao vampirismo universal (o mesmo funil da Forma
  * Vastolord). Assim TODO dano da Laricell cura durante a forma — básico,
- * stacks, brincos, mordida — sem um segundo caminho de cura para manter.
+ * stacks, mordida — sem um segundo caminho de cura para manter.
  *
- * A Mordida é a habilidade que substitui A1–A3 enquanto a forma dura; o
+ * A Mordida é a habilidade que substitui A1–A2 enquanto a forma dura; o
  * alcance é medido a partir da Laricell, porque é um golpe corpo a corpo.
  */
 export function useVampireForm({

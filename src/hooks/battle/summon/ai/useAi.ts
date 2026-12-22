@@ -16,6 +16,7 @@ import { applyHitstop, getTime, scaleCooldown } from "@/gameRules/battle/time";
 import { clampX } from "@/gameRules/movement/clampX";
 import { SUMMON_SHOUTS } from "@/data/npc";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
+import { rollBlindMiss } from "@/gameRules/battle/laricell/npcControl";
 import { getPetBlindMissChance } from "@/gameRules/battle/petSkill/blind";
 /** Velocidade acima da qual o hungryDog é considerado correndo (usa run.webp). */
 const HUNGRY_DOG_RUN_SPEED = 1.5;
@@ -37,6 +38,7 @@ export function useSummonAI({
   rootedSummonsUntilRef,
   honoredFleeRef,
   petBlindRef,
+  npcBlindRef,
   onSummonKilled,
   applyStatus,
 }: Props) {
@@ -203,7 +205,13 @@ export function useSummonAI({
 
             const blindMiss =
               Math.random() <
-              getPetBlindMissChance(petBlindRef?.current?.[s.id], now);
+                getPetBlindMissChance(petBlindRef?.current?.[s.id], now) ||
+              rollBlindMiss(
+                npcBlindRef?.current ?? null,
+                s.x,
+                now,
+                Math.random,
+              );
 
             if (blindMiss) {
               missEvents += 1;
@@ -266,6 +274,7 @@ export function useSummonAI({
     honoredFleeRef,
     applyStatusRef,
     petBlindRef,
+    npcBlindRef,
   ]);
 
   useEffect(() => {

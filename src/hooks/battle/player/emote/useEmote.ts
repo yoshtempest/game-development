@@ -5,7 +5,7 @@ import {
   isPlayerFrozen,
   isPlayerParalyzed,
 } from "@/gameRules/battle/status/statusEffects";
-import { hasEmote } from "@/data/characters/emotes";
+import { canSitInBattle, hasEmote } from "@/data/characters/emotes";
 
 type Params = {
   player: Player;
@@ -23,6 +23,10 @@ export type EmoteApi = {
   /** Pode entrar no emote agora (parado no chão, sem status que trave). */
   emoteUsable: boolean;
   emotePress: () => void;
+  /** O personagem tem a arte de sentar e não está transformado. */
+  sitAvailable: boolean;
+  /** Senta; continua sentado até agir ou apanhar. */
+  sitPress: () => void;
 };
 
 /**
@@ -30,15 +34,18 @@ export type EmoteApi = {
  * pelo updater (que relê o player mais recente): só a partir do `idle`, no
  * chão, em batalha e sem congelamento/paralisia.
  */
-function canStartEmote(player: Player): boolean {
+function canPose(player: Player): boolean {
   return (
-    hasEmote(player.character) &&
     player.mode === "battle" &&
     player.state === "idle" &&
     Math.abs(player.y - player.groundY) < 1 &&
     !isPlayerFrozen(player) &&
     !isPlayerParalyzed(player)
   );
+}
+
+function canStartEmote(player: Player): boolean {
+  return hasEmote(player.character) && canPose(player);
 }
 
 /**
@@ -57,5 +64,16 @@ export function useEmote({ player, setPlayer, blocked }: Params): EmoteApi {
     setPlayer((p) => (canStartEmote(p) ? { ...p, state: "idle2" } : p));
   }, [blocked, setPlayer]);
 
-  return { emoteAvailable, emoteUsable, emotePress };
+  const sitAvailable = canSitInBattle(player.character) && !blocked;
+
+  const sitPress = useCallback(() => {
+    if (blocked) return;
+    setPlayer((p) =>
+      canSitInBattle(p.character) && canPose(p)
+        ? { ...p, state: "sitting" }
+        : p,
+    );
+  }, [blocked, setPlayer]);
+
+  return { emoteAvailable, emoteUsable, emotePress, sitAvailable, sitPress };
 }

@@ -30,10 +30,6 @@ export const EMATRON_CLONE_COLLISION_W = 30;
 export const EMATRON_CLONE_COLLISION_H = 50;
 
 // ── Habilidade de carga de Ki ────────────────────────────────────────────────
-/** Intervalo do tick de recarga: +1 de Ki a cada 100ms enquanto segura. */
-export const EMATRON_KI_CHARGE_TICK_MS = 100;
-/** Quantidade de Ki restaurada por tick da carga. */
-export const EMATRON_KI_CHARGE_PER_TICK = 1;
 /** Tamanho base do effect `chargingKiEffect.webp` em relação ao personagem (1.2x). */
 export const EMATRON_KI_CHARGE_EFFECT_SIZE_MULTIPLIER = 1.2;
 /** Proporção altura/largura do sprite `chargingKiEffect.webp` (600x508). */

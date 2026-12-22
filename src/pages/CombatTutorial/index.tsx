@@ -76,6 +76,7 @@ function CombatTutorialTasks() {
       attack: "confirm",
       crounch: "down",
       block: "cancel",
+      charge: "confirm",
       done: null,
     };
     setHighlightedControl(map[currentTask] ?? null);

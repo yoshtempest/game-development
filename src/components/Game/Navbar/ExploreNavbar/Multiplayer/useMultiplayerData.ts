@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useStableCallback } from "@/hooks/useStableCallback";
 import {
   api,
   type FriendInfo,
@@ -39,7 +40,7 @@ export function useMultiplayerData(
   const [inQueue, setInQueue] = useState(false);
   const [match, setMatch] = useState<RankedMatch | null>(null);
 
-  async function loadAll() {
+  const loadAll = useStableCallback(async () => {
     if (!inMultiplayer || !isAuthenticated) return;
     try {
       const [friendsRes, guildRes, guildInv, me, leagueRes, messagesRes] =
@@ -73,18 +74,18 @@ export function useMultiplayerData(
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao carregar");
     }
-  }
+  });
 
   useEffect(() => {
     void loadAll();
-  }, [inMultiplayer, isAuthenticated]);
+  }, [inMultiplayer, isAuthenticated, loadAll]);
   useEffect(() => {
     if (!inMultiplayer || !isAuthenticated) return;
     const id = window.setInterval(() => {
       void loadAll();
     }, 5000);
     return () => window.clearInterval(id);
-  }, [inMultiplayer, isAuthenticated]);
+  }, [inMultiplayer, isAuthenticated, loadAll]);
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
