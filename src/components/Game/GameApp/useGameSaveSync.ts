@@ -4,12 +4,15 @@ import type { Dispatch, SetStateAction } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { isCharacter } from "@/data/characters/list";
 import {
+  getPlayTimeForSlot,
   loadGame,
   loadGameFromCloud,
   saveGame,
   saveGameToCloud,
   subscribeManualSave,
 } from "@/services/save/saveService";
+import { getActiveSlot } from "@/services/save/slotManager";
+import type { CharactersProgress } from "@/data/characters/defaultProgress";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 
 type CloudSyncParams = {
@@ -52,6 +55,7 @@ type SaveSyncParams = {
   quests: Quest[];
   playerClass: PlayerClass;
   character: Player["character"];
+  progress: CharactersProgress;
   isAuthenticated: boolean;
   setItems: Dispatch<SetStateAction<InventoryItem[]>>;
   setQuests: Dispatch<SetStateAction<Quest[]>>;
@@ -70,6 +74,7 @@ export function useGameSaveSync({
   quests,
   playerClass,
   character,
+  progress,
   isAuthenticated,
   setItems,
   setQuests,
@@ -83,6 +88,7 @@ export function useGameSaveSync({
   const questsRefForSave = useLatestRef(quests);
   const playerClassRef = useLatestRef(playerClass);
   const characterRef = useLatestRef(character);
+  const progressRef = useLatestRef(progress);
   const isAuthenticatedRef = useLatestRef(isAuthenticated);
   const locationPathRef = useLatestRef(pathname);
 
@@ -104,7 +110,17 @@ export function useGameSaveSync({
 
     saveGame(data);
     if (isAuthenticatedRef.current) {
-      void saveGameToCloud(data);
+      void saveGameToCloud({
+        ...data,
+        profile: {
+          levels: Object.fromEntries(
+            Object.entries(progressRef.current).map(([id, p]) => [id, p.level]),
+          ),
+          // Lido do slot, e não do contexto: ele ticka a cada segundo e
+          // re-renderizaria o GameApp inteiro só para este número.
+          playTime: getPlayTimeForSlot(getActiveSlot()),
+        },
+      });
     }
   }, [
     locationPathRef,
@@ -112,6 +128,7 @@ export function useGameSaveSync({
     questsRefForSave,
     playerClassRef,
     characterRef,
+    progressRef,
     isAuthenticatedRef,
   ]);
 

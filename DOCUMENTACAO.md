@@ -123,6 +123,7 @@ O escopo atual abrange:
 | RF46 | A revanche só começa quando os dois jogadores pedem                                                                                             | Média      |
 | RF47 | No co-op 2v1, quem cai vira espectador; a derrota só acontece quando os dois jogadores caem                                                     | Alta       |
 | RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
+| RF50 | No menu Multiplayer, clicar no ícone de um amigo (ou no nome, em Guilda e Ranking) abre o perfil público: níveis por personagem, tempo de jogo e posição no ranking do servidor | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais
