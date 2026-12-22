@@ -1393,13 +1393,18 @@ export function useBattleCombat({
   const babidiMachineGamaThrustersPress = useCallback(() => {
     if (freezeActionsUntilRef.current > Date.now()) return;
     if (isPausedRef.current) return;
+    // Desligar é sempre permitido; ligar exige energia para o primeiro gasto.
+    const mana = battleManaRef.current;
+    const outOfEnergy =
+      !!mana && mana.playerMana < BabidiDomainConstants.THRUSTERS_COST;
     setPlayer((p) => {
       if (!p.machineGamaControl || p.throwStartTime > 0) return p;
+      if (!p.machineGamaThrusters && outOfEnergy) return p;
       return p.machineGamaThrusters
         ? { ...p, machineGamaThrusters: false, velY: 0, state: "falling" }
         : { ...p, machineGamaThrusters: true, velY: 0, state: "jump" };
     });
-  }, [freezeActionsUntilRef, isPausedRef, setPlayer]);
+  }, [battleManaRef, freezeActionsUntilRef, isPausedRef, setPlayer]);
 
   const babidiMachineGamaLaser = useMachineGamaLaser({
     player,
@@ -1424,28 +1429,27 @@ export function useBattleCombat({
     playSound,
   });
 
-  // Propulsores gastam a energia dimensional enquanto o Machine Gama flutua;
-  // sem energia ele cai, mas continua sob controle: quem o tira da luta é a
-  // vida dele (#709). Descontar com ele no chão encerrava a forma em segundos.
+  // Propulsores gastam a energia dimensional (a mana do Babidi) enquanto o
+  // Machine Gama flutua; sem energia ele cai, mas continua sob controle: quem o
+  // tira da luta é a vida dele (#709). A carga de especial não serve de
+  // combustível: a Expansão a zera ao ser ativada, e ele nem decolava.
   const thrustersOn = !!player.machineGamaControl && !!player.machineGamaThrusters;
-  const { setDelicia, delicia } = battle;
   useEffect(() => {
     if (!thrustersOn) return;
     const interval = setInterval(() => {
       if (isPausedRef.current) return;
-      setDelicia((d) => Math.max(0, d - 1));
-    }, 100);
+      const mana = battleManaRef.current;
+      if (!mana || mana.consumeMana(BabidiDomainConstants.THRUSTERS_COST)) {
+        return;
+      }
+      setPlayer((p) =>
+        p.machineGamaThrusters
+          ? { ...p, machineGamaThrusters: false, state: "falling" }
+          : p,
+      );
+    }, BabidiDomainConstants.THRUSTERS_COST_EVERY_MS);
     return () => clearInterval(interval);
-  }, [thrustersOn, setDelicia, isPausedRef]);
-
-  useEffect(() => {
-    if (!thrustersOn || delicia > 0) return;
-    setPlayer((p) => ({
-      ...p,
-      machineGamaThrusters: false,
-      state: "falling",
-    }));
-  }, [thrustersOn, delicia, setPlayer]);
+  }, [thrustersOn, battleManaRef, isPausedRef, setPlayer]);
 
   // Domínio Machine Gama: mísseis automáticos que saem da cabeça dele, esteja
   // ele chegando sozinho ou já sob controle. Lê a posição por ref: com o player
