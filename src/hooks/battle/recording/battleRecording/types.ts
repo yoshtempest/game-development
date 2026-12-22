@@ -6,6 +6,7 @@ import type {
   SummonSnap,
   PetSnap,
 } from "@/utils/types/replay";
+import type { ReplayProjectileSources } from "@/hooks/battle/recording/buildReplayProjectiles";
 import type { ComboRank } from "@/utils/types/battle/combo";
 
 export type Props = {
@@ -22,6 +23,7 @@ export type Props = {
     nextRank: ComboRank | null;
   }>;
   comboActionRef: React.RefObject<PlayerState | null>;
+  projectileSourcesRef: React.RefObject<ReplayProjectileSources>;
   npcType: string;
   npcLevel: number;
   npcClass: NPCClass;

@@ -21,6 +21,7 @@ import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useBattlePauseShift } from "@/hooks/battle/utilities/useBattlePauseShift";
 import { VASTOLORD_TRANSFORM_MS } from "@/hooks/battle/player/characters/marshadow/vastolordForm/useVastolordForm";
 import { useBattleRecording } from "@/hooks/battle/recording/battleRecording/useBattleRecording";
+import type { ReplayProjectileSources } from "@/hooks/battle/recording/buildReplayProjectiles";
 import { useRewind } from "@/hooks/battle/rewind/useRewind";
 import { useBattleSnapshots } from "@/hooks/battle/time/battleSnapshots/useBattleSnapshots";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
@@ -796,6 +797,16 @@ export function useBattleScene({
     controlsDisabled,
   });
 
+  const projectileSourcesRef = useLatestRef<ReplayProjectileSources>({
+    npcProjectiles: npc.projectiles,
+    playerProjectile,
+    energyProjectiles: babidiEnergyProjectiles,
+    missileProjectiles: babidiMissileProjectiles,
+    bombDrop: babidiBombDrop,
+    sphere,
+    genkiDama: genkiDamaVisual,
+  });
+
   const {
     isRecording,
     startRecording,
@@ -810,6 +821,7 @@ export function useBattleScene({
     petRef: petSnapshotRef,
     comboRef: comboSnapshotRef,
     comboActionRef,
+    projectileSourcesRef,
     npcType: training ? "__training" : npcType,
     npcLevel,
     npcClass: npcData.class,

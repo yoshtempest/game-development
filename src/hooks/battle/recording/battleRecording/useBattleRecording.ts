@@ -3,6 +3,7 @@ import { useRef, useCallback, useState, useEffect } from "react";
 import type { ReplayFrame, ReplayData } from "@/utils/types/replay";
 import { initAudioLog, getAudioEvents } from "@/utils/replay/audioEventLog";
 import { buildFrame } from "@/hooks/battle/recording/buildFrame";
+import { buildReplayProjectiles } from "@/hooks/battle/recording/buildReplayProjectiles";
 
 export function useBattleRecording({
   playerRef,
@@ -13,6 +14,7 @@ export function useBattleRecording({
   petRef,
   comboRef,
   comboActionRef,
+  projectileSourcesRef,
   npcType,
   npcLevel,
   npcClass,
@@ -74,6 +76,10 @@ export function useBattleRecording({
           pet: petRef.current,
           combo: comboRef.current,
           comboAction: comboActionRef.current,
+          projectiles: buildReplayProjectiles(
+            projectileSourcesRef.current,
+            Date.now(),
+          ),
         },
         Date.now() - startTimestampRef.current,
       );
@@ -98,6 +104,7 @@ export function useBattleRecording({
     petRef,
     comboRef,
     comboActionRef,
+    projectileSourcesRef,
   ]);
 
   const getReplayData = useCallback((): ReplayData | null => {
