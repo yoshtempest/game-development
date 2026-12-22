@@ -60,6 +60,8 @@ export function useBattlePresentation({
   const vastolordUsedRef = useRef(false);
   const vastolordMultiplierRef = useRef<() => number>(() => 1);
   const bankaiActiveRef = useRef(false);
+  /** Fúria/Armadura de Berserker do Samuel: 1 fora dela. */
+  const berserkerMultiplierRef = useRef(1);
 
   const vastolordDurationMs =
     getCharacterPassive(player.character, "vastolordForm")?.effect.durationMs ??
@@ -86,7 +88,8 @@ export function useBattlePresentation({
   vastolordActiveRef.current = vastolordActive;
   vastolordMultiplierRef.current = () =>
     (vastolordActive ? VASTOLORD_MULTIPLIER : 1) *
-    (bankaiActiveRef.current ? BANKAI_DAMAGE_MULTIPLIER : 1);
+    (bankaiActiveRef.current ? BANKAI_DAMAGE_MULTIPLIER : 1) *
+    berserkerMultiplierRef.current;
 
   useGameAudio({ src: audioSrc, loop: true, volume: 0.5 });
 
@@ -117,5 +120,6 @@ export function useBattlePresentation({
     vastolordActiveRef,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
   };
 }

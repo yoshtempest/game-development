@@ -265,8 +265,8 @@ CHARACTER_ELEMENT_TYPES / NPC_TYPINGS (data)
   `NpcType | PetElementKey`; NPC sem entrada cai em `Normalis`). Lista
   literal — multi-tipagem é livre, quantas colunas quiser.
 - **Funis de dano** (não adicione um quarto caminho): player→NPC em
-  `computeHitDamage` (cobre básico, special e habilidades), `damageSummon` e
-  `useDash`; NPC→player em `getNpcVsPlayerMultiplier`
+  `computeHitDamage` (cobre básico, special e habilidades), `damageSummon`;
+  NPC→player em `getNpcVsPlayerMultiplier`
   (`gameRules/battle/npcVsPlayerDamage.ts`), que `rollNpcDamage`,
   `npcThrowHit`, `projectileHp` e `computeSummonDamage` já consomem.
 - **Tipagem**: não há progressão elemental por nível. Todo caminho de dano e

@@ -54,7 +54,12 @@ export function useCombatTasks() {
 
   useEffect(() => {
     if (currentTask !== "block") return;
-    if (player.state === "blocked") setCurrentTask("done");
+    if (player.state === "blocked") setCurrentTask("charge");
+  }, [player.state, currentTask]);
+
+  useEffect(() => {
+    if (currentTask !== "charge") return;
+    if (player.state === "charging") setCurrentTask("done");
   }, [player.state, currentTask]);
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 
 import {
   NPC_CLASS_HITBOX_BONUS,
@@ -43,6 +44,7 @@ export function useBabidiEnergyAttack({
   const [attackVariant, setAttackVariant] =
     useState<BabidiAttackVariant>("right");
 
+  const { isMenuOpen } = useMenuPause();
   const onProjectileHitRef = useLatestRef(onProjectileHit);
   const npcRef = useLatestRef(npc);
   const npcClassRef = useLatestRef(npcClass);
@@ -99,7 +101,8 @@ export function useBabidiEnergyAttack({
   );
 
   useEffect(() => {
-    if (projectiles.length === 0) return;
+    // Menu aberto: os projéteis param no ar.
+    if (projectiles.length === 0 || isMenuOpen) return;
 
     const interval = setInterval(() => {
       // Hitboxes do tick atual: o NPC principal soma a classe (mesma geometria
@@ -185,6 +188,7 @@ export function useBabidiEnergyAttack({
     return () => clearInterval(interval);
   }, [
     projectiles,
+    isMenuOpen,
     npcRef,
     npcClassRef,
     summonsRef,

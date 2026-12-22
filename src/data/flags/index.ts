@@ -45,5 +45,6 @@ export const FLAGS = {
   picked_common_chest: { id: "picked_common_chest" },
   picked_legendary_chest: { id: "picked_legendary_chest" },
   mined_entrance_rock: { id: "mined_entrance_rock" },
+  library_passage_seen: { id: "library_passage_seen" },
   chapterOne: { id: "chapterOne" },
 } as const;

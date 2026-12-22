@@ -7,6 +7,7 @@ import {
   pauseAttackSounds,
   resumeAttackSounds,
 } from "@/utils/audio/playAttackSound";
+import { logPlay } from "@/utils/replay/audioEventLog";
 import { useBattleLoot } from "@/hooks/battle/loot/battleLoot/useBattleLoot";
 import { useLootNotifications } from "@/hooks/battle/loot/useLootNotifications";
 import { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
@@ -303,6 +304,7 @@ export function useBattleScene({
     vastolordActiveRef,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
   } = useBattlePresentation({
     setup,
     audioSrc,
@@ -403,6 +405,16 @@ export function useBattleScene({
   // Jogador local caído no co-op, aguardando o parceiro vencer ou cair.
   const [coopSpectator, setCoopSpectator] = useState(false);
 
+  /**
+   * Só é chamado quando a queda é definitiva: revive (rewind, Forma Vastolord),
+   * troca de fase do boss e boneco de treino passam pelo mesmo gatilho de morte
+   * e não podem tocar o som.
+   */
+  const playFatality = () => {
+    playSound("fatality");
+    logPlay("fatality");
+  };
+
   const onPlayerDeathRef = useLatestRef(() => {
     if (rewindResurrection != null) {
       battle.isEnding.current = true;
@@ -419,6 +431,7 @@ export function useBattleScene({
     // passiva do personagem e vale no duelo.
     if (coop?.pvp) {
       if (tryVastolordRevivalRef.current()) return;
+      playFatality();
       setPlayer((p) => ({ ...p, state: "fallen" }));
       coop.pvpDownRef.current();
       return;
@@ -433,6 +446,8 @@ export function useBattleScene({
     if (tryVastolordRevivalRef.current()) {
       return;
     }
+
+    playFatality();
 
     // Co-op (regra B do #538): quem cai vira espectador enquanto o parceiro
     // estiver de pé. O guest nunca decide a derrota sozinho — espera o
@@ -477,6 +492,7 @@ export function useBattleScene({
       battle.setNpcHP(battle.npcMaxHp);
       return;
     }
+    playFatality();
     // Espectador do co-op vence com HP 0; salvar 0 marcaria o personagem como
     // derrotado (modo difícil) mesmo com a vitória da dupla.
     setBattleHP(player.character, Math.max(1, battle.playerHP));
@@ -554,6 +570,7 @@ export function useBattleScene({
     babidiPassiveActive: babidiPassive.active,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
     vastolordActive,
     transformationFrame,
     extendVastolordRef,
@@ -577,6 +594,7 @@ export function useBattleScene({
     yvelWeapon,
     switchWeapon: handleWeaponSwitch,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
     drikaArm,
@@ -619,9 +637,6 @@ export function useBattleScene({
     clonePress,
     cloneRelease,
     cloneUsable,
-    kiChargePress,
-    kiChargeRelease,
-    kiChargeUsable,
     genkiDamaVisual,
     genkiDamaPress,
     genkiDamaRelease,
@@ -653,6 +668,8 @@ export function useBattleScene({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,
@@ -795,6 +812,7 @@ export function useBattleScene({
     npcType: training ? "__training" : npcType,
     npcLevel,
     npcClass: npcData.class,
+    isAlfa,
     playerCharacter: player.character,
     playerLevel,
     background: background ?? "",
@@ -985,11 +1003,12 @@ export function useBattleScene({
     maugreloPhase2State: npc.ai?.maugrelo?.phase2State,
   });
 
-  const { emoteAvailable, emoteUsable, emotePress } = useEmote({
-    player,
-    setPlayer,
-    blocked: vastolordActive,
-  });
+  const { emoteAvailable, emoteUsable, emotePress, sitAvailable, sitPress } =
+    useEmote({
+      player,
+      setPlayer,
+      blocked: vastolordActive,
+    });
 
   // O emote saiu da barra de habilidades: a cena apenas publica a ação já
   // validada para o menu flutuante de animações, que a oferece enquanto esta
@@ -998,6 +1017,8 @@ export function useBattleScene({
     available: emoteAvailable,
     usable: emoteUsable,
     trigger: emotePress,
+    sitAvailable,
+    sit: sitPress,
   });
 
   return buildBattleSceneApi({
@@ -1063,6 +1084,7 @@ export function useBattleScene({
     yvelWeapon,
     switchWeapon: handleWeaponSwitch,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
     drikaArm,
@@ -1106,9 +1128,6 @@ export function useBattleScene({
     clonePress,
     cloneRelease,
     cloneUsable,
-    kiChargePress,
-    kiChargeRelease,
-    kiChargeUsable,
     genkiDamaVisual,
     genkiDamaPress,
     genkiDamaRelease,
@@ -1139,6 +1158,8 @@ export function useBattleScene({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,

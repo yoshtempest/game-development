@@ -9,6 +9,7 @@ import {
   GENKI_DAMA_RISE_Y,
 } from "@/data/characters/ematron";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import type { CollisionParams } from "@/utils/types/battle/collision";
 
 export type { CollisionParams };
@@ -68,9 +69,22 @@ export function useBattleGravity(
       if (playerModeInternalRef.current === "menu") return;
 
       setPlayer((p) => {
-        // Machine Gama: gravidade desativada enquanto a forma estiver ativa.
-        if (p.machineGamaControl) {
-          return settle(p, { ...p, velY: 0, state: "jump" });
+        // Machine Gama: só os propulsores ligados desativam a gravidade. Eles
+        // sobem até a altura de voo e seguram ali; quem ligou já acima dela
+        // (no meio de um pulo) fica onde está.
+        if (p.machineGamaControl && p.machineGamaThrusters) {
+          const hoverY = Math.max(
+            0,
+            p.groundY - BabidiDomainConstants.THRUSTERS_HOVER_Y,
+          );
+          const y =
+            p.y <= hoverY
+              ? p.y
+              : Math.max(
+                  hoverY,
+                  p.y - BabidiDomainConstants.THRUSTERS_RISE_PER_TICK,
+                );
+          return settle(p, { ...p, y, velY: 0, state: "jump" });
         }
 
         if (p.throwStartTime > 0) {

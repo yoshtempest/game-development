@@ -17,6 +17,8 @@ export type Props = {
   spawnDamageRef: React.RefObject<SpawnDamageFn>;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
   oneHitShieldRef?: React.RefObject<boolean>;
+  /** Armadura de Berserker (#385): true quando segurou o dano para depois. */
+  absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   lastBlockPressRef: React.RefObject<number>;
   lastAttackPressRef?: React.RefObject<number>;
   onParry?: () => void;
@@ -31,6 +33,8 @@ export type Props = {
   lethalProtectionRef?: React.RefObject<boolean>;
   /** Escudo Machine Gama: HP extra (ref). */
   machineGamaShieldRef?: React.RefObject<number>;
+  /** Vida que sobrou ao Machine Gama depois de cada golpe. */
+  onMachineGamaHit?: (hp: number) => void;
   /** Callback quando o escudo quebra. */
   onMachineGamaBreak?: () => void;
 };

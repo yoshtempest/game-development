@@ -40,6 +40,8 @@ export type BattleCombatProps = {
    * hook `useBankai` só precisa manter este espelho em dia.
    */
   bankaiActiveRef: RefObject<boolean>;
+  /** Multiplicador da fúria do Samuel, escrito por `useBerserkerArmor`. */
+  berserkerMultiplierRef: RefObject<number>;
   vastolordActive: boolean;
   /** Quadro da transformação do marshadow (0=screamOne … 3=transformated) ou null. */
   transformationFrame: number | null;

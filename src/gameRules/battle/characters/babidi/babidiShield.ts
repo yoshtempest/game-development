@@ -22,3 +22,20 @@ export function getShieldSide(
 ): BabidiShieldSide {
   return attackerX < playerX ? "left" : "right";
 }
+
+/** Alcance da colisão do projétil devolvido com o NPC. */
+export const REFLECTED_PROJECTILE_RANGE_X = 60;
+export const REFLECTED_PROJECTILE_RANGE_Y = 200;
+
+/**
+ * Encantamento do escudo do babidi: bloqueando, ele devolve o projétil para
+ * quem atirou (issue #314). Precisa sobrar medidor de block, porque com ele
+ * zerado a guarda quebra e metade do dano passa: um escudo quebrado não
+ * devolve nada.
+ */
+export function shieldReflectsProjectiles(
+  character: CharacterId,
+  blockGauge: number,
+): boolean {
+  return character === BABIDI_CHARACTER && blockGauge > 0;
+}
