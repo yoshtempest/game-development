@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useGameAudio } from "@/hooks/game/useGameAudio";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import {
   useVastolordForm,
   VASTOLORD_DURATION_MS,
@@ -34,13 +35,14 @@ export function useBattlePresentation({
     useBlackFlashAnimation();
   const onBlackFlashRef = useLatestRef(triggerBlackFlash);
 
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   useEffect(() => {
-    if (blackFlashActive) {
+    if (blackFlashActive && freezeAllowedRef.current) {
       setTimeScale(BLACK_FLASH_TIME_SCALE);
     } else {
       resetTimeScale();
     }
-  }, [blackFlashActive, setTimeScale, resetTimeScale]);
+  }, [blackFlashActive, freezeAllowedRef, setTimeScale, resetTimeScale]);
 
   const { blinkVisual, triggerBlink, clearBlink } = useBlinkAnimation();
 
@@ -60,6 +62,8 @@ export function useBattlePresentation({
   const vastolordUsedRef = useRef(false);
   const vastolordMultiplierRef = useRef<() => number>(() => 1);
   const bankaiActiveRef = useRef(false);
+  /** Fúria/Armadura de Berserker do Samuel: 1 fora dela. */
+  const berserkerMultiplierRef = useRef(1);
 
   const vastolordDurationMs =
     getCharacterPassive(player.character, "vastolordForm")?.effect.durationMs ??
@@ -86,7 +90,8 @@ export function useBattlePresentation({
   vastolordActiveRef.current = vastolordActive;
   vastolordMultiplierRef.current = () =>
     (vastolordActive ? VASTOLORD_MULTIPLIER : 1) *
-    (bankaiActiveRef.current ? BANKAI_DAMAGE_MULTIPLIER : 1);
+    (bankaiActiveRef.current ? BANKAI_DAMAGE_MULTIPLIER : 1) *
+    berserkerMultiplierRef.current;
 
   useGameAudio({ src: audioSrc, loop: true, volume: 0.5 });
 
@@ -117,5 +122,6 @@ export function useBattlePresentation({
     vastolordActiveRef,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
   };
 }

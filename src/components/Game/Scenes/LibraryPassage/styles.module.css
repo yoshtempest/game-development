@@ -1,0 +1,20 @@
+/* Mesma área do `.Master`, acima do HUD da cena que continua montada embaixo. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: var(--game-viewport-width);
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--black, #000);
+  animation: passageFadeIn 0.6s ease-out;
+}
+
+@keyframes passageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

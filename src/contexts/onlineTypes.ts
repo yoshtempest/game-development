@@ -12,6 +12,9 @@ export type OnlinePlayer = {
   hasPeru?: boolean;
   /** Animação em curso (ex.: sentado); `null` = em pé. */
   emote?: ExploreEmote | null;
+  /** Pasta do sprite do pet equipado; `null` = sem pet. */
+  petType?: string | null;
+  petStars?: number;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;
@@ -37,6 +40,9 @@ export type PlayerStatePatch = {
   hasPeru?: boolean;
   /** Animação em curso (ex.: sentado); `null` = em pé. */
   emote?: ExploreEmote | null;
+  /** Pasta do sprite do pet equipado; `null` = sem pet. */
+  petType?: string | null;
+  petStars?: number;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;

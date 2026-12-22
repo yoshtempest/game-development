@@ -4,6 +4,8 @@ type AttackSoundConfig = {
   volume: number;
   /** Elementos de áudio pré-resolvidos (singleton por arquivo). */
   sounds: HTMLAudioElement[];
+  /** Som exclusivo do golpe crítico. Ausente = o crítico usa o pool normal. */
+  critSound?: HTMLAudioElement;
 };
 
 export const ATTACK_SOUNDS: Partial<
@@ -43,6 +45,7 @@ export const ATTACK_SOUNDS: Partial<
       charactersSoundPath("punch.mp3"),
       charactersSoundPath("kick.mp3")
     ],
+    critSound: charactersSoundPath("ematron/critical.mp3"),
   },
 
   yvel: {

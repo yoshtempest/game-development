@@ -52,6 +52,14 @@ export const POTIONS = createPotions({
       "Poção vermelha. Recupera 30% da vida máxima, em batalha ou explorando.",
     type: "consumable",
   },
+  // Versão lendária da poção de cura (issue #519).
+  semente_dos_deuses: {
+    image: itemPath("sementeDosDeuses.webp"),
+    name: "Semente dos Deuses",
+    description:
+      "Uma única semente fecha qualquer ferida. Recupera toda a vida, em batalha ou explorando.",
+    type: "consumable",
+  },
   assopra: {
     image: itemPath("assopra.webp"),
     name: "Assopra",

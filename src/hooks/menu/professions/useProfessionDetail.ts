@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
@@ -10,6 +10,7 @@ import {
   getProfessionWeaponId,
   type ProfessionWeaponConfig,
 } from "@/data/professions/weapons";
+import { CRAFT_ANIMATION_MS } from "@/data/professions/craftAnimation";
 import { canCraft, getMaterialCount } from "@/gameRules/professions/craft";
 import type { ProfessionInfo } from "@/utils/types/player/profession";
 import {
@@ -44,6 +45,9 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
+  /** Tier sendo forjada agora (animação de craft, #757). */
+  const [craftingTier, setCraftingTier] = useState<number | null>(null);
+  const craftTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const character = player.character;
   const equippedWeaponId = getEquippedItem(character, "weapon")?.id;
@@ -125,7 +129,40 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
     setMessage(`${config.baseName} ${toTier.label} criada!`);
   }
 
-  const craftTierRef = useLatestRef(craftTier);
+  const finishCraftRef = useLatestRef(craftTier);
+
+  /**
+   * Toca a animação e só então executa o craft, que revalida os materiais.
+   * Sem material (ou sem a versão anterior) o craft responde na hora com o
+   * motivo. Sair da tela no meio cancela sem gastar nada.
+   */
+  function startCraft(tierIndex: number) {
+    if (craftTimerRef.current) return;
+    const canStart =
+      !isTierOwned(tierIndex) &&
+      canCraftTier(tierIndex) &&
+      (tierIndex === 0 || isTierOwned(tierIndex - 1));
+    if (!canStart) {
+      craftTier(tierIndex);
+      return;
+    }
+    playSelect();
+    setCraftingTier(tierIndex);
+    craftTimerRef.current = setTimeout(() => {
+      craftTimerRef.current = null;
+      setCraftingTier(null);
+      finishCraftRef.current(tierIndex);
+    }, CRAFT_ANIMATION_MS);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (craftTimerRef.current) clearTimeout(craftTimerRef.current);
+      craftTimerRef.current = null;
+    };
+  }, []);
+
+  const craftTierRef = useLatestRef(startCraft);
   const playMoveRef = useLatestRef(playMove);
 
   /** Clique/toque numa tier: seleciona. */
@@ -167,6 +204,7 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
   return {
     selectedIndex,
     message,
+    craftingTier,
     isTierOwned,
     getHighestOwnedTierIndex,
     canCraftTier,

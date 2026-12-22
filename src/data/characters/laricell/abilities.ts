@@ -3,7 +3,6 @@ import {
   stackExplosionAbility,
   domainBurstAbility,
   laricellIceWallAbility,
-  laricellEarringsAbility,
   laricellSmokeBombAbility,
   laricellVampireFormAbility,
   laricellBiteAbility,
@@ -12,7 +11,6 @@ import {
 export const LARICELL_ACTIVE_ABILITIES: ActiveAbility[] = [
   stackExplosionAbility(),
   laricellIceWallAbility(),
-  laricellEarringsAbility(),
   laricellSmokeBombAbility(),
   laricellVampireFormAbility(),
   laricellBiteAbility(),

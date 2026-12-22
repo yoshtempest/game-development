@@ -17,7 +17,12 @@ export function resolveMarshadowSprite(
   form?: MarshadowBattleForm,
 ): string | null {
   if (character !== "marshadow") return null;
-  const attackSprite = stateData(MARSHADOW_ATTACK_SPRITES, state);
+  // Estes golpes só existem na pasta `default/`: a Forma Vastolord tem arte
+  // própria e resolve pelo mapa dela, no fim da função.
+  const attackSprite =
+    form === "vastolordForm"
+      ? undefined
+      : stateData(MARSHADOW_ATTACK_SPRITES, state);
   if (attackSprite) {
     return playerPath(`/marshadow/inFight/default/attacks/${attackSprite}.webp`);
   }

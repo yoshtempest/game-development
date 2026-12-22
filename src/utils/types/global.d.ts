@@ -20,6 +20,7 @@ import type { Character as CharacterDef } from "@/utils/types/player/player";
 import type { DamageKind as DamageKindDef } from "@/utils/types/battle/damageKind";
 import type { PlayerStatus as PlayerStatusDef } from "@/utils/types/battle/status";
 import type { NewPlayerStatus as NewPlayerStatusDef } from "@/utils/types/battle/status";
+import type { YvelWeapon as YvelWeaponDef } from "@/data/characters/yvel/yvelWeapons";
 
 export {};
 
@@ -329,6 +330,11 @@ declare global {
     state: "walk" | "idle";
     canCrouchDodge?: boolean;
     landsOnGround?: boolean;
+    /**
+     * Devolvido pelo escudo do Babidi (#314): passa a voar contra o NPC e não
+     * acerta mais o jogador.
+     */
+    reflected?: boolean;
     onHitStatus?: ProjectileOnHitStatus;
   };
 
@@ -446,7 +452,7 @@ declare global {
    * `idle3.webp` da pasta `idle/`. Fica em `PlayerCanActState` porque qualquer
    * outra ação do jogador precisa interromper a pose na hora.
    */
-  type PlayerEmoteState = "idle2" | "idle3";
+  type PlayerEmoteState = "idle2" | "idle3" | "sitting";
   /** No ar — a gravidade está no comando. */
   type PlayerAirState = "preJump" | "jump" | "falling" | "fallingAttack";
   /** Habilidade ativa usada no ar (o windup `preAbility*` desce/segura no ar). */
@@ -482,6 +488,11 @@ declare global {
   type PlayerLaserState = "preLaser" | "laser";
   /** "Gran Rey Cero" do marshadow. */
   type PlayerGranReyCeroState = "granReyCero";
+  /**
+   * Bomba de Fumaça da laricell: preparo (`preThrow.webp`) e arremesso
+   * (`throw.webp`), conduzidos por `useSmokeBomb`.
+   */
+  type PlayerSmokeBombState = "preThrowBomb" | "throwBomb";
   /**
    * Kamehameha do ematron: fase de carga (`chargingKamehameha` — sprite
    * `chargingKamehameha.webp`) e fase de disparo (`kamehameha` — sprite
@@ -525,6 +536,7 @@ declare global {
     | PlayerGenkiDamaState
     | PlayerLaserState
     | PlayerGranReyCeroState
+    | PlayerSmokeBombState
     | PlayerSphereState
     | PlayerNatsukiDomainState
     | PlayerKamehamehaState
@@ -556,14 +568,7 @@ declare global {
 
   type PlayerClass = "fracote" | "idiota" | "amostradinho" | null;
 
-  type YvelWeapon =
-    | "withDoubleSwords"
-    | "withSniper"
-    | "withPistol"
-    | "withSpear"
-    | "withKunais"
-    | "withStaff"
-    | "withPocketKnife";
+  type YvelWeapon = YvelWeaponDef;
 
   /**
    * Animação de exploração escolhida no menu "Animações". É estado de pose,
@@ -598,6 +603,8 @@ declare global {
     /** Ausente = em pé. Qualquer tentativa de andar ou entrar em batalha limpa. */
     emote?: ExploreEmote;
     machineGamaControl?: boolean;
+    /** Propulsores do Machine Gama ligados: flutua e ignora a gravidade. */
+    machineGamaThrusters?: boolean;
     grabbedUntil?: number;
     /**
      * Postura do combo básico genérico (índice em `BASIC_COMBO_STEPS`) do
@@ -876,6 +883,7 @@ declare global {
     | "domainBreak"
     | "blink"
     | "clap"
+    | "carExplosion"
     | "srGuaxinimDefeat"
     | "prePalm"
     | "kokusen"

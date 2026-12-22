@@ -1,0 +1,30 @@
+/* Mais larga que o personagem: a arte é um redemoinho que o envolve. */
+.flow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 130%;
+  height: 100%;
+  translate: -50% 0;
+  pointer-events: none;
+  animation: energyPulse 0.9s ease-in-out infinite alternate;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+@keyframes energyPulse {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.08;
+  }
+}

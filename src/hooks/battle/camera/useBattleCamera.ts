@@ -12,6 +12,7 @@ export function useBattleCamera(params: BattleCameraParams) {
     initialBgPosRef,
     player,
     npc,
+    spectatorFocus,
     cameraFocus,
     sphereFocus,
     mugetsuSweep,
@@ -21,7 +22,8 @@ export function useBattleCamera(params: BattleCameraParams) {
     transformationFrame,
   } = params;
 
-  const focusEntity = cameraFocus?.entity === "npc" ? npc : player;
+  const focusEntity =
+    cameraFocus?.entity === "npc" ? npc : (spectatorFocus ?? player);
 
   const focus = mugetsuSweep
     ? { x: mugetsuSweep.x, y: player.y }

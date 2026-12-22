@@ -2,13 +2,23 @@
   position: relative;
   width: var(--size-300);
   height: var(--low-medium);
-  border: var(--size-2) solid var(--surface-dark);
-  background: var(--border-default);
-  background: var(--surface-health);
+  /* Mesma técnica do `.containerOfNavbar`: a linha ciano ocupa a border-box e
+     o fundo da barra a padding-box, então a moldura segue o recorte em ponta. */
+  --bar-cut: var(--size-10);
+  border: var(--size-2) solid transparent;
+  background:
+    linear-gradient(var(--surface-health), var(--surface-health)) padding-box,
+    linear-gradient(90deg, var(--nav-panel-line), #0ea5e9, var(--nav-panel-line))
+      border-box;
   overflow: hidden;
-  box-shadow:
-    0 0 var(--size-2) var(--white-90),
-    0 0 var(--size-6) var(--cyan-bright-45);
+  clip-path: polygon(
+    var(--bar-cut) 0,
+    calc(100% - var(--bar-cut)) 0,
+    100% 50%,
+    calc(100% - var(--bar-cut)) 100%,
+    var(--bar-cut) 100%,
+    0 50%
+  );
 }
 
 .fill {

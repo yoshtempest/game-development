@@ -1,8 +1,10 @@
 import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
@@ -72,7 +74,10 @@ export function useSphereCore({
   const fromRef = useRef({ x: 0, y: 0 });
   const targetRef = useRef({ x: 0, y: 0 });
   const cooldownUntilRef = useRef(0);
+  const { attemptRef } = useBattleAttempt();
+  const cooldownAttemptRef = useRef(attemptRef.current);
 
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const { isMenuOpen } = useMenuPause();
   useMenuPauseShift(isMenuOpen, ({ pausedMs, pauseStart }) => {
     if (sphereRef.current && phaseStartRef.current !== 0) {
@@ -124,12 +129,13 @@ export function useSphereCore({
 
   const freezeWorld = useCallback(
     (ms: number) => {
+      if (!freezeAllowedRef.current) return;
       timeRef.current = applyTime(
         timeRef.current,
         freezeWorldSpec(SPHERE_TIME_ID, ms, []),
       );
     },
-    [timeRef],
+    [freezeAllowedRef, timeRef],
   );
 
   const releaseWorldFreeze = useCallback(() => {
@@ -145,7 +151,13 @@ export function useSphereCore({
     sphereRef.current = null;
     setSphere(null);
     cooldownUntilRef.current = Date.now() + SPHERE_MIN_COOLDOWN_MS;
-  }, [freezeActionsUntilRef, releaseWorldFreeze, resetPlayerIfSphere]);
+    cooldownAttemptRef.current = attemptRef.current;
+  }, [
+    attemptRef,
+    freezeActionsUntilRef,
+    releaseWorldFreeze,
+    resetPlayerIfSphere,
+  ]);
 
   /** Começa o fim: libera o player já no início do fade da dissipação. */
   const startDismiss = useCallback(() => {
@@ -234,7 +246,13 @@ export function useSphereCore({
   const startCast = useCallback(
     (variant: NatsukiSphereVariant) => {
       if (activeRef.current) return;
-      if (Date.now() < cooldownUntilRef.current) return;
+      // Recarga armada numa tentativa anterior não vale para esta.
+      if (
+        cooldownAttemptRef.current === attemptRef.current &&
+        Date.now() < cooldownUntilRef.current
+      ) {
+        return;
+      }
       if (!canUseRef.current) return;
 
       // Custo por uso: a red cobra 10% e a purple 25% da energia MÁXIMA (a blue
@@ -307,6 +325,7 @@ export function useSphereCore({
       if (!started) run();
     },
     [
+      attemptRef,
       battleManaRef,
       canUseRef,
       freezeActionsUntilRef,

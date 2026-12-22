@@ -38,6 +38,8 @@ export type Props = {
   onBabidiShieldEnd?: (side: BabidiShieldSide, nonce: number) => void;
   hakai?: boolean;
   sigiloPhase?: string;
+  /** Sobe a cada cura: remonta a animação de cura (0 = nenhuma ainda). */
+  healPulse?: number;
   /** Partículas de level-up do personagem local; o avatar remoto não as tem. */
   levelUpParticles?: boolean;
   nameTag?: string;

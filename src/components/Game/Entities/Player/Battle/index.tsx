@@ -7,14 +7,21 @@ import { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
 import { BattleSprite } from "./BattleSprite";
+import { YvelWeaponLayer } from "./YvelWeaponLayer";
 import { PlayerShadow } from "./PlayerShadow";
+import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
+import { WALL_PUSH_POSE, isPushingWall } from "@/gameRules/battle/wallPush";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import { isSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
+import { getYvelSpriteFromSrc } from "@/data/characters/yvel/yvelSprites";
+import { isYvelWeapon } from "@/data/characters/yvel/yvelWeapons";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
 import type { PlayerStatusApplication } from "@/gameRules/battle/status/statusEffects";
@@ -46,6 +53,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     atomicFlash = false,
     mugetsuBlink = null,
     levelUpParticles = false,
+    healPulse = 0,
     babidiAttackVariant,
     sigiloPhase,
     nameTag,
@@ -63,7 +71,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     STATUS_SPRITE_TINTS.has(status),
   );
 
-  const isChargingKi = character === "ematron" && state === "chargingKi";
+  const isChargingKi = character === "ematron" && state === "charging";
 
   const isCrouching = ALL_PREDICATES.isCrouched(state);
 
@@ -73,9 +81,12 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   const showFlipped = isGrabbed && grabFlipped;
 
+  const pushingWall =
+    outroExpression === null && isPushingWall({ x, state, direction });
+
   const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
     character,
-    state,
+    state: pushingWall ? (WALL_PUSH_POSE[character] ?? state) : state,
     weapon,
     form,
     transformationFrame,
@@ -98,7 +109,10 @@ export function PlayerBattle(props: PlayerBattleProps) {
   useSrGuaxinimSeeingSound(src);
 
   const dimensions = getPlayerDimensions(PLAYER_SIZE);
-  const spriteScale = getPlayerSpriteScale(src);
+  const spriteScale =
+    character === "babidi" && babidiMachineGamaControl
+      ? BabidiDomainConstants.MACHINE_GAMA_SCALE
+      : getPlayerSpriteScale(src);
   const scaledDimensions =
     spriteScale === 1
       ? dimensions
@@ -136,9 +150,17 @@ export function PlayerBattle(props: PlayerBattleProps) {
     mugetsuBlink === "out" ? styles.mugetsuBlinkOut : "",
     mugetsuBlink === "in" ? styles.mugetsuBlinkIn : "",
     toxicPlaceholder ? styles.babidiToxicPlaceholder : "",
+    pushingWall ? styles.wallPush : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const yvelSprite = character === "yvel" ? getYvelSpriteFromSrc(src) : null;
+  const yvelWeapon = weapon && isYvelWeapon(weapon) ? weapon : null;
+  const renderWeapon = (layer: "behind" | "front") =>
+    yvelSprite && yvelWeapon ? (
+      <YvelWeaponLayer weapon={yvelWeapon} sprite={yvelSprite} layer={layer} />
+    ) : null;
 
   const sprite = (
     <BattleSprite
@@ -150,6 +172,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
       onError={handleSpriteError}
       isIdle={state === "idle"}
       poisonTint={poisonTint}
+      behind={renderWeapon("behind")}
+      front={renderWeapon("front")}
     />
   );
 
@@ -190,7 +214,11 @@ export function PlayerBattle(props: PlayerBattleProps) {
           atomicHalo={atomicHalo}
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
+          healPulse={healPulse}
         />
+        {character === "samurion" && isSamuelSummonPose(weapon) && (
+          <SamuelGrimoire direction={direction} />
+        )}
       </div>
     </>
   );

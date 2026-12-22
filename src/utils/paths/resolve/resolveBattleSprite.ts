@@ -12,9 +12,12 @@ import {
   resolveBabidiSprite,
   resolveDrikaSprite,
   resolveEmatronSprite,
+  resolveLaricellSprite,
   resolveMarshadowSprite,
   resolveNatsukiSprite,
+  resolveSamurionSprite,
   resolveSrGuaxinimSprite,
+  resolveYvelSprite,
 } from "./characterSprites";
 
 /**
@@ -44,8 +47,14 @@ export function resolveBattleSprite(
   const ematron = resolveEmatronSprite(character, state);
   if (ematron) return ematron;
 
+  const laricell = resolveLaricellSprite(character, state);
+  if (laricell) return laricell;
+
   const marshadow = resolveMarshadowSprite(character, state, form);
   if (marshadow) return marshadow;
+
+  const yvel = resolveYvelSprite(character, state, weapon);
+  if (yvel) return yvel;
 
   // Habilidade genérica cai no golpe básico do mesmo personagem.
   if (ALL_PREDICATES.isAbilityTrigger(state)) {
@@ -57,6 +66,9 @@ export function resolveBattleSprite(
       babidiAttackVariant,
     );
   }
+  const samurion = resolveSamurionSprite(character, state, weapon);
+  if (samurion) return samurion;
+
   // Não existe sprite de dash: reaproveita o `run` do mesmo conjunto de pastas.
   if (state === "dash") {
     return resolveBattleSprite(
@@ -72,9 +84,6 @@ export function resolveBattleSprite(
   const folder = stateData(STATE_FOLDER, state);
   // Babidi basic attack has two modes; resolve here because it needs `folder`.
   if (folder === null) {
-    if (character === "yvel" && weapon) {
-      return playerPath(`/${character}/inFight/${weapon}/${state}.webp`);
-    }
     if (character === "drika" && weapon) {
       return playerPath(`/${character}/inFight/${weapon}/${state}.webp`);
     }
@@ -103,9 +112,6 @@ export function resolveBattleSprite(
   );
   if (babidiAttack) return babidiAttack;
 
-  if (character === "yvel" && weapon) {
-    return playerPath(`/${character}/inFight/${weapon}/${resolved}/${state}.webp`);
-  }
   if (character === "drika" && weapon) {
     return playerPath(`/${character}/inFight/${weapon}/${resolved}/${state}.webp`);
   }

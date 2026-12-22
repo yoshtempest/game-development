@@ -1,12 +1,19 @@
 import { BombButton } from "@/components/Game/Battle/Buttons/Babidi/Bomb";
 import { NetButton } from "@/components/Game/Battle/Buttons/Babidi/Net";
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
+import { npcPathProjectile, playerAbilityPath } from "@/utils/paths";
 import type { AbilityGroupProps } from "./types";
+
+/** Arte do Machine Gama usada de fundo nos botões dele. */
+const machineGamaArt = (file: string) =>
+  playerAbilityPath("babidi", "domainExpansion", `machineGama/${file}`);
 
 /** Botões do Babidi: bomba, rede, forma tóxica e autodestruição da Gama. */
 export function BabidiGroup({
   scene,
   abilitySlotsRef,
+  battleMana,
   controlsDisabled,
   isLocked,
 }: AbilityGroupProps) {
@@ -23,12 +30,20 @@ export function BabidiGroup({
     fishingNetRemaining,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
   } = scene;
   if (player.character !== "babidi") return null;
 
   const bombUnlocked = !isLocked("dimensionalPortal");
   const netUnlocked = !isLocked("fishingNet");
   const toxicFormUnlocked = !isLocked("toxicForm");
+
+  // Sem energia não dá para ligar, mas desligar continua valendo.
+  const thrustersDisabled =
+    !player.machineGamaThrusters &&
+    battleMana != null &&
+    battleMana.playerMana < BabidiDomainConstants.THRUSTERS_COST;
 
   if (bombUnlocked) {
     abilitySlotsRef.current.push({
@@ -103,9 +118,54 @@ export function BabidiGroup({
             <GenericAbilityButton
               characterId="babidi"
               abilityId="machineGamaSelfDestruct"
+              background={npcPathProjectile("/explosion.webp")}
               ready={true}
               disabled={false}
               onClick={babidiMachineGamaSelfDestruct}
+            />
+          );
+        })()}
+      {player.machineGamaControl &&
+        (() => {
+          // `controlsDisabled` é sempre true sob o Machine Gama: a guarda de
+          // pausa e lock fica no próprio press.
+          abilitySlotsRef.current.push({
+            click: babidiMachineGamaThrustersPress,
+            disabled: thrustersDisabled,
+            hold: false,
+            abilityId: "machineGamaThrusters",
+          });
+          return (
+            <GenericAbilityButton
+              characterId="babidi"
+              abilityId="machineGamaThrusters"
+              accent="#38bdf8"
+              background={machineGamaArt("falling.webp")}
+              ready={!thrustersDisabled}
+              disabled={thrustersDisabled}
+              onClick={babidiMachineGamaThrustersPress}
+            />
+          );
+        })()}
+      {player.machineGamaControl &&
+        (() => {
+          abilitySlotsRef.current.push({
+            click: babidiMachineGamaLaser.press,
+            disabled: !babidiMachineGamaLaser.usable,
+            hold: false,
+            abilityId: "machineGamaLaser",
+            remaining: babidiMachineGamaLaser.remaining,
+          });
+          return (
+            <GenericAbilityButton
+              characterId="babidi"
+              abilityId="machineGamaLaser"
+              accent="#ef4444"
+              background={machineGamaArt("laser.webp")}
+              ready={babidiMachineGamaLaser.usable}
+              remaining={babidiMachineGamaLaser.remaining}
+              disabled={!babidiMachineGamaLaser.usable}
+              onClick={babidiMachineGamaLaser.press}
             />
           );
         })()}

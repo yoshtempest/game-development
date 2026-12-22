@@ -3,6 +3,7 @@ import type { NavigateFunction } from "react-router";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { api } from "@/utils/api";
+import type { ExplorePet } from "@/utils/character/explorePet";
 import type { BattleSocketMessage } from "@/hooks/useBattleSocket";
 import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
 import type { OnlineContextValue, OnlinePlayer } from "@/contexts/onlineTypes";
@@ -43,6 +44,7 @@ type OnlineStateParams = {
   updateState: OnlineContextValue["updateState"];
   pathname: string;
   player: Player;
+  pet: ExplorePet | null;
   username?: string;
   tag?: string;
 };
@@ -53,9 +55,13 @@ export function useOnlineStateSync({
   updateState,
   pathname,
   player,
+  pet,
   username,
   tag,
 }: OnlineStateParams): void {
+  const petType = pet?.npcType ?? null;
+  const petStars = pet?.stars ?? 1;
+
   useEffect(() => {
     if (!connected) return;
     updateState({
@@ -68,6 +74,8 @@ export function useOnlineStateSync({
       hasPeru: player.hasPeru ?? false,
       // `null` e não ausente: é ele que avisa os outros que o jogador levantou.
       emote: player.emote ?? null,
+      petType,
+      petStars,
       accountUsername: username,
       accountTag: tag ?? undefined,
     });
@@ -80,6 +88,8 @@ export function useOnlineStateSync({
     player.direction,
     player.hasPeru,
     player.emote,
+    petType,
+    petStars,
     player.moving,
     updateState,
     username,

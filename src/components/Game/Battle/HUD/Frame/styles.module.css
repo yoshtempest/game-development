@@ -1,0 +1,44 @@
+.frame {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--size-20);
+  /* Abaixo dos botões de habilidade (19), acima do cenário. */
+  z-index: 18;
+  pointer-events: none;
+}
+
+.line {
+  position: absolute;
+  inset: auto 0 var(--size-4);
+  height: var(--size-2);
+  background: linear-gradient(
+    90deg,
+    var(--nav-panel-line) 0%,
+    var(--nav-panel-line-soft) 30%,
+    var(--nav-panel-line-soft) 70%,
+    var(--nav-panel-line) 100%
+  );
+  box-shadow: 0 0 var(--size-8) var(--nav-panel-glow);
+}
+
+.stripes {
+  position: absolute;
+  bottom: var(--size-8);
+  width: var(--size-51);
+  height: var(--size-10);
+  background: repeating-linear-gradient(
+    115deg,
+    var(--nav-panel-line) 0 var(--size-5),
+    transparent var(--size-5) var(--size-10)
+  );
+  opacity: 0.8;
+}
+
+.stripesLeft {
+  left: var(--size-10);
+}
+
+.stripesRight {
+  right: var(--size-10);
+  transform: scaleX(-1);
+}

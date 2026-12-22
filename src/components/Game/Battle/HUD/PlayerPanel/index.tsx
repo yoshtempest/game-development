@@ -1,10 +1,17 @@
+import { formatCompactNumber } from "@/utils/formatCompactNumber";
 import { HealthBar } from "@/components/Game/Battle/HUD/HealthBar";
 import { Deliciometro } from "@/components/Game/Battle/HUD/Deliciometro";
 import { BlockGauge } from "@/components/Game/Battle/HUD/BlockGauge";
 import { EnergyBar } from "@/components/Game/Battle/HUD/EnergyBar";
 import { ElementBadges } from "@/components/Game/Battle/HUD/ElementBadges";
+import { ONE_THOUSAND_MS } from "@/data/ms";
 import { playerPath } from "@/utils/paths";
 import type { ElementType } from "@/utils/types/battle/element";
+import type { BerserkerHud } from "@/components/Game/Battle/HUD/types";
+import {
+  BERSERKER_ARMOR_DURATION_MS,
+  BERSERKER_FURY_MAX,
+} from "@/data/characters/samurion/berserker";
 import styles from "@/components/Game/Battle/HUD/styles.module.css";
 import { getEnergyName, hasManaBar } from "@/gameRules/battle/mana";
 // import { characterFaceStyle } from "@/utils/character/elementFace";
@@ -22,6 +29,7 @@ type Props = {
   hp: number;
   maxHp: number;
   shield: number;
+  berserker?: BerserkerHud;
   machineGamaShield?: number;
   machineGamaShieldMax?: number;
   delicia: number;
@@ -43,8 +51,9 @@ export function PlayerHUDPanel({
   hp,
   maxHp,
   shield,
-  machineGamaShield,
-  machineGamaShieldMax,
+  berserker,
+  machineGamaShield = 0,
+  machineGamaShieldMax = 0,
   delicia,
   hitsToSpecial,
   blockGauge,
@@ -53,6 +62,8 @@ export function PlayerHUDPanel({
   mana,
   maxMana,
 }: Props) {
+  const hasMachineGama = machineGamaShield > 0 && machineGamaShieldMax > 0;
+
   return (
     <div className={styles.container} style={{ left: 10, top: 10 }}>
       <div>
@@ -80,7 +91,26 @@ export function PlayerHUDPanel({
 
         <div className="hudFlexRow">
           <div>
-            <HealthBar hp={hp} maxHp={maxHp} />
+            {hasMachineGama ? (
+              // Uma barra em duas metades: a vida do Machine Gama é gasta antes
+              // e passa do máximo do personagem (issue #709).
+              <div className={styles.splitHealth}>
+                <HealthBar hp={hp} maxHp={maxHp} />
+                <div className={styles.gamaTrack} title="Vida do Machine Gama">
+                  <div
+                    className={styles.gamaFill}
+                    style={{
+                      width: `${Math.min(100, (machineGamaShield / machineGamaShieldMax) * 100)}%`,
+                    }}
+                  />
+                  <span className={styles.gamaText}>
+                    MG {formatCompactNumber(Math.ceil(machineGamaShield))}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <HealthBar hp={hp} maxHp={maxHp} />
+            )}
             {shield > 0 && (
               <div className="shieldTrack">
                 <div
@@ -91,20 +121,6 @@ export function PlayerHUDPanel({
                 />
               </div>
             )}
-            {machineGamaShield != null &&
-              machineGamaShieldMax != null &&
-              machineGamaShieldMax > 0 && (
-                <div className="shieldTrack" style={{ marginTop: 4 }}>
-                  <div
-                    className="shieldFill"
-                    style={{
-                      width: `${Math.min(100, (machineGamaShield / machineGamaShieldMax) * 100)}%`,
-                      background: "#d946ef",
-                    }}
-                  />
-                </div>
-              )}
-
             {energy != null && <EnergyBar label="REIRYOKU" value={energy} />}
             {hasManaBar(character) && mana != null && maxMana != null && (
               <EnergyBar
@@ -114,6 +130,22 @@ export function PlayerHUDPanel({
                 value={mana}
                 max={maxMana}
                 tone={character === "natsuki" ? "cursed" : "mana"}
+              />
+            )}
+            {berserker && (
+              <EnergyBar
+                label={berserker.active ? "BERSERKER" : "FÚRIA"}
+                value={
+                  berserker.active
+                    ? Math.ceil(berserker.remainingMs / ONE_THOUSAND_MS)
+                    : berserker.fury
+                }
+                max={
+                  berserker.active
+                    ? BERSERKER_ARMOR_DURATION_MS / ONE_THOUSAND_MS
+                    : BERSERKER_FURY_MAX
+                }
+                tone="cursed"
               />
             )}
             <Deliciometro delicia={delicia} hitsToSpecial={hitsToSpecial} />

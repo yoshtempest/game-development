@@ -24,7 +24,7 @@ export type LaricellCooldown = {
 };
 
 /**
- * Cooldown de uma habilidade da Laricell. As cinco (parede, brincos, fumaça,
+ * Cooldown de uma habilidade da Laricell. As quatro (parede, fumaça,
  * forma e mordida) contam igual — deadline real que congela com o menu aberto
  * (`useCooldownPauseTick`) e é reduzido pelo stat de redução de cooldown — e
  * repetir isso em cada hook foi exatamente o que fez cooldowns divergirem em

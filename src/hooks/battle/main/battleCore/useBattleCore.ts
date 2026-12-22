@@ -13,7 +13,10 @@ import { useGrabThrow } from "@/hooks/battle/throw/useGrabThrow";
 import { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
 import { useYvelWeaponSwitch } from "@/hooks/battle/player/characters/yvel/useYvelWeaponSwitch";
 import { useSamuelGrimoire } from "@/hooks/battle/player/characters/samurion/useGrimoire";
-import { useCooldownPauseTick } from "@/hooks/battle/utilities/useCooldowns";
+import {
+  ABILITY_COOLDOWN_TICK_MS,
+  useCooldownPauseTick,
+} from "@/hooks/battle/utilities/useCooldowns";
 import {
   BATTLE_LIMITS,
   BLOCK_ATTACK_PUSH_DISTANCE,
@@ -27,6 +30,9 @@ import { clampX } from "@/gameRules/movement/clampX";
 import { getBehindPlayerX } from "@/gameRules/npc/movement";
 import { rollEvilMortyEvasion } from "@/gameRules/npc/evilMortyEvasion";
 import { EVIL_MORTY_TELEPORT_OFFSET } from "@/data/npc/evilMorty";
+import { shieldReflectsProjectiles } from "@/gameRules/battle/characters/babidi/babidiShield";
+import { atLeastMinDamage } from "@/gameRules/battle/damage/minDamage";
+import { combatService } from "@/services/combat";
 import { applyPlayerStatus } from "@/gameRules/battle/status/statusEffects";
 import { RICK_PASSIVE_POISON_CHANCE } from "@/data/npc/rickToxico";
 import { ProjectileHpConstants } from "@/data/projectile";
@@ -82,6 +88,7 @@ export function useBattleCore({
   honoredSequence,
   honoredRegenActive,
   babidiPassiveActive = false,
+  berserkerMultiplierRef,
   vastolordMultiplierRef,
   vastolordActive,
   transformationFrame,
@@ -175,11 +182,14 @@ export function useBattleCore({
     timeRef: refs.timeRef,
   });
 
-  const { weapon: samuelWeapon, cycleWeapon: cycleSamuelWeapon } =
-    useSamuelGrimoire({
-      character: player.character,
-      timeRef: refs.timeRef,
-    });
+  const {
+    weapon: samuelWeapon,
+    summoning: samuelSummoning,
+    cycleWeapon: cycleSamuelWeapon,
+  } = useSamuelGrimoire({
+    character: player.character,
+    timeRef: refs.timeRef,
+  });
 
   const {
     isGrabbedRef,
@@ -248,6 +258,7 @@ export function useBattleCore({
   const fishingNetReadyAtRef = useRef(0);
   const machineGamaShieldRef = useRef(0);
   const machineGamaBreakRef = useRef<() => void>(() => {});
+  const machineGamaHitRef = useRef<(hp: number) => void>(() => {});
 
   useEffect(() => {
     return () => {
@@ -269,6 +280,17 @@ export function useBattleCore({
     readyAtRef: fishingNetReadyAtRef,
     isPausedRef,
   });
+
+  // Sem este countdown o restante ficava parado no valor inicial e a rede só
+  // podia ser usada uma vez por batalha.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!fishingNetCooldownTick()) return;
+      const left = (fishingNetReadyAtRef.current - Date.now()) / 1000;
+      setFishingNetRemaining(Math.max(0, left));
+    }, ABILITY_COOLDOWN_TICK_MS);
+    return () => clearInterval(id);
+  }, [fishingNetCooldownTick]);
 
   /** +1 stack de VastolordLaser ao derrotar um inimigo com a forma ativa. */
   const addVastolordLaserChargeRef = useRef<() => void>(() => {});
@@ -298,6 +320,11 @@ export function useBattleCore({
   // Vida de projéteis NPC destrutíveis (1/3 do dano que causariam), uma por
   // natureza de dano — usa ref porque o battle (fonte de totalArmor) só existe
   // depois do useNpcAI.
+  // Escudo do babidi que devolve projétil (#314). A IA do NPC nasce antes do
+  // sistema de batalha, então o medidor de block e o dano chegam por ref.
+  const shieldReflectsRef = useRef(false);
+  const reflectedHitRef = useRef<(kind?: DamageKind) => void>(() => {});
+
   const projectileHpRef = useRef<Record<DamageKind, number>>({
     physical: ProjectileHpConstants.DEFAULT_HP,
     magical: ProjectileHpConstants.DEFAULT_HP,
@@ -368,6 +395,8 @@ export function useBattleCore({
     onBurstHit: (pushDir: number) => refs.npcBurstAttackRef.current(pushDir),
     playerProjectileRef,
     projectileHpRef,
+    shieldReflectsRef,
+    onReflectedHit: (kind) => reflectedHitRef.current(kind),
     spawnDamageRef: refs.spawnDamageRef,
     playerCooldownRef: refs.playerCooldown,
     playerHitDamageRef: refs.playerHitDamageRef,
@@ -693,6 +722,7 @@ export function useBattleCore({
     lastAttackPressRef,
     npcPhaseRef,
     machineGamaShieldRef,
+    onMachineGamaHit: (hp) => machineGamaHitRef.current(hp),
     onMachineGamaBreak: () => machineGamaBreakRef.current(),
     onBeforeNpcHitRef: targeting.onBeforeNpcHitRef,
     // Os callbacks de estatística moram no bag compartilhado: as refs
@@ -728,6 +758,8 @@ export function useBattleCore({
     isPvp: coop?.pvp ?? false,
     pvpFriendly: coop?.pvpFriendly ?? false,
     weapon: yvelWeapon,
+    samuelWeapon,
+    berserkerMultiplierRef,
     surviveLethalHitRef: honoredLethalRef,
     lethalProtectionRef,
   });
@@ -736,12 +768,26 @@ export function useBattleCore({
   // cada tick para não continuar perseguindo um corpo caído no co-op.
   localAliveRef.current = battle.playerHP > 0;
 
+  shieldReflectsRef.current = shieldReflectsProjectiles(
+    player.character,
+    battle.blockGauge,
+  );
+  // O projétil volta com a força do próprio NPC, reduzida pela armadura dele.
+  reflectedHitRef.current = (kind = "physical") => {
+    const damage = atLeastMinDamage(
+      combatService.applyArmor(battle.npcDamage, kind, battle.npcArmor),
+    );
+    battle.setNpcHP((hp) => Math.max(0, hp - damage));
+    refs.spawnDamageRef.current?.(damage, npc.x, npc.y, "reflect");
+  };
+
   return {
     battle,
     npc,
     targeting,
     alfaIntroActive,
     machineGamaBreakRef,
+    machineGamaHitRef,
     lastBlockPressRef,
     isGrabbedRef,
     grabFlipped,
@@ -844,6 +890,7 @@ export function useBattleCore({
     surviveLethalHitRef,
     honoredSequence,
     honoredRegenActive,
+    berserkerMultiplierRef,
     vastolordMultiplierRef,
     vastolordActive,
     transformationFrame,
@@ -860,6 +907,7 @@ export function useBattleCore({
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     cycleSamuelWeapon,
     equipYvelWeapon,
     babidiShield,
@@ -881,7 +929,6 @@ export function useBattleCore({
     fishingNetPushTimerRef,
     fishingNetRemaining,
     fishingNetReadyAtRef,
-    fishingNetCooldownTick,
     addVastolordLaserChargeRef,
     alfaIntroFiredRef,
     isDragging,

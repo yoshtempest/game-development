@@ -1,10 +1,16 @@
 import { useRef, useEffect } from "react";
 import { useProfessionDetail } from "@/hooks/menu/professions/useProfessionDetail";
-import type { ProfessionWeaponConfig } from "@/data/professions/weapons";
+import {
+  PROFESSION_WEAPON_TIERS,
+  type ProfessionWeaponConfig,
+} from "@/data/professions/weapons";
+import { RANK_COLORS } from "@/data/equipment/definitions";
+import { professionIcon } from "@/components/Game/Navbar/ExploreNavbar/Professions/professionUtils";
 import type { ProfessionInfo } from "@/utils/types/player/profession";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 import { TierList } from "./TierList";
 import { RankDetails } from "./RankDetails";
+import { CraftAnimation } from "./CraftAnimation";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -23,6 +29,7 @@ export function ProfessionDetail({
   const {
     selectedIndex,
     message,
+    craftingTier,
     isTierOwned,
     getHighestOwnedTierIndex,
     canCraftTier,
@@ -32,6 +39,8 @@ export function ProfessionDetail({
 
   const listRef = useRef<HTMLDivElement | null>(null);
   const highestOwned = getHighestOwnedTierIndex();
+  const craftingRank =
+    craftingTier === null ? undefined : PROFESSION_WEAPON_TIERS[craftingTier];
 
   useEffect(() => {
     if (!listRef.current) return;
@@ -71,6 +80,14 @@ export function ProfessionDetail({
           onCraft={craftAt}
         />
       </div>
+
+      {craftingRank && (
+        <CraftAnimation
+          icon={professionIcon(profession.id)}
+          label={`Forjando ${config.baseName} ${craftingRank.label}...`}
+          color={RANK_COLORS[craftingRank.rank]}
+        />
+      )}
 
       {message && <div className={styles.message}>{message}</div>}
     </div>

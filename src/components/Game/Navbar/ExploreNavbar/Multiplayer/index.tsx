@@ -10,6 +10,7 @@ import { useMultiplayerData } from "./useMultiplayerData";
 import { FriendsPanel } from "./FriendsPanel";
 import { GuildPanel } from "./GuildPanel";
 import { RankingPanel } from "./RankingPanel";
+import { PlayerProfile } from "./PlayerProfile";
 
 export function Multiplayer() {
   const online = useOnline();
@@ -17,6 +18,7 @@ export function Multiplayer() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("friends");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
+  const [profileId, setProfileId] = useState<number | null>(null);
 
   const inMultiplayer = online.connected;
   const data = useMultiplayerData(inMultiplayer, isAuthenticated);
@@ -102,6 +104,14 @@ export function Multiplayer() {
       {data.error && <p className={styles.error}>{data.error}</p>}
       {data.feedback && <p className={styles.meta}>{data.feedback}</p>}
 
+      {profileId != null && (
+        <PlayerProfile
+          key={profileId}
+          playerId={profileId}
+          onClose={() => setProfileId(null)}
+        />
+      )}
+
       {tab === "friends" && (
         <FriendsPanel
           username={user?.username}
@@ -113,6 +123,7 @@ export function Multiplayer() {
           friendRequests={data.friendRequests}
           sortedFriends={sortedFriends}
           run={data.run}
+          onOpenProfile={setProfileId}
         />
       )}
 
@@ -130,6 +141,7 @@ export function Multiplayer() {
           guildMessages={data.guildMessages}
           busy={data.busy}
           run={data.run}
+          onOpenProfile={setProfileId}
         />
       )}
 
@@ -142,6 +154,7 @@ export function Multiplayer() {
           busy={data.busy}
           sortedRanked={sortedRanked}
           run={data.run}
+          onOpenProfile={setProfileId}
         />
       )}
     </div>

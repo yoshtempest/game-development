@@ -9,6 +9,7 @@ import { MAP_GRID_COLS, MAP_GRID_ROWS } from "@/data/grid";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { NameTag } from "@/components/Game/Entities/NameTag";
+import { ExploreHealAura } from "@/components/Game/ExploreHealAura";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
 import { ProfessionBadge } from "@/components/Game/ProfessionBadge";
 import { motion } from "motion/react";
@@ -36,6 +37,7 @@ export const Player = memo(function Player({
   emote,
 }: Props) {
   const [missingEmoteSrc, setMissingEmoteSrc] = useState<string | null>(null);
+  const [missingMountSrc, setMissingMountSrc] = useState<string | null>(null);
 
   /**
    * Espelhamento alternado dos passos verticais (up/down): o sprite troca
@@ -56,11 +58,12 @@ export const Player = memo(function Player({
   // Montado na montaria: usa a pasta withMount e fica menor/mais alto (sentado).
   const mounted = hasPeru ?? false;
 
-  const spritePath = mounted
-    ? `/${character}/movement/withMount/${spriteName}.webp`
-    : `/${character}/movement/${spriteName}.webp`;
-
-  const idleSrc = playerPath(spritePath);
+  // Personagem sem arte `withMount/` monta com o sprite a pé, em vez de sumir.
+  const walkSrc = playerPath(`/${character}/movement/${spriteName}.webp`);
+  const mountSrc = playerPath(
+    `/${character}/movement/withMount/${spriteName}.webp`,
+  );
+  const idleSrc = mounted && mountSrc !== missingMountSrc ? mountSrc : walkSrc;
   const emoteSrc =
     emote && !moving ? playerPath(`/${character}/movement/${emote}.webp`) : null;
   const src = emoteSrc && emoteSrc !== missingEmoteSrc ? emoteSrc : idleSrc;
@@ -72,6 +75,7 @@ export const Player = memo(function Player({
 
   function handleSpriteError() {
     if (src === emoteSrc) setMissingEmoteSrc(emoteSrc);
+    else if (src === mountSrc) setMissingMountSrc(mountSrc);
   }
 
   const mapWidth = TILE_SIZE * MAP_GRID_COLS;
@@ -178,6 +182,10 @@ export const Player = memo(function Player({
         {remoteName == null ? (
           <>
             <LevelUpParticles character={character} size={PLAYER_SIZE} />
+            <ExploreHealAura
+              character={character}
+              resting={emote === "sitting" && !moving}
+            />
             <ProfessionBadge />
           </>
         ) : (

@@ -4,7 +4,7 @@ import type { InventoryItem } from "@/utils/types/player/inventory";
 import { clampQty, uid } from "./helpers";
 import { generateMercantileOffers, makeOffer } from "./offers";
 import { EMPTY_MERCANTILE_STATE, MERCANTILE_SLOTS } from "./types";
-import type { MercantileOffer, MercantileResource, MercantileState } from "./types";
+import type { MercantileOffer, MercantileState } from "./types";
 
 export function normalizeMercantileState(raw: unknown): MercantileState {
   if (!raw || typeof raw !== "object") return EMPTY_MERCANTILE_STATE;
@@ -14,15 +14,15 @@ export function normalizeMercantileState(raw: unknown): MercantileState {
   for (const o of obj.offers) {
     if (!o || typeof o !== "object") continue;
     const offer = o as Partial<MercantileOffer>;
-    const give = offer.give as MercantileResource | undefined;
-    const want = offer.want as MercantileResource | undefined;
+    const give = offer.give;
+    const want = offer.want;
     if (!give || !want) continue;
     if (typeof give.itemId !== "string" || typeof want.itemId !== "string") continue;
-    if (!ITEMS[give.itemId as ItemId] || !ITEMS[want.itemId as ItemId]) continue;
+    if (!ITEMS[give.itemId] || !ITEMS[want.itemId]) continue;
     offers.push({
       id: typeof offer.id === "string" ? offer.id : uid(),
-      give: { itemId: give.itemId as ItemId, quantity: clampQty(Number(give.quantity) || 1) },
-      want: { itemId: want.itemId as ItemId, quantity: clampQty(Number(want.quantity) || 1) },
+      give: { itemId: give.itemId, quantity: clampQty(Number(give.quantity) || 1) },
+      want: { itemId: want.itemId, quantity: clampQty(Number(want.quantity) || 1) },
       availableAt: typeof offer.availableAt === "number" ? offer.availableAt : 0,
       completed: Boolean(offer.completed),
       mode: offer.mode === "sell" ? "sell" : "buy",

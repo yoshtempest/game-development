@@ -16,6 +16,11 @@ import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import {
+  BERSERKER_SPRITE_SET,
+  toSamuelSummonPose,
+} from "@/data/characters/samurion/battleSprites";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
@@ -25,6 +30,7 @@ import {
   usePvpProxy,
 } from "@/hooks/battle/pvp/usePvpProxy";
 import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
+import { useHealPulse } from "@/hooks/battle/player/useHealPulse";
 import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
@@ -182,8 +188,10 @@ export function BattleScene(props: Props) {
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
+    mageElements,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -222,9 +230,6 @@ export function BattleScene(props: Props) {
     clonePress,
     cloneRelease,
     cloneUsable,
-    kiChargePress,
-    kiChargeRelease,
-    kiChargeUsable,
     genkiDamaVisual,
     genkiDamaPress,
     genkiDamaRelease,
@@ -247,6 +252,7 @@ export function BattleScene(props: Props) {
     atomicRemaining,
     activeAbilityPress,
     laricell,
+    bombKart,
     activeAbilityUsable,
     activeAbilityRemaining,
     mugetsuSweep,
@@ -254,6 +260,8 @@ export function BattleScene(props: Props) {
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,
@@ -462,6 +470,12 @@ export function BattleScene(props: Props) {
 
   const { setBattleCollision } = usePlayerActions();
 
+  const healPulse = useHealPulse({
+    playerHP: battle.playerHP,
+    playerMaxHp: battle.playerMaxHp,
+    state: player.state,
+  });
+
   const {
     screenWidth,
     containerWidth,
@@ -480,6 +494,15 @@ export function BattleScene(props: Props) {
       (p.dirX > 0 ? p.x < player.x : p.x > player.x),
   );
 
+  // Caído no co-op: a câmera passa a seguir quem ainda está de pé. O líder lê
+  // o parceiro direto; o guest, do snapshot do líder.
+  const partnerPosition =
+    interpRemotePlayer ??
+    remotePlayerState ??
+    interpolatedRemoteSnapshot?.player ??
+    null;
+  const spectatorFocus = coopSpectator ? partnerPosition : null;
+
   const camera = useBattleCamera({
     containerWidth,
     containerHeight,
@@ -497,6 +520,7 @@ export function BattleScene(props: Props) {
         x: number;
       }>;
     },
+    spectatorFocus,
     cameraFocus,
     sphereFocus,
     mugetsuSweep,
@@ -577,7 +601,13 @@ export function BattleScene(props: Props) {
     extraPunches,
     extraPunchSprite,
     drikaArm,
+    healPulse,
     yvelWeapon,
+    samuelWeapon: battle.berserker.active
+      ? BERSERKER_SPRITE_SET
+      : samuelWeapon && samuelSummoning
+        ? toSamuelSummonPose(samuelWeapon)
+        : samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -589,6 +619,7 @@ export function BattleScene(props: Props) {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser: babidiMachineGamaLaser.beam,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -605,10 +636,12 @@ export function BattleScene(props: Props) {
     babidiMissileProjectiles,
     fishingNet,
     laricellVisual: laricell.visual,
+    bombKartVisual: bombKart.kart,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
     babidiMachineGamaControl,
+    babidiMachineGama,
     babidiToxicFormActive,
     babidiShieldSides,
     onBabidiShieldEnd,
@@ -647,8 +680,10 @@ export function BattleScene(props: Props) {
       allies,
       isAlfa,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
+      berserker: samuelWeapon === "gutsSword" ? battle.berserker : undefined,
       machineGamaShield: babidiMachineGamaShield,
-      machineGamaShieldMax: battle.playerMaxHp * 10,
+      machineGamaShieldMax:
+        battle.playerMaxHp * BabidiDomainConstants.MACHINE_GAMA_HP_MULTIPLIER,
       npcSpecialGauge:
         isAlfa && npcType === "hungryDog"
           ? npc.ai?.hungryDog?.specialGauge
@@ -666,6 +701,7 @@ export function BattleScene(props: Props) {
       isAlfa,
       vastolordActive,
       babidiMachineGamaShield,
+      samuelWeapon,
       pvpFriendly,
       npc,
     ],
@@ -715,7 +751,6 @@ export function BattleScene(props: Props) {
         pentagramVisible,
         selectedArmIcon,
         charge,
-        babidiMachineGama,
         playerName: online.playerName,
         coopActive,
       }),
@@ -815,6 +850,7 @@ export function BattleScene(props: Props) {
     adjustedBgY,
     shake,
     tvFlash,
+    airborne: props.airborne ?? false,
     domainBackgroundActive,
     domainExpansionArt,
     domainShattering,
@@ -893,6 +929,7 @@ export function BattleScene(props: Props) {
       samuelWeapon,
       grimoirePress,
       yvelBladeWorks,
+      mageElements,
       openSigilo,
       sphere,
       bluePress,
@@ -921,6 +958,7 @@ export function BattleScene(props: Props) {
       vastolordLaserStacks,
       activeAbilityPress,
       laricell,
+      bombKart,
       activeAbilityUsable,
       activeAbilityRemaining,
       babidiBombDropPress,
@@ -934,6 +972,8 @@ export function BattleScene(props: Props) {
       fishingNetRemaining,
       babidiMachineGamaControl,
       babidiMachineGamaSelfDestruct,
+      babidiMachineGamaThrustersPress,
+      babidiMachineGamaLaser,
       domainExpansionPress: isPvp
         ? domainClash.domainPress
         : domainExpansionPress,
@@ -943,9 +983,6 @@ export function BattleScene(props: Props) {
       clonePress,
       cloneRelease,
       cloneUsable,
-      kiChargePress,
-      kiChargeRelease,
-      kiChargeUsable,
       genkiDamaPress,
       genkiDamaRelease,
       genkiDamaUsable,
@@ -965,7 +1002,6 @@ export function BattleScene(props: Props) {
     battlePaused,
     battleModalsProps,
     abilitiesProps,
-    babidiMachineGama,
     isTraining: isTraining ?? false,
     navigate,
     cutsceneOpen: tvCutsceneOpen,
@@ -985,6 +1021,12 @@ export function BattleScene(props: Props) {
       title: domainConfig.name,
       onSelect: yvelBladeWorks.selectWeapon,
       onClose: yvelBladeWorks.closeSelector,
+    },
+    mageElementPanelProps: {
+      open: mageElements.selectorOpen,
+      current: mageElements.elements,
+      onConfirm: mageElements.confirm,
+      onClose: mageElements.closeSelector,
     },
     sigiloSelectorProps: {
       open: !!sigiloOpen,

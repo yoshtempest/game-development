@@ -23,6 +23,7 @@ import {
   STATUS_RESISTANCE,
   STATUS_RESISTANCE_DURATION_MS,
 } from "@/services/items/itemEffects";
+import { emitHealPulse } from "@/services/player/healPulse";
 
 /**
  * Consuming an item from the inventory.
@@ -66,6 +67,7 @@ export function useConsumeItem() {
     if (currentHp >= maxHp) return false;
     const next = currentHp + Math.round(maxHp * ratio);
     setBattleHP(player.character, next >= maxHp ? null : next);
+    emitHealPulse();
     return true;
   }
 

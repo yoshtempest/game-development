@@ -7,6 +7,14 @@ export const YVEL_WEAPONS = [
   "withKunais",
   "withStaff",
   "withPocketKnife",
+  "withBow",
+  "withAxe",
+  "withLongSword",
+  "withHammer",
+  "withScythe",
+  "withAngelBlades",
+  "withKnife",
+  "withColt",
 ] as const;
 
 export type YvelWeapon = (typeof YVEL_WEAPONS)[number];
@@ -46,6 +54,14 @@ export const YVEL_WEAPON_RANGES: Record<YvelWeapon, number> = {
   withKunais: 300,
   withStaff: 500,
   withPocketKnife: 110,
+  withBow: 1200,
+  withAxe: 160,
+  withLongSword: 180,
+  withHammer: 150,
+  withScythe: 180,
+  withAngelBlades: 150,
+  withKnife: 110,
+  withColt: 500,
 };
 
 /** Nomes amigáveis das armas do Yvel. */
@@ -57,13 +73,21 @@ export const YVEL_WEAPON_LABELS: Record<YvelWeapon, string> = {
   withKunais: "Kunais",
   withStaff: "Cajado",
   withPocketKnife: "Canivete",
+  withBow: "Arco",
+  withAxe: "Machado",
+  withLongSword: "Espadão",
+  withHammer: "Martelo",
+  withScythe: "Foice",
+  withAngelBlades: "Lâminas Angelicais",
+  withKnife: "Faca",
+  withColt: "Colt",
 };
 
 export function isYvelWeapon(value: string): value is YvelWeapon {
   return (YVEL_WEAPONS as readonly string[]).includes(value);
 }
 
-/** Sorteia uma arma diferente da atual (withBow/arms/withNothing não são armas). */
+/** Sorteia uma arma diferente da atual. */
 export function rollNextYvelWeapon(current: YvelWeapon): YvelWeapon {
   const candidates = YVEL_WEAPONS.filter((w) => w !== current);
   const index = Math.floor(Math.random() * candidates.length);
@@ -71,7 +95,7 @@ export function rollNextYvelWeapon(current: YvelWeapon): YvelWeapon {
 }
 
 /**
- * Arma "útil para a situação" forjada ao soltar o ataque carregado (issue
+ * Arma "útil para a situação" forjada ao soltar uma carga completa (issue
  * #217): sorteia entre as armas cujo alcance cobre a distância até o inimigo,
  * para a próxima troca de golpes já acertar de onde o yvel está. Se nenhuma
  * alcança, a de maior alcance é a única útil.

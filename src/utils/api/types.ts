@@ -12,7 +12,7 @@ export type SaveResponse = {
 export type GuildMember = {
   id: number;
   username: string;
-  role: "owner" | "member" | string;
+  role: "owner" | "member";
   joined_at: string;
   max_level?: number;
 };
@@ -68,6 +68,16 @@ export type FriendRequest = {
 
 export type RankedLeague = { id: number; name: string; min: number; max: number | null };
 export type RankedPlayer = { id: number; username: string; tag: string | null; pdd: number; max_level?: number };
+/** Perfil público (issue #617); `playTime` em segundos, `null` sem save novo. */
+export type PlayerProfile = {
+  id: number;
+  username: string;
+  tag: string | null;
+  pdd: number;
+  rank: number;
+  levels: Record<string, number>;
+  playTime: number | null;
+};
 export type RankedMatch = {
   id: number;
   player_a: number;

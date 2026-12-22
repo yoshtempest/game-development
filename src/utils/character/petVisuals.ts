@@ -76,6 +76,20 @@ export function petFallbackImagePath(petNpc: string): string {
   return npcPath(`/${petNpc}/default.webp`);
 }
 
+/** Pets cujo `default.webp` olha para a esquerda (o esperado é direita). */
+const DEFAULT_ART_FACES_LEFT: ReadonlySet<string> = new Set(["duque"]);
+
+/**
+ * Espelho extra para o sprite em uso: só o `default.webp` pode estar virado ao
+ * contrário, a arte de `follow/` sempre olha para a direita.
+ */
+export function petArtMirror(petNpc: string, src: string): 1 | -1 {
+  return DEFAULT_ART_FACES_LEFT.has(petNpc) &&
+    src === petFallbackImagePath(petNpc)
+    ? -1
+    : 1;
+}
+
 /** Estados de batalha que não representam deslocamento (usam o sprite parado). */
 const PET_FOLLOW_IDLE_STATES = new Set(["idle", "invoking"]);
 

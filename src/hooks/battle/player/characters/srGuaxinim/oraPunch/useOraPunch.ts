@@ -1,6 +1,8 @@
 import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
+import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import {
@@ -21,12 +23,22 @@ export function useSrGuaxinimOraPunch({
   multiplierRef,
 }: Props) {
   const { playSound } = useSoundEffects();
+  const { isMenuOpen } = useMenuPause();
 
   const [punches, setPunches] = useState<OraPunch[]>([]);
   const punchesRef = useRef(punches);
   punchesRef.current = punches;
 
   const onPunchHitRef = useLatestRef(onPunchHit);
+
+  // A vida do soco conta por relógio de parede: o tempo de menu não a consome.
+  useMenuPauseShift(isMenuOpen, ({ pausedMs }) => {
+    setPunches((prev) =>
+      prev.length === 0
+        ? prev
+        : prev.map((p) => ({ ...p, born: p.born + pausedMs })),
+    );
+  });
 
   const finalizeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idCounterRef = useRef(0);
@@ -148,6 +160,7 @@ export function useSrGuaxinimOraPunch({
 
   // Movimento em direção ao alvo + vida de 1s + separação mínima de 50px.
   useEffect(() => {
+    if (isMenuOpen) return;
     const id = window.setInterval(() => {
       const now = Date.now();
       setPunches((prev) => {
@@ -201,7 +214,7 @@ export function useSrGuaxinimOraPunch({
     }, PUNCH_MOVE_TICK_MS);
 
     return () => clearInterval(id);
-  }, []);
+  }, [isMenuOpen]);
 
   const punchesVisual = punches.map((p) => ({ id: p.id, x: p.x, y: p.y }));
 
