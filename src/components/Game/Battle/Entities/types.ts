@@ -140,7 +140,7 @@ export type Props = {
   babidiEnergyProjectiles?: BabidiEnergyProjectile[];
   babidiMissileProjectiles?: BabidiMissileProjectile[];
   fishingNet?: { x: number; y: number } | null;
-  /** Efeitos das habilidades da Laricell (parede, brincos, fumaça, forma). */
+  /** Efeitos das habilidades da Laricell (parede, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
