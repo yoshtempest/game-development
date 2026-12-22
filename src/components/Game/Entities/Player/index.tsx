@@ -9,6 +9,7 @@ import { MAP_GRID_COLS, MAP_GRID_ROWS } from "@/data/grid";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { NameTag } from "@/components/Game/Entities/NameTag";
+import { ExploreHealAura } from "@/components/Game/ExploreHealAura";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
 import { ProfessionBadge } from "@/components/Game/ProfessionBadge";
 import { motion } from "motion/react";
@@ -181,6 +182,10 @@ export const Player = memo(function Player({
         {remoteName == null ? (
           <>
             <LevelUpParticles character={character} size={PLAYER_SIZE} />
+            <ExploreHealAura
+              character={character}
+              resting={emote === "sitting" && !moving}
+            />
             <ProfessionBadge />
           </>
         ) : (

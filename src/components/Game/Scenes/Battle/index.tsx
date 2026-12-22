@@ -30,6 +30,7 @@ import {
   usePvpProxy,
 } from "@/hooks/battle/pvp/usePvpProxy";
 import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
+import { useHealPulse } from "@/hooks/battle/player/useHealPulse";
 import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
@@ -468,6 +469,12 @@ export function BattleScene(props: Props) {
 
   const { setBattleCollision } = usePlayerActions();
 
+  const healPulse = useHealPulse({
+    playerHP: battle.playerHP,
+    playerMaxHp: battle.playerMaxHp,
+    state: player.state,
+  });
+
   const {
     screenWidth,
     containerWidth,
@@ -583,6 +590,7 @@ export function BattleScene(props: Props) {
     extraPunches,
     extraPunchSprite,
     drikaArm,
+    healPulse,
     yvelWeapon,
     samuelWeapon: battle.berserker.active
       ? BERSERKER_SPRITE_SET

@@ -27,6 +27,7 @@ export function Player({
   levelUpParticles = true,
   nameTag,
   divergentFistActive = false,
+  healPulse = 0,
 }: Props) {
   const blinkSilhouette =
     player.character === "natsuki" && blinkVisual
@@ -69,6 +70,7 @@ export function Player({
       sigiloPhase={sigiloPhase}
       basicComboStep={player.basicComboStep}
       divergentFistActive={divergentFistActive}
+      healPulse={healPulse}
     />
   );
 }

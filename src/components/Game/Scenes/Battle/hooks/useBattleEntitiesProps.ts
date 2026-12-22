@@ -31,6 +31,7 @@ type Deps = {
   extraPunchSprite: EntitiesProps["extraPunchSprite"];
   drikaArm: EntitiesProps["weapon"];
   yvelWeapon: EntitiesProps["weapon"];
+  healPulse: EntitiesProps["healPulse"];
   samuelWeapon: EntitiesProps["weapon"];
   sigiloPhase: EntitiesProps["sigiloPhase"];
   vastolordActive: boolean;
@@ -147,6 +148,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     purpleHole,
     hakai,
     divergentFistActive,
+    healPulse,
   } = deps;
 
   return useMemo(
@@ -217,6 +219,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       purpleHole,
       hakai,
       divergentFistActive,
+      healPulse,
     }),
     [
       hideMainNpc,
@@ -284,6 +287,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       purpleHole,
       hakai,
       divergentFistActive,
+      healPulse,
     ],
   );
 }
