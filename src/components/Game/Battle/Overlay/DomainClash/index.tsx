@@ -4,6 +4,7 @@ import type {
   DomainClashState,
 } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { DOMAIN_CLASH_MS } from "@/hooks/battle/pvp/usePvpDomainClash";
+import { MotionLines } from "@/components/Game/Battle/Effects/MotionLines";
 import styles from "./styles.module.css";
 
 type PendingIncoming = {
@@ -141,6 +142,8 @@ export function DomainClashOverlay({
             <strong className={styles.sideScore}>{rightScore}</strong>
           </div>
         </section>
+
+        <MotionLines variant="radial" />
 
         <div className={styles.diagonalDivider} aria-hidden="true" />
       </div>

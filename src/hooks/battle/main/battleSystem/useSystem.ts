@@ -749,6 +749,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     critRate,
     totalArmor,
     npcArmor,
+    npcDamage,
     vampirism,
     totalReflect,
     titleDamageBonus: titleBonus.damage,

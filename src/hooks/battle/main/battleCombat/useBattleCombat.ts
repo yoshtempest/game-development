@@ -29,6 +29,7 @@ import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
+import { useMachineGamaLaser } from "@/hooks/battle/player/characters/babidi/machineGamaLaser/useMachineGamaLaser";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
 import { useBabidiToxicForm } from "@/hooks/battle/player/characters/babidi/toxicForm/useToxicForm";
 import { BabidiToxicFormConstants } from "@/data/characters/babidi";
@@ -44,8 +45,6 @@ import { gainAbilityCharge, gainSpecial } from "@/gameRules/battle/special";
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
 import { getWeaponEnchantment } from "@/gameRules/battle/equipment";
 import type { Enchantment } from "@/data/equipment/enchantments";
-import { CHARGE_ATTACK_MIN_LEVEL } from "@/data/characters/unlockLevels";
-import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS } from "@/data/characters/laricell/laricell";
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
@@ -393,13 +392,13 @@ export function useBattleCombat({
     hitTargetList,
     charge,
   } = useBattleCombatActions({
+    isPausedRef,
     battle,
     refs,
     npc,
     player,
     setPlayer,
     playerClass,
-    npcType,
     npcClass: npcData.class,
     npcLevel,
     progress,
@@ -420,7 +419,6 @@ export function useBattleCombat({
     babidiOnHitRef,
     babidiMissileFireRef,
     babidiMissileOnHitRef,
-    vastolordMultiplierRef,
     cursedEnergyEnabled,
     battleManaRef,
     honoredOneActiveRef,
@@ -698,14 +696,9 @@ export function useBattleCombat({
   // O gatilho de O Abençoado (definido lá em cima) cancela a intro pendente.
   cancelSpecialIntroRef.current = cancelSpecialIntro;
 
-  // SrGuaxinim não usa o charge (segurar onConfirm = ORA ORA). Os demais mantêm.
-  const canCharge =
-    player.character !== "srGuaxinim" &&
-    hasRequiredLevel(
-      playerLevel,
-      CHARGE_ATTACK_MIN_LEVEL,
-      coop?.pvp ?? false,
-    );
+  // Carregar energia vale para todos desde o nível 1 (#737). O SrGuaxinim fica
+  // de fora porque segurar o ataque dele já é o ORA ORA.
+  const canCharge = player.character !== "srGuaxinim";
 
   const baseControlsDisabled =
     isPausedRef.current ||
@@ -757,7 +750,15 @@ export function useBattleCombat({
     // `startSpecialIntro` devolve false só quando já existe um intro em
     // andamento (nesse caso o onActivate nunca roda): o cooldown não arma,
     // senão a habilidade sumiria junto com o cooldown pago.
-    const started = startSpecialIntro(player.character, activate);
+    // A Killer Queen tem fundo próprio em `habilities/bitesTheDust/`; sem a
+    // pasta o intro procura um `specialBackground.webp` que não existe.
+    const introAbility =
+      player.character === "srGuaxinim" ? "bitesTheDust" : undefined;
+    const started = startSpecialIntro(
+      player.character,
+      activate,
+      introAbility,
+    );
     if (!started) return;
     const cooldownMs = applyCooldownReduction(
       player.character === "srGuaxinim"
@@ -838,16 +839,10 @@ export function useBattleCombat({
         }
       : undefined,
     onChargeRelease: canCharge
-      ? () => {
-          if (freezeActionsUntilRef.current > Date.now()) return;
-          charge.releaseCharge();
-        }
+      ? () => charge.releaseCharge()
       : undefined,
     onChargeCancel: canCharge
-      ? () => {
-          if (freezeActionsUntilRef.current > Date.now()) return;
-          charge.cancelCharge();
-        }
+      ? () => charge.cancelCharge()
       : undefined,
     onComboRelease: oraRelease,
   });
@@ -1322,19 +1317,28 @@ export function useBattleCombat({
     }));
   }, [player.machineGamaControl, battle, setPlayer]);
 
-  // Propulsores: botão liga/desliga (#712). A subida e a flutuação são da
-  // gravidade (`useGravity`); aqui só muda a chave. O lock de ação vale também
-  // para ela, senão daria para voar no meio de uma cutscene.
-  const babidiMachineGamaThrustersPress = useCallback(() => {
-    if (freezeActionsUntilRef.current > Date.now()) return;
-    if (isPausedRef.current) return;
-    setPlayer((p) => {
-      if (!p.machineGamaControl || p.throwStartTime > 0) return p;
-      return p.machineGamaThrusters
-        ? { ...p, machineGamaThrusters: false, velY: 0, state: "falling" }
-        : { ...p, machineGamaThrusters: true, velY: 0, state: "jump" };
-    });
-  }, [freezeActionsUntilRef, isPausedRef, setPlayer]);
+  const babidiMachineGamaLaser = useMachineGamaLaser({
+    player,
+    PLAYER_SIZE,
+    char: battle.char,
+    playerClass,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    npc,
+    npcArmor: battle.npcArmor,
+    setNpcHP: battle.setNpcHP,
+    summons,
+    setSummons,
+    giveSummonRewards,
+    vampirism: battle.vampirism,
+    playerMaxHp: battle.playerMaxHp,
+    setPlayerHP: battle.setPlayerHP,
+    spawnDamageNumber: battle.spawnDamageNumber,
+    registerHitRef: refs.registerHitRef,
+    freezeActionsUntilRef,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    playSound,
+  });
 
   // Machine Gama: consumo de energia dimensional enquanto flutua.
   useEffect(() => {
@@ -1615,7 +1619,7 @@ export function useBattleCombat({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
-    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     // Mesmo par de props para os três efeitos: o marshadow usa o mugetsu

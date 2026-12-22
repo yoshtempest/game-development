@@ -329,6 +329,11 @@ declare global {
     state: "walk" | "idle";
     canCrouchDodge?: boolean;
     landsOnGround?: boolean;
+    /**
+     * Devolvido pelo escudo do Babidi (#314): passa a voar contra o NPC e não
+     * acerta mais o jogador.
+     */
+    reflected?: boolean;
     onHitStatus?: ProjectileOnHitStatus;
   };
 
@@ -446,7 +451,7 @@ declare global {
    * `idle3.webp` da pasta `idle/`. Fica em `PlayerCanActState` porque qualquer
    * outra ação do jogador precisa interromper a pose na hora.
    */
-  type PlayerEmoteState = "idle2" | "idle3";
+  type PlayerEmoteState = "idle2" | "idle3" | "sitting";
   /** No ar — a gravidade está no comando. */
   type PlayerAirState = "preJump" | "jump" | "falling" | "fallingAttack";
   /** Habilidade ativa usada no ar (o windup `preAbility*` desce/segura no ar). */

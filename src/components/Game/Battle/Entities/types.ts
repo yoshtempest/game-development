@@ -16,6 +16,7 @@ import type { BlinkVisual } from "@/hooks/battle/player/characters/natsuki/blink
 import type { EmatronCloneVisual } from "@/utils/types/character/ematron";
 import type { GenkiDamaVisual } from "@/utils/types/character/ematron";
 import type { VastolordLaserBeam } from "@/gameRules/battle/characters/marshadow/vastolordLaser";
+import type { MachineGamaLaserBeam } from "@/gameRules/battle/characters/babidi/machineGamaLaser";
 import type { KamehamehaEffect } from "@/gameRules/battle/characters/ematron/kamehameha";
 import type { GranReyCeroEffect } from "@/gameRules/battle/characters/marshadow/granReyCero";
 import type { CutInEnemieOverlay } from "@/utils/types/battle/cutInEnemie";
@@ -102,6 +103,8 @@ export type Props = {
   vastolordLaser?: VastolordLaserBeam | null;
   /** Feixe de Kamehameha do ematron (em curso, ou null). */
   kamehameha?: KamehamehaEffect | null;
+  /** Laser dos olhos do Machine Gama (em curso, ou null). */
+  machineGamaLaser?: MachineGamaLaserBeam | null;
   granReyCeroEffect?: GranReyCeroEffect | null;
   /** CutInEnemie do marshadow sobrepondo o NPC atingido. */
   cutInEnemie?: CutInEnemieOverlay | null;
@@ -141,7 +144,7 @@ export type Props = {
   babidiEnergyProjectiles?: BabidiEnergyProjectile[];
   babidiMissileProjectiles?: BabidiMissileProjectile[];
   fishingNet?: { x: number; y: number } | null;
-  /** Efeitos das habilidades da Laricell (parede, brincos, fumaça, forma). */
+  /** Efeitos das habilidades da Laricell (parede, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;

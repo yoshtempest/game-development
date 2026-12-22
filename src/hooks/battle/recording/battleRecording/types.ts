@@ -25,6 +25,7 @@ export type Props = {
   npcType: string;
   npcLevel: number;
   npcClass: NPCClass;
+  isAlfa: boolean;
   playerCharacter: CharacterId;
   playerLevel: number;
   background: string;

@@ -54,7 +54,9 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
 
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
-  charging: { next: "idle", duration: FIVE_HUNDRED_MS },
+  // Carregar energia (#737): dura enquanto o botão estiver pressionado — quem
+  // devolve ao idle é o release (`useChargeEnergy`).
+  charging: null,
 
   // Carga de Ki do ematron: estado controlado pelo hold do botão (useEmatronKiCharge),
   // não avança sozinho — o release volta para idle.
@@ -84,6 +86,8 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // Emote/taunt (sem dano): idle2 → idle3 → idle. Qualquer ação sobrescreve.
   idle2: { next: "idle3", duration: SIX_HUNDRED_MS },
   idle3: { next: "idle", duration: SIX_HUNDRED_MS },
+  // Sentado: fica na pose até o jogador agir ou apanhar.
+  sitting: null,
 
   // Genki Dama do ematron: estados controlados pelo hold (useEmatronGenkiDama),
   // não avançam sozinhos — o hook troca os sprites conforme a fase.

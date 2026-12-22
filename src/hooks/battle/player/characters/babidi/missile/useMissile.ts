@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useEffect, useState } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { getTime } from "@/gameRules/battle/time";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
@@ -29,6 +30,7 @@ export function useBabidiMissile({
   randomSpawn = false,
 }: Props) {
   const { playSound, stopSound } = useSoundEffects();
+  const { isMenuOpen } = useMenuPause();
   const playSoundRef = useLatestRef(playSound);
   const stopSoundRef = useLatestRef(stopSound);
   const [missiles, setMissiles] = useState<BabidiMissileProjectile[]>([]);
@@ -216,7 +218,8 @@ export function useBabidiMissile({
   );
 
   useEffect(() => {
-    if (missiles.length === 0) return;
+    // Menu aberto: mísseis e explosões param onde estão.
+    if (missiles.length === 0 || isMenuOpen) return;
 
     const interval = setInterval(() => {
       setMissiles((prev) => {
@@ -346,6 +349,7 @@ export function useBabidiMissile({
     return () => clearInterval(interval);
   }, [
     missiles.length,
+    isMenuOpen,
     npcRef,
     summonsRef,
     timeRef,

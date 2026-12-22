@@ -1,6 +1,5 @@
 import { StackExplosionButton } from "@/components/Game/Battle/Buttons/Laricell/StackExplosion";
 import { IceWallButton } from "@/components/Game/Battle/Buttons/Laricell/IceWall";
-import { ExplodingEarringsButton } from "@/components/Game/Battle/Buttons/Laricell/ExplodingEarrings";
 import { SmokeBombButton } from "@/components/Game/Battle/Buttons/Laricell/SmokeBomb";
 import { VampireFormButton } from "@/components/Game/Battle/Buttons/Laricell/VampireForm";
 import { VampireBiteButton } from "@/components/Game/Battle/Buttons/Laricell/VampireBite";
@@ -30,7 +29,6 @@ export function LaricellGroup({
   const vampireBiteUnlocked = !isLocked("vampireBite");
   const normalButtons = [
     { abilityId: "iceWall", state: laricell.iceWall },
-    { abilityId: "explodingEarrings", state: laricell.earrings },
     { abilityId: "smokeBomb", state: laricell.smokeBomb },
     { abilityId: "vampireForm", state: laricell.vampireForm },
   ].filter((button) => !isLocked(button.abilityId));
@@ -46,7 +44,7 @@ export function LaricellGroup({
   }
 
   if (vampireActive) {
-    // A Mordida substitui A1–A3 enquanto a forma dura (issue #517).
+    // A Mordida substitui A1–A2 enquanto a forma dura (issue #517).
     if (vampireBiteUnlocked) {
       abilitySlotsRef.current.push({
         click: laricell.bite.press,
@@ -95,14 +93,6 @@ export function LaricellGroup({
               remaining={laricell.iceWall.remaining}
               disabled={controlsDisabled || !laricell.iceWall.usable}
               onClick={laricell.iceWall.press}
-            />
-          )}
-          {!isLocked("explodingEarrings") && (
-            <ExplodingEarringsButton
-              ready={laricell.earrings.remaining <= 0}
-              remaining={laricell.earrings.remaining}
-              disabled={controlsDisabled || !laricell.earrings.usable}
-              onClick={laricell.earrings.press}
             />
           )}
           {!isLocked("smokeBomb") && (

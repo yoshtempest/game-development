@@ -5,6 +5,7 @@ import { MugetsuDisintegration } from "@/components/Game/Battle/Effects/Marshado
 import { BabidiMachineGama } from "./Babidi/MachineGama";
 import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
+import { MachineGamaLaser } from "./Babidi/MachineGamaLaser";
 import { Kamehameha } from "./Ematron/Kamehameha";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
@@ -34,6 +35,7 @@ export function BattleCharacterEffects({
   genkiDamaVisual = null,
   vastolordLaser = null,
   kamehameha = null,
+  machineGamaLaser = null,
   granReyCeroEffect = null,
   babidiMachineGama = null,
 }: Props) {
@@ -87,6 +89,14 @@ export function BattleCharacterEffects({
         <VastolordLaser
           beam={vastolordLaser}
           PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {machineGamaLaser && player.character === "babidi" && (
+        <MachineGamaLaser
+          beam={machineGamaLaser}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />
