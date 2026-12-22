@@ -70,6 +70,7 @@ export function useYraSeals({
   rootedSummonsUntilRef,
   npcStaggerRef,
   areaHit,
+  onBasicHit,
   onUsed,
   ...world
 }: YraSealsProps): YraSealsApi {
@@ -187,7 +188,8 @@ export function useYraSeals({
         const blade = exit ? { ...moved, ...exit } : moved;
         const enemy = findBladeHit(blade, enemiesRef.current);
         if (!enemy) return blade;
-        hit("yraBlades", [enemy]);
+        if (blade.basic) onBasicHit(enemy);
+        else hit("yraBlades", [enemy]);
         return null;
       }
       case "beam": {
@@ -312,6 +314,29 @@ export function useYraSeals({
     onUsed();
   }
 
+  const fireBasic = useStableCallback(() => {
+    // Presa numa pose de selo ou atordoada, o golpe não sai.
+    if (
+      !isYra ||
+      ALL_PREDICATES.isActionLocked(player.state) ||
+      ALL_PREDICATES.isHitReaction(player.state) ||
+      isPlayerFrozen(player) ||
+      isPlayerParalyzed(player)
+    ) {
+      return false;
+    }
+    const dir = player.battleDirection === "left" ? -1 : 1;
+    const x = player.x + dir * C.BLADE_SPAWN_OFFSET_PX;
+    const y = player.y - C.HAND_HEIGHT_PX;
+    const id = nextIdRef.current++;
+    portals.holdOutPoint(`yra-blade-${id}`, x, y);
+    update([
+      ...effectsRef.current,
+      { kind: "blade", id, x, y, dir, angle: 0, basic: true },
+    ]);
+    return true;
+  });
+
   // ── Tick ──────────────────────────────────────────────────────────────────
 
   function tickCooldowns() {
@@ -420,5 +445,5 @@ export function useYraSeals({
     [effects, portals.portals],
   );
 
-  return { menu, usable, toggle, options, pick, visual };
+  return { menu, usable, toggle, options, pick, visual, fireBasic };
 }

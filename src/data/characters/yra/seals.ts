@@ -82,7 +82,12 @@ export const YraConstants = {
   BLADE_ANGLES: [0, 9, 18, 30, 42],
   BLADE_SPEED_PX: 20,
   BLADE_HIT_PX: 45,
-  BLADE_SPAWN_OFFSET_PX: 50,
+  /** Curto de propósito: a lâmina também acerta quem está colado nela. */
+  BLADE_SPAWN_OFFSET_PX: 15,
+
+  /** Folga vertical da lâmina do ataque básico: a do corpo a corpo. */
+  BASIC_HIT_HALF_HEIGHT_PX: 150,
+
   BLADE_WIDTH_PX: 120,
   /** Acima disto a lâmina usa a arte diagonal, já desenhada em ~30°. */
   BLADE_DIAGONAL_FROM_DEG: 24,

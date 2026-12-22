@@ -11,6 +11,8 @@ export type YraBlade = {
   dir: 1 | -1;
   /** Graus acima da horizontal. */
   angle: number;
+  /** Lâmina do ataque básico, e não do selo Conjurar. */
+  basic?: boolean;
 };
 
 export type YraBeam = {
@@ -47,8 +49,12 @@ export type YraVortex = {
 export type YraEffect = YraBlade | YraBeam | YraCage | YraVortex;
 
 /** O golpe mira o meio do corpo; o `y` do inimigo é o dos pés. */
-function isAtHeight(enemy: YraEnemy, y: number): boolean {
-  return Math.abs(enemy.y - C.HAND_HEIGHT_PX - y) <= C.HIT_HALF_HEIGHT_PX;
+function isAtHeight(
+  enemy: YraEnemy,
+  y: number,
+  tolerance: number = C.HIT_HALF_HEIGHT_PX,
+): boolean {
+  return Math.abs(enemy.y - C.HAND_HEIGHT_PX - y) <= tolerance;
 }
 
 /** Anda um tick; `null` = saiu da arena. */
@@ -64,10 +70,13 @@ export function findBladeHit(
   blade: YraBlade,
   enemies: readonly YraEnemy[],
 ): YraEnemy | undefined {
+  const tolerance = blade.basic
+    ? C.BASIC_HIT_HALF_HEIGHT_PX
+    : C.HIT_HALF_HEIGHT_PX;
   return enemies.find(
     (enemy) =>
       Math.abs(enemy.x - blade.x) <= C.BLADE_HIT_PX &&
-      isAtHeight(enemy, blade.y),
+      isAtHeight(enemy, blade.y, tolerance),
   );
 }
 

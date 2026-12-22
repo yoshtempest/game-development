@@ -6,7 +6,10 @@ import type {
   YraSealOption,
   YraSpellId,
 } from "@/data/characters/yra/seals";
-import type { YraEffect } from "@/gameRules/battle/characters/yra/sealEffects";
+import type {
+  YraEffect,
+  YraEnemy,
+} from "@/gameRules/battle/characters/yra/sealEffects";
 import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { BabidiPortal } from "@/legacy/babidiPortals/types";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
@@ -58,6 +61,8 @@ export type YraSealsProps = YraPortalsProps & {
     radius: number,
     multiplier: number,
   ) => void;
+  /** Colisão da lâmina do ataque básico: resolve o dano básico. */
+  onBasicHit: (target: YraEnemy) => void;
   /** +carga da Expansão de Domínio (regra de toda habilidade ativa). */
   onUsed: () => void;
 };
@@ -86,6 +91,8 @@ export type YraSealsApi = {
   options: readonly YraSealButtonState[];
   pick: (option: YraSealOption) => void;
   visual: YraVisual;
+  /** Arremessa a lâmina do ataque básico; `false` = não pôde atacar. */
+  fireBasic: () => boolean;
 };
 
 export type YraCooldowns = Partial<Record<YraSpellId, number>>;

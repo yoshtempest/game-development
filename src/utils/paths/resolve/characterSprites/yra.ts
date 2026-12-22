@@ -10,25 +10,25 @@ const SEAL_STAMPS: Record<PlayerYraSealState, YraStamp> = {
   yraMix: "mix",
 };
 
-/** Poses dos selos da Yra, em `habilities/stamps/`. */
+/** O ataque básico (windup e golpe) usa a pose do selo Misturar. */
+const BASIC_ATTACK_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([
+  "preAttack",
+  "attack",
+  "crit",
+  "blockAttack",
+  "fallingAttack",
+]);
+
+/** Poses dos selos e do ataque básico da Yra, em `habilities/stamps/`. */
 export function resolveYraSprite(
   character: string,
   state: PlayerState,
 ): string | null {
   if (character !== "yra") return null;
+  if (BASIC_ATTACK_STATES.has(state)) return yraStampPath("mix");
   const stamp = (SEAL_STAMPS as Partial<Record<PlayerState, YraStamp>>)[state];
   return stamp ? yraStampPath(stamp) : null;
 }
-
-const ATTACK_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([
-  "attack",
-  "crit",
-  "punch",
-  "kick",
-  "blockAttack",
-  "fallingAttack",
-  "ability",
-]);
 
 const MOVING_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([
   "walk",
@@ -46,12 +46,9 @@ const MOVING_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([
  * arte definitiva aparece sozinha assim que for colocada na pasta.
  */
 export function getYraStandInSprite(state: PlayerState): string {
-  if (ATTACK_STATES.has(state)) return yraStampPath("conjuration");
   if (MOVING_STATES.has(state)) {
     return playerPath("/yra/movement/movingRight.webp");
   }
-  if (state === "blocked" || state === "preAttack") {
-    return yraStampPath("preparing");
-  }
+  if (state === "blocked") return yraStampPath("preparing");
   return playerPath("/yra/movement/right.webp");
 }

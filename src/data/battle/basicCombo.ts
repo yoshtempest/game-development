@@ -45,9 +45,15 @@ export const BASIC_COMBO_STEPS = [
 /**
  * Personagens cujo básico já é outra mecânica e por isso ficam fora do combo
  * genérico: ematron (combo próprio de 4 golpes, `EMATRON_COMBO_STEPS`),
- * babidi (o básico é projétil), natsuki (sorteia kick/attack/punch) e
+ * babidi e yra (o básico é projétil), natsuki (sorteia kick/attack/punch) e
  * srGuaxinim (o dano do básico escala pelos punches do ORA, que só valem com
  * multiplicador 1).
  */
 export const BASIC_COMBO_EXCLUDED_CHARACTERS: ReadonlySet<CharacterId> =
-  new Set<CharacterId>(["ematron", "babidi", "natsuki", "srGuaxinim"]);
+  new Set<CharacterId>([
+    "ematron",
+    "babidi",
+    "yra",
+    "natsuki",
+    "srGuaxinim",
+  ]);

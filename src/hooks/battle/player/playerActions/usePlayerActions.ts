@@ -51,6 +51,7 @@ export function usePlayerBattleActions({
   basicComboStepIndexRef,
   onComboAdvance,
   babidiFireRef,
+  yraFireRef,
   babidiOnHitRef,
   babidiMissileFireRef,
   babidiMissileOnHitRef,
@@ -262,6 +263,15 @@ export function usePlayerBattleActions({
       return;
     }
 
+    // Yra: o básico é uma lâmina arremessada; o dano sai na colisão.
+    if (player.character === "yra") {
+      if (yraFireRef?.current?.()) {
+        playSoundRef.current("whooshWind");
+        resetCooldownRef(PLAYER_BASIC_COOLDOWN, battle.playerCooldown);
+      }
+      return;
+    }
+
     if (player.state === "blocked") {
       const areaTargets = targets.filter(
         (target) =>
@@ -373,6 +383,7 @@ export function usePlayerBattleActions({
     basicComboStepIndexRef,
     onComboAdvance,
     babidiFireRef,
+    yraFireRef,
     babidiMissileFireRef,
     babidiAttackMode,
     playSoundRef,

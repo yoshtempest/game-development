@@ -71,7 +71,9 @@ export type Props = {
   babidiFireRef?: React.RefObject<
     ((player: Player, targets: BabidiTarget[]) => boolean) | null
   >;
-  /** Colisão do projétil do babidi com um alvo (resolve o dano básico). */
+  /** Básico da Yra: dispara a lâmina no press (devolve se disparou). */
+  yraFireRef?: React.RefObject<(() => boolean) | null>;
+  /** Colisão do básico de projétil (babidi e Yra): resolve o dano básico. */
   babidiOnHitRef?: React.RefObject<((target: BabidiTarget) => void) | null>;
   /** Fire do missile do babidi (withMissile). */
   babidiMissileFireRef?: React.RefObject<

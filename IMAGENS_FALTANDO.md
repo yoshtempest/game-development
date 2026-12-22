@@ -312,6 +312,5 @@ Ela ainda não tem sprites de luta fora dos selos. Enquanto o arquivo não exist
 | `idle/idle.webp`, `idle/idleCrounched.webp` | `movement/right.webp` da exploração |
 | `movement/walk.webp`, `run.webp`, `walkCrounched.webp` | `movement/movingRight.webp` da exploração (agachada: `right.webp`) |
 | `jump/jump.webp`, `jump/falling.webp` | exploração |
-| `attacks/preAttack.webp`, `attacks/attack.webp`, `attacks/blockAttack.webp` | `stamps/preparing.webp` e `stamps/conjuration.webp` |
 | `blocked.webp` | `stamps/preparing.webp` |
 | `habilities/hydroPump/beam.webp` (jato horizontal, ~10:1, sem a personagem) | faixa de água em CSS; avisar para ligar a arte no código |

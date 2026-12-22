@@ -56,7 +56,9 @@ export type BattleCombatActionsProps = {
   babidiFireRef: RefObject<
     ((player: Player, targets: BabidiTarget[]) => boolean) | null
   >;
-  /** Colisão do projétil do babidi: resolve o dano. */
+  /** Básico da Yra: dispara a lâmina no press. */
+  yraFireRef: RefObject<(() => boolean) | null>;
+  /** Colisão do básico de projétil (babidi e Yra): resolve o dano. */
   babidiOnHitRef: RefObject<((target: BabidiTarget) => void) | null>;
   /** Míssil do babidi: dispara no press. */
   babidiMissileFireRef: RefObject<

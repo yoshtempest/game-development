@@ -386,6 +386,10 @@ export function useBattleCombat({
     ((player: Player, targets: BabidiTarget[]) => boolean) | null
   >(null);
 
+  // Yra: o básico é uma lâmina de água, disparada pelo `useYraSeals`. O dano da
+  // colisão é o mesmo básico de projétil do babidi (`babidiOnHitRef`).
+  const yraFireRef = useRef<(() => boolean) | null>(null);
+
   const babidiOnHitRef = useRef<((target: BabidiTarget) => void) | null>(null);
   const babidiMissileFireRef = useRef<
     ((player: { x: number; y: number }) => boolean) | null
@@ -442,6 +446,7 @@ export function useBattleCombat({
     basicComboStepIndexRef,
     forcePunchRef,
     babidiFireRef,
+    yraFireRef,
     babidiOnHitRef,
     babidiMissileFireRef,
     babidiMissileOnHitRef,
@@ -1260,6 +1265,7 @@ export function useBattleCombat({
   });
 
   const yraSeals = useYraSeals({
+    onBasicHit: (target) => babidiOnHitRef.current?.(target),
     player,
     setPlayer,
     npc,
@@ -1289,6 +1295,8 @@ export function useBattleCombat({
     playSound,
     onUsed: onAbilityUsed,
   });
+
+  yraFireRef.current = yraSeals.fireBasic;
 
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
