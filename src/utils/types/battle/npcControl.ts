@@ -5,6 +5,8 @@
  */
 export type BattleBarrier = {
   x: number;
+  /** Chão em que a barreira foi erguida: ela não acompanha o pulo de quem a criou. */
+  y: number;
   halfWidth: number;
   until: number;
 };
