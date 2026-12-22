@@ -452,7 +452,6 @@ export function useBattleCombat({
     npcLevel,
     progress,
     weapon: yvelWeapon,
-    equipYvelWeapon,
     summons,
     setSummons,
     giveSummonRewards,
@@ -906,7 +905,7 @@ export function useBattleCombat({
         }
       : undefined,
     onChargeRelease: canCharge
-      ? () => charge.releaseCharge()
+      ? () => charge.cancelCharge()
       : undefined,
     onChargeCancel: canCharge
       ? () => charge.cancelCharge()

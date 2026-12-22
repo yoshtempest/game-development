@@ -28,7 +28,6 @@ export function useBattleCombatActions({
   npcLevel,
   progress,
   weapon,
-  equipYvelWeapon,
   summons,
   setSummons,
   giveSummonRewards,
@@ -150,17 +149,12 @@ export function useBattleCombatActions({
   // ── Charge ────────────────────────────────────────────────────────────────
   const charge = useChargeEnergy({
     player,
-    npcX: npc.x,
-    npcY: npc.y,
     playerCooldown: battle.playerCooldown,
     isEnding: battle.isEnding,
     isPausedRef,
     battleManaRef,
-    timeRef: refs.timeRef,
     setPlayer,
     setPlayerState,
-    weapon,
-    equipWeapon: equipYvelWeapon,
   });
 
   // ── Estatísticas da batalha ───────────────────────────────────────────────
