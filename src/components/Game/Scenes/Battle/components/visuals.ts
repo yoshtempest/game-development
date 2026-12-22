@@ -3,7 +3,6 @@ import type { Props as EntitiesProps } from "@/components/Game/Battle/Entities/t
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import type { ChargeParticles } from "@/components/Game/Battle/Effects/ChargeParticles";
 import type { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
-import type { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
 import type { DamageNumbers } from "@/components/Game/Battle/Effects/DamageNumbers";
 import { omitKeys } from "@/utils/omitKeys";
 
@@ -64,7 +63,6 @@ type BuildVisualsDeps = {
   pentagramVisible: boolean;
   selectedArmIcon: string | null;
   charge: ChargeLike;
-  babidiMachineGama: ComponentProps<typeof BabidiMachineGama>["machineGama"];
   playerName: string;
   coopActive: boolean;
 };
@@ -100,7 +98,6 @@ export function buildRemoteBattleVisuals(
     pentagramVisible,
     selectedArmIcon,
     charge,
-    babidiMachineGama,
     playerName,
     coopActive,
   } = deps;
@@ -150,7 +147,6 @@ export function buildRemoteBattleVisuals(
         chargeReady: charge.chargeReady,
         isCharging: charge.isCharging,
       },
-      machineGama: babidiMachineGama,
       vitals: {
         hp: battle.playerHP,
         maxHp: battle.playerMaxHp,

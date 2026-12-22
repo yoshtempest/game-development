@@ -66,6 +66,10 @@ export type Props = {
   onBurstHit?: (pushDir: number) => void;
   /** Esfera do Natsuki no estado atual (para colisão com projéteis inimigos). */
   playerProjectileRef?: React.RefObject<PlayerSpecialProjectile | null>;
+  /** Escudo encantado do babidi pronto para devolver projétil (#314). */
+  shieldReflectsRef?: React.RefObject<boolean>;
+  /** Projétil devolvido acertou o NPC. */
+  onReflectedHit?: (damageKind?: DamageKind) => void;
   /** Vida dos projéteis destrutíveis, indexada pela natureza do seu dano. */
   projectileHpRef?: React.RefObject<Record<DamageKind, number>>;
   /** Damage numbers do jogador acertando projéteis inimigos. */

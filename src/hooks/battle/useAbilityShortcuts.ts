@@ -47,18 +47,30 @@ export function useAbilityShortcuts({
       const idx = Number(e.key) - 1;
       const slot = abilitySlotsRef.current[idx];
       if (!slot) return;
+      // Tecla já segurando uma habilidade de hold: o keydown repetido do
+      // teclado não é uma tentativa nova. A guarda vem antes do `disabled`
+      // porque a própria habilidade em uso deixa o slot indisponível — sem ela
+      // cada repetição virava som de recusa + toast.
+      if (pressedAbilityKeysRef.current.has(e.key)) return;
       if (slot.disabled) {
         onUnavailable?.(slot);
         return;
       }
       const isDomainSlot =
         slot.abilityId === "domainExpansion" || slot.abilityId === "domainBurst";
-      if (controlsDisabled && !(domainClashActive && isDomainSlot)) {
+      // Sob o Machine Gama as habilidades do Babidi ficam travadas; os
+      // propulsores, o laser e a autodestruição são dele e se guardam no
+      // próprio press.
+      const ignoresControlsLock =
+        slot.abilityId === "machineGamaThrusters" ||
+        slot.abilityId === "machineGamaLaser" ||
+        slot.abilityId === "machineGamaSelfDestruct" ||
+        (domainClashActive && isDomainSlot);
+      if (controlsDisabled && !ignoresControlsLock) {
         onUnavailable?.(slot);
         return;
       }
       if (slot.hold) {
-        if (pressedAbilityKeysRef.current.has(e.key)) return;
         pressedAbilityKeysRef.current.add(e.key);
         slot.press?.();
         if (slot.abilityId) {
