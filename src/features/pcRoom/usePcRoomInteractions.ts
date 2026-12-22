@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
@@ -9,7 +9,6 @@ import { useFlags } from "@/contexts/FlagContext";
 import { useClassSelection } from "@/hooks/menu/useClassSelection";
 import { createPcsRoom } from "@/interactions/pcsRoom";
 import type { MessageCardConfig } from "@/utils/types/interaction";
-import { useEffect } from "react";
 
 /** Estado, seletor de classe e mapa de interações da sala do PC. */
 export function usePcRoomInteractions() {

@@ -1,14 +1,15 @@
 import {
   CONTENT_DOWNLOAD_HEADER,
-  CONTENT_PACKS,
   getContentCacheName,
 } from "@/data/content/packs";
 import type { ContentPackId } from "@/data/content/packs";
 import { downloadMissingFiles, getCachedUrls } from "./contentPack/cache";
 import { loadContentManifest } from "./contentPack/manifest";
 import {
-  getContentPackStatus,
-} from "./contentPack/types";
+  estimateStorage,
+  requestPersistentStorage,
+} from "./contentPack/browserStorage";
+import { listContentPacks } from "./contentPack/listPacks";
 import type {
   ContentPackInfo,
   ContentStorageEstimate,
@@ -60,32 +61,7 @@ export class ContentPackService {
 
   async listPacks(): Promise<ContentPackInfo[]> {
     const manifest = await this.loadManifest();
-    const result: ContentPackInfo[] = [];
-
-    for (const def of CONTENT_PACKS) {
-      const files = manifest.get(def.id) ?? [];
-      const cached = await getCachedUrls(this.cacheStorage, def.id);
-      let cachedFiles = 0;
-      let cachedBytes = 0;
-      let totalBytes = 0;
-      for (const file of files) {
-        totalBytes += file.size;
-        if (cached.has(file.url)) {
-          cachedFiles += 1;
-          cachedBytes += file.size;
-        }
-      }
-
-      result.push({
-        ...def,
-        status: getContentPackStatus(cachedFiles, files.length),
-        totalFiles: files.length,
-        totalBytes,
-        cachedFiles,
-        cachedBytes,
-      });
-    }
-    return result;
+    return listContentPacks(this.cacheStorage, manifest);
   }
 
   /**
@@ -119,22 +95,11 @@ export class ContentPackService {
     await this.cacheStorage.delete(getContentCacheName(id));
   }
 
-  /** Quanto a origem inteira ocupa; `null` se o browser não expõe a API. */
-  async estimate(): Promise<ContentStorageEstimate | null> {
-    if (typeof navigator === "undefined" || !navigator.storage?.estimate) {
-      return null;
-    }
-    const { usage = 0, quota = 0 } = await navigator.storage.estimate();
-    return { usage, quota };
+  estimate(): Promise<ContentStorageEstimate | null> {
+    return estimateStorage();
   }
 
-  /** Pede persistência antes do primeiro download. */
-  async requestPersistence(): Promise<void> {
-    if (typeof navigator === "undefined" || !navigator.storage?.persist) return;
-    try {
-      await navigator.storage.persist();
-    } catch {
-      return;
-    }
+  requestPersistence(): Promise<void> {
+    return requestPersistentStorage();
   }
 }

@@ -2,13 +2,10 @@ import type { Props } from "./types";
 import { CooldownOverlay } from "@/components/Game/Battle/Overlay/Cooldown";
 import { ReadyBurst } from "./ReadyBurst";
 import { useCooldownReturn } from "./useCooldownReturn";
-import { getAbilityClass, getBaseClasses, getButtonStyle } from "./helpers";
-import {
-  AbilityLabel,
-  CooldownBadge,
-  CostBadge,
-  CountBadges,
-} from "./parts";
+import { getBaseClasses, getButtonStyle } from "./helpers";
+import { AbilityButtonCombo } from "./AbilityButtonCombo";
+import { AbilityButtonHold } from "./AbilityButtonHold";
+import { CooldownBadge, CostBadge, CountBadges } from "./parts";
 
 /**
  * Botão base unificado para todas as habilidades de batalha.
@@ -21,10 +18,6 @@ import {
  * - `combo`: Ação de combo (sem cooldown, apenas visual)
  * - `custom`: Totalmente customizado (usa classes do próprio botão)
  */
-
-// Legado: o container de combo usa esta classe literal, fora do CSS module.
-const COMBO_CONTAINER_CLASS = '$c("container")';
-
 export function AbilityButton({
   type,
   ready = true,
@@ -89,56 +82,33 @@ export function AbilityButton({
 
   if (type === "hold") {
     return (
-      <button
-        className={baseClasses}
-        disabled={locked}
+      <AbilityButtonHold
+        type={type}
         title={title}
-        style={{ ...inlineStyle, touchAction: "none" }}
-        onPointerDown={(e) => {
-          if (locked) return;
-          e.preventDefault();
-          e.currentTarget.setPointerCapture(e.pointerId);
-          onPress?.();
-        }}
-        onPointerUp={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
-          }
-          onRelease?.();
-        }}
-        onPointerCancel={onRelease}
-      >
-        {valueText && (
-          <span className={getAbilityClass("value", customClasses)}>
-            {valueText}
-          </span>
-        )}
-        <AbilityLabel
-          icon={icon}
-          text={label ?? name?.toUpperCase()}
-          customClasses={customClasses}
-        />
-        <CostBadge
-          type={type}
-          costText={costText}
-          valueText={valueText}
-          customClasses={customClasses}
-        />
-        {renderExtra?.beforeLabel}
-      </button>
+        valueText={valueText}
+        icon={icon}
+        label={label}
+        name={name}
+        customClasses={customClasses}
+        costText={costText}
+        renderExtra={renderExtra}
+        onPress={onPress}
+        onRelease={onRelease}
+        locked={locked}
+        baseClasses={baseClasses}
+        inlineStyle={inlineStyle}
+      />
     );
   }
 
   if (type === "combo") {
     return (
-      <div className={`${COMBO_CONTAINER_CLASS} ${className ?? ""}`}>
-        <button
-          className={getAbilityClass("button", customClasses)}
-          onPointerDown={onClick}
-        >
-          {icon}
-        </button>
-      </div>
+      <AbilityButtonCombo
+        className={className}
+        customClasses={customClasses}
+        icon={icon}
+        onClick={onClick}
+      />
     );
   }
 

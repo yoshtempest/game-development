@@ -5,10 +5,7 @@ import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import {
-  PET_STAR_MAX,
-  enhanceFromPetStars,
-} from "@/data/characters/pets/petProgress";
+import { enhanceFromPetStars } from "@/data/characters/pets/petProgress";
 import { canPetEvolve } from "@/gameRules/pets/evolution";
 import type { PetEntry } from "@/hooks/menu/pets/menu/types";
 import type { EquippedItemInfo } from "@/utils/types/player/equipment";
@@ -18,6 +15,7 @@ import {
   highestEligibleStarFor,
   ownedPetQtyByStar,
 } from "./petDetailHelpers";
+import { usePetDetailControls } from "./usePetDetailControls";
 
 type Props = {
   entry: PetEntry;
@@ -152,59 +150,18 @@ export function usePetDetail({ entry, onClose }: Props) {
     return true;
   });
 
-  useEffect(() => {
-    const remove = pushControlsRef.current({
-      onUp: () => {
-        playMoveRef.current();
-        setSelectedStar(
-          (prev) => ((prev - 2 + PET_STAR_MAX) % PET_STAR_MAX) + 1,
-        );
-        return true;
-      },
-      onDown: () => {
-        playMoveRef.current();
-        setSelectedStar((prev) => (prev % PET_STAR_MAX) + 1);
-        return true;
-      },
-      onLeft: () => {
-        playMoveRef.current();
-        setSelectedStar(
-          (prev) => ((prev - 2 + PET_STAR_MAX) % PET_STAR_MAX) + 1,
-        );
-        return true;
-      },
-      onRight: () => {
-        playMoveRef.current();
-        setSelectedStar((prev) => (prev % PET_STAR_MAX) + 1);
-        return true;
-      },
-      onConfirm: () => {
-        if (fusingRef.current) {
-          executeFuseRef.current();
-          return true;
-        }
-        if (equippedInfoRef.current?.id === entryRef.current.id) {
-          unequipPetRef.current();
-        } else {
-          equipPetRef.current();
-        }
-        return true;
-      },
-      onCancel: cancelRef.current,
-      blockGlobalOpen: true,
-    });
-    return remove;
-  }, [
+  usePetDetailControls({
     pushControlsRef,
     playMoveRef,
+    setSelectedStar,
     fusingRef,
-    cancelRef,
+    executeFuseRef,
     equippedInfoRef,
     entryRef,
-    executeFuseRef,
     unequipPetRef,
     equipPetRef,
-  ]);
+    cancelRef,
+  });
 
   useEffect(() => {
     if (!message) return;

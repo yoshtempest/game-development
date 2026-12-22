@@ -17,22 +17,12 @@ import {
   heal,
   rollCrit,
 } from "./combatFormulas";
+import {
+  resolveCombatConfig,
+  type CombatServiceConfig,
+} from "./combatServiceConfig";
 
-export type CombatServiceConfig = {
-  superEffectiveMultiplier?: number;
-  notVeryEffectiveMultiplier?: number;
-  /** Constante de saturação da fórmula de sorte. */
-  luckK?: number;
-  /**
-   * Normaliza o multiplicador elemental pelo número de pares avaliados.
-   *
-   * `true` (padrão) usa média geométrica: uma criatura com duas colunas fortes
-   * bate `1.5^0.5 ≈ 1.22` em vez de `2.25`, e uma com duas fracas cai para
-   * `0.71` em vez de `0.25`. `false` volta ao produto cru, que é o comportamento
-   * histórico do jogo (multi-tipagem vira explosão numérica).
-   */
-  normalizeTypingMultiplier?: boolean;
-};
+export type { CombatServiceConfig };
 
 /**
  * Regras centrais de combate: dano do player, dano recebido por NPCs,
@@ -47,10 +37,11 @@ export class CombatService {
   readonly normalizeTypingMultiplier: boolean;
 
   constructor(config: CombatServiceConfig = {}) {
-    this.superEffectiveMultiplier = config.superEffectiveMultiplier ?? 1.5;
-    this.notVeryEffectiveMultiplier = config.notVeryEffectiveMultiplier ?? 0.5;
-    this.luckK = config.luckK ?? 199;
-    this.normalizeTypingMultiplier = config.normalizeTypingMultiplier ?? true;
+    const resolved = resolveCombatConfig(config);
+    this.superEffectiveMultiplier = resolved.superEffectiveMultiplier;
+    this.notVeryEffectiveMultiplier = resolved.notVeryEffectiveMultiplier;
+    this.luckK = resolved.luckK;
+    this.normalizeTypingMultiplier = resolved.normalizeTypingMultiplier;
   }
 
   // --- Dano do player -------------------------------------------------

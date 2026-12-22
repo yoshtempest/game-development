@@ -1,9 +1,7 @@
 import {
   createContext,
   useContext,
-  useCallback,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -11,19 +9,11 @@ import type {
   AddItemOptions,
   InventoryItem,
 } from "@/utils/types/player/inventory";
-import { useSoundEffects } from "@/contexts/SoundEffectsContext";
-import { useToast } from "@/contexts/ToastContext";
 
 import { INVENTORY_KEY } from "@/data/storageKeys";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
 import { useToggle } from "@/hooks/useToggle";
-import { useQueuedSounds } from "@/hooks/audio/useQueuedSounds";
-import { InventoryService } from "@/services/inventory";
-import {
-  buildGiveItemToast,
-  buildNpcGiveItemToast,
-  buildPickupToast,
-} from "./inventoryHelpers";
+import { useInventoryActions } from "./useInventoryActions";
 
 type InventoryContextType = {
   items: InventoryItem[];
@@ -53,8 +43,6 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     INVENTORY_KEY,
     [],
   );
-  const { playSound } = useSoundEffects();
-  const { showToast } = useToast();
 
   const {
     isOpen,
@@ -65,119 +53,13 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
 
   const [maxSlots, setMaxSlots] = useState(20);
 
-  const inventoryService = useMemo(
-    () => new InventoryService(maxSlots),
-    [maxSlots],
-  );
-
-  /**
-   * Array mais recente da mochila, incluindo mutações desta mesma tick
-   * que o `items` do render ainda não enxerga.
-   *
-   * Ele existe para que a regra rode fora do updater do `setItems`. Um
-   * updater precisa ser puro: o React pode reexecutá-lo (StrictMode em
-   * dev reexecuta sempre), então enfileirar som lá dentro duplica ou
-   * perde evento. Com o ref carregando o resultado adiante, chamadas
-   * encadeadas no mesmo tick — vários `addItem` de um baú, por exemplo —
-   * continuam enxergando umas às outras.
-   */
-  const latestItemsRef = useRef(items);
-  latestItemsRef.current = items;
-
-  const { pushIf } = useQueuedSounds(playSound, items);
-
-  const commit = useCallback(
-    (next: InventoryItem[], sound: SoundId | null) => {
-      latestItemsRef.current = next;
-      pushIf(sound);
-      setItems(next);
-    },
-    [setItems, pushIf],
-  );
-
-  const addItem = useCallback(
-    (item: InventoryItem, options?: AddItemOptions): boolean => {
-      const result = inventoryService.addItem(latestItemsRef.current, item);
-      commit(result.items, result.sound);
-
-      // Toast fora do updater, só quando o item realmente entrou (mochila
-      // cheia não notifica). Só coleta no explore liga a flag — ver
-      // AddItemOptions.
-      if (options?.showToast && result.added) {
-        const toast = buildPickupToast(item.id, item.qty ?? 1);
-        if (toast) showToast(toast);
-      }
-
-      return result.added;
-    },
-    [inventoryService, commit, showToast],
-  );
-
-  const removeItem = useCallback(
-    (id: ItemId, qty = 1) => {
-      const result = inventoryService.removeItem(
-        latestItemsRef.current,
-        id,
-        qty,
-      );
-      commit(result.items, result.sound);
-    },
-    [inventoryService, commit],
-  );
-
-  /** Entrega item a NPC: remove do inventário e exibe toast. */
-  const giveItem = useCallback(
-    (id: ItemId, npcName = "um NPC", qty = 1) => {
-      const result = inventoryService.removeItem(
-        latestItemsRef.current,
-        id,
-        qty,
-      );
-      commit(result.items, result.sound);
-      if (result.removed) {
-        const toast = buildGiveItemToast(id, npcName);
-        if (toast) showToast(toast);
-      }
-    },
-    [inventoryService, commit, showToast],
-  );
-
-  /** NPC entrega item ao jogador: adiciona ao inventário e exibe toast com imagem do NPC. */
-  const npcGiveItem = useCallback(
-    (itemId: ItemId, npcName: string, npcImage?: string) => {
-      const result = inventoryService.addItem(latestItemsRef.current, {
-        id: itemId,
-      });
-      commit(result.items, result.sound);
-      if (result.added) {
-        const toast = buildNpcGiveItemToast(itemId, npcName, npcImage);
-        if (toast) showToast(toast);
-      }
-    },
-    [inventoryService, commit, showToast],
-  );
-
-  const hasItem = useCallback(
-    (id: ItemId) => items.some((item) => item.id === id),
-    [items],
-  );
-
-  const hasSpaceFor = useCallback(
-    (incoming: InventoryItem[]) =>
-      inventoryService.hasSpaceFor(items, incoming),
-    [inventoryService, items],
-  );
+  const actions = useInventoryActions({ items, setItems, maxSlots });
 
   const value = useMemo(
     () => ({
       items,
       setItems,
-      addItem,
-      removeItem,
-      giveItem,
-      npcGiveItem,
-      hasItem,
-      hasSpaceFor,
+      ...actions,
       isOpen,
       openInventory,
       closeInventory,
@@ -188,18 +70,12 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     [
       items,
       setItems,
-      addItem,
-      removeItem,
-      giveItem,
-      npcGiveItem,
-      hasItem,
-      hasSpaceFor,
+      actions,
       isOpen,
       openInventory,
       closeInventory,
       toggleInventory,
       maxSlots,
-      setMaxSlots,
     ],
   );
 

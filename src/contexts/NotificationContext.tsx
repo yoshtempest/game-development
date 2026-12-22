@@ -2,9 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -12,18 +10,12 @@ import {
 import { useUpdate } from "@/contexts/Navbar/UpdateContext";
 
 import {
-  isNotificationSupported,
-  REMINDER_CHECK_INTERVAL_MS,
-  showLocalNotification,
-} from "@/utils/notifications";
-import {
   readEnabled,
   readPermission,
-  shouldSendPlayReminder,
-  stampLastPlayedIfVisible,
-  writeEnabled,
   type NotificationPermissionState,
 } from "./Notification/helpers";
+import { useNotificationEffects } from "./Notification/useNotificationEffects";
+import { toggleNotificationPreference } from "./Notification/toggleNotificationPreference";
 
 export type { NotificationPermissionState };
 
@@ -58,84 +50,13 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const [permission, setPermission] =
     useState<NotificationPermissionState>(readPermission);
   const { status } = useUpdate();
-  const notifiedUpdateRef = useRef(false);
 
   const active = enabled && permission === "granted";
 
-  useEffect(() => {
-    stampLastPlayedIfVisible();
-    document.addEventListener("visibilitychange", stampLastPlayedIfVisible);
-    return () =>
-      document.removeEventListener("visibilitychange", stampLastPlayedIfVisible);
-  }, []);
-
-  useEffect(() => {
-    if (!active) return;
-
-    function checkReminder() {
-      if (!shouldSendPlayReminder(Date.now())) return;
-      void showLocalNotification(
-        "Jomasio Adventures",
-        "Sentimos sua falta! Volte para continuar sua aventura.",
-        "play-reminder",
-      );
-    }
-
-    const interval = window.setInterval(
-      checkReminder,
-      REMINDER_CHECK_INTERVAL_MS,
-    );
-    document.addEventListener("visibilitychange", checkReminder);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", checkReminder);
-    };
-  }, [active]);
-
-  useEffect(() => {
-    if (!active || status !== "available" || notifiedUpdateRef.current) {
-      return;
-    }
-    notifiedUpdateRef.current = true;
-    void showLocalNotification(
-      "Nova versão disponível",
-      "Abra Configurações e toque em \"Atualizar agora\" para receber as novidades.",
-      "app-update",
-    );
-  }, [active, status]);
+  useNotificationEffects(active, status);
 
   const toggleNotifications = useCallback(() => {
-    if (!isNotificationSupported()) {
-      setPermission("unsupported");
-      return;
-    }
-
-    if (enabled) {
-      setEnabled(false);
-      writeEnabled(false);
-      return;
-    }
-
-    if (Notification.permission === "granted") {
-      setPermission("granted");
-      setEnabled(true);
-      writeEnabled(true);
-      return;
-    }
-
-    if (Notification.permission === "denied") {
-      setPermission("denied");
-      return;
-    }
-
-    void Notification.requestPermission()
-      .then((result) => {
-        setPermission(result);
-        const granted = result === "granted";
-        setEnabled(granted);
-        writeEnabled(granted);
-      })
-      .catch(() => setPermission(readPermission()));
+    toggleNotificationPreference({ enabled, setEnabled, setPermission });
   }, [enabled]);
 
   const value = useMemo(

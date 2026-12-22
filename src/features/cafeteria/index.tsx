@@ -1,26 +1,18 @@
-import { useMemo, useState, useCallback } from "react";
-import { useLocation } from "react-router";
+import { useMemo } from "react";
 
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { CAFETERIA_SCENES } from "@/scenes/cafeteria";
-import { createCafeteria } from "@/interactions/cafeteria";
 import { CAFETERIA_RETURN_KEY } from "@/data/storageKeys";
-import { CAFETERIA_FRIDGE, CAFETERIA_STOVE } from "@/data/containers";
-
-import { useInventory } from "@/contexts/Navbar/InventoryContext";
-import { useQuestActions } from "@/hooks/quest/useQuestActions";
-import { useFlags } from "@/contexts/FlagContext";
-import { useGroundItems } from "@/contexts/Item/GroundItemContext";
-import { usePlayer } from "@/contexts/PlayerContext";
+import { INTERACTION_LABELS } from "@/data/messages";
 
 import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncounter";
 import { useMahoragaEncounter } from "@/hooks/events/useMahoragaEncounter";
-import { useContainer } from "@/hooks/container/useContainer";
-
-import { INTERACTION_LABELS } from "@/data/messages";
 import { useFoodPlateEncounter } from "@/hooks/scene/foodPlateEncounter/useFoodPlateEncounter";
+
 import { CafeteriaOverlays } from "./components/CafeteriaOverlays";
 import { buildSceneWithRapariga } from "./sceneWithRapariga";
+import { useCafeteriaInteractions } from "./useCafeteriaInteractions";
+import { CAFETERIA_ENCOUNTER_OPTIONS } from "./cafeteriaEncounters";
 
 type Props = {
   sceneId: SceneId;
@@ -37,123 +29,10 @@ export function CafeteriaScene({ sceneId }: Props) {
     [scene, foodPlateEncounter],
   );
 
-  const { addItem, hasItem, removeItem, giveItem, npcGiveItem } =
-    useInventory();
-  const { progressQuest } = useQuestActions();
-  const { setFlag } = useFlags();
-  const { addLoot } = useGroundItems();
-  const { player } = usePlayer();
-  const location = useLocation();
+  const { popup, setPopup, fridge, stove, interactions } =
+    useCafeteriaInteractions();
 
-  const [popup, setPopup] = useState<string | null>(null);
-
-  const fridge = useContainer({
-    storageKey: CAFETERIA_FRIDGE.storageKey,
-    defaultSlots: CAFETERIA_FRIDGE.defaultSlots,
-    size: CAFETERIA_FRIDGE.size,
-    cols: CAFETERIA_FRIDGE.cols,
-    onPickup: (_index, slot) => {
-      addItem(slot, { showToast: true });
-      setFlag("picked_sausage");
-      progressQuest("go_cafeteria", 1);
-      return true;
-    },
-  });
-
-  const stove = useContainer({
-    storageKey: CAFETERIA_STOVE.storageKey,
-    defaultSlots: CAFETERIA_STOVE.defaultSlots,
-    size: CAFETERIA_STOVE.size,
-    cols: CAFETERIA_STOVE.cols,
-    respawn: CAFETERIA_STOVE.respawn,
-    onPickup: (_index, slot) => {
-      addItem(slot, { showToast: true });
-      setFlag("picked_food_plate");
-      progressQuest("go_cafeteria", 1);
-      return true;
-    },
-  });
-
-  // Interação para dropar foodPlate no chão
-  const dropFoodPlate = useCallback(() => {
-    if (!hasItem("foodPlate")) {
-      setPopup("Você não tem prato de comida para deixar no chão.");
-      return;
-    }
-    removeItem("foodPlate", 1);
-    const locationId = location.pathname ?? "cafeteria";
-    addLoot(locationId, Math.floor(player.gridX), Math.floor(player.gridY), [
-      { id: "foodPlate", qty: 1, droppedAt: Date.now() },
-    ]);
-    setPopup(
-      "Você deixou o prato de comida no chão. Cuidado para não estragar!",
-    );
-  }, [
-    hasItem,
-    removeItem,
-    addLoot,
-    player.gridX,
-    player.gridY,
-    location.pathname,
-  ]);
-
-  const interactions = useMemo(
-    () =>
-      createCafeteria({
-        hasItem,
-        addItem,
-        removeItem,
-        giveItem,
-        npcGiveItem,
-        setPopup,
-        progressQuest,
-        openContainer: (container?: string) => {
-          if (container === "fridge") {
-            fridge.open();
-            return;
-          }
-          if (container === "stove") {
-            stove.open();
-            return;
-          }
-        },
-        dropFoodPlate,
-      }),
-    [
-      addItem,
-      hasItem,
-      removeItem,
-      giveItem,
-      npcGiveItem,
-      setPopup,
-      progressQuest,
-      fridge,
-      stove,
-      dropFoodPlate,
-    ],
-  );
-
-  useRandomEncounter({
-    storageKey: CAFETERIA_RETURN_KEY,
-    blockedTiles: [
-      { x: 4, y: 4 },
-      { x: 4, y: 3 },
-      { x: 12, y: 3 },
-      { x: 12, y: 4 },
-      { x: 8, y: 10 },
-      { x: 8, y: 2 },
-      { x: 8, y: 3 },
-    ],
-    encounters: [
-      { route: "/battle/rice", weight: 1 },
-      { route: "/battle/piupiu", weight: 1 },
-      { route: "/battle/goat", weight: 1 },
-    ],
-    npcLevelRange: [4, 8],
-    alfaChance: 0.005,
-    locationId: "cafeteria",
-  });
-
+  useRandomEncounter(CAFETERIA_ENCOUNTER_OPTIONS);
   useMahoragaEncounter({ storageKey: CAFETERIA_RETURN_KEY });
 
   if (!scene) {

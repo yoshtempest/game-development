@@ -18,6 +18,7 @@ import {
   getHighestOwnedProfessionTier,
   isProfessionTierOwned,
 } from "./professionDetailHelpers";
+import { useProfessionDetailControls } from "./useProfessionDetailControls";
 
 const TIER_COUNT = PROFESSION_TIER_COUNT;
 
@@ -146,38 +147,16 @@ export function useProfessionDetail({ profession, config, onClose }: Props) {
   const playCloseRef = useLatestRef(playClose);
   const pushControlsRef = useLatestRef(pushControls);
 
-  useEffect(() => {
-    const remove = pushControlsRef.current({
-      onUp: () => {
-        playMoveRef.current();
-        setSelectedIndex((prev) => (prev - 1 + TIER_COUNT) % TIER_COUNT);
-        return true;
-      },
-      onDown: () => {
-        playMoveRef.current();
-        setSelectedIndex((prev) => (prev + 1) % TIER_COUNT);
-        return true;
-      },
-      onConfirm: () => {
-        craftTierRef.current(selectedIndexRef.current);
-        return true;
-      },
-      onCancel: () => {
-        playCloseRef.current();
-        onCloseRef.current();
-        return true;
-      },
-      blockGlobalOpen: true,
-    });
-    return remove;
-  }, [
+  useProfessionDetailControls({
+    pushControlsRef,
     playMoveRef,
     playCloseRef,
-    pushControlsRef,
     craftTierRef,
     onCloseRef,
     selectedIndexRef,
-  ]);
+    setSelectedIndex,
+    tierCount: TIER_COUNT,
+  });
 
   useEffect(() => {
     if (!message) return;

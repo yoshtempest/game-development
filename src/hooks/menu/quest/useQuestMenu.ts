@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useQuests } from "@/contexts/Navbar/QuestContext";
-import { gridMove } from "@/gameRules/menu/navigation";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
@@ -11,8 +10,7 @@ import { useQuestItems } from "./useQuestItems";
 import type { QuestTab } from "@/utils/types/player/quest";
 import { QUEST_TABS, TAB_COUNT } from "@/data/quests/tabs";
 import { findQuestForCard, grantQuestReward } from "./questMenuActions";
-
-const COLS = 3;
+import { useQuestMenuControls } from "./useQuestMenuControls";
 
 export function useQuestMenu(
   isOpen: boolean,
@@ -117,63 +115,17 @@ export function useQuestMenu(
     [playMoveRef],
   );
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const controls = {
-      onRight: () => {
-        playMoveRef.current();
-        setSelectedIndex((prev) => {
-          if (prev < TAB_COUNT) {
-            return (prev + 1) % TAB_COUNT;
-          }
-          return gridMove(prev, COLS, "right", totalItems);
-        });
-      },
-
-      onLeft: () => {
-        playMoveRef.current();
-        setSelectedIndex((prev) => {
-          if (prev < TAB_COUNT) {
-            return (prev - 1 + TAB_COUNT) % TAB_COUNT;
-          }
-          return gridMove(prev, COLS, "left", totalItems);
-        });
-      },
-
-      onDown: () => {
-        if (totalCards === 0) return;
-        playMoveRef.current();
-        setSelectedIndex((prev) => {
-          if (prev < TAB_COUNT) {
-            return TAB_COUNT;
-          }
-          return gridMove(prev, COLS, "down", totalItems);
-        });
-      },
-
-      onUp: () => {
-        playMoveRef.current();
-        setSelectedIndex((prev) => {
-          if (prev < TAB_COUNT) return prev;
-          const next = gridMove(prev, COLS, "up", totalItems);
-          if (next < TAB_COUNT) {
-            return QUEST_TABS.indexOf(activeTab);
-          }
-          return next;
-        });
-      },
-
-      onConfirm: () => {
-        return handleUseItemRef.current(selectedIndexRef.current);
-      },
-
-      blockGlobalOpen: true,
-    };
-
-    const remove = pushControlsRef.current(controls);
-    return () => remove();
-  }, [isOpen, totalItems, totalCards, activeTab, playMoveRef, pushControlsRef]);
+  useQuestMenuControls({
+    isOpen,
+    activeTab,
+    totalItems,
+    totalCards,
+    playMoveRef,
+    pushControlsRef,
+    handleUseItemRef,
+    selectedIndexRef,
+    setSelectedIndex,
+  });
 
   // Sync activeTab when selectedIndex moves across tabs
   useEffect(() => {

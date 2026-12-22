@@ -8,6 +8,7 @@ import {
   getKeyboardOffset,
   type JoystickDir,
 } from "./joystickMath";
+import { DpadArrows } from "./DpadArrows";
 
 type Dir = JoystickDir;
 
@@ -151,18 +152,7 @@ export function JoystickMovement({
       onPointerCancel={handleEnd}
     >
       <div ref={innerRef} className="inner" />
-      <div
-        className={`dpadArrow dpadArrowUp ${pressed.has("up") ? "dpadArrowActive" : ""}`}
-      />
-      <div
-        className={`dpadArrow dpadArrowDown ${pressed.has("down") ? "dpadArrowActive" : ""}`}
-      />
-      <div
-        className={`dpadArrow dpadArrowLeft ${pressed.has("left") ? "dpadArrowActive" : ""}`}
-      />
-      <div
-        className={`dpadArrow dpadArrowRight ${pressed.has("right") ? "dpadArrowActive" : ""}`}
-      />
+      <DpadArrows pressed={pressed} />
     </div>
   );
 }

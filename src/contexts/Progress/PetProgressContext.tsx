@@ -1,7 +1,7 @@
 import {
   createContext,
-  useContext,
   useCallback,
+  useContext,
   useMemo,
   type ReactNode,
 } from "react";
@@ -12,7 +12,6 @@ import {
   PET_DEFAULT_PROGRESS,
   normalizePetProgress,
 } from "@/data/characters/pets/petProgress";
-import { getPetClass } from "@/utils/character/petProgress";
 import { useCompressedStorage } from "@/hooks/useCompressedStorage";
 import { useQueuedSounds } from "@/hooks/audio/useQueuedSounds";
 import {
@@ -22,14 +21,11 @@ import {
   type PetsAffinity,
 } from "@/data/characters/pets/petAffinity";
 import {
-  applyBattleWin,
-  applyPetting,
-  getLocalDateKey,
-} from "@/gameRules/pets/affinity";
-import { applyPetXP } from "./petProgressHelpers";
+  usePetProgressActions,
+  type PetPettingOutcome,
+} from "./usePetProgressActions";
 
-/** Resultado de `petPet`, para o menu escolher a mensagem e o som. */
-export type PetPettingOutcome = "affinityUp" | "maxAffinity" | "dailyLimit";
+export type { PetPettingOutcome };
 
 type ContextType = {
   petProgress: PetsProgress;
@@ -72,41 +68,6 @@ export function PetProgressProvider({ children }: { children: ReactNode }) {
     [petProgress],
   );
 
-  const addPetXP = useCallback(
-    (petId: string, stars: number, amount: number) => {
-      if (amount <= 0) return;
-
-      setPetProgress((prev) => {
-        clear();
-
-        const current = prev[petId]?.[stars] ?? PET_DEFAULT_PROGRESS;
-        const next = applyPetXP(current, amount, getPetClass(petId), () =>
-          push("levelUp"),
-        );
-
-        return {
-          ...prev,
-          [petId]: {
-            ...prev[petId],
-            [stars]: next,
-          },
-        };
-      });
-    },
-    [setPetProgress, clear, push],
-  );
-
-  const resetPetProgress = useCallback(
-    (petId: string, stars: number) => {
-      setPetProgress((prev) => {
-        const byStar = { ...prev[petId] };
-        delete byStar[stars];
-        return { ...prev, [petId]: byStar };
-      });
-    },
-    [setPetProgress],
-  );
-
   const [petAffinity, setPetAffinity] = useCompressedStorage<PetsAffinity>(
     PET_AFFINITY_KEY,
     {},
@@ -118,48 +79,23 @@ export function PetProgressProvider({ children }: { children: ReactNode }) {
     [petAffinity],
   );
 
-  const petPet = useCallback(
-    (petId: string): PetPettingOutcome => {
-      const current = petAffinity[petId] ?? PET_AFFINITY_DEFAULT_ENTRY;
-      const result = applyPetting(current, getLocalDateKey());
-      if (!result.ok) return "dailyLimit";
-      setPetAffinity((prev) => ({ ...prev, [petId]: result.entry }));
-      return result.entry.value > current.value ? "affinityUp" : "maxAffinity";
-    },
-    [petAffinity, setPetAffinity],
-  );
-
-  const registerPetBattleWin = useCallback(
-    (petId: string) => {
-      setPetAffinity((prev) => ({
-        ...prev,
-        [petId]: applyBattleWin(prev[petId] ?? PET_AFFINITY_DEFAULT_ENTRY),
-      }));
-    },
-    [setPetAffinity],
-  );
+  const actions = usePetProgressActions({
+    setPetProgress,
+    clearSounds: clear,
+    pushLevelUp: push,
+    petAffinity,
+    setPetAffinity,
+  });
 
   const value = useMemo(
     () => ({
       petProgress,
       getPetProgress,
-      addPetXP,
-      resetPetProgress,
       petAffinity,
       getPetAffinity,
-      petPet,
-      registerPetBattleWin,
+      ...actions,
     }),
-    [
-      petProgress,
-      getPetProgress,
-      addPetXP,
-      resetPetProgress,
-      petAffinity,
-      getPetAffinity,
-      petPet,
-      registerPetBattleWin,
-    ],
+    [petProgress, getPetProgress, petAffinity, getPetAffinity, actions],
   );
 
   return (

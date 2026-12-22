@@ -14,9 +14,8 @@ import {
 } from "@/services/save/slotManager";
 import type { SaveItem, ConfirmScreen } from "@/services/save/saveItem";
 import type { SaveTab } from "@/data/saves/tabs";
-import { SAVE_TABS, SAVE_TAB_COUNT } from "@/data/saves/tabs";
-
 import { resumeRouteForSlot, buildSaveItems } from "./useSaveHelpers";
+import { useSaveControls } from "./useSaveControls";
 
 /**
  * Controls for the save menu: slot list, slot switching, deletion and replays.
@@ -175,90 +174,20 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
     if (selectedIndex >= items.length) setSelectedIndex(0);
   }, [items, selectedIndex]);
 
-  useEffect(() => {
-    const remove = pushControls({
-      onUp: () => {
-        playMoveRef.current();
-
-        if (isOnTabRef.current) return;
-
-        if (confirmDeleteRef.current !== "none") return;
-
-        if (activeTabRef.current === "replays") {
-          setIsOnTab(true);
-          return;
-        }
-
-        if (selectedIndexRef.current === 0) {
-          setIsOnTab(true);
-          return;
-        }
-
-        setSelectedIndex((prev) => prev - 1);
-      },
-      onDown: () => {
-        playMoveRef.current();
-
-        if (isOnTabRef.current) {
-          setIsOnTab(false);
-          setSelectedIndex(0);
-          return;
-        }
-
-        if (confirmDeleteRef.current !== "none") return;
-
-        if (activeTabRef.current === "replays") return;
-
-        const count = itemsRef.current.length;
-        setSelectedIndex((prev) => (prev + 1) % count);
-      },
-      onLeft: () => {
-        if (!isOnTabRef.current) return;
-        playMoveRef.current();
-        setActiveTab((prev) => {
-          const currentIdx = SAVE_TABS.indexOf(prev);
-          return SAVE_TABS[(currentIdx - 1 + SAVE_TAB_COUNT) % SAVE_TAB_COUNT]!;
-        });
-        setSelectedIndex(0);
-      },
-      onRight: () => {
-        if (!isOnTabRef.current) return;
-        playMoveRef.current();
-        setActiveTab((prev) => {
-          const currentIdx = SAVE_TABS.indexOf(prev);
-          return SAVE_TABS[(currentIdx + 1) % SAVE_TAB_COUNT]!;
-        });
-        setSelectedIndex(0);
-      },
-      onConfirm: (): boolean => {
-        if (isOnTabRef.current) return true;
-        return confirmAtRef.current(selectedIndexRef.current);
-      },
-      onCancel: (): boolean => {
-        if (confirmDeleteRef.current !== "none") {
-          setConfirmDelete("none");
-          setSelectedIndex(0);
-          return true;
-        }
-        // Let navbar layer handle — returns to menu, not closes everything
-        return false;
-      },
-      blockGlobalOpen: true,
-    });
-
-    return remove;
-  }, [
+  useSaveControls({
     pushControls,
     activeTabRef,
-    closeNavbarRef,
     confirmDeleteRef,
     isOnTabRef,
     itemsRef,
     playMoveRef,
-    playSelectRef,
     selectedIndexRef,
-    setModeRef,
-  ]);
+    setActiveTab,
+    setConfirmDelete,
+    setIsOnTab,
+    setSelectedIndex,
+    confirmAtRef,
+  });
 
   useEffect(() => {
     if (!listRef?.current) return;
