@@ -4,6 +4,8 @@ import type {
   DomainClashState,
 } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { DOMAIN_CLASH_MS } from "@/hooks/battle/pvp/usePvpDomainClash";
+import { hideBrokenImage } from "@/utils/hideBrokenImage";
+import { playerPath } from "@/utils/paths";
 import styles from "./styles.module.css";
 
 type PendingIncoming = {
@@ -121,6 +123,13 @@ export function DomainClashOverlay({
           {left.art ? (
             <img className={`${styles.art} ${styles.artTop}`} src={left.art} alt={left.name} draggable={false} />
           ) : null}
+          <img
+            className={`${styles.character} ${styles.characterTop}`}
+            src={playerPath(`/${left.character}/expressions/default.webp`)}
+            alt=""
+            draggable={false}
+            onError={hideBrokenImage}
+          />
           <div className={`${styles.sideInfo} ${styles.sideInfoTop}`}>
             <span className={styles.sideName}>{left.name}</span>
             <strong className={styles.sideScore}>{leftScore}</strong>
@@ -136,6 +145,13 @@ export function DomainClashOverlay({
           {right.art ? (
             <img className={`${styles.art} ${styles.artBottom}`} src={right.art} alt={right.name} draggable={false} />
           ) : null}
+          <img
+            className={`${styles.character} ${styles.characterBottom}`}
+            src={playerPath(`/${right.character}/expressions/default.webp`)}
+            alt=""
+            draggable={false}
+            onError={hideBrokenImage}
+          />
           <div className={`${styles.sideInfo} ${styles.sideInfoBottom}`}>
             <span className={styles.sideName}>{right.name}</span>
             <strong className={styles.sideScore}>{rightScore}</strong>
