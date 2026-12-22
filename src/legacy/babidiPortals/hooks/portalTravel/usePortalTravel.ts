@@ -55,6 +55,7 @@ export function usePortalTravel({
   disarmedRef,
   obstaclesRef,
   playSoundRef,
+  onPlayerTeleport,
 }: Props) {
   // Visual de queda por atravessar um portal suspenso.
   const [landing, setLanding] = useState(false);
@@ -117,6 +118,7 @@ export function usePortalTravel({
       landingUntilRef.current = now + BabidiPortalConstants.LANDING_MS;
     }
     playSoundRef.current("portalTeleport");
+    onPlayerTeleport?.(dest);
   }
 
   /**

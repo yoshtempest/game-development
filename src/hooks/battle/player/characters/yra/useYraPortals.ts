@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 
+import { YraConstants } from "@/data/characters/yra/seals";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { usePortalTravel } from "@/legacy/babidiPortals/hooks/portalTravel/usePortalTravel";
 import { usePortalLocks } from "@/legacy/babidiPortals/hooks/usePortalLocks";
@@ -32,6 +33,10 @@ export function useYraPortals({
   timeRef,
   freezeActionsUntilRef,
   playSound,
+  playerHP,
+  playerMaxHp,
+  setPlayerHP,
+  spawnDamageNumber,
 }: YraPortalsProps) {
   const [portals, setPortals] = useState<readonly BabidiPortal[]>([]);
   const portalsRef = useRef<BabidiPortal[]>([]);
@@ -44,6 +49,18 @@ export function useYraPortals({
     timeRef,
     freezeActionsUntilRef,
   });
+
+  /** Atravessar cura a Yra; caída ou com a vida cheia, não há o que curar. */
+  function healOnTeleport({ x, y }: BabidiPortal) {
+    if (playerHP <= 0 || playerHP >= playerMaxHp) return;
+    const amount = Math.max(
+      1,
+      Math.round(playerMaxHp * YraConstants.PORTAL_HEAL_RATIO),
+    );
+    setPlayerHP((hp) => (hp <= 0 ? hp : Math.min(playerMaxHp, hp + amount)));
+    spawnDamageNumber(amount, x, y - 40, "heal");
+  }
+
   const travel = usePortalTravel({
     player,
     setPlayer,
@@ -58,6 +75,7 @@ export function useYraPortals({
     disarmedRef,
     obstaclesRef: useLatestRef(obstacles ?? []),
     playSoundRef: useLatestRef(playSound),
+    onPlayerTeleport: healOnTeleport,
   });
 
   const commit = useCallback((next: BabidiPortal[]) => {

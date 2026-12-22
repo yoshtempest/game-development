@@ -53,7 +53,7 @@ export const YRA_ACTIVE_ABILITIES: ActiveAbility[] = [
     "yraPortal",
     "Portal d'Água",
     "Preparar > Misturar > Canalizar",
-    "Abre um portal onde ela está. Com dois abertos, quem entra em um sai no outro. Um terceiro portal substitui o mais antigo.",
+    `Abre um portal onde ela está. Com dois abertos, quem entra em um sai no outro, e a Yra cura ${YraConstants.PORTAL_HEAL_RATIO * 100}% da vida máxima a cada travessia. Um terceiro portal substitui o mais antigo.`,
   ),
   sealSpell(
     "yraVortex",

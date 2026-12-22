@@ -9,6 +9,7 @@ import type {
 import type { YraEffect } from "@/gameRules/battle/characters/yra/sealEffects";
 import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { BabidiPortal } from "@/legacy/babidiPortals/types";
+import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { PlaySound } from "@/utils/types/audio";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
@@ -33,6 +34,10 @@ export type YraPortalsProps = {
   timeRef: RefObject<TimeEffect[]>;
   freezeActionsUntilRef: RefObject<number>;
   playSound: PlaySound;
+  playerHP: number;
+  playerMaxHp: number;
+  setPlayerHP: Dispatch<SetStateAction<number>>;
+  spawnDamageNumber: SpawnDamageFn;
 };
 
 export type YraSealsProps = YraPortalsProps & {

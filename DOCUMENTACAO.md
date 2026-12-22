@@ -136,7 +136,7 @@ O escopo atual abrange:
 | RF60 | Cada magia dos magos acumula carga sozinha em três barrinhas, um nível a cada 5s até o nível 3 (15s); usar gasta toda a carga, e o nível aumenta dano, tamanho, chance de status e custo de mana | Alta |
 | RF61 | Fundir elementos soma as propriedades deles nas magias do kit principal e encarece a mana em 0,75x por elemento extra (1,75x com dois, 2,5x com três) | Alta |
 | RF62 | A Yra tem uma habilidade só, "Preparar", que abre os selos Conjurar, Derramar, Focar e Misturar. Escolher um deles a faz canalizar, assumir a pose do selo e lançar a magia: lâminas em leque, jato que empurra, prisão no inimigo mais próximo ou, em Misturar, um segundo par de selos (Canalizar abre um portal, Conjurar cria um vórtice que arremessa o inimigo para cima e causa dano). A mana só é cobrada quando a magia sai | Alta |
-| RF63 | O portal da Yra abre onde ela está; com dois abertos, quem entra em um (ela, inimigos, aliados, pet e projéteis) sai no outro e só volta a atravessar depois de sair do portal. Um terceiro portal substitui o mais antigo, e os portais somem no fim da luta | Alta |
+| RF63 | O portal da Yra abre onde ela está; com dois abertos, quem entra em um (ela, inimigos, aliados, pet e projéteis) sai no outro e só volta a atravessar depois de sair do portal. Cada travessia cura a Yra em 4% da vida máxima. Um terceiro portal substitui o mais antigo, e os portais somem no fim da luta | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

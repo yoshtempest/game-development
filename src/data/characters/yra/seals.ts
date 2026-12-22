@@ -98,6 +98,9 @@ export const YraConstants = {
   BEAM_HAND_HEIGHT_PX: 88,
   BEAM_HEIGHT_PX: 40,
 
+  /** Fração da vida máxima que ela cura cada vez que atravessa um portal. */
+  PORTAL_HEAL_RATIO: 0.04,
+
   /** Alcance da prisão e do vórtice: a arena toda, mirando o mais próximo. */
   TARGET_RANGE_PX: 900,
   CAGE_MS: 2500,

@@ -23,4 +23,6 @@ export type Props = {
   disarmedRef: RefObject<Set<string>>;
   obstaclesRef: RefObject<BattleObstacle[]>;
   playSoundRef: RefObject<PlaySound>;
+  /** O player acabou de sair no portal de destino. */
+  onPlayerTeleport?: (dest: BabidiPortal) => void;
 };
