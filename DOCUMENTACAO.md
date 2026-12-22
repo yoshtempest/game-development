@@ -144,6 +144,7 @@ O escopo atual abrange:
 | RF68 | A Expansão de Domínio do SrGuaxinim (12 s) pisca o fundo com o `expansion.webp` por 1 s, some com a arte aos 2 s e deixa o fundo da batalha em tons de cinza até fechar. Daí em diante nasce um carrinho-bomba a cada 300 ms, alternando esquerda e direita e sempre fora da tela; ele corre até o inimigo principal, para sem ocupar o lugar de outro, pisca por 0,5 s e explode em área (0,5x o ataque básico, sem render carga). O mundo não para | Alta |
 | RF69 | O som de ataque do personagem só toca em ataque básico que acerta um inimigo; dano de habilidade não o dispara (o ORA do SrGuaxinim é o ataque básico dele e conta) | Média |
 | RF70 | Dentro do Machine Gama, a bomba, a rede e o Modo Tóxico do Babidi somem da barra de habilidades e dos atalhos; voltam quando ele retorna à própria forma | Alta |
+| RF71 | O ataque básico do Machine Gama é só a rajada de mísseis que sai da cabeça dele: não abre portal nem dispara junto o ataque básico do Babidi | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

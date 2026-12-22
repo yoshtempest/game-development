@@ -909,6 +909,9 @@ export function useBattleCombat({
       }),
     handlePlayerHit: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
+      // O ataque do Machine Gama é só a rajada de `attack`: seguir daqui
+      // soltaria junto o básico do Babidi, com o míssil saindo do portal.
+      if (player.machineGamaControl) return;
       handlePlayerHit();
     },
     playerState: player.state,
