@@ -84,5 +84,6 @@ export type BattleSystemProps = {
    */
   lethalProtectionRef?: React.RefObject<boolean>;
   machineGamaShieldRef?: React.RefObject<number>;
+  onMachineGamaHit?: (hp: number) => void;
   onMachineGamaBreak?: () => void;
 };

@@ -172,6 +172,7 @@ export function useBattleCombat({
     incrementDamageDealt,
     machineGamaShieldRef,
     machineGamaBreakRef,
+    machineGamaHitRef,
     executePetSkillRef,
     srGuaxinimOraMultiplierRef,
     cancelSpecialIntroRef,
@@ -1316,6 +1317,7 @@ export function useBattleCombat({
     usable: babidiDomainUsable,
     machineGama: babidiMachineGama,
     machineGamaShield: babidiMachineGamaShield,
+    hitMachineGama: babidiHitMachineGama,
     breakMachineGama: babidiBreakMachineGama,
     machineGamaControl: babidiMachineGamaControl,
   } = useBabidiDomainExpansion({
@@ -1336,6 +1338,7 @@ export function useBattleCombat({
   });
 
   machineGamaBreakRef.current = babidiBreakMachineGama;
+  machineGamaHitRef.current = babidiHitMachineGama;
 
   const babidiMachineGamaSelfDestruct = useCallback(() => {
     if (!player.machineGamaControl) return;
@@ -1363,25 +1366,28 @@ export function useBattleCombat({
     });
   }, [freezeActionsUntilRef, isPausedRef, setPlayer]);
 
-  // Machine Gama: consumo de energia dimensional enquanto flutua.
+  // Propulsores gastam a energia dimensional enquanto o Machine Gama flutua;
+  // sem energia ele cai, mas continua sob controle: quem o tira da luta é a
+  // vida dele (#709). Descontar com ele no chão encerrava a forma em segundos.
+  const thrustersOn = !!player.machineGamaControl && !!player.machineGamaThrusters;
+  const { setDelicia, delicia } = battle;
   useEffect(() => {
-    if (!player.machineGamaControl) return;
+    if (!thrustersOn) return;
     const interval = setInterval(() => {
-      battle.setDelicia((d) => {
-        if (d <= 0) {
-          setPlayer((p) => ({
-            ...p,
-            machineGamaControl: false,
-            machineGamaThrusters: false,
-            state: "falling",
-          }));
-          return 0;
-        }
-        return d - 1;
-      });
+      if (isPausedRef.current) return;
+      setDelicia((d) => Math.max(0, d - 1));
     }, 100);
     return () => clearInterval(interval);
-  }, [player.machineGamaControl, battle, setPlayer]);
+  }, [thrustersOn, setDelicia, isPausedRef]);
+
+  useEffect(() => {
+    if (!thrustersOn || delicia > 0) return;
+    setPlayer((p) => ({
+      ...p,
+      machineGamaThrusters: false,
+      state: "falling",
+    }));
+  }, [thrustersOn, delicia, setPlayer]);
 
   // Domínio Machine Gama: mísseis automáticos que saem da cabeça dele, esteja
   // ele chegando sozinho ou já sob controle. Lê a posição por ref: com o player
