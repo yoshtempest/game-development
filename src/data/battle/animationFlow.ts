@@ -86,6 +86,8 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // Emote/taunt (sem dano): idle2 → idle3 → idle. Qualquer ação sobrescreve.
   idle2: { next: "idle3", duration: SIX_HUNDRED_MS },
   idle3: { next: "idle", duration: SIX_HUNDRED_MS },
+  // Sentado: fica na pose até o jogador agir ou apanhar.
+  sitting: null,
 
   // Genki Dama do ematron: estados controlados pelo hold (useEmatronGenkiDama),
   // não avançam sozinhos — o hook troca os sprites conforme a fase.

@@ -1000,11 +1000,12 @@ export function useBattleScene({
     maugreloPhase2State: npc.ai?.maugrelo?.phase2State,
   });
 
-  const { emoteAvailable, emoteUsable, emotePress } = useEmote({
-    player,
-    setPlayer,
-    blocked: vastolordActive,
-  });
+  const { emoteAvailable, emoteUsable, emotePress, sitAvailable, sitPress } =
+    useEmote({
+      player,
+      setPlayer,
+      blocked: vastolordActive,
+    });
 
   // O emote saiu da barra de habilidades: a cena apenas publica a ação já
   // validada para o menu flutuante de animações, que a oferece enquanto esta
@@ -1013,6 +1014,8 @@ export function useBattleScene({
     available: emoteAvailable,
     usable: emoteUsable,
     trigger: emotePress,
+    sitAvailable,
+    sit: sitPress,
   });
 
   return buildBattleSceneApi({
