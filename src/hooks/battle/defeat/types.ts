@@ -1,6 +1,6 @@
 import type { CharacterId } from "@/data/characters/list";
 import type { Enchantment } from "@/data/equipment/enchantments";
-import type { useChargeAttack } from "@/hooks/battle/charge/attack/useAttack";
+import type { useChargeEnergy } from "@/hooks/battle/charge/useChargeEnergy";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
 import type { RefObject } from "react";
@@ -19,7 +19,7 @@ export type Props = {
   pauseDurationRef: RefObject<number>;
   runDefeatRef: RefObject<() => void>;
   resetRewind: () => void;
-  charge: ReturnType<typeof useChargeAttack>;
+  charge: ReturnType<typeof useChargeEnergy>;
   startRecording: () => void;
   resetVastolord: () => void;
   vastolordUsedRef: RefObject<boolean>;
