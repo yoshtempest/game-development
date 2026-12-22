@@ -303,6 +303,7 @@ export function useBattleScene({
     vastolordActiveRef,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
   } = useBattlePresentation({
     setup,
     audioSrc,
@@ -554,6 +555,7 @@ export function useBattleScene({
     babidiPassiveActive: babidiPassive.active,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
     vastolordActive,
     transformationFrame,
     extendVastolordRef,

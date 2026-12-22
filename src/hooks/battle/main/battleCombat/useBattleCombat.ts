@@ -91,6 +91,7 @@ export function useBattleCombat({
   babidiPassiveActive = false,
   vastolordMultiplierRef,
   bankaiActiveRef,
+  berserkerMultiplierRef,
   vastolordActive,
   transformationFrame,
   extendVastolordRef,
@@ -229,6 +230,7 @@ export function useBattleCombat({
     babidiPassiveActive,
     vastolordMultiplierRef,
     bankaiActiveRef,
+    berserkerMultiplierRef,
     vastolordActive,
     transformationFrame,
     extendVastolordRef,
@@ -295,13 +297,17 @@ export function useBattleCombat({
    * Yvel (que cobra antes) porque a stamina regenera rápido e é gasta o tempo
    * todo — cobrar uma invocação que o hitstop recusou seria punição invisível.
    */
+  const berserkerActive = battle.berserker.active;
   const handleGrimoire = useCallback(() => {
+    // A armadura é da espada: trocar de arma com ela fechada deixaria o
+    // dano guardado sem dono.
+    if (berserkerActive) return;
     const mana = battleManaRef.current;
     if (mana && mana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST) return;
     if (!cycleSamuelWeapon()) return;
     mana?.consumeMana(SAMUEL_GRIMOIRE_STAMINA_COST);
     onAbilityUsed();
-  }, [battleManaRef, cycleSamuelWeapon, onAbilityUsed]);
+  }, [battleManaRef, berserkerActive, cycleSamuelWeapon, onAbilityUsed]);
 
   const handleSigiloSelect = useCallback(
     (arm: string) => {
