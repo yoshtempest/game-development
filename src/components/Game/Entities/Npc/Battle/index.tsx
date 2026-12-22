@@ -12,6 +12,7 @@ import { useHitFlash } from "@/hooks/battle/visuals/useHitFlash";
 import { usePushedPose } from "@/hooks/battle/visuals/usePushedPose";
 import { hasPushedSprite } from "@/data/npc";
 import { isPetFollowSpritePath } from "@/utils/character/petVisuals";
+import { NpcMotion } from "@/components/Game/Entities/Npc/Motion";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
 import {
@@ -171,6 +172,9 @@ export function NPCBattle({
   const holeX = direction === "right" ? 28 : 72;
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
+  // Parado e vivo: só aí o corpo respira, como o do player.
+  const isIdle = state === "idle" && !hideForDeath && !isExploding;
+
   return (
     <>
       {!isHidden && (
@@ -198,6 +202,7 @@ export function NPCBattle({
       >
         {/* 🧍 NPC (oculto quando vira alvo de bomba da killerQueen) */}
         {!isHidden && (
+          <NpcMotion idle={isIdle}>
           <img
             loading="lazy"
             decoding="async"
@@ -240,6 +245,7 @@ export function NPCBattle({
                 : "opacity 1s linear, filter 1s linear",
             }}
           />
+          </NpcMotion>
         )}
 
         <NpcPiercings piercings={piercings} TILE_SIZE={TILE_SIZE} />
