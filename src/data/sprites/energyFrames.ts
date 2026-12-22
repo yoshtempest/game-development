@@ -24,6 +24,11 @@ export function getEnergyPose(character: CharacterId): string | null {
   return pose ? playerPath(`/${character}/inFight/${pose}.webp`) : null;
 }
 
+/** Quem tem arte própria de energia não usa as partículas padrão. */
+export function hasEnergyFrames(character: CharacterId): boolean {
+  return ENERGY_FRAMES[character] !== undefined;
+}
+
 /** Caminhos dos quadros de energia; vazio quando o personagem não tem arte. */
 export function getEnergyFrames(character: CharacterId): string[] {
   return (ENERGY_FRAMES[character] ?? []).map((frame) =>
