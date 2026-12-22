@@ -4,6 +4,7 @@ import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
 import { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
 import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";
 import Talking from "@/components/Game/Interactions/Talking";
+import { MageElementPanel } from "@/components/Game/Battle/MageElementPanel";
 import { YvelArsenal } from "@/components/Game/Battle/YvelArsenal";
 import { SigiloSelector } from "@/components/Game/Battle/SigiloSelector";
 import { RemoteResultOverlay } from "@/components/Game/Battle/Overlay/RemoteResult";
@@ -34,6 +35,7 @@ type Props = {
   cutsceneOpen: boolean;
   cutsceneDialogue: CutsceneDialogue | null;
   yvelArsenalProps: ComponentProps<typeof YvelArsenal>;
+  mageElementPanelProps: ComponentProps<typeof MageElementPanel>;
   sigiloSelectorProps: ComponentProps<typeof SigiloSelector>;
   remoteResultVisible: boolean;
   remoteResult: ComponentProps<typeof RemoteResultOverlay>["result"];
@@ -64,6 +66,7 @@ export function BattleSceneOverlays({
   cutsceneOpen,
   cutsceneDialogue,
   yvelArsenalProps,
+  mageElementPanelProps,
   sigiloSelectorProps,
   remoteResultVisible,
   remoteResult,
@@ -100,6 +103,7 @@ export function BattleSceneOverlays({
       )}
 
       <YvelArsenal {...yvelArsenalProps} />
+      <MageElementPanel {...mageElementPanelProps} />
 
       <SigiloSelector {...sigiloSelectorProps} />
 

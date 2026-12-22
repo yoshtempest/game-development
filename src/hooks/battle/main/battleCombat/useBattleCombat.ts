@@ -28,6 +28,7 @@ import { useNatsukiSpheres } from "@/hooks/battle/player/characters/natsuki/sphe
 import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki/muryokushoExpansion/useMuryokushoExpansion";
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import { useMageElements } from "@/hooks/battle/player/characters/mage/useMageElements";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
 import { useBabidiToxicForm } from "@/hooks/battle/player/characters/babidi/toxicForm/useToxicForm";
@@ -1190,6 +1191,8 @@ export function useBattleCombat({
     playSound,
   });
 
+  const mageElements = useMageElements(battle.isEnding);
+
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
     player,
@@ -1605,6 +1608,7 @@ export function useBattleCombat({
     domainExpansionUsable: domainExpansionAbility?.usable ?? domainBurstUsable,
     domainBurstActive: domainBurstActive || yvelBladeWorks.introActive,
     yvelBladeWorks,
+    mageElements,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

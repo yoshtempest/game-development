@@ -184,6 +184,7 @@ export function BattleScene(props: Props) {
     samuelWeapon,
     grimoirePress,
     yvelBladeWorks,
+    mageElements,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -893,6 +894,7 @@ export function BattleScene(props: Props) {
       samuelWeapon,
       grimoirePress,
       yvelBladeWorks,
+      mageElements,
       openSigilo,
       sphere,
       bluePress,
@@ -985,6 +987,12 @@ export function BattleScene(props: Props) {
       title: domainConfig.name,
       onSelect: yvelBladeWorks.selectWeapon,
       onClose: yvelBladeWorks.closeSelector,
+    },
+    mageElementPanelProps: {
+      open: mageElements.selectorOpen,
+      current: mageElements.elements,
+      onConfirm: mageElements.confirm,
+      onClose: mageElements.closeSelector,
     },
     sigiloSelectorProps: {
       open: !!sigiloOpen,
