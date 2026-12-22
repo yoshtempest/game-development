@@ -1335,6 +1335,16 @@ export function useBattleCombat({
     charges: battle.delicia,
     chargesMax: battle.hitsToSpecial,
     playerSize: PLAYER_SIZE,
+    onBlast: ({ x, y }) => {
+      playSound("explosion");
+      handleAbilityAreaHit(
+        "machineGamaSelfDestruct",
+        x,
+        y,
+        BabidiDomainConstants.BLAST_RADIUS,
+        BabidiDomainConstants.BLAST_DAMAGE,
+      );
+    },
   });
 
   machineGamaBreakRef.current = babidiBreakMachineGama;

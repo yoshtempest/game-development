@@ -73,8 +73,13 @@ export const BabidiDomainConstants = {
   ATTACK_MISSILES: 4,
   ATTACK_MISSILE_SPACING: 14,
   ATTACK_COOLDOWN_MS: 900,
-  /** Duração da explosão do Machine Gama. */
-  EXPLOSION_MS: 1200,
+  /** Tremor e explosões pequenas, antes da explosão final. */
+  EXPLOSION_MS: 1400,
+  /** Estilhaços voando e sumindo, depois da explosão final. */
+  SHATTER_MS: 1500,
+  /** Raio e força (vezes o dano do personagem) da explosão final. */
+  BLAST_RADIUS: 260,
+  BLAST_DAMAGE: 4,
   /** Salto do jogador para fora do Machine Gama que explode. */
   DISMOUNT_JUMP_FORCE: 18,
   DISMOUNT_STEP_PX: 9,
