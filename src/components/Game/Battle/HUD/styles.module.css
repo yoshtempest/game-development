@@ -51,3 +51,42 @@
   top: 0;
   right: var(--fs-500);
 }
+
+/* Barra de vida dividida: metade do personagem, metade do Machine Gama. */
+.splitHealth {
+  display: flex;
+  width: var(--size-300);
+}
+
+.splitHealth > * {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.gamaTrack {
+  position: relative;
+  height: var(--low-medium);
+  border: var(--size-2) solid var(--surface-dark);
+  background: var(--surface-health);
+  overflow: hidden;
+  box-shadow: 0 0 var(--size-6) #d946ef;
+}
+
+.gamaFill {
+  height: 100%;
+  background: linear-gradient(90deg, #f5d0fe 0%, #d946ef 50%, #86198f 100%);
+  transition: width 0.2s;
+}
+
+.gamaText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  font-size: var(--smaller);
+  font-weight: bold;
+  text-shadow: var(--size-1) var(--size-1) var(--size-2) var(--surface-dark);
+}
