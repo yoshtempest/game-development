@@ -16,6 +16,7 @@ import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { toSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
@@ -182,6 +183,7 @@ export function BattleScene(props: Props) {
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
     drikaArm,
@@ -578,7 +580,10 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
-    samuelWeapon,
+    samuelWeapon:
+      samuelWeapon && samuelSummoning
+        ? toSamuelSummonPose(samuelWeapon)
+        : samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,

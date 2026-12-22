@@ -1,0 +1,53 @@
+.wrap {
+  position: absolute;
+  top: 12%;
+  height: 34%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Na ponta da arma, do lado para onde o golpe vai. */
+.right {
+  left: 88%;
+}
+
+.left {
+  right: 88%;
+}
+
+.grimoire {
+  display: block;
+  width: auto;
+  height: 100%;
+  animation: grimoireSummon ease-out forwards;
+}
+
+@keyframes grimoireSummon {
+  0%,
+  25% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(6deg);
+  }
+
+  85% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grimoire {
+    animation: none;
+  }
+}

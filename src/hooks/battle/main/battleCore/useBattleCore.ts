@@ -175,11 +175,14 @@ export function useBattleCore({
     timeRef: refs.timeRef,
   });
 
-  const { weapon: samuelWeapon, cycleWeapon: cycleSamuelWeapon } =
-    useSamuelGrimoire({
-      character: player.character,
-      timeRef: refs.timeRef,
-    });
+  const {
+    weapon: samuelWeapon,
+    summoning: samuelSummoning,
+    cycleWeapon: cycleSamuelWeapon,
+  } = useSamuelGrimoire({
+    character: player.character,
+    timeRef: refs.timeRef,
+  });
 
   const {
     isGrabbedRef,
@@ -860,6 +863,7 @@ export function useBattleCore({
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     cycleSamuelWeapon,
     equipYvelWeapon,
     babidiShield,

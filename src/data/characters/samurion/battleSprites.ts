@@ -81,6 +81,31 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelWeapon, SamuelSpriteSet> = {
   },
 };
 
+/**
+ * Golpe que cada arma dá no ar para fazer o grimório aparecer (issue #341):
+ * o martelo bate, a espada e o machado cortam.
+ */
+const SAMUEL_SUMMON_SPRITES: Record<SamuelWeapon, string> = {
+  dianeHammer: "invokGrimory/withHammer",
+  gutsSword: "Guts/attacks/attack",
+  escanorAxe: "Escanor/attacks/preAttack",
+};
+
+const SUMMON_SUFFIX = ":grimoire";
+
+/**
+ * Marca a arma como "invocando o grimório". Viaja no mesmo campo `weapon` que o
+ * sprite já recebe, então o parceiro/oponente online vê a invocação sem uma
+ * mensagem nova.
+ */
+export function toSamuelSummonPose(weapon: SamuelWeapon): string {
+  return `${weapon}${SUMMON_SUFFIX}`;
+}
+
+export function isSamuelSummonPose(weapon?: string): boolean {
+  return weapon?.endsWith(SUMMON_SUFFIX) ?? false;
+}
+
 function isSamuelWeapon(weapon: string | undefined): weapon is SamuelWeapon {
   return weapon != null && weapon in SAMUEL_BATTLE_SPRITES;
 }
@@ -90,6 +115,11 @@ export function getSamuelBattleSprite(
   state: PlayerState,
   weapon?: string,
 ): string {
+  if (weapon && isSamuelSummonPose(weapon)) {
+    const base = weapon.slice(0, -SUMMON_SUFFIX.length);
+    if (isSamuelWeapon(base)) return SAMUEL_SUMMON_SPRITES[base];
+  }
+
   const set =
     SAMUEL_BATTLE_SPRITES[
       isSamuelWeapon(weapon) ? weapon : DEFAULT_SAMUEL_WEAPON
