@@ -27,6 +27,9 @@ import { clampX } from "@/gameRules/movement/clampX";
 import { getBehindPlayerX } from "@/gameRules/npc/movement";
 import { rollEvilMortyEvasion } from "@/gameRules/npc/evilMortyEvasion";
 import { EVIL_MORTY_TELEPORT_OFFSET } from "@/data/npc/evilMorty";
+import { shieldReflectsProjectiles } from "@/gameRules/battle/characters/babidi/babidiShield";
+import { atLeastMinDamage } from "@/gameRules/battle/damage/minDamage";
+import { combatService } from "@/services/combat";
 import { applyPlayerStatus } from "@/gameRules/battle/status/statusEffects";
 import { RICK_PASSIVE_POISON_CHANCE } from "@/data/npc/rickToxico";
 import { ProjectileHpConstants } from "@/data/projectile";
@@ -298,6 +301,11 @@ export function useBattleCore({
   // Vida de projéteis NPC destrutíveis (1/3 do dano que causariam), uma por
   // natureza de dano — usa ref porque o battle (fonte de totalArmor) só existe
   // depois do useNpcAI.
+  // Escudo do babidi que devolve projétil (#314). A IA do NPC nasce antes do
+  // sistema de batalha, então o medidor de block e o dano chegam por ref.
+  const shieldReflectsRef = useRef(false);
+  const reflectedHitRef = useRef<(kind?: DamageKind) => void>(() => {});
+
   const projectileHpRef = useRef<Record<DamageKind, number>>({
     physical: ProjectileHpConstants.DEFAULT_HP,
     magical: ProjectileHpConstants.DEFAULT_HP,
@@ -368,6 +376,8 @@ export function useBattleCore({
     onBurstHit: (pushDir: number) => refs.npcBurstAttackRef.current(pushDir),
     playerProjectileRef,
     projectileHpRef,
+    shieldReflectsRef,
+    onReflectedHit: (kind) => reflectedHitRef.current(kind),
     spawnDamageRef: refs.spawnDamageRef,
     playerCooldownRef: refs.playerCooldown,
     playerHitDamageRef: refs.playerHitDamageRef,
@@ -735,6 +745,19 @@ export function useBattleCore({
   // O alvo local só existe enquanto o jogador está de pé. A IA lê esse ref a
   // cada tick para não continuar perseguindo um corpo caído no co-op.
   localAliveRef.current = battle.playerHP > 0;
+
+  shieldReflectsRef.current = shieldReflectsProjectiles(
+    player.character,
+    battle.blockGauge,
+  );
+  // O projétil volta com a força do próprio NPC, reduzida pela armadura dele.
+  reflectedHitRef.current = (kind = "physical") => {
+    const damage = atLeastMinDamage(
+      combatService.applyArmor(battle.npcDamage, kind, battle.npcArmor),
+    );
+    battle.setNpcHP((hp) => Math.max(0, hp - damage));
+    refs.spawnDamageRef.current?.(damage, npc.x, npc.y, "reflect");
+  };
 
   return {
     battle,
