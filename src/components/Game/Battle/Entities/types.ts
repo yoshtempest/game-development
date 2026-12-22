@@ -1,3 +1,4 @@
+import type { MachineGamaState } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type {
   GroundPaper,
@@ -153,6 +154,8 @@ export type Props = {
   /** Pose de mão do sprite do ataque básico do babidi. */
   babidiAttackVariant?: BabidiAttackVariant;
   babidiMachineGamaControl?: boolean;
+  /** Machine Gama antes de o jogador assumir o controle. */
+  babidiMachineGama?: MachineGamaState;
   /** Modo Tóxico do babidi em curso: sprite `toxicForm/` ou tint verde. */
   babidiToxicFormActive?: boolean;
   /** Nonces dos shields de bloqueio do babidi por lado (`0` = inativo). */

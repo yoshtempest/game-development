@@ -1309,7 +1309,12 @@ export function useBattleCombat({
     if (!player.machineGamaControl) return;
     const damage = Math.floor(battle.npcMaxHp * 0.8);
     battle.setNpcHP((hp) => Math.max(0, hp - damage));
-    setPlayer((p) => ({ ...p, machineGamaControl: false, state: "idle" }));
+    setPlayer((p) => ({
+      ...p,
+      machineGamaControl: false,
+      machineGamaThrusters: false,
+      state: "idle",
+    }));
   }, [player.machineGamaControl, battle, setPlayer]);
 
   const babidiMachineGamaLaser = useMachineGamaLaser({
@@ -1344,6 +1349,7 @@ export function useBattleCombat({
           setPlayer((p) => ({
             ...p,
             machineGamaControl: false,
+            machineGamaThrusters: false,
             state: "falling",
           }));
           return 0;

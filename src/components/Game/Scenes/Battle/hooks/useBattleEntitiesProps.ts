@@ -63,6 +63,7 @@ type Deps = {
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
   babidiMachineGamaControl: EntitiesProps["babidiMachineGamaControl"];
+  babidiMachineGama: EntitiesProps["babidiMachineGama"];
   babidiToxicFormActive: EntitiesProps["babidiToxicFormActive"];
   babidiShieldSides: EntitiesProps["babidiShieldSides"];
   onBabidiShieldEnd: EntitiesProps["onBabidiShieldEnd"];
@@ -134,6 +135,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     babidiBombDrop,
     babidiAttackVariant,
     babidiMachineGamaControl,
+    babidiMachineGama,
     babidiToxicFormActive,
     babidiShieldSides,
     onBabidiShieldEnd,
@@ -201,6 +203,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,
@@ -265,6 +268,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,

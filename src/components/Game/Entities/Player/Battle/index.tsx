@@ -14,6 +14,7 @@ import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
@@ -98,7 +99,10 @@ export function PlayerBattle(props: PlayerBattleProps) {
   useSrGuaxinimSeeingSound(src);
 
   const dimensions = getPlayerDimensions(PLAYER_SIZE);
-  const spriteScale = getPlayerSpriteScale(src);
+  const spriteScale =
+    character === "babidi" && babidiMachineGamaControl
+      ? BabidiDomainConstants.MACHINE_GAMA_SCALE
+      : getPlayerSpriteScale(src);
   const scaledDimensions =
     spriteScale === 1
       ? dimensions
