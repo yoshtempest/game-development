@@ -889,6 +889,7 @@ declare global {
     | "domainBreak"
     | "blink"
     | "clap"
+    | "carExplosion"
     | "srGuaxinimDefeat"
     | "prePalm"
     | "kokusen"

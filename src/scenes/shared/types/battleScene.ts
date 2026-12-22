@@ -33,6 +33,7 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
+import type { BombKartApi } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
 import type { LaricellAbilitiesApi } from "@/hooks/battle/player/characters/laricell/types";
 
 type Battle = ReturnType<typeof useBattleSystem>;
@@ -201,6 +202,8 @@ export type BattleSceneApi = {
   activeAbilityPress: () => void;
   /** Habilidades da Laricell (#517): botões A1–A3 + Mordida e o visual. */
   laricell: LaricellAbilitiesApi;
+  /** Carrinho-bomba do SrGuaxinim. */
+  bombKart: BombKartApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;
   mugetsuSweep: ReturnType<typeof useMugetsuExpansion>["mugetsuSweep"];
