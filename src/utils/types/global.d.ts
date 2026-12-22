@@ -329,6 +329,11 @@ declare global {
     state: "walk" | "idle";
     canCrouchDodge?: boolean;
     landsOnGround?: boolean;
+    /**
+     * Devolvido pelo escudo do Babidi (#314): passa a voar contra o NPC e não
+     * acerta mais o jogador.
+     */
+    reflected?: boolean;
     onHitStatus?: ProjectileOnHitStatus;
   };
 

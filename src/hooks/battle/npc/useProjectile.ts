@@ -52,7 +52,11 @@ export function useProjectile(
   playerHitDamageRef?: React.RefObject<ProjectileHitDamageFn>,
   /** Guest do co-op não simula projétil: o líder é a autoridade. */
   enabled = true,
+  /** Escudo encantado do babidi: devolve o projétil bloqueado (#314). */
+  shieldReflectsRef?: React.RefObject<boolean>,
+  onReflectedHit?: (damageKind?: DamageKind) => void,
 ) {
+  const onReflectedHitRef = useLatestRef(onReflectedHit);
   const onHitRef = useLatestRef(onHit);
   const onPullPlayerRef = useLatestRef(onPullPlayer);
   const onMissRef = useLatestRef(onMiss);
@@ -218,6 +222,10 @@ export function useProjectile(
                 onDestroyed: destroy,
                 ...strike,
                 onHit: onHitRef.current,
+                npcX: npcXRef.current,
+                npcY: npcYRef.current,
+                shieldReflects: shieldReflectsRef?.current ?? false,
+                onReflectedHit: onReflectedHitRef.current,
                 onMiss: (x) => {
                   misses.push(x);
                 },
