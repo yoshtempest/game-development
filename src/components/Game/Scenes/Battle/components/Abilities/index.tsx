@@ -10,7 +10,7 @@ import {
 } from "@/data/characters/domainExpansions";
 import { getSamuelDomainArt } from "@/utils/paths/characters/samurion/samuelDomainArt";
 import { playerAbilityBackgroundPath } from "@/utils/paths";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
 import { useAbilityFeedback } from "@/hooks/battle/useAbilityFeedback";
 import { useStableCallback } from "@/hooks/useStableCallback";
@@ -33,6 +33,22 @@ import { BabidiGroup } from "./groups/babidi";
 import { MageGroup } from "./groups/mage";
 import { YraGroup } from "./groups/yra";
 import { DomainGroup } from "./groups/domain";
+
+/** Grupos na ordem da barra. São funções de render: não podem usar hooks. */
+const ABILITY_GROUPS = [
+  PetSkillGroup,
+  YvelGroup,
+  SamurionGroup,
+  DrikaGroup,
+  NatsukiGroup,
+  EmatronGroup,
+  MarshadowGroup,
+  SrGuaxinimGroup,
+  LaricellGroup,
+  BabidiGroup,
+  MageGroup,
+  YraGroup,
+];
 
 export function BattleAbilities({
   scene,
@@ -193,26 +209,21 @@ export function BattleAbilities({
         triggerAbilityCameraFocus(player.character, slot.abilityId);
       }}
     >
-      <PetSkillGroup {...groupProps} />
-      <YvelGroup {...groupProps} />
-      <SamurionGroup {...groupProps} />
-      <DrikaGroup {...groupProps} />
-      <NatsukiGroup {...groupProps} />
-      <EmatronGroup {...groupProps} />
-      <MarshadowGroup {...groupProps} />
-      <SrGuaxinimGroup {...groupProps} />
-      <LaricellGroup {...groupProps} />
-      <BabidiGroup {...groupProps} />
-      <MageGroup {...groupProps} />
-      <YraGroup {...groupProps} />
-      <DomainGroup
-        {...groupProps}
-        domainLocked={domainLocked}
-        domainConfig={domainConfig}
-        domainBackground={domainBackground}
-        domainClashActive={domainClashActive}
-        onDomainClashPress={onDomainClashPress}
-      />
+      {/* Chamados como função, não como componente: eles registram os atalhos
+          em `abilitySlotsRef` durante o render. Como componente, o StrictMode
+          renderiza cada um duas vezes sem repetir a limpeza da lista, os slots
+          dobram e a tecla 4 aciona a primeira habilidade (#854). */}
+      {ABILITY_GROUPS.map((renderGroup, index) => (
+        <Fragment key={index}>{renderGroup(groupProps)}</Fragment>
+      ))}
+      {DomainGroup({
+        ...groupProps,
+        domainLocked,
+        domainConfig,
+        domainBackground,
+        domainClashActive,
+        onDomainClashPress,
+      })}
 
       {/* O emote/taunt saiu daqui: é uma opção do menu flutuante de animações,
           disponível somente enquanto a batalha está montada. */}
