@@ -5,6 +5,11 @@
   display: flex;
   align-items: stretch;
   justify-content: stretch;
+  /* Uma diagonal só (de cima à esquerda para baixo à direita), usada pelos dois
+     painéis e pela faixa: com medidas separadas a faixa cruzava os personagens. */
+  --cut-top: 14%;
+  --cut-bottom: 86%;
+  --band: clamp(16px, 2.8vw, 48px);
   overflow: hidden;
   user-select: none;
   isolation: isolate;
@@ -34,13 +39,23 @@
 
 /* Painel superior-direito: ocupa a região acima/à direita da diagonal. */
 .panelTop {
-  clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 62% 100%);
+  clip-path: polygon(
+    var(--cut-top) 0%,
+    100% 0%,
+    100% 100%,
+    var(--cut-bottom) 100%
+  );
   animation: panelTopEnter 520ms cubic-bezier(0.16, 0.9, 0.2, 1) 80ms both;
 }
 
 /* Painel inferior-esquerdo: ocupa a região abaixo/à esquerda da diagonal. */
 .panelBottom {
-  clip-path: polygon(0% 0%, 58% 0%, 84% 100%, 0% 100%);
+  clip-path: polygon(
+    0% 0%,
+    var(--cut-top) 0%,
+    var(--cut-bottom) 100%,
+    0% 100%
+  );
   animation: panelBottomEnter 520ms cubic-bezier(0.16, 0.9, 0.2, 1) 120ms both;
 }
 
@@ -66,14 +81,14 @@
 }
 
 .artTop {
-  right: 2%;
-  bottom: -2%;
-  transform-origin: 70% 85%;
+  right: 0;
+  top: -2%;
+  transform-origin: 70% 15%;
   animation: artTopEnter 620ms cubic-bezier(0.16, 0.9, 0.2, 1) 140ms both;
 }
 
 .artBottom {
-  left: 2%;
+  left: 0;
   bottom: -4%;
   transform-origin: 30% 85%;
   animation: artBottomEnter 620ms cubic-bezier(0.16, 0.9, 0.2, 1) 180ms both;
@@ -126,25 +141,17 @@
  */
 .diagonalDivider {
   position: absolute;
-  top: -12%;
-  bottom: -12%;
-  left: 50%;
-  width: clamp(22px, 3.2vw, 54px);
-  transform: translateX(-50%) rotate(23deg);
-  background: linear-gradient(
-    180deg,
-    #111 0%,
-    #000 18%,
-    #050505 50%,
-    #000 82%,
-    #111 100%
+  inset: 0;
+  background: #000;
+  clip-path: polygon(
+    calc(var(--cut-top) - var(--band)) 0%,
+    calc(var(--cut-top) + var(--band)) 0%,
+    calc(var(--cut-bottom) + var(--band)) 100%,
+    calc(var(--cut-bottom) - var(--band)) 100%
   );
-  box-shadow:
-    0 0 0 2px rgba(255, 255, 255, 0.08),
-    0 0 28px rgba(0, 0, 0, 0.95),
-    0 0 60px rgba(0, 0, 0, 0.75);
   z-index: 5;
-  animation: dividerReveal 460ms cubic-bezier(0.2, 0.9, 0.2, 1) 40ms both;
+  /* Entra depois dos painéis: é a faixa que consolida a divisão. */
+  animation: dividerReveal 420ms cubic-bezier(0.2, 0.9, 0.2, 1) 460ms both;
   pointer-events: none;
 }
 
@@ -262,15 +269,20 @@
 
 @keyframes dividerReveal {
   0% {
-    opacity: 0;
-    transform: translateX(-50%) rotate(23deg) scaleY(0.2);
-  }
-  60% {
-    opacity: 1;
+    clip-path: polygon(
+      calc(var(--cut-top) - var(--band)) 0%,
+      calc(var(--cut-top) + var(--band)) 0%,
+      calc(var(--cut-top) + var(--band)) 0%,
+      calc(var(--cut-top) - var(--band)) 0%
+    );
   }
   100% {
-    opacity: 1;
-    transform: translateX(-50%) rotate(23deg) scaleY(1);
+    clip-path: polygon(
+      calc(var(--cut-top) - var(--band)) 0%,
+      calc(var(--cut-top) + var(--band)) 0%,
+      calc(var(--cut-bottom) + var(--band)) 100%,
+      calc(var(--cut-bottom) - var(--band)) 100%
+    );
   }
 }
 
