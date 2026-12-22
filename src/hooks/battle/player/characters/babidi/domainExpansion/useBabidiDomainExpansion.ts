@@ -1,7 +1,8 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useStableCallback } from "@/hooks/useStableCallback";
+import { clampX } from "@/gameRules/movement/clampX";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
@@ -62,6 +63,7 @@ export function useBabidiDomainExpansion({
   setPlayer,
   playerMaxHp,
   shieldRef,
+  npc,
   freezeActionsUntilRef,
   disabledRef,
   isPausedRef,
@@ -77,6 +79,9 @@ export function useBabidiDomainExpansion({
   const [machineGama, setMachineGama] = useState<MachineGamaState>(null);
   const [machineGamaShield, setMachineGamaShield] = useState(0);
   const activeRef = useRef(false);
+  const explodingRef = useRef(false);
+  /** Lado do salto de saída: -1 esquerda, 1 direita. */
+  const dismountRef = useRef(-1);
   const { isMenuOpen, isMenuOpenRef } = useMenuPause();
   const timers = usePausableTimers(isMenuOpen);
 
@@ -120,18 +125,54 @@ export function useBabidiDomainExpansion({
     playerSize,
   });
 
-  const breakMachineGama = useCallback(() => {
+  /**
+   * O Machine Gama explode: quem estava em cima pula fora e os dois voltam a
+   * ser entidades separadas (issue #711). A entidade solta nasce onde a forma
+   * controlada estava, então a explosão acontece no lugar certo.
+   */
+  const breakMachineGama = useStableCallback(() => {
+    if (explodingRef.current) return;
+    explodingRef.current = true;
     cancelBoarding();
-    setMachineGama((prev) => (prev ? { ...prev, state: "exploding" } : prev));
     shieldRef.current = 0;
     setMachineGamaShield(0);
-    // Jogador pula saindo de cima do Machine Gama.
-    setPlayer((p) => ({ ...p, state: "jump" }));
-    // Após a explosão, fade-out e remoção.
+
+    const riding = !!player.machineGamaControl;
+    setMachineGama((prev) => {
+      const at = riding ? player : prev;
+      return at ? { x: at.x, y: at.y, state: "exploding" } : null;
+    });
+    if (riding) {
+      // Para longe do inimigo principal, sem sair da arena.
+      const away = player.x <= npc.x ? -1 : 1;
+      dismountRef.current = away;
+      setPlayer((p) => ({
+        ...p,
+        machineGamaControl: false,
+        machineGamaThrusters: false,
+        velY: -BabidiDomainConstants.DISMOUNT_JUMP_FORCE,
+        state: "jump",
+      }));
+    }
+
     timers.schedule(() => {
+      explodingRef.current = false;
       setMachineGama(null);
-    }, 1200);
-  }, [cancelBoarding, setPlayer, shieldRef, timers]);
+    }, BabidiDomainConstants.EXPLOSION_MS);
+  });
+
+  // Deslocamento lateral do salto de saída, enquanto o jogador está no ar.
+  const airborne = player.y < player.groundY || player.velY < 0;
+  const exploding = machineGama?.state === "exploding";
+  useEffect(() => {
+    if (!exploding || !airborne) return;
+    const id = setInterval(() => {
+      if (isMenuOpenRef.current) return;
+      const step = dismountRef.current * BabidiDomainConstants.DISMOUNT_STEP_PX;
+      setPlayer((p) => ({ ...p, x: clampX(p.x + step) }));
+    }, 30);
+    return () => clearInterval(id);
+  }, [exploding, airborne, isMenuOpenRef, setPlayer]);
 
   const press = useCallback(() => {
     if (activeRef.current) return;
