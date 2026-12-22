@@ -21,9 +21,9 @@ export function ReplayGameLayer({ replay, frame, layout }: Props) {
     <div
       className={styles.gameLayer}
       style={{
-        width: ProjectileConstants.MAP_WIDTH * 0.9,
+        width: ProjectileConstants.MAP_WIDTH,
         height: ProjectileConstants.MAP_HEIGHT,
-        transform: `scale(${Math.min(layout.sx, layout.sy)})`,
+        transform: `translateX(-50%) scale(${Math.min(layout.sx, layout.sy)})`,
       }}
     >
       <ReplayNpcSprite
