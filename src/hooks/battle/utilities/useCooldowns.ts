@@ -1,6 +1,8 @@
 import { useCallback, useRef } from "react";
 import type { RefObject } from "react";
 
+import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
+
 export function useBattleCooldowns() {
   const npcCooldown = useRef(true);
   const isEnding = useRef(false);
@@ -24,6 +26,8 @@ export const ABILITY_COOLDOWN_TICK_MS = 200;
  *
  * O shift é calculado no fecho com o tempo real pausado, então não sofre
  * drift do `setInterval`; o atraso máximo é o próprio intervalo do tick.
+ *
+ * Uma tentativa nova da mesma batalha zera o deadline no primeiro tick.
  */
 export function useCooldownPauseTick({
   readyAtRef,
@@ -35,8 +39,18 @@ export function useCooldownPauseTick({
   isPausedRef: RefObject<boolean> | undefined;
 }) {
   const pauseStartRef = useRef(0);
+  const { attemptRef } = useBattleAttempt();
+  const seenAttemptRef = useRef(attemptRef.current);
 
   return useCallback(() => {
+    // Batalha nova (tentar de novo, próximo round): a recarga da anterior não
+    // vale mais.
+    if (seenAttemptRef.current !== attemptRef.current) {
+      seenAttemptRef.current = attemptRef.current;
+      pauseStartRef.current = 0;
+      readyAtRef.current = 0;
+      return true;
+    }
     if (isPausedRef?.current) {
       // Marca só uma vez por pausa: o shift lá na frente mede do primeiro
       // tick depois da abertura até o primeiro depois do fecho.
@@ -51,5 +65,5 @@ export function useCooldownPauseTick({
       readyAtRef.current += Date.now() - pauseStart;
     }
     return true;
-  }, [isPausedRef, readyAtRef]);
+  }, [attemptRef, isPausedRef, readyAtRef]);
 }

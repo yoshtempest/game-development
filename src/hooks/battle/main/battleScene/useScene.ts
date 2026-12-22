@@ -1,3 +1,4 @@
+import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNavigate, useLocation } from "react-router";
@@ -951,12 +952,14 @@ export function useBattleScene({
     runDefeatRef.current();
   }, [coopSpectator, coopActive, coopAuthoritative, coopRemoteAlive]);
 
+  const { startNewAttempt } = useBattleAttempt();
   const handleRetry = useCallback(() => {
     setCoopSpectator(false);
     coopDefeatRanRef.current = false;
+    startNewAttempt();
     handleRetryBase();
     applyLocalSpawn();
-  }, [handleRetryBase, applyLocalSpawn]);
+  }, [startNewAttempt, handleRetryBase, applyLocalSpawn]);
 
   /**
    * Derrota local disparada de fora (guest recebendo o `battleEnd` do líder):
