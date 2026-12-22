@@ -52,7 +52,7 @@ export function laricellSmokeBombAbility(): ActiveAbility {
   return createActiveAbility({
     id: "smokeBomb",
     name: "Bomba de Fumaça",
-    description: `Cega os inimigos por ${LaricellSmokeConstants.DURATION_MS / 1000}s: cada golpe deles tem ${LaricellSmokeConstants.MISS_CHANCE * 100}% de chance de errar. Cooldown de ${LaricellSmokeConstants.COOLDOWN_MS / 1000}s.`,
+    description: `Arremessa uma granada que explode em fumaça nos pés do inimigo e cega quem estiver nela por ${LaricellSmokeConstants.DURATION_MS / 1000}s: cada golpe deles tem ${LaricellSmokeConstants.MISS_CHANCE * 100}% de chance de errar. Cooldown de ${LaricellSmokeConstants.COOLDOWN_MS / 1000}s.`,
     cooldownMs: LaricellSmokeConstants.COOLDOWN_MS,
     requires: "indisponível na Forma Vampira",
   });

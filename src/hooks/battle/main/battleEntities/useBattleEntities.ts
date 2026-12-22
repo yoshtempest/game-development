@@ -39,6 +39,7 @@ export function useBattleEntities({
   isPausedRef,
   lootActiveRef,
   honoredFleeRef,
+  npcBlindRef,
   npcRootedUntilRef,
   rootedSummonsUntilRef,
   PLAYER_SIZE,
@@ -86,6 +87,7 @@ export function useBattleEntities({
     rootedSummonsUntilRef,
     honoredFleeRef,
     petBlindRef: battle.summonsPetBlindRef,
+    npcBlindRef,
     onSummonKilled: () => {
       if (vastolordActive) {
         extendVastolordRef.current(VASTOLORD_KILL_EXTEND_MS);

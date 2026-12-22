@@ -30,6 +30,7 @@ export type LaricellVisual = {
 };
 
 export type LaricellAbilitiesProps = Omit<LaricellAbilityDeps, "usableRef"> & {
+  setPlayer: Dispatch<SetStateAction<Player>>;
   freezeActionsUntilRef: RefObject<number>;
   disabledRef: RefObject<boolean>;
   battleEndedRef: RefObject<boolean>;

@@ -281,7 +281,13 @@ export function useNpcAI({
    * (melee e projétil) — área não depende de mira.
    */
   const blindMiss = useCallback((): boolean => {
-    if (!rollBlindMiss(npcBlindRef?.current ?? null, Date.now(), Math.random)) {
+    const missed = rollBlindMiss(
+      npcBlindRef?.current ?? null,
+      npcRef.current.x,
+      Date.now(),
+      Math.random,
+    );
+    if (!missed) {
       return false;
     }
     const target = currentTargetRef.current;
@@ -292,7 +298,7 @@ export function useNpcAI({
       "miss",
     );
     return true;
-  }, [npcBlindRef, spawnDamageRef, playerXRef, playerYRef]);
+  }, [npcBlindRef, npcRef, spawnDamageRef, playerXRef, playerYRef]);
 
   const handleMeleeHit = useCallback(
     (multiplier?: number, damageKind?: DamageKind) => {

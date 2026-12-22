@@ -26,6 +26,7 @@ import type {
  */
 export function useLaricellAbilities({
   player,
+  setPlayer,
   npc,
   isPausedRef,
   cooldownReduction,
@@ -65,6 +66,7 @@ export function useLaricellAbilities({
   const { wall, ...iceWall } = useIceWall({ ...deps, barrierRef, timers });
   const { smokeActive, ...smokeBomb } = useSmokeBomb({
     ...deps,
+    setPlayer,
     npcBlindRef,
     timers,
   });

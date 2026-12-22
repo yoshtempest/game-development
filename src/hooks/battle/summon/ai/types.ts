@@ -1,3 +1,4 @@
+import type { NpcBlind } from "@/utils/types/battle/npcControl";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
@@ -36,4 +37,6 @@ export type Props = {
    * golpe do summon cego pode sair como "miss".
    */
   petBlindRef?: React.RefObject<Record<string, PetBlind>>;
+  /** Zona da Bomba de Fumaça: cega todo inimigo que estiver nela. */
+  npcBlindRef?: React.RefObject<NpcBlind | null>;
 };

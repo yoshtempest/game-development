@@ -34,6 +34,8 @@ export const ACTION_LOCK_STATES = unionOf(
     "preLaser",
     "laser",
     "granReyCero",
+    "preThrowBomb",
+    "throwBomb",
     "chargingKamehameha",
     "kamehameha",
   ),

@@ -2,13 +2,15 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 
 import { playerPathLaricellHabilities } from "@/utils/paths";
+import { LaricellSmokeConstants } from "@/data/characters/laricell/laricell";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 
+import { SmokeBombSprite } from "./SmokeBombSprite";
 import styles from "./styles.module.css";
 
 type Props = {
   visual: LaricellVisual | null;
-  npc: { x: number; y: number };
+  PLAYER_SIZE: number;
   player: { x: number; y: number };
   battleScaleX: number;
   battleScaleY: number;
@@ -64,8 +66,8 @@ function AbilitySprite({ ability, file, className, style }: SpriteProps) {
  */
 export function LaricellEffects({
   visual,
-  npc,
   player,
+  PLAYER_SIZE,
   battleScaleX,
   battleScaleY,
 }: Props) {
@@ -85,12 +87,25 @@ export function LaricellEffects({
           style={at(visual.wall.x, visual.wall.y)}
         />
       )}
-      {visual.smokeActive && (
+      {visual.smokeBomb && (
+        <SmokeBombSprite
+          key={visual.smokeBomb.id}
+          bomb={visual.smokeBomb}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+      {visual.smoke && (
         <AbilitySprite
           ability="smokeBomb"
           file="smoke.webp"
           className={styles.smoke}
-          style={at(npc.x, npc.y)}
+          style={{
+            ...at(visual.smoke.x, visual.smoke.y),
+            // A nuvem desenhada é exatamente a zona que cega.
+            width: LaricellSmokeConstants.RADIUS_PX * 2 * battleScaleX,
+          }}
         />
       )}
       {visual.vampireActive && (

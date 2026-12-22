@@ -32,8 +32,8 @@
 
 .smoke {
   width: 260px;
-  height: 260px;
-  transform: translate(-50%, -80%);
+  aspect-ratio: 486 / 270;
+  transform: translate(-50%, -85%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -42,6 +42,7 @@
     transparent 75%
   );
   filter: blur(2px);
+  animation: smokeSpread 300ms ease-out both;
 }
 
 .vampireAura {
@@ -66,4 +67,45 @@
   background: none;
   box-shadow: none;
   filter: none;
+}
+
+.smokeBomb {
+  position: absolute;
+  z-index: 17;
+  width: 24px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Da mão ao chão: o x anda por igual e o y acelera, como numa queda. */
+.smokeBombFlying {
+  animation:
+    smokeBombX var(--flight-ms) linear both,
+    smokeBombY var(--flight-ms) ease-in both,
+    smokeBombSpin var(--flight-ms) linear both;
+}
+
+@keyframes smokeBombX {
+  to {
+    left: var(--target-x);
+  }
+}
+
+@keyframes smokeBombY {
+  to {
+    top: var(--target-y);
+  }
+}
+
+@keyframes smokeBombSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(540deg);
+  }
+}
+
+@keyframes smokeSpread {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -85%) scale(0.3);
+  }
 }

@@ -340,6 +340,7 @@ export function useBattleCombat({
     isPausedRef,
     lootActiveRef,
     honoredFleeRef,
+    npcBlindRef,
     npcRootedUntilRef,
     rootedSummonsUntilRef,
     PLAYER_SIZE,
@@ -889,6 +890,7 @@ export function useBattleCombat({
 
   const laricell = useLaricellAbilities({
     player,
+    setPlayer,
     npc,
     isPausedRef,
     cooldownReduction: battle.char.stats.cooldownReduction,
