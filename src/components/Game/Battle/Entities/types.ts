@@ -178,6 +178,8 @@ export type Props = {
    * nos estados que têm arte. Viaja no `battleVisuals` para o outro cliente.
    */
   divergentFistActive?: boolean;
+  /** Contador de curas do jogador, para a animação de cura. */
+  healPulse?: number;
 };
 
 export type BattleEntitiesProps = Props & {

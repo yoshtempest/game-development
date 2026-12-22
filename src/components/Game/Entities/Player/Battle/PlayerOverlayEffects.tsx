@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { NameTag } from "@/components/Game/Entities/NameTag";
+import { HealAura } from "@/components/Game/HealAura";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 
@@ -24,6 +25,7 @@ type Props = {
   atomicHalo: boolean;
   nameTag: PlayerBattleProps["nameTag"];
   levelUpParticles: boolean;
+  healPulse: number;
 };
 
 /** Efeitos sobrepostos ao sprite do jogador dentro da caixa de batalha. */
@@ -39,6 +41,7 @@ export function PlayerOverlayEffects({
   atomicHalo,
   nameTag,
   levelUpParticles,
+  healPulse,
 }: Props) {
   return (
     <>
@@ -54,6 +57,8 @@ export function PlayerOverlayEffects({
       {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
         <HealEffect strong={state === "heal2"} />
       )}
+
+      {healPulse > 0 && <HealAura key={healPulse} />}
 
       <StatusOverlay statuses={activeStatuses} />
 

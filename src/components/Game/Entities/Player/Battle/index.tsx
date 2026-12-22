@@ -46,6 +46,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     atomicFlash = false,
     mugetsuBlink = null,
     levelUpParticles = false,
+    healPulse = 0,
     babidiAttackVariant,
     sigiloPhase,
     nameTag,
@@ -190,6 +191,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
           atomicHalo={atomicHalo}
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
+          healPulse={healPulse}
         />
       </div>
     </>

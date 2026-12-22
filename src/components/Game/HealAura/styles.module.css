@@ -1,0 +1,85 @@
+/* O círculo da arte fica no chão, aos pés do personagem. */
+.aura {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  display: block;
+  height: 105%;
+  aspect-ratio: 401 / 328;
+  pointer-events: none;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.first,
+.second {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: healAuraFirst 1200ms ease-out;
+}
+
+.second {
+  animation-name: healAuraSecond;
+}
+
+.loop .first,
+.loop .second {
+  animation-duration: 2000ms;
+  animation-iteration-count: infinite;
+}
+
+@keyframes healAuraFirst {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  20%,
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes healAuraSecond {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  60%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first {
+    opacity: 0.7;
+    animation: none;
+  }
+
+  .second {
+    animation: none;
+  }
+}
