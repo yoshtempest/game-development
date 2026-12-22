@@ -6,6 +6,7 @@ import {
 import type { MageSpellButtonState } from "@/hooks/battle/player/characters/mage/types";
 import { magicIconPath } from "@/utils/paths";
 
+import { ChargeBars } from "./ChargeBars";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -30,24 +31,29 @@ export function MageSpellButton({
   onClick,
   onRelease,
 }: Props) {
-  const { spell, remaining } = state;
+  const { spell, charge, cost } = state;
   const hold = spell.shape.kind === "channelHeal";
-  const name = <span className={styles.name}>{spell.name}</span>;
+  const content = (
+    <>
+      {!hold && <ChargeBars progress={charge.progress} />}
+      <span className={styles.name}>{spell.name}</span>
+    </>
+  );
   return (
     <AbilityButton
       type={hold ? "hold" : "standard"}
-      ready={remaining <= 0}
-      remaining={remaining}
+      ready={charge.level > 0}
+      remaining={charge.remaining}
       disabled={disabled}
       onClick={onClick}
       onPress={onClick}
       onRelease={onRelease}
-      title={`${spell.name} (${spell.cost} de mana)`}
+      title={`${spell.name} (${cost} de mana)`}
       customClasses={spellClasses}
       style={{
         background: `url("${magicIconPath(spell.id)}") center / cover no-repeat, ${getMageGradient(elements)}`,
       }}
-      renderExtra={hold ? { beforeLabel: name } : { afterLabel: name }}
+      renderExtra={hold ? { beforeLabel: content } : { afterLabel: content }}
     />
   );
 }

@@ -12,9 +12,6 @@ import { NATURA_SPELLS } from "./natura";
 
 export type { MageSpell, SpellShape } from "./types";
 
-/** Tempo até a mesma magia poder ser usada de novo. */
-export const MAGE_SPELL_COOLDOWN_MS = 5000;
-
 /**
  * Kit de magias de cada elemento (issues #727 e #728).
  *
@@ -37,10 +34,17 @@ export const MAGE_SPELL_KITS: Record<MageElement, readonly MageSpell[]> = {
 export const ARCANE_MISSILE: MageSpell = {
   id: "arcaneMissile",
   name: "Míssil Arcano",
-  description: "Míssil de mana que persegue o inimigo mais próximo.",
+  description:
+    "Mísseis de mana que perseguem o inimigo: 1, 2 ou 5 conforme a carga.",
   cost: 8,
   damage: 0.9,
-  shape: { kind: "projectile", speed: 15, size: 40, homing: true },
+  shape: {
+    kind: "projectile",
+    speed: 15,
+    size: 40,
+    homing: true,
+    countByLevel: [1, 2, 5],
+  },
 };
 
 /** Magias à mão com os elementos escolhidos: o kit é o do elemento principal. */

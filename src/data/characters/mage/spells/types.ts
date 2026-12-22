@@ -10,6 +10,8 @@ export type SpellShape =
       speed: number;
       size: number;
       count?: number;
+      /** Quantidade por nível de carga, no lugar de crescer em tamanho. */
+      countByLevel?: readonly [number, number, number];
       pierce?: boolean;
       /** Curva até o inimigo mais próximo. */
       homing?: boolean;

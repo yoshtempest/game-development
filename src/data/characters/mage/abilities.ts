@@ -6,10 +6,10 @@ import {
 } from "@/data/characters/mage/elements";
 import {
   ARCANE_MISSILE,
-  MAGE_SPELL_COOLDOWN_MS,
   MAGE_SPELL_KITS,
   type MageSpell,
 } from "@/data/characters/mage/spells";
+import { SPELL_LEVEL_MS } from "@/data/characters/mage/spellLevels";
 
 /** Nível que libera a 1ª, 2ª, 3ª… magia de cada kit. */
 const KIT_UNLOCK_LEVELS = [1, 5, 10, 15, 20] as const;
@@ -25,7 +25,7 @@ function toAbility(
     description: spell.description,
     cost: spell.cost,
     cooldownMs:
-      spell.shape.kind === "channelHeal" ? undefined : MAGE_SPELL_COOLDOWN_MS,
+      spell.shape.kind === "channelHeal" ? undefined : SPELL_LEVEL_MS,
     damageType: spell.damage > 0 ? "magical" : undefined,
     unlockedAtLevel,
     requires,

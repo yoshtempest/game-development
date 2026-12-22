@@ -9,6 +9,7 @@ export function MageGroup({
   abilitySlotsRef,
   controlsDisabled,
   isLocked,
+  battleMana,
 }: AbilityGroupProps) {
   const { player, mageElements, mageSpells } = scene;
   if (!isMageCharacter(player.character)) return null;
@@ -21,7 +22,7 @@ export function MageGroup({
     hold: false,
     label: "O seletor de elementos",
   });
-  for (const { spell, usable, remaining, reason } of spells) {
+  for (const { spell, usable, charge, cost, reason } of spells) {
     const hold = spell.shape.kind === "channelHeal";
     abilitySlotsRef.current.push({
       click: () => mageSpells.cast(spell),
@@ -30,8 +31,12 @@ export function MageGroup({
       disabled: controlsDisabled || !usable,
       hold,
       abilityId: spell.id,
-      remaining,
-      reason,
+      remaining: charge.remaining,
+      reason:
+        reason ??
+        (battleMana && battleMana.playerMana < cost
+          ? `${spell.name} custa ${cost} de mana neste nível de carga.`
+          : undefined),
     });
   }
 

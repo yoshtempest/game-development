@@ -24,9 +24,14 @@ import {
 } from "@/data/characters/mage/elements";
 import { applyTime } from "@/gameRules/battle/time";
 import { getMageSpells, type MageSpell } from "@/data/characters/mage/spells";
+import {
+  SPELL_LEVELS,
+  type SpellLevel,
+} from "@/data/characters/mage/spellLevels";
+import { getSpellCost, scaleSpell } from "@/gameRules/battle/mage/spellLevel";
 import type { BattleBarrier } from "@/utils/types/battle/npcControl";
 import { useSoulCapture } from "./useSoulCapture";
-import { useSpellCooldowns } from "./useSpellCooldowns";
+import { useSpellCharges } from "./useSpellCharges";
 import type {
   MageSpellButtonState,
   MageSpellsApi,
@@ -83,7 +88,7 @@ export function useMageSpells({
   const swiftLeftRef = useRef(0);
   const healRef = useRef<{ spell: MageSpell; ms: number } | null>(null);
 
-  const cooldowns = useSpellCooldowns(cooldownReduction);
+  const charges = useSpellCharges(cooldownReduction);
   const soul = useSoulCapture({
     npcType,
     npcClass,
@@ -238,13 +243,17 @@ export function useMageSpells({
   /** Propriedades de todos os elementos da magia sobre quem ela acertou. */
   function applyElements(
     used: readonly MageElement[],
+    level: SpellLevel,
     targets: readonly MageEnemy[],
   ) {
+    const { statusBonus } = SPELL_LEVELS[level];
     for (const element of used) {
       const { target, swiftMs, healRatio } = ELEMENT_PROPERTIES[element];
       if (target) {
         for (const enemy of targets) {
-          if (Math.random() < target.chance) applyProperty(target, enemy);
+          if (Math.random() < target.chance + statusBonus) {
+            applyProperty(target, enemy);
+          }
         }
       }
       if (swiftMs) startSwift(swiftMs);
@@ -268,6 +277,7 @@ export function useMageSpells({
   function damageEnemies(
     spell: MageSpell,
     used: readonly MageElement[],
+    level: SpellLevel,
     targets: readonly MageEnemy[],
   ) {
     if (spell.damage <= 0 || targets.length === 0) return;
@@ -285,16 +295,17 @@ export function useMageSpells({
       struck.push(enemy);
       areaHit(spell.id, enemy.x, enemy.y, C.HIT_CLUSTER_PX, multiplier);
     }
-    applyElements(used, targets);
+    applyElements(used, level, targets);
   }
 
   function applyHits(hits: readonly SpellHit[]) {
     const first = hits[0];
     if (!first) return;
-    const { spell, dir, elements: used } = first.effect;
+    const { spell, dir, elements: used, level } = first.effect;
     damageEnemies(
       spell,
       used,
+      level,
       hits.map((hit) => hit.enemy),
     );
     if (spell.shape.kind === "wave") {
@@ -341,7 +352,7 @@ export function useMageSpells({
     }
     if (isPausedRef.current) return;
 
-    cooldowns.tick(C.TICK_MS);
+    charges.tick(C.TICK_MS);
     pulseHeal();
 
     if (swiftLeftRef.current > 0) {
@@ -393,12 +404,14 @@ export function useMageSpells({
     y: number,
     size: number,
     lifeMs: number,
+    level: SpellLevel,
     delayMs = 0,
   ): MageEffect {
     return {
       id: nextIdRef.current++,
       spell,
       elements,
+      level,
       x,
       y,
       dir: player.battleDirection === "left" ? -1 : 1,
@@ -422,14 +435,17 @@ export function useMageSpells({
   }
 
   /** Executa a magia; `null` = não havia alvo, então nada é cobrado. */
-  function perform(spell: MageSpell): readonly MageEffect[] | null {
+  function perform(
+    spell: MageSpell,
+    level: SpellLevel,
+  ): readonly MageEffect[] | null {
     const { shape } = spell;
     const dir = player.battleDirection === "left" ? -1 : 1;
     const ground = player.groundY;
     const hand = ground - C.HAND_HEIGHT_PX;
     const targets = enemiesRef.current;
     const flash = () => [
-      spawn(spell, player.x, hand, SELF_FLASH_SIZE, C.LINGER_MS),
+      spawn(spell, player.x, hand, SELF_FLASH_SIZE, C.LINGER_MS, level),
     ];
 
     switch (shape.kind) {
@@ -441,11 +457,12 @@ export function useMageSpells({
             hand,
             shape.size,
             Infinity,
+            level,
             index * C.SHOT_GAP_MS,
           ),
         );
       case "wave":
-        return [spawn(spell, player.x, ground, shape.size, Infinity)];
+        return [spawn(spell, player.x, ground, shape.size, Infinity, level)];
       case "eruption":
       case "melee": {
         const x = clampX(player.x + dir * shape.reach);
@@ -462,6 +479,7 @@ export function useMageSpells({
           ground,
           shape.radius * 2,
           C.WINDUP_MS + Math.max(C.LINGER_MS, rocksMs),
+          level,
         );
         if (rocksMs === 0) return [effect];
         raiseBarrier(x);
@@ -477,6 +495,7 @@ export function useMageSpells({
             ground,
             shape.radius * 2,
             C.WINDUP_MS + C.LINGER_MS,
+            level,
           ),
         ];
       }
@@ -484,22 +503,22 @@ export function useMageSpells({
         const target = getNearestEnemy(player.x, targets, C.PRISON_RANGE_PX);
         if (!target) return null;
         rootEnemy(target, shape.durationMs, !!shape.stun);
-        damageEnemies(spell, elements, [target]);
+        damageEnemies(spell, elements, level, [target]);
         return [
-          spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs),
+          spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs, level),
         ];
       }
       case "freezeAll": {
         if (targets.length === 0) return null;
         for (const target of targets) freezeEnemy(target, shape.durationMs);
-        damageEnemies(spell, elements, targets);
+        damageEnemies(spell, elements, level, targets);
         return targets.map((target) =>
-          spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs),
+          spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs, level),
         );
       }
       case "shove": {
         if (targets.length === 0) return null;
-        damageEnemies(spell, elements, targets);
+        damageEnemies(spell, elements, level, targets);
         moveEnemies(
           targets.map((target) => {
             const side = target.x >= player.x ? 1 : -1;
@@ -530,7 +549,7 @@ export function useMageSpells({
         const x = clampX(player.x + dir * C.WALL_OFFSET_PX);
         raiseBarrier(x);
         return [
-          spawn(spell, x, ground, C.WALL_HALF_WIDTH_PX * 2, shape.durationMs),
+          spawn(spell, x, ground, C.WALL_HALF_WIDTH_PX * 2, shape.durationMs, level),
         ];
       }
       case "turret":
@@ -541,6 +560,7 @@ export function useMageSpells({
             ground,
             shape.radius * 2,
             shape.durationMs,
+            level,
           ),
         ];
       case "captureSoul":
@@ -558,18 +578,21 @@ export function useMageSpells({
   }
 
   const cast = useStableCallback((spell: MageSpell) => {
-    if (!isMage || !usableRef.current || !cooldowns.isReady(spell.id)) return;
+    if (!isMage || !usableRef.current) return;
+    const level = charges.level(spell.id);
+    if (level === 0) return;
+    const scaled = scaleSpell(spell, level);
     const mana = battleManaRef.current;
-    if (mana && mana.playerMana < spell.cost) return;
-    const spawned = perform(spell);
+    if (mana && mana.playerMana < scaled.cost) return;
+    const spawned = perform(scaled, level);
     if (!spawned) return;
-    mana?.consumeMana(spell.cost);
+    mana?.consumeMana(scaled.cost);
     // A muralha nova substitui a antiga: só existe uma barreira por vez.
     const kept = spawned.some(isBarrierEffect)
       ? effectsRef.current.filter((e) => !isBarrierEffect(e))
       : effectsRef.current;
     update([...kept, ...spawned]);
-    cooldowns.arm(spell.id);
+    charges.spend(spell.id);
     playSound(spell.shape.kind === "wall" ? "shieldStack" : "whooshWind");
     onUsed();
     poseCast();
@@ -604,15 +627,17 @@ export function useMageSpells({
   const mana = battleManaRef.current?.playerMana ?? Infinity;
   const buttons = isMage
     ? getMageSpells(elements).map((spell): MageSpellButtonState => {
-        const remaining = cooldowns.remaining(spell.id);
+        const charge = charges.read(spell.id);
+        const cost = getSpellCost(spell, charge.level || 1);
         const reason = getBlock(spell);
         // Segurar a cura mantém a pose que normalmente trava as magias.
         const free = usable || spell.shape.kind === "channelHeal";
         return {
           spell,
-          remaining,
+          charge,
+          cost,
           reason,
-          usable: free && !reason && remaining <= 0 && mana >= spell.cost,
+          usable: free && !reason && charge.level > 0 && mana >= cost,
         };
       })
     : [];

@@ -12,6 +12,8 @@ import type {
   NpcMind,
 } from "@/utils/types/battle/npcControl";
 
+import type { SpellCharge } from "./useSpellCharges";
+
 export type MageSpellsProps = {
   elements: readonly MageElement[];
   player: Player;
@@ -75,8 +77,9 @@ export type MageVisual = {
 
 export type MageSpellButtonState = {
   spell: MageSpell;
-  /** Segundos até poder usar de novo. */
-  remaining: number;
+  charge: SpellCharge;
+  /** Mana no nível de carga atual. */
+  cost: number;
   usable: boolean;
   /** Bloqueio que não é recarga nem mana. */
   reason?: string;

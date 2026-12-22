@@ -1,4 +1,5 @@
 import type { MageElement } from "@/data/characters/mage/elements";
+import type { SpellLevel } from "@/data/characters/mage/spellLevels";
 import type { MageSpell } from "@/data/characters/mage/spells";
 import { MageConstants as C } from "@/data/characters/mage/constants";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
@@ -10,6 +11,8 @@ export type MageEffect = {
   id: number;
   spell: MageSpell;
   elements: readonly MageElement[];
+  /** Nível de carga com que foi lançada. */
+  level: SpellLevel;
   x: number;
   y: number;
   dir: 1 | -1;
