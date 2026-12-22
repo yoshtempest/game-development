@@ -829,6 +829,7 @@ export function BattleScene(props: Props) {
     adjustedBgY,
     shake,
     tvFlash,
+    airborne: props.airborne ?? false,
     domainBackgroundActive,
     domainExpansionArt,
     domainShattering,
