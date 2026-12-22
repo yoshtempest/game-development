@@ -38,6 +38,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
@@ -155,6 +156,8 @@ export type Props = {
   laricellVisual?: LaricellVisual | null;
   /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
   bombKartVisual?: BombKartVisual | null;
+  /** Magias da Camy Kaze e do Levi em cena. */
+  mageVisual?: MageVisual;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

@@ -130,6 +130,11 @@ O escopo atual abrange:
 | RF52 | Invocação do grimório do Samuel: ele golpeia o ar com a arma que está na mão, o grimório surge na ponta do golpe e a arma troca no fim da animação (500ms) | Alta |
 | RF53 | Fúria do Samuel (espada do Guts): sobe ao acertar (+4) e ao apanhar (+8) e rende até +50% de dano e armadura; em 100 fecha a Armadura de Berserker por 15s, com 3x de ataque, defesa e velocidade. O dano recebido nesse tempo é guardado e cai todo de uma vez quando ela abre; o grimório fica travado enquanto isso | Alta |
 | RF54 | Em sala online o menu de batalha não pausa a luta e nenhuma habilidade congela ou desacelera o mundo, exceto a Expansão de Domínio; o hitstop de impacto e as passivas de sobrevivência continuam iguais | Alta |
+| RF57 | Camy Kaze e Levi escolhem até três elementos num seletor que pausa a batalha e exige confirmação; o primeiro define o kit de magias | Alta |
+| RF58 | Cada elemento oferece um kit próprio de magias pagas em mana; a Necromancia invoca, uma vez por batalha, o último monstro cuja alma foi capturada | Alta |
+| RF59 | Toda magia de dano aplica a propriedade do elemento usado: queimadura, lentidão, paralisia e velocidade, medo/confusão/cegueira, pedras e dano extra, empurrão, congelamento, cura com cegueira ou dreno com raízes | Alta |
+| RF60 | Cada magia dos magos acumula carga sozinha em três barrinhas, um nível a cada 5s até o nível 3 (15s); usar gasta toda a carga, e o nível aumenta dano, tamanho, chance de status e custo de mana | Alta |
+| RF61 | Fundir elementos soma as propriedades deles nas magias do kit principal e encarece a mana em 0,75x por elemento extra (1,75x com dois, 2,5x com três) | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

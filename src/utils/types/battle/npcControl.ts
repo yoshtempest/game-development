@@ -22,3 +22,12 @@ export type NpcBlind = {
   until: number;
   missChance: number;
 };
+
+/**
+ * Estado mental aplicado ao NPC pela magia Darkus: com medo ele só foge do
+ * jogador; confuso, anda para o lado errado e erra metade dos golpes.
+ */
+export type NpcMind = {
+  until: number;
+  kind: "fear" | "confuse";
+};

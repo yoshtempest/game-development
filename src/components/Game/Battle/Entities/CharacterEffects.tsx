@@ -7,6 +7,7 @@ import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
 import { MachineGamaLaser } from "./Babidi/MachineGamaLaser";
 import { Kamehameha } from "./Ematron/Kamehameha";
+import { MageEffects } from "./Mage";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { ThrownWeapon } from "./Yvel/ThrownWeapon";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
@@ -43,6 +44,8 @@ export function BattleCharacterEffects({
   babidiMachineGama = null,
   yvelThrownWeapon = null,
   yvelFallingWeapons = [],
+  mageVisual,
+  npc,
 }: Props) {
   return (
     <>
@@ -143,6 +146,15 @@ export function BattleCharacterEffects({
         <ThrownWeapon
           thrown={yvelThrownWeapon}
           PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {mageVisual && (
+        <MageEffects
+          visual={mageVisual}
+          npc={npc}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

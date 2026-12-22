@@ -4,6 +4,7 @@ import {
   MAGE_ELEMENTS,
   MAGE_ELEMENT_LABELS,
   MAX_MAGE_ELEMENTS,
+  getFusionCostMultiplier,
   getMageGradient,
   type MageElement,
 } from "@/data/characters/mage/elements";
@@ -62,6 +63,11 @@ function PanelContent({ current, onConfirm, onClose }: Omit<Props, "open">) {
             );
           })}
         </div>
+        <p className={styles.cost}>
+          {draft.length > 1
+            ? `Fusão: magias de ${MAGE_ELEMENT_LABELS[draft[0] ?? "Pyrus"]} com as propriedades dos ${draft.length} elementos. Custo de mana ${getFusionCostMultiplier(draft.length).toLocaleString("pt-BR")}x.`
+            : "Escolha mais de um para fundir as propriedades."}
+        </p>
         <button
           type="button"
           className={styles.confirm}

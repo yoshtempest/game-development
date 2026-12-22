@@ -83,6 +83,8 @@ export function useBattleMovement(
   const isJumping = useRef(false);
   const hasDoubleJumped = useRef(false);
   const hasUsedFallingAttack = useRef(false);
+  /** Terceiro pulo em sequência: só existe com `player.swift`. */
+  const hasTripleJumped = useRef(false);
 
   /**
    * Trava de ação compartilhada: habilidade/explosão em andamento
@@ -225,11 +227,17 @@ export function useBattleMovement(
 
       if (p.y === p.groundY) {
         hasDoubleJumped.current = false;
+        hasTripleJumped.current = false;
         hasUsedFallingAttack.current = false;
         return { ...p, velY: jumpForce, state: "preJump" };
       }
 
-      if (!canDoubleJump || hasDoubleJumped.current) return p;
+      if (hasDoubleJumped.current) {
+        if (!p.swift || hasTripleJumped.current) return p;
+        hasTripleJumped.current = true;
+      } else if (!canDoubleJump && !p.swift) {
+        return p;
+      }
       hasDoubleJumped.current = true;
       return { ...p, velY: jumpForce, state: "jump" };
     });

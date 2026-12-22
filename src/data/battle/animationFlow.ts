@@ -59,6 +59,8 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   throwArm: { next: "idle", duration: FOUR_HUNDRED_MS },
   copyArm: { next: "idle", duration: FIVE_HUNDRED_MS },
 
+  castMagic: { next: "idle", duration: THREE_HUNDRED_MS },
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   // Carregar energia (#737): dura enquanto o botão estiver pressionado — quem

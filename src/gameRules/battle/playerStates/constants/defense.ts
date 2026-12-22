@@ -40,6 +40,7 @@ export const ACTION_LOCK_STATES = unionOf(
     "kamehameha",
     "throwArm",
     "copyArm",
+    "castMagic",
   ),
   SPHERE_STATES,
   NATSUKI_DOMAIN_STATES,
