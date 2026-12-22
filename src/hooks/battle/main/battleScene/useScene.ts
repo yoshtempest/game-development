@@ -231,7 +231,6 @@ export function useBattleScene({
     refs,
     freezeActionsUntilRef,
     resetTimeScale,
-    battleManaRef,
     honoredRiseStartRef,
     honoredRiseStartYRef,
     honoredFallRef,

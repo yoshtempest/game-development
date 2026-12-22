@@ -33,7 +33,6 @@ export function useBabidiPassive({
   );
 
   const clearAll = useCallback(() => {
-    console.log("babidi passive clearAll called");
     for (const t of timersRef.current) clearTimeout(t);
     for (const i of intervalsRef.current) clearInterval(i);
     timersRef.current = [];
@@ -90,7 +89,6 @@ export function useBabidiPassive({
 
     // After all spawned, start sequential run+explosion.
     const runStart = spawnDuration;
-    console.log("babidi passive runStart scheduled at", runStart);
     timersRef.current.push(
       setTimeout(() => {
         const npcForSort = getNpc();
@@ -102,7 +100,6 @@ export function useBabidiPassive({
         sortedCloneIds.forEach((cloneId, index) => {
           timersRef.current.push(
             setTimeout(() => {
-              console.log("babidi passive run clone", cloneId);
               // Animate this clone toward the nearest enemy (NPC).
               const npc = getNpc();
               const startPos = clonePositionsRef.current[cloneId] ?? {
