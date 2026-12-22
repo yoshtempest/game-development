@@ -794,6 +794,7 @@ export function useBattleScene({
     npcType: training ? "__training" : npcType,
     npcLevel,
     npcClass: npcData.class,
+    isAlfa,
     playerCharacter: player.character,
     playerLevel,
     background: background ?? "",
