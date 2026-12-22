@@ -9,6 +9,7 @@ import { BabidiShield } from "./BabidiShield";
 import { ChargingKiEffect } from "./ChargingKiEffect";
 import { HealEffect } from "./HealEffect";
 import { StatusOverlay } from "./StatusOverlay";
+import { WeaponSwitchLightning } from "./WeaponSwitchLightning";
 import type { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import type { PlayerBattleProps } from "./types";
 
@@ -24,6 +25,7 @@ type Props = {
   atomicHalo: boolean;
   nameTag: PlayerBattleProps["nameTag"];
   levelUpParticles: boolean;
+  weapon: PlayerBattleProps["weapon"];
 };
 
 /** Efeitos sobrepostos ao sprite do jogador dentro da caixa de batalha. */
@@ -39,6 +41,7 @@ export function PlayerOverlayEffects({
   atomicHalo,
   nameTag,
   levelUpParticles,
+  weapon,
 }: Props) {
   return (
     <>
@@ -54,6 +57,8 @@ export function PlayerOverlayEffects({
       {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
         <HealEffect strong={state === "heal2"} />
       )}
+
+      {character === "yvel" && <WeaponSwitchLightning weapon={weapon} />}
 
       <StatusOverlay statuses={activeStatuses} />
 
