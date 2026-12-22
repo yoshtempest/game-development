@@ -8,12 +8,15 @@ import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
 import { BattleSprite } from "./BattleSprite";
 import { PlayerShadow } from "./PlayerShadow";
+import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import { isSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
@@ -64,7 +67,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     STATUS_SPRITE_TINTS.has(status),
   );
 
-  const isChargingKi = character === "ematron" && state === "chargingKi";
+  const isChargingKi = character === "ematron" && state === "charging";
 
   const isCrouching = ALL_PREDICATES.isCrouched(state);
 
@@ -99,7 +102,10 @@ export function PlayerBattle(props: PlayerBattleProps) {
   useSrGuaxinimSeeingSound(src);
 
   const dimensions = getPlayerDimensions(PLAYER_SIZE);
-  const spriteScale = getPlayerSpriteScale(src);
+  const spriteScale =
+    character === "babidi" && babidiMachineGamaControl
+      ? BabidiDomainConstants.MACHINE_GAMA_SCALE
+      : getPlayerSpriteScale(src);
   const scaledDimensions =
     spriteScale === 1
       ? dimensions
@@ -193,6 +199,9 @@ export function PlayerBattle(props: PlayerBattleProps) {
           levelUpParticles={levelUpParticles}
           healPulse={healPulse}
         />
+        {character === "samurion" && isSamuelSummonPose(weapon) && (
+          <SamuelGrimoire direction={direction} />
+        )}
       </div>
     </>
   );

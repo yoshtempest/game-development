@@ -30,7 +30,10 @@ export const CHARACTER_STATE_FOLDER_ALT: Record<
 export const MARSHADOW_VASTOLORD_SPRITES: Partial<Record<PlayerState, string>> =
   {
     idle: "idle/idle",
-    idleCrounched: "idle/idle",
+    idleCrounched: "idle/idleCrounched",
+    walkCrounched: "movement/walkCrounched",
+    preJump: "jump/jump",
+    jump: "jump/jump",
     walk: "movement/walk",
     preWalk: "movement/walk",
     preRun: "movement/preRun",

@@ -11,6 +11,18 @@ export const EMOTE_CHARACTERS: ReadonlySet<CharacterId> = new Set<CharacterId>(
   ["natsuki", "marshadow"],
 );
 
+/**
+ * Personagens com `movement/sitting.webp`. É a arte da exploração, reaproveitada
+ * na batalha (issue #645); incluir alguém aqui exige o arquivo na pasta.
+ */
+export const SITTING_CHARACTERS: ReadonlySet<CharacterId> =
+  new Set<CharacterId>(["babidi", "marshadow", "srGuaxinim"]);
+
+/** Indica se o personagem pode sentar durante a batalha. */
+export function canSitInBattle(character: CharacterId): boolean {
+  return SITTING_CHARACTERS.has(character);
+}
+
 /** Indica se o personagem tem os sprites do emote. */
 export function hasEmote(character: CharacterId): boolean {
   return EMOTE_CHARACTERS.has(character);

@@ -60,7 +60,7 @@ export function useGuild() {
   const guildId = state.guild?.id ?? null;
   useEffect(() => {
     if (!isAuthenticated) return;
-    const id = window.setInterval(async () => {
+    const poll = async () => {
       try {
         const inv = await api.getGuildInvites();
         setInvites(inv.invites ?? []);
@@ -95,7 +95,8 @@ export function useGuild() {
       } catch {
         // silencioso: servidor opcional
       }
-    }, 4000);
+    };
+    const id = window.setInterval(() => void poll(), 4000);
     return () => window.clearInterval(id);
   }, [isAuthenticated, guildId]);
 

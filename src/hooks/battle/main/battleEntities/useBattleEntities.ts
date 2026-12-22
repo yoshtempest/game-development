@@ -39,6 +39,7 @@ export function useBattleEntities({
   isPausedRef,
   lootActiveRef,
   honoredFleeRef,
+  npcBlindRef,
   npcRootedUntilRef,
   rootedSummonsUntilRef,
   PLAYER_SIZE,
@@ -86,6 +87,7 @@ export function useBattleEntities({
     rootedSummonsUntilRef,
     honoredFleeRef,
     petBlindRef: battle.summonsPetBlindRef,
+    npcBlindRef,
     onSummonKilled: () => {
       if (vastolordActive) {
         extendVastolordRef.current(VASTOLORD_KILL_EXTEND_MS);
@@ -139,7 +141,9 @@ export function useBattleEntities({
     summons,
     onProjectileHit: (target) => {
       if (target.id === "main") {
-        battle.playerHit(0.2, true, true, "magical");
+        // Sem carga: lançar a rede já rende os +5 de toda habilidade, e um
+        // míssil a cada 100ms encheria a barra da Expansão sozinho (#704).
+        battle.playerHit(0.2, true, true, "magical", { grantCharge: false });
       }
     },
     maxMissiles: 10,

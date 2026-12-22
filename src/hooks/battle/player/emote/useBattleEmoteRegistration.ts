@@ -19,8 +19,16 @@ export function useBattleEmoteRegistration(handler: BattleEmoteHandler): void {
       available: handler.available,
       usable: handler.usable,
       trigger: handler.trigger,
+      sitAvailable: handler.sitAvailable,
+      sit: handler.sit,
     }),
-    [handler.available, handler.usable, handler.trigger],
+    [
+      handler.available,
+      handler.usable,
+      handler.trigger,
+      handler.sitAvailable,
+      handler.sit,
+    ],
   );
 
   useEffect(() => register(registration), [register, registration]);

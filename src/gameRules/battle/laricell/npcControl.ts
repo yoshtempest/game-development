@@ -42,14 +42,16 @@ export function isInsideBarrier(
 }
 
 /**
- * Sorteia se o golpe do NPC cego erra. `random` é injetado para que a regra
+ * Sorteia se o golpe erra: só quem está dentro da fumaça fica cego. `random` é injetado para que a regra
  * continue pura (e testável) — a IA passa `Math.random`.
  */
 export function rollBlindMiss(
   blind: NpcBlind | null,
+  enemyX: number,
   now: number,
   random: () => number,
 ): boolean {
   if (!blind || blind.until <= now) return false;
+  if (Math.abs(enemyX - blind.x) > blind.radius) return false;
   return random() < blind.missChance;
 }

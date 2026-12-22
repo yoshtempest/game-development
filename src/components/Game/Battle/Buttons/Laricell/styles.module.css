@@ -1,4 +1,4 @@
-/* Brincos e Mordida não têm arte de fundo própria (#517): o rótulo curto vai
+/* Mordida não tem arte de fundo própria (#517): o rótulo curto vai
    por `renderExtra`, porque o `AbilityButton` só renderiza `label` no tipo hold. */
 .shortLabel {
   color: var(--white);
