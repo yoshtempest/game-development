@@ -42,6 +42,7 @@ type Deps = {
   genkiDamaVisual: EntitiesProps["genkiDamaVisual"];
   vastolordLaser: EntitiesProps["vastolordLaser"];
   kamehameha: EntitiesProps["kamehameha"];
+  machineGamaLaser: EntitiesProps["machineGamaLaser"];
   granReyCeroEffect: EntitiesProps["granReyCeroEffect"];
   specialIntroActive: boolean;
   outroExpression: EntitiesProps["outroExpression"];
@@ -112,6 +113,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -176,6 +178,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       cutInEnemie: battle.cutInEnemie,
       npcBleeding: battle.npcBleeding,
@@ -241,6 +244,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       specialIntroActive,
       outroExpression,

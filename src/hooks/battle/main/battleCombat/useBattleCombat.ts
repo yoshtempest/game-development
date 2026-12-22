@@ -29,6 +29,7 @@ import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
+import { useMachineGamaLaser } from "@/hooks/battle/player/characters/babidi/machineGamaLaser/useMachineGamaLaser";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
 import { useBabidiToxicForm } from "@/hooks/battle/player/characters/babidi/toxicForm/useToxicForm";
 import { BabidiToxicFormConstants } from "@/data/characters/babidi";
@@ -1317,6 +1318,29 @@ export function useBattleCombat({
     setPlayer((p) => ({ ...p, machineGamaControl: false, state: "idle" }));
   }, [player.machineGamaControl, battle, setPlayer]);
 
+  const babidiMachineGamaLaser = useMachineGamaLaser({
+    player,
+    PLAYER_SIZE,
+    char: battle.char,
+    playerClass,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    npc,
+    npcArmor: battle.npcArmor,
+    setNpcHP: battle.setNpcHP,
+    summons,
+    setSummons,
+    giveSummonRewards,
+    vampirism: battle.vampirism,
+    playerMaxHp: battle.playerMaxHp,
+    setPlayerHP: battle.setPlayerHP,
+    spawnDamageNumber: battle.spawnDamageNumber,
+    registerHitRef: refs.registerHitRef,
+    freezeActionsUntilRef,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    playSound,
+  });
+
   // Machine Gama: consumo de energia dimensional enquanto flutua.
   useEffect(() => {
     if (!player.machineGamaControl) return;
@@ -1595,6 +1619,7 @@ export function useBattleCombat({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     // Mesmo par de props para os três efeitos: o marshadow usa o mugetsu

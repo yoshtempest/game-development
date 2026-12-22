@@ -74,6 +74,7 @@ type SceneSlice = Pick<
   | "fishingNetRemaining"
   | "babidiMachineGamaControl"
   | "babidiMachineGamaSelfDestruct"
+  | "babidiMachineGamaLaser"
   | "domainExpansionPress"
   | "domainExpansionUsable"
   | "clonePress"

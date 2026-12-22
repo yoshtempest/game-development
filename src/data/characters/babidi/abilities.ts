@@ -6,6 +6,7 @@ import {
 } from "@/data/characters/abilityFactories";
 import {
   BabidiFishingNetConstants,
+  BabidiMachineGamaLaserConstants,
   BabidiToxicFormConstants,
 } from "@/data/characters/babidi";
 
@@ -29,6 +30,14 @@ export const BABIDI_ACTIVE_ABILITIES: ActiveAbility[] = [
     name: "Autodestruição",
     description:
       "Autodestrói o Machine Gama, causando dano em área ao redor dele.",
+    requires: "Machine Gama sob controle",
+  }),
+  createActiveAbility({
+    id: "machineGamaLaser",
+    name: "Laser Ocular",
+    description: `O Machine Gama dispara um laser pelos olhos por ${BabidiMachineGamaLaserConstants.DURATION_MS / 1000}s: causa dano mágico contínuo e empurra todo inimigo na linha. Cooldown de ${BabidiMachineGamaLaserConstants.COOLDOWN_MS / 1000}s.`,
+    cooldownMs: BabidiMachineGamaLaserConstants.COOLDOWN_MS,
+    damageType: "magical",
     requires: "Machine Gama sob controle",
   }),
 ];

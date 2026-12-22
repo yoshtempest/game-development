@@ -53,7 +53,12 @@ export function useAbilityShortcuts({
       }
       const isDomainSlot =
         slot.abilityId === "domainExpansion" || slot.abilityId === "domainBurst";
-      if (controlsDisabled && !(domainClashActive && isDomainSlot)) {
+      // Sob o Machine Gama os controles ficam sempre travados; o laser é dele e
+      // guarda pausa e lock no próprio press.
+      const ignoresControlsLock =
+        slot.abilityId === "machineGamaLaser" ||
+        (domainClashActive && isDomainSlot);
+      if (controlsDisabled && !ignoresControlsLock) {
         onUnavailable?.(slot);
         return;
       }
