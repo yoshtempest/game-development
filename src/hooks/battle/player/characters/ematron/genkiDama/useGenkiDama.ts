@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import {
   GENKI_DAMA_BASE_RADIUS,
   GENKI_DAMA_DRAIN_END_INTERVAL_MS,
@@ -69,6 +70,7 @@ export function useEmatronGenkiDama({
   const onExplodeRef = useLatestRef(onExplode);
   const onUsedRef = useLatestRef(onUsed);
   const playSoundRef = useLatestRef(playSound);
+  const { isMenuOpenRef } = useMenuPause();
 
   const { usableRef: canUseRef, shouldCancelRef } = useSkillGuard({
     player,
@@ -132,10 +134,18 @@ export function useEmatronGenkiDama({
         npcRef.current.y,
         GENKI_DAMA_THROW_MS,
       );
-      const start = Date.now();
+      let elapsed = 0;
+      let lastTick = Date.now();
 
       throwIntervalRef.current = setInterval(() => {
-        const { x, y, done } = stepGenkiDamaFlight(launch, Date.now() - start);
+        const now = Date.now();
+        const delta = now - lastTick;
+        lastTick = now;
+        // Menu aberto: a esfera para no ar e segue do mesmo ponto ao fechar.
+        if (isMenuOpenRef.current) return;
+        elapsed += delta;
+
+        const { x, y, done } = stepGenkiDamaFlight(launch, elapsed);
         setGenkiDamaVisual((v) => (v ? { ...v, phase: "flying", x, y } : v));
 
         if (!done) return;
@@ -161,7 +171,7 @@ export function useEmatronGenkiDama({
         );
       }, 16);
     },
-    [npcRef, onExplodeRef, playSoundRef, setPlayerRef],
+    [isMenuOpenRef, npcRef, onExplodeRef, playSoundRef, setPlayerRef],
   );
 
   const release = useCallback(() => {
