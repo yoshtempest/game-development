@@ -254,6 +254,7 @@ export function BattleScene(props: Props) {
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,
@@ -589,6 +590,7 @@ export function BattleScene(props: Props) {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser: babidiMachineGamaLaser.beam,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -934,6 +936,7 @@ export function BattleScene(props: Props) {
       fishingNetRemaining,
       babidiMachineGamaControl,
       babidiMachineGamaSelfDestruct,
+      babidiMachineGamaLaser,
       domainExpansionPress: isPvp
         ? domainClash.domainPress
         : domainExpansionPress,

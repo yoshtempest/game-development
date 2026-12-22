@@ -23,6 +23,7 @@ export function BabidiGroup({
     fishingNetRemaining,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaLaser,
   } = scene;
   if (player.character !== "babidi") return null;
 
@@ -106,6 +107,29 @@ export function BabidiGroup({
               ready={true}
               disabled={false}
               onClick={babidiMachineGamaSelfDestruct}
+            />
+          );
+        })()}
+      {player.machineGamaControl &&
+        (() => {
+          // `controlsDisabled` é sempre true sob o Machine Gama: a guarda de
+          // pausa e lock fica no próprio press.
+          abilitySlotsRef.current.push({
+            click: babidiMachineGamaLaser.press,
+            disabled: !babidiMachineGamaLaser.usable,
+            hold: false,
+            abilityId: "machineGamaLaser",
+            remaining: babidiMachineGamaLaser.remaining,
+          });
+          return (
+            <GenericAbilityButton
+              characterId="babidi"
+              abilityId="machineGamaLaser"
+              accent="#ef4444"
+              ready={babidiMachineGamaLaser.usable}
+              remaining={babidiMachineGamaLaser.remaining}
+              disabled={!babidiMachineGamaLaser.usable}
+              onClick={babidiMachineGamaLaser.press}
             />
           );
         })()}

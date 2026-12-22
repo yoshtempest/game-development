@@ -67,6 +67,25 @@ export const BabidiDomainConstants = {
 } as const;
 
 /**
+ * Laser dos olhos do Machine Gama (#713). Valores são default de balanceamento
+ * ainda não validado pelo autor (decisão para revisar no PR).
+ */
+export const BabidiMachineGamaLaserConstants = {
+  DURATION_MS: 2_000,
+  /** Revelação e recolhimento do feixe. */
+  TRANSITION_MS: 300,
+  TICK_MS: 100,
+  /** Fração do dano base por tick (~5x o dano base no disparo inteiro). */
+  DAMAGE_RATIO: 0.25,
+  /** Empurrão por tick, para longe do Machine Gama. */
+  PUSH_PX: 8,
+  BEAM_HEIGHT: 60,
+  /** Altura dos olhos como fração da altura do sprite. */
+  EYE_HEIGHT_RATIO: 0.8,
+  COOLDOWN_MS: TEN_THOUSAND_MS,
+} as const;
+
+/**
  * "Energia Dimensional" simples: o portal aéreo abre acima do inimigo principal
  * e a bomba cai de lá. Sem par de portais e sem teletransporte.
  */
