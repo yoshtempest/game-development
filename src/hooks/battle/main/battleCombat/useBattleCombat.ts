@@ -81,6 +81,7 @@ import type { BabidiTarget } from "@/utils/types/character/babidi";
 import { useGutsSkills } from "@/hooks/battle/player/characters/samurion/guts/useGutsSkills";
 import { useLaricellCooldown } from "@/hooks/battle/player/characters/laricell/useLaricellCooldown";
 import { SAMUEL_GRIMOIRE_COOLDOWN_MS } from "@/data/characters/samurion/grimoire";
+import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGround";
 import { useEscanorDomain } from "@/hooks/battle/player/characters/samurion/useEscanorDomain";
 import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
@@ -884,6 +885,7 @@ export function useBattleCombat({
     attack: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
       if (isGrabbedRef.current && grabFlippedRef.current) return;
+      if (isWalkingOnGround(player)) return;
       if (player.machineGamaControl) {
         fireMachineGama();
         return;
@@ -909,6 +911,7 @@ export function useBattleCombat({
       }),
     handlePlayerHit: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
+      if (isWalkingOnGround(player)) return;
       // O ataque do Machine Gama é só a rajada de `attack`: seguir daqui
       // soltaria junto o básico do Babidi, com o míssil saindo do portal.
       if (player.machineGamaControl) return;

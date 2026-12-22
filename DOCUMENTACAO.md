@@ -145,6 +145,7 @@ O escopo atual abrange:
 | RF69 | O som de ataque do personagem só toca em ataque básico que acerta um inimigo; dano de habilidade não o dispara (o ORA do SrGuaxinim é o ataque básico dele e conta) | Média |
 | RF70 | Dentro do Machine Gama, a bomba, a rede e o Modo Tóxico do Babidi somem da barra de habilidades e dos atalhos; voltam quando ele retorna à própria forma | Alta |
 | RF71 | O ataque básico do Machine Gama é só a rajada de mísseis que sai da cabeça dele: não abre portal nem dispara junto o ataque básico do Babidi | Alta |
+| RF72 | Andando ou correndo no chão o personagem não ataca: o ataque básico só sai parado (`idle`), e continua valendo no ar, mesmo em movimento | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais
