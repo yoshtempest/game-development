@@ -30,7 +30,7 @@ export function BattleIntro({
   const { sfxVolume } = useAudio();
   const sfxVolumeRef = useLatestRef(sfxVolume);
   const { pushControls } = useGameControls();
-  const { playSound } = useSoundEffects();
+  const { playSound, stopSound } = useSoundEffects();
   const { setMode } = usePlayerActions();
 
   useEffect(() => {
@@ -50,6 +50,13 @@ export function BattleIntro({
       audio.currentTime = 0;
     };
   }, [sfxVolumeRef, introAudioSrc]);
+
+  // Narração do "Ready? → Fight!": acompanha o texto da intro e é cortada junto
+  // com ela quando o jogador pula ou foge.
+  useEffect(() => {
+    playSound("readyFight");
+    return () => stopSound("readyFight");
+  }, [playSound, stopSound]);
 
   const handleSkip = () => {
     // para o áudio antes de sair
