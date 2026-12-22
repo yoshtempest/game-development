@@ -12,7 +12,7 @@ export type SaveResponse = {
 export type GuildMember = {
   id: number;
   username: string;
-  role: "owner" | "member" | string;
+  role: "owner" | "member";
   joined_at: string;
   max_level?: number;
 };
