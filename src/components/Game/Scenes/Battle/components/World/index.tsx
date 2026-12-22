@@ -20,6 +20,7 @@ import {
   RemoteWorldEffects,
 } from "@/components/Game/Battle/RemoteVisuals";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
+import { hasEnergyFrames } from "@/data/sprites/energyFrames";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import type { CharacterId } from "@/data/characters/list";
@@ -193,7 +194,9 @@ export function BattleWorld({
           playerX={player.x}
           playerY={player.y}
           chargeReady={charge.chargeReady}
-          isCharging={charge.isCharging}
+          isCharging={
+            charge.isCharging && !hasEnergyFrames(player.character)
+          }
         />
 
         {npc.jumpLandingX != null &&
