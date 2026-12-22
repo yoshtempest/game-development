@@ -1,7 +1,10 @@
 .hudImage {
   background-color: var(--background-color);
-  border: var(--size-2) solid #13569366;
+  border: var(--size-2) solid var(--nav-panel-line);
+  outline: var(--size-1) solid var(--nav-panel-line-soft);
+  outline-offset: var(--size-2);
   border-radius: var(--size-2);
+  box-shadow: 0 0 var(--size-10) var(--nav-panel-glow);
   width: 12vh;
   height: 12vh;
   object-fit: contain;

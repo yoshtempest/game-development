@@ -2,7 +2,7 @@
   margin-top: var(--size-2);
   width: 100%;
   height: var(--smaller);
-  border: var(--size-1) solid var(--blue-hud);
+  border: var(--size-1) solid var(--nav-panel-line);
   background-color: var(--surface-gauge);
   overflow: hidden;
   position: relative;
