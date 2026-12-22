@@ -44,8 +44,6 @@ import { gainAbilityCharge, gainSpecial } from "@/gameRules/battle/special";
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
 import { getWeaponEnchantment } from "@/gameRules/battle/equipment";
 import type { Enchantment } from "@/data/equipment/enchantments";
-import { CHARGE_ATTACK_MIN_LEVEL } from "@/data/characters/unlockLevels";
-import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS } from "@/data/characters/laricell/laricell";
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
@@ -393,13 +391,13 @@ export function useBattleCombat({
     hitTargetList,
     charge,
   } = useBattleCombatActions({
+    isPausedRef,
     battle,
     refs,
     npc,
     player,
     setPlayer,
     playerClass,
-    npcType,
     npcClass: npcData.class,
     npcLevel,
     progress,
@@ -420,7 +418,6 @@ export function useBattleCombat({
     babidiOnHitRef,
     babidiMissileFireRef,
     babidiMissileOnHitRef,
-    vastolordMultiplierRef,
     cursedEnergyEnabled,
     battleManaRef,
     honoredOneActiveRef,
@@ -698,14 +695,9 @@ export function useBattleCombat({
   // O gatilho de O Abençoado (definido lá em cima) cancela a intro pendente.
   cancelSpecialIntroRef.current = cancelSpecialIntro;
 
-  // SrGuaxinim não usa o charge (segurar onConfirm = ORA ORA). Os demais mantêm.
-  const canCharge =
-    player.character !== "srGuaxinim" &&
-    hasRequiredLevel(
-      playerLevel,
-      CHARGE_ATTACK_MIN_LEVEL,
-      coop?.pvp ?? false,
-    );
+  // Carregar energia vale para todos desde o nível 1 (#737). O SrGuaxinim fica
+  // de fora porque segurar o ataque dele já é o ORA ORA.
+  const canCharge = player.character !== "srGuaxinim";
 
   const baseControlsDisabled =
     isPausedRef.current ||
@@ -838,16 +830,10 @@ export function useBattleCombat({
         }
       : undefined,
     onChargeRelease: canCharge
-      ? () => {
-          if (freezeActionsUntilRef.current > Date.now()) return;
-          charge.releaseCharge();
-        }
+      ? () => charge.releaseCharge()
       : undefined,
     onChargeCancel: canCharge
-      ? () => {
-          if (freezeActionsUntilRef.current > Date.now()) return;
-          charge.cancelCharge();
-        }
+      ? () => charge.cancelCharge()
       : undefined,
     onComboRelease: oraRelease,
   });

@@ -20,13 +20,12 @@ export type BattleCombatActionsProps = {
   player: Player;
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
   playerClass: PlayerClass;
-  npcType: string;
   npcClass: NPCClass;
   npcLevel: number;
   progress: ReturnType<typeof useBattleStageSetup>["progress"];
   /** Arma equipada do Yvel (o special dela troca a arma em uso). */
   weapon: YvelWeapon | undefined;
-  /** Equipa uma arma do Yvel (a forja do ataque carregado, issue #217). */
+  /** Equipa uma arma do Yvel (a forja da carga completa, issue #217). */
   equipYvelWeapon: (weapon: YvelWeapon) => boolean;
   summons: ReturnType<typeof useBattleStageSetup>["summons"];
   setSummons: ReturnType<typeof useBattleStageSetup>["setSummons"];
@@ -65,9 +64,9 @@ export type BattleCombatActionsProps = {
   >;
   /** Colisão do míssil do babidi: resolve o dano. */
   babidiMissileOnHitRef: RefObject<((target: BabidiTarget) => void) | null>;
-  vastolordMultiplierRef: RefObject<() => number>;
   cursedEnergyEnabled: boolean;
   battleManaRef: RefObject<BattleManaApi | null>;
+  isPausedRef: RefObject<boolean>;
   honoredOneActiveRef: RefObject<boolean>;
   playSound: ReturnType<typeof useBattleStageSetup>["playSound"];
   triggerBlink: ReturnType<typeof useBlinkAnimation>["triggerBlink"];
