@@ -40,6 +40,19 @@ const MOUNT_LAYER_OVERRIDES: Partial<
     up: { front: "inset(100% 0 0 0)" },
     right: { front: "inset(0 0 0 80%)" },
   },
+  // Lupita e Duque só têm a arte lateral (`default.webp`), usada também ao
+  // andar na vertical: ali não há cabeça "na frente" para sobrepor (#759).
+  lupita: {
+    down: { front: "inset(100% 0 0 0)" },
+    up: { front: "inset(100% 0 0 0)" },
+    right: { front: "inset(0 0 0 70%)" },
+  },
+  duque: {
+    down: { front: "inset(100% 0 0 0)" },
+    up: { front: "inset(100% 0 0 0)" },
+    // A cabeça dele fica à esquerda do arquivo.
+    right: { front: "inset(0 70% 0 0)" },
+  },
 };
 
 function resolveMountDirection(direction: Direction): MountDirection {
