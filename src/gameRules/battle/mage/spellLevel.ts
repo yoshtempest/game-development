@@ -1,3 +1,4 @@
+import { getFusionCostMultiplier } from "@/data/characters/mage/elements";
 import type { MageSpell, SpellShape } from "@/data/characters/mage/spells";
 import {
   MAX_SPELL_LEVEL,
@@ -54,19 +55,26 @@ function scaleShape(
   }
 }
 
-/** A magia como ela sai no nível de carga atual. */
+/** A força da magia no nível de carga atual; o preço sai de `getSpellCost`. */
 export function scaleSpell(spell: MageSpell, level: SpellLevel): MageSpell {
   const stats = SPELL_LEVELS[level];
   return {
     ...spell,
-    cost: getSpellCost(spell, level),
     damage: spell.damage * stats.damage,
     shape: scaleShape(spell.shape, level),
   };
 }
 
-export function getSpellCost(spell: MageSpell, level: SpellLevel): number {
+/** Mana de um uso, já com o nível de carga e a fusão de elementos. */
+export function getSpellCost(
+  spell: MageSpell,
+  level: SpellLevel,
+  elementCount: number,
+): number {
   // Cura não acumula nível: o preço dela é por pulso.
-  if (spell.shape.kind === "channelHeal") return spell.cost;
-  return Math.round(spell.cost * SPELL_LEVELS[level].cost);
+  const levelCost =
+    spell.shape.kind === "channelHeal" ? 1 : SPELL_LEVELS[level].cost;
+  return Math.round(
+    spell.cost * levelCost * getFusionCostMultiplier(elementCount),
+  );
 }

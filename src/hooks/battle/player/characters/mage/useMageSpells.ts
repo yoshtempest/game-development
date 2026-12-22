@@ -335,7 +335,8 @@ export function useMageSpells({
     const mana = battleManaRef.current;
     if (
       battle.playerHP >= battle.playerMaxHp ||
-      (mana && !mana.consumeMana(heal.spell.cost))
+      (mana &&
+        !mana.consumeMana(getSpellCost(heal.spell, 1, elements.length)))
     ) {
       healRef.current = null;
       return;
@@ -582,11 +583,12 @@ export function useMageSpells({
     const level = charges.level(spell.id);
     if (level === 0) return;
     const scaled = scaleSpell(spell, level);
+    const cost = getSpellCost(spell, level, elements.length);
     const mana = battleManaRef.current;
-    if (mana && mana.playerMana < scaled.cost) return;
+    if (mana && mana.playerMana < cost) return;
     const spawned = perform(scaled, level);
     if (!spawned) return;
-    mana?.consumeMana(scaled.cost);
+    mana?.consumeMana(cost);
     // A muralha nova substitui a antiga: só existe uma barreira por vez.
     const kept = spawned.some(isBarrierEffect)
       ? effectsRef.current.filter((e) => !isBarrierEffect(e))
@@ -628,7 +630,11 @@ export function useMageSpells({
   const buttons = isMage
     ? getMageSpells(elements).map((spell): MageSpellButtonState => {
         const charge = charges.read(spell.id);
-        const cost = getSpellCost(spell, charge.level || 1);
+        const cost = getSpellCost(
+          spell,
+          charge.level || 1,
+          elements.length,
+        );
         const reason = getBlock(spell);
         // Segurar a cura mantém a pose que normalmente trava as magias.
         const free = usable || spell.shape.kind === "channelHeal";

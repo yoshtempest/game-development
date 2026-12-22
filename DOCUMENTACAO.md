@@ -127,6 +127,7 @@ O escopo atual abrange:
 | RF51 | Cada elemento oferece um kit próprio de magias pagas em mana; a Necromancia invoca, uma vez por batalha, o último monstro cuja alma foi capturada | Alta |
 | RF52 | Toda magia de dano aplica a propriedade do elemento usado: queimadura, lentidão, paralisia e velocidade, medo/confusão/cegueira, pedras e dano extra, empurrão, congelamento, cura com cegueira ou dreno com raízes | Alta |
 | RF53 | Cada magia dos magos acumula carga sozinha em três barrinhas, um nível a cada 5s até o nível 3 (15s); usar gasta toda a carga, e o nível aumenta dano, tamanho, chance de status e custo de mana | Alta |
+| RF54 | Fundir elementos soma as propriedades deles nas magias do kit principal e encarece a mana em 0,75x por elemento extra (1,75x com dois, 2,5x com três) | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

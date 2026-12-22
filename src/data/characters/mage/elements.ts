@@ -56,3 +56,11 @@ export function getMageGradient(elements: readonly MageElement[]): string {
   );
   return `linear-gradient(135deg, ${colors.join(", ")})`;
 }
+
+/** Quanto cada elemento além do primeiro encarece a magia (issue #725). */
+const FUSION_COST_STEP = 0.75;
+
+/** Fusão de 2 elementos custa 1,75x a mana; de 3, 2,5x. */
+export function getFusionCostMultiplier(elementCount: number): number {
+  return 1 + FUSION_COST_STEP * Math.max(0, elementCount - 1);
+}

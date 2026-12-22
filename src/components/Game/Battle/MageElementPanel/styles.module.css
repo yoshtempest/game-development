@@ -60,6 +60,13 @@
   right: 8px;
 }
 
+.cost {
+  max-width: 300px;
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-13);
+}
+
 .confirm {
   min-height: 44px;
   border: none;
