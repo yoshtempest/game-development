@@ -73,6 +73,11 @@ export const BabidiDomainConstants = {
   ATTACK_MISSILES: 4,
   ATTACK_MISSILE_SPACING: 14,
   ATTACK_COOLDOWN_MS: 900,
+  /** Duração da explosão do Machine Gama. */
+  EXPLOSION_MS: 1200,
+  /** Salto do jogador para fora do Machine Gama que explode. */
+  DISMOUNT_JUMP_FORCE: 18,
+  DISMOUNT_STEP_PX: 9,
   /** Altura (px lógicos) em que os propulsores seguram o Machine Gama. */
   THRUSTERS_HOVER_Y: 220,
   /** Subida por tick da gravidade (16ms) até a altura de voo. */
