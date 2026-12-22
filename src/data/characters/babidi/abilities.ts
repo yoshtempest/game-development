@@ -31,4 +31,11 @@ export const BABIDI_ACTIVE_ABILITIES: ActiveAbility[] = [
       "Autodestrói o Machine Gama, causando dano em área ao redor dele.",
     requires: "Machine Gama sob controle",
   }),
+  createActiveAbility({
+    id: "machineGamaThrusters",
+    name: "Propulsores",
+    description:
+      "Liga os propulsores do Machine Gama: ele sobe e flutua, ignorando a gravidade. Use de novo (ou dois toques para baixo) para desligar e cair.",
+    requires: "Machine Gama sob controle",
+  }),
 ];

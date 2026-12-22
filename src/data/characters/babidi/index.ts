@@ -64,6 +64,10 @@ export const BabidiFishingNetConstants = {
 export const BabidiDomainConstants = {
   /** Vida do Machine Gama como múltiplo da vida máxima do jogador. */
   MACHINE_GAMA_HP_MULTIPLIER: 10,
+  /** Altura (px lógicos) em que os propulsores seguram o Machine Gama. */
+  THRUSTERS_HOVER_Y: 220,
+  /** Subida por tick da gravidade (16ms) até a altura de voo. */
+  THRUSTERS_RISE_PER_TICK: 6,
 } as const;
 
 /**

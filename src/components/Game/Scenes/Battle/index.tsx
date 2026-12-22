@@ -254,6 +254,7 @@ export function BattleScene(props: Props) {
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,
@@ -934,6 +935,7 @@ export function BattleScene(props: Props) {
       fishingNetRemaining,
       babidiMachineGamaControl,
       babidiMachineGamaSelfDestruct,
+      babidiMachineGamaThrustersPress,
       domainExpansionPress: isPvp
         ? domainClash.domainPress
         : domainExpansionPress,

@@ -598,6 +598,8 @@ declare global {
     /** Ausente = em pé. Qualquer tentativa de andar ou entrar em batalha limpa. */
     emote?: ExploreEmote;
     machineGamaControl?: boolean;
+    /** Propulsores do Machine Gama ligados: flutua e ignora a gravidade. */
+    machineGamaThrusters?: boolean;
     grabbedUntil?: number;
     /**
      * Postura do combo básico genérico (índice em `BASIC_COMBO_STEPS`) do

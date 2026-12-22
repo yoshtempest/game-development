@@ -1314,8 +1314,27 @@ export function useBattleCombat({
     if (!player.machineGamaControl) return;
     const damage = Math.floor(battle.npcMaxHp * 0.8);
     battle.setNpcHP((hp) => Math.max(0, hp - damage));
-    setPlayer((p) => ({ ...p, machineGamaControl: false, state: "idle" }));
+    setPlayer((p) => ({
+      ...p,
+      machineGamaControl: false,
+      machineGamaThrusters: false,
+      state: "idle",
+    }));
   }, [player.machineGamaControl, battle, setPlayer]);
+
+  // Propulsores: botão liga/desliga (#712). A subida e a flutuação são da
+  // gravidade (`useGravity`); aqui só muda a chave. O lock de ação vale também
+  // para ela, senão daria para voar no meio de uma cutscene.
+  const babidiMachineGamaThrustersPress = useCallback(() => {
+    if (freezeActionsUntilRef.current > Date.now()) return;
+    if (isPausedRef.current) return;
+    setPlayer((p) => {
+      if (!p.machineGamaControl || p.throwStartTime > 0) return p;
+      return p.machineGamaThrusters
+        ? { ...p, machineGamaThrusters: false, velY: 0, state: "falling" }
+        : { ...p, machineGamaThrusters: true, velY: 0, state: "jump" };
+    });
+  }, [freezeActionsUntilRef, isPausedRef, setPlayer]);
 
   // Machine Gama: consumo de energia dimensional enquanto flutua.
   useEffect(() => {
@@ -1326,6 +1345,7 @@ export function useBattleCombat({
           setPlayer((p) => ({
             ...p,
             machineGamaControl: false,
+            machineGamaThrusters: false,
             state: "falling",
           }));
           return 0;
@@ -1595,6 +1615,7 @@ export function useBattleCombat({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
     babidiMachineGamaShield,
     mugetsuBlink,
     // Mesmo par de props para os três efeitos: o marshadow usa o mugetsu
