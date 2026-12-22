@@ -1,3 +1,4 @@
+import type { YvelFallingWeapon } from "@/hooks/battle/player/characters/yvel/fallingWeapons/types";
 import type { YvelThrownWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type {
@@ -140,6 +141,8 @@ export type Props = {
   /** Projéteis de energia do ataque básico do babidi. */
   babidiEnergyProjectiles?: BabidiEnergyProjectile[];
   babidiMissileProjectiles?: BabidiMissileProjectile[];
+  /** Chuva de armas do domínio do Yvel. */
+  yvelFallingWeapons?: readonly YvelFallingWeapon[];
   /** Arma arremessada pelo Yvel, em voo. */
   yvelThrownWeapon?: YvelThrownWeapon | null;
   fishingNet?: { x: number; y: number } | null;
