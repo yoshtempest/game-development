@@ -114,6 +114,8 @@ export function useNpcAI({
   spawnDamageRef,
   playerCooldownRef,
   playerHitDamageRef,
+  shieldReflectsRef,
+  onReflectedHit,
   targets,
   localAliveRef,
   npcAuthority = true,
@@ -495,6 +497,10 @@ export function useNpcAI({
     playerCooldownRef,
     playerHitDamageRef,
     npcAuthority,
+    // O medidor de block lido é o do jogador local: contra o parceiro do co-op
+    // o projétil segue o caminho normal.
+    projectileTarget?.isLocal === false ? undefined : shieldReflectsRef,
+    onReflectedHit,
   );
 
   const resetNpc = (stateOverride?: NPCBattleState["state"]) => {

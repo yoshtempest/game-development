@@ -8,6 +8,10 @@ import {
   getProjectileHitY,
   type ProjectileHeight,
 } from "@/gameRules/npc/projectile/crouchDodge";
+import {
+  REFLECTED_PROJECTILE_RANGE_X,
+  REFLECTED_PROJECTILE_RANGE_Y,
+} from "@/gameRules/battle/characters/babidi/babidiShield";
 import { rollProjectileOnHitStatus } from "@/gameRules/npc/projectile/onHitStatus";
 import { tryMeleeIntercept } from "@/hooks/battle/npc/tryMeleeIntercept";
 import type { StrikeOpts } from "@/hooks/battle/npc/apply/applyPlayerStrike";
@@ -34,9 +38,42 @@ export type LinearOpts = {
   onPullPlayer?: (x: number) => void;
   onMiss?: (x: number) => void;
   onStick?: () => void;
+  npcX?: number;
+  npcY?: number;
+  /** Escudo encantado do babidi pronto para devolver o projétil. */
+  shieldReflects?: boolean;
+  /** Projétil devolvido pelo escudo acertou o NPC. */
+  onReflectedHit?: (damageKind?: DamageKind) => void;
   /** Multiplicador de tempo da entidade (regra `gameRules/battle/tempo`). */
   speedScale?: number;
 };
+
+/**
+ * Voo de volta do projétil devolvido: só enxerga o NPC. Passa direto pelo
+ * jogador e pelos golpes dele, senão o próprio Babidi o destruiria na saída.
+ */
+function moveReflected(
+  p: ProjectileCommon,
+  opts: LinearOpts,
+): ProjectileCommon | null {
+  if (
+    opts.npcX !== undefined &&
+    opts.npcY !== undefined &&
+    Math.abs(opts.npcX - p.x) <= REFLECTED_PROJECTILE_RANGE_X &&
+    Math.abs(opts.npcY - p.y) <= REFLECTED_PROJECTILE_RANGE_Y
+  ) {
+    opts.onReflectedHit?.(p.damageType);
+    return null;
+  }
+
+  const margin = ProjectileConstants.OFFSCREEN_MARGIN;
+  const isOffscreen =
+    p.x < -margin ||
+    p.x > ProjectileConstants.MAP_WIDTH + margin ||
+    p.y < -margin ||
+    p.y > ProjectileConstants.MAP_HEIGHT + margin;
+  return isOffscreen ? null : p;
+}
 
 export function handleLinearProjectile(
   p: ProjectileCommon | ProjectilePull,
@@ -55,6 +92,10 @@ export function handleLinearProjectile(
     x: p.x + p.dirX * speed,
     y: p.y + p.dirY * speed,
   };
+
+  if (next.variant === "common" && next.reflected) {
+    return moveReflected(next, opts);
+  }
 
   // Colisão com a esfera do Natsuki em voo: a esfera (indestrutível) aniquila
   // projéteis inimigos no seu caminho.
@@ -117,6 +158,23 @@ export function handleLinearProjectile(
     });
     if (cut) {
       return createSlicedProjectile(next, next.x, next.y);
+    }
+
+    if (
+      next.variant === "common" &&
+      !next.landsOnGround &&
+      opts.shieldReflects &&
+      opts.playerState === "blocked"
+    ) {
+      // O bloqueio é resolvido como sempre (medidor, som, shield na tela); a
+      // diferença é que o projétil volta em vez de sumir.
+      opts.onHit(next.damageType);
+      return {
+        ...next,
+        dirX: -next.dirX,
+        dirY: -next.dirY,
+        reflected: true,
+      };
     }
 
     if (p.variant === "pull") {

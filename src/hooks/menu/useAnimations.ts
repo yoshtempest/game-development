@@ -43,8 +43,11 @@ export function useAnimationsMenu() {
       id: option.id,
       icon: option.icon,
       persistent: true,
+      disabled: battleEmote !== null && !battleEmote.sitAvailable,
       onSelect: () => {
-        setEmote(option.id);
+        // Em batalha a pose é um estado da luta, não o emote da exploração.
+        if (battleEmote) battleEmote.sit();
+        else setEmote(option.id);
         // A navbar (se estiver aberta) cobre o mapa: fechá-la deixa a pose visível.
         closeNavbar();
       },

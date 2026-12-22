@@ -16,7 +16,11 @@ export const CROUCHED_STATES = stateSet<PlayerCrouchState>(
 
 // ── Espera ────────────────────────────────────────────────
 /** Emote/taunt: pose sem dano que qualquer outra ação interrompe. */
-export const EMOTE_STATES = stateSet<PlayerEmoteState>("idle2", "idle3");
+export const EMOTE_STATES = stateSet<PlayerEmoteState>(
+  "idle2",
+  "idle3",
+  "sitting",
+);
 /**
  * Parado e pronto para agir: o `idle` e o emote. As entradas que exigem o
  * personagem parado (ataque básico, habilidades) aceitam o emote para que ele

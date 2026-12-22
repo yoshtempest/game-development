@@ -3,7 +3,6 @@ import { useEffect, useMemo } from "react";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { usePausableTimers } from "@/hooks/battle/utilities/pausableTimers/usePausableTimers";
-import { useExplodingEarrings } from "./useExplodingEarrings";
 import { useIceWall } from "./useIceWall";
 import { useSmokeBomb } from "./useSmokeBomb";
 import { useVampireForm } from "./useVampireForm";
@@ -14,10 +13,10 @@ import type {
 } from "./types";
 
 /**
- * Habilidades ativas da Laricell (issue #517): Parede de Gelo, Brincos
- * Explosivos, Bomba de Fumaça e Forma Vampira (com a Mordida).
+ * Habilidades ativas da Laricell (issue #517): Parede de Gelo, Bomba
+ * de Fumaça e Forma Vampira (com a Mordida).
  *
- * Um hook de composição porque as cinco dividem a mesma guarda de uso e o
+ * Um hook de composição porque as quatro dividem a mesma guarda de uso e o
  * mesmo relógio pausável: com o menu aberto a parede, a fumaça e a forma
  * congelam juntas. A Explosão de Stacks e a Expansão de Domínio continuam nos
  * caminhos genéricos (`activeAbilityPress` / `domainBurst`).
@@ -65,16 +64,7 @@ export function useLaricellAbilities({
   };
 
   const { wall, ...iceWall } = useIceWall({ ...deps, barrierRef, timers });
-  const { earrings, ...earringsButton } = useExplodingEarrings({
-    ...deps,
-    timers,
-    areaHit,
-  });
-  const {
-    smoke,
-    bomb: thrownBomb,
-    ...smokeBomb
-  } = useSmokeBomb({
+  const { smokeActive, ...smokeBomb } = useSmokeBomb({
     ...deps,
     setPlayer,
     npcBlindRef,
@@ -100,21 +90,15 @@ export function useLaricellAbilities({
   const visual = useMemo(
     () => ({
       wall,
-      earrings,
-      smokeBomb: thrownBomb,
-      smoke,
+      smokeActive,
       vampireActive,
       bite: biteVisual,
     }),
-    [wall, earrings, thrownBomb, smoke, vampireActive, biteVisual],
+    [wall, smokeActive, vampireActive, biteVisual],
   );
 
   return {
     iceWall: { ...iceWall, usable: guardUsable && iceWall.usable },
-    earrings: {
-      ...earringsButton,
-      usable: guardUsable && earringsButton.usable,
-    },
     smokeBomb: { ...smokeBomb, usable: guardUsable && smokeBomb.usable },
     vampireForm: { ...vampireForm, usable: guardUsable && vampireForm.usable },
     bite: { ...bite, usable: guardUsable && bite.usable },

@@ -1,6 +1,6 @@
 import type { ActiveAbility } from "@/utils/types/player/abilities";
 import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
-import { STACK_EXPLOSION_COOLDOWN_MS, LaricellBiteConstants, LaricellEarringsConstants, LaricellIceWallConstants, LaricellSmokeConstants, LaricellVampireConstants } from "@/data/characters/laricell/laricell";
+import { STACK_EXPLOSION_COOLDOWN_MS, LaricellBiteConstants, LaricellIceWallConstants, LaricellSmokeConstants, LaricellVampireConstants } from "@/data/characters/laricell/laricell";
 
 import { createActiveAbility } from "../base";
 
@@ -47,20 +47,7 @@ export function laricellIceWallAbility(): ActiveAbility {
 }
 
 
-/** Brincos Explosivos da Laricell (A2): explosão em área com pavio. */
-export function laricellEarringsAbility(): ActiveAbility {
-  return createActiveAbility({
-    id: "explodingEarrings",
-    name: "Brincos Explosivos",
-    description: `Arremessa os brincos no inimigo; ${LaricellEarringsConstants.FUSE_MS / 1000}s depois eles explodem em área (${LaricellEarringsConstants.MULTIPLIER}x de dano mágico). Cooldown de ${LaricellEarringsConstants.COOLDOWN_MS / 1000}s.`,
-    cooldownMs: LaricellEarringsConstants.COOLDOWN_MS,
-    damageType: "magical",
-    requires: "indisponível na Forma Vampira",
-  });
-}
-
-
-/** Bomba de Fumaça da Laricell (A3): cega os inimigos. */
+/** Bomba de Fumaça da Laricell (A2): cega os inimigos. */
 export function laricellSmokeBombAbility(): ActiveAbility {
   return createActiveAbility({
     id: "smokeBomb",
@@ -72,7 +59,7 @@ export function laricellSmokeBombAbility(): ActiveAbility {
 }
 
 
-/** Forma Vampira da Laricell (A4): troca A1–A3 pela Mordida e ganha vampirismo. */
+/** Forma Vampira da Laricell (A3): troca A1–A2 pela Mordida e ganha vampirismo. */
 export function laricellVampireFormAbility(): ActiveAbility {
   return createActiveAbility({
     id: "vampireForm",

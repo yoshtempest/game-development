@@ -60,9 +60,8 @@ function AbilitySprite({ ability, file, className, style }: SpriteProps) {
 }
 
 /**
- * Efeitos das habilidades da Laricell na arena: Parede de Gelo, Brincos
- * Explosivos (pavio → explosão), granada e nuvem da Bomba de Fumaça, aura
- * da Forma Vampira e o flash da Mordida. É só apresentação — o efeito de jogo
+ * Efeitos das habilidades da Laricell na arena: Parede de Gelo, nuvem da
+ * Bomba de Fumaça sobre o NPC, aura da Forma Vampira e o flash da Mordida. É só apresentação — o efeito de jogo
  * (bloqueio, erro, dano, cura) já foi resolvido nos hooks.
  */
 export function LaricellEffects({
@@ -85,22 +84,7 @@ export function LaricellEffects({
           ability="iceWall"
           file="wall.webp"
           className={styles.iceWall}
-          style={at(visual.wall.x, player.y)}
-        />
-      )}
-      {visual.earrings && (
-        <AbilitySprite
-          key={`${visual.earrings.id}-${visual.earrings.phase}`}
-          ability="explodingEarrings"
-          file={
-            visual.earrings.phase === "fuse" ? "earrings.webp" : "explosion.webp"
-          }
-          className={
-            visual.earrings.phase === "fuse"
-              ? styles.earrings
-              : styles.earringsExplosion
-          }
-          style={at(visual.earrings.x, visual.earrings.y)}
+          style={at(visual.wall.x, visual.wall.y)}
         />
       )}
       {visual.smokeBomb && (
