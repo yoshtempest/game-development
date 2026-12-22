@@ -27,6 +27,7 @@ import type {
  */
 export function useLaricellAbilities({
   player,
+  setPlayer,
   npc,
   isPausedRef,
   cooldownReduction,
@@ -69,8 +70,13 @@ export function useLaricellAbilities({
     timers,
     areaHit,
   });
-  const { smokeActive, ...smokeBomb } = useSmokeBomb({
+  const {
+    smoke,
+    bomb: thrownBomb,
+    ...smokeBomb
+  } = useSmokeBomb({
     ...deps,
+    setPlayer,
     npcBlindRef,
     timers,
   });
@@ -95,11 +101,12 @@ export function useLaricellAbilities({
     () => ({
       wall,
       earrings,
-      smokeActive,
+      smokeBomb: thrownBomb,
+      smoke,
       vampireActive,
       bite: biteVisual,
     }),
-    [wall, earrings, smokeActive, vampireActive, biteVisual],
+    [wall, earrings, thrownBomb, smoke, vampireActive, biteVisual],
   );
 
   return {

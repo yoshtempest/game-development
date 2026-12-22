@@ -45,12 +45,19 @@ export const LaricellEarringsConstants = {
 // ── A3 — Bomba de Fumaça ────────────────────────────────────────────────────
 
 /**
- * Bomba de Fumaça: cega os inimigos — enquanto dura, cada golpe do NPC
- * (melee ou projétil) tem `MISS_CHANCE` de errar a Laricell.
+ * Bomba de Fumaça: a granada voa até os pés do inimigo e abre uma nuvem —
+ * enquanto ela dura, cada golpe de quem estiver dentro (`RADIUS_PX` para cada
+ * lado) tem `MISS_CHANCE` de errar a Laricell.
  */
 export const LaricellSmokeConstants = {
   DURATION_MS: FIVE_THOUSAND_MS,
   MISS_CHANCE: 0.6,
+  RADIUS_PX: 170,
+  /** Pose `preThrow`: a granada ainda na mão. */
+  PRE_THROW_MS: 300,
+  /** Pose `throw` com a granada na mão, antes de soltar. */
+  RELEASE_MS: 120,
+  FLIGHT_MS: 450,
   COOLDOWN_MS: 18_000,
 } as const;
 

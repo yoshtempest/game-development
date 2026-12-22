@@ -483,6 +483,11 @@ declare global {
   /** "Gran Rey Cero" do marshadow. */
   type PlayerGranReyCeroState = "granReyCero";
   /**
+   * Bomba de Fumaça da laricell: preparo (`preThrow.webp`) e arremesso
+   * (`throw.webp`), conduzidos por `useSmokeBomb`.
+   */
+  type PlayerSmokeBombState = "preThrowBomb" | "throwBomb";
+  /**
    * Kamehameha do ematron: fase de carga (`chargingKamehameha` — sprite
    * `chargingKamehameha.webp`) e fase de disparo (`kamehameha` — sprite
    * `kamehameha.webp` + o efeito `kamehamehaEffect`, que dura 2s).
@@ -525,6 +530,7 @@ declare global {
     | PlayerGenkiDamaState
     | PlayerLaserState
     | PlayerGranReyCeroState
+    | PlayerSmokeBombState
     | PlayerSphereState
     | PlayerNatsukiDomainState
     | PlayerKamehamehaState

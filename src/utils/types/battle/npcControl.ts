@@ -10,11 +10,13 @@ export type BattleBarrier = {
 };
 
 /**
- * Cegueira aplicada ao NPC (a Bomba de Fumaça): enquanto `until` não vence,
- * cada golpe do NPC tem `missChance` de errar. Fica num ref (e não em estado)
+ * Zona de cegueira (a Bomba de Fumaça): enquanto `until` não vence, cada golpe
+ * de um inimigo dentro de `[x - radius, x + radius]` tem `missChance` de errar. Fica num ref (e não em estado)
  * porque a IA consulta a cada golpe, dentro do tick de 20ms.
  */
 export type NpcBlind = {
+  x: number;
+  radius: number;
   until: number;
   missChance: number;
 };

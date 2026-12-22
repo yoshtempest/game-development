@@ -52,6 +52,10 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // conduzida pelo hook; o estado não avança sozinho.
   babidiPortalAttack: null,
 
+  // Bomba de Fumaça da laricell: a coreografia é dos timers do `useSmokeBomb`.
+  preThrowBomb: null,
+  throwBomb: null,
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   charging: { next: "idle", duration: FIVE_HUNDRED_MS },
