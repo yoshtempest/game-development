@@ -64,10 +64,6 @@ Falta uma decisão sua ou mais informação.
 | [#729](https://github.com/yoshtempest/game-development/issues/729) | Yvel, pensar nas habilidades do personagem com cada arma | São ideias por arma; falta escolher quais entram e os números. |
 | [#721](https://github.com/yoshtempest/game-development/issues/721) | E a personagem Drika? Ela tem as sprites então cadê as Issues das habilidades e tudo mais? | Issue sem descrição. |
 | [#715](https://github.com/yoshtempest/game-development/issues/715) | Cadê as magias da personagem Camy Kaze e do personagem Levy? Crie as issues, planeje e faça, vamos |  |
-| [#714](https://github.com/yoshtempest/game-development/issues/714) | Olha um pouco a personagem de Larissa pra tu ver se não acha mt problema |  |
-| [#649](https://github.com/yoshtempest/game-development/issues/649) | Possíveis poderes/habilidades para YRA | Lista de ideias para a Yra; falta escolher o kit. |
-| [#381](https://github.com/yoshtempest/game-development/issues/381) | Adicionar habilidades de Eduarda, Samuel e Babidi | Issue sem descrição. |
-| [#75](https://github.com/yoshtempest/game-development/issues/75) | Player Fly | Mesmo pedido da #760. |
 
 ## Talvez já prontas
 
@@ -75,7 +71,6 @@ Encontrei código relacionado, mas não comparei item por item. Confira antes de
 
 | Issue | Título | Observação |
 |---|---|---|
-| [#656](https://github.com/yoshtempest/game-development/issues/656) | Adicionar animação para Laricell arremessando a bomba | Poses `preThrow` e `throw` da Laricell já existem. |
 | [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades |  |
 | [#477](https://github.com/yoshtempest/game-development/issues/477) | A habilidade de Rapariga vai ser invocar um gato para batalha, esse gato pode ser | Gatos em `petSkills/raparigaCats.ts`. |
 | [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico |  |
@@ -161,7 +156,6 @@ Não descrevem uma mudança fechada no código.
 
 | Issue | Título | Observação |
 |---|---|---|
-| [#736](https://github.com/yoshtempest/game-development/issues/736) | O  DeepSeek V4.1 Flash (Free) é o melhor modelo para refatoração |  |
 | [#677](https://github.com/yoshtempest/game-development/issues/677) | Criar bot em python para gerar as imagens de movement para todos os personagens e npcs |  |
 | [#668](https://github.com/yoshtempest/game-development/issues/668) | Plano de otimização para o modo online |  |
 | [#633](https://github.com/yoshtempest/game-development/issues/633) | Como ganhar dinheiro com o jogo |  |
@@ -181,50 +175,3 @@ Não descrevem uma mudança fechada no código.
 | [#78](https://github.com/yoshtempest/game-development/issues/78) | Multiplayer idea |  |
 | [#57](https://github.com/yoshtempest/game-development/issues/57) | Ajustar isso para melhorar a retenção inicial do jogo |  |
 | [#40](https://github.com/yoshtempest/game-development/issues/40) | Pesca |  |
-
-## Analisadas no primeiro lote, sem PR
-
-### #756 — A pcsRoomSixDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #755 — A pcsRoomFiveDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #754 — A pcsRoomFourDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #752 — Em BrodiClassDialogue, todos os diálogos de Marshadow estão retornando a imagem defeat.webp
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #748 — Ajustar para que os ataques de Natsuki e Ematron também possuam som
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #743 — Quando a personagem Laricell utiliza a habilidade e invoca a parede que bloqueia alguns ataques
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #742 — A sombra na batalha tá expandida, ela deve se adaptar a silhueta da imagem do personagem, então ela não possui um formato quadrado
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #720 — Tá sem nada para fazer? E o personagem Sr Guaxinim, ele tem sprites mas tá sem as habilidades em, escreve as Issues ai pô
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #719 — Adicionar animação para as esferas de Natsuki possuirem alguns feixes brancos que ficam girando ao redor delas, elas ficarão girando também
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
