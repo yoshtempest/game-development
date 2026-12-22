@@ -1,6 +1,11 @@
 import { DEFAULT_SAMUEL_WEAPON } from "@/data/characters/samurion/grimoire";
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 
+/** Conjunto da Armadura de Berserker, que substitui o da espada (#385). */
+export const BERSERKER_SPRITE_SET = "berserkerArmor";
+
+type SamuelSpriteSetId = SamuelWeapon | typeof BERSERKER_SPRITE_SET;
+
 type SamuelSpriteSet = {
   /** Usado em todo estado sem arte própria no conjunto. */
   fallback: string;
@@ -15,7 +20,7 @@ type SamuelSpriteSet = {
  * aqui e cai no `fallback` da própria arma: pegar a pose de outra arma faria
  * ela trocar de mão no meio do golpe.
  */
-const SAMUEL_BATTLE_SPRITES: Record<SamuelWeapon, SamuelSpriteSet> = {
+const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
   dianeHammer: {
     fallback: "Diane/idle/idle1",
     states: {
@@ -79,13 +84,15 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelWeapon, SamuelSpriteSet> = {
       fallingAttack: "Escanor/attacks/preAttack",
     },
   },
+  // Só existe a pose parada da armadura; as demais estão em IMAGENS_FALTANDO.
+  berserkerArmor: { fallback: "Guts/idle/berserkArmor", states: {} },
 };
 
 /**
  * Golpe que cada arma dá no ar para fazer o grimório aparecer (issue #341):
  * o martelo bate, a espada e o machado cortam.
  */
-const SAMUEL_SUMMON_SPRITES: Record<SamuelWeapon, string> = {
+const SAMUEL_SUMMON_SPRITES: Partial<Record<SamuelSpriteSetId, string>> = {
   dianeHammer: "invokGrimory/withHammer",
   gutsSword: "Guts/attacks/attack",
   escanorAxe: "Escanor/attacks/preAttack",
@@ -106,7 +113,9 @@ export function isSamuelSummonPose(weapon?: string): boolean {
   return weapon?.endsWith(SUMMON_SUFFIX) ?? false;
 }
 
-function isSamuelWeapon(weapon: string | undefined): weapon is SamuelWeapon {
+function isSamuelSpriteSet(
+  weapon: string | undefined,
+): weapon is SamuelSpriteSetId {
   return weapon != null && weapon in SAMUEL_BATTLE_SPRITES;
 }
 
@@ -117,12 +126,13 @@ export function getSamuelBattleSprite(
 ): string {
   if (weapon && isSamuelSummonPose(weapon)) {
     const base = weapon.slice(0, -SUMMON_SUFFIX.length);
-    if (isSamuelWeapon(base)) return SAMUEL_SUMMON_SPRITES[base];
+    const summon = isSamuelSpriteSet(base) && SAMUEL_SUMMON_SPRITES[base];
+    if (summon) return summon;
   }
 
   const set =
     SAMUEL_BATTLE_SPRITES[
-      isSamuelWeapon(weapon) ? weapon : DEFAULT_SAMUEL_WEAPON
+      isSamuelSpriteSet(weapon) ? weapon : DEFAULT_SAMUEL_WEAPON
     ];
   return set.states[state] ?? set.fallback;
 }

@@ -1,3 +1,4 @@
+import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { ProjectileHitDamageFn } from "@/utils/types/battle/projectileHit";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
@@ -74,6 +75,9 @@ export type BattleSystemProps = {
   /** Luta amistosa: força os stats do jogador para o molde de NV.100. */
   pvpFriendly?: boolean;
   weapon?: YvelWeapon;
+  /** Arma do grimório do Samuel: só a espada do Guts enche a fúria. */
+  samuelWeapon?: SamuelWeapon;
+  berserkerMultiplierRef?: React.RefObject<number>;
   /** Passiva O Abençoado: quando retorna true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;
   /**

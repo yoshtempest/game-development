@@ -16,7 +16,10 @@ import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { toSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
+import {
+  BERSERKER_SPRITE_SET,
+  toSamuelSummonPose,
+} from "@/data/characters/samurion/battleSprites";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
@@ -580,8 +583,9 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
-    samuelWeapon:
-      samuelWeapon && samuelSummoning
+    samuelWeapon: battle.berserker.active
+      ? BERSERKER_SPRITE_SET
+      : samuelWeapon && samuelSummoning
         ? toSamuelSummonPose(samuelWeapon)
         : samuelWeapon,
     sigiloPhase,
@@ -653,6 +657,7 @@ export function BattleScene(props: Props) {
       allies,
       isAlfa,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
+      berserker: samuelWeapon === "gutsSword" ? battle.berserker : undefined,
       machineGamaShield: babidiMachineGamaShield,
       machineGamaShieldMax: battle.playerMaxHp * 10,
       npcSpecialGauge:
@@ -672,6 +677,7 @@ export function BattleScene(props: Props) {
       isAlfa,
       vastolordActive,
       babidiMachineGamaShield,
+      samuelWeapon,
       pvpFriendly,
       npc,
     ],
