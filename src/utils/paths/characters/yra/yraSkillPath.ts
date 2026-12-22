@@ -9,7 +9,7 @@ const YRA_SKILL_FILES = {
   cage: "cage/cage",
   hydroPump: "hydroPump/preparing",
   // O nome da pasta é esse mesmo no disco.
-  portal: "portal(babidiAproveitamento)/portal",
+  portal: "portal/portal",
   vortex: "vortice/vortice",
 } as const;
 
