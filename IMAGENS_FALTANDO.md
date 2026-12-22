@@ -29,6 +29,7 @@ Origem: issue #230, conferida arquivo por arquivo — 145 ainda faltam.
 - [ ] `/assets/items/prof_mat_painter.webp`
 - [ ] `/assets/items/prof_mat_pastryChef.webp`
 - [ ] `/assets/items/secret_ingredient.webp`
+- [ ] `/assets/items/sementeDosDeuses.webp` (item lendário de cura, #519)
 - [ ] `/assets/items/skool.webp`
 
 ### `/assets/npcs/ally/`
