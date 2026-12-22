@@ -2,6 +2,7 @@ import { BlinkAfterimage } from "@/components/Game/Battle/Effects/Natsuki/BlinkA
 import { DomainExpansionEffects } from "@/components/Game/Battle/Effects/Domain/DomainExpansion";
 import { AtomicEffects } from "@/components/Game/Battle/Effects/Marshadow/Atomic";
 import { MugetsuDisintegration } from "@/components/Game/Battle/Effects/Marshadow/MugetsuDisintegration";
+import { BabidiMachineGama } from "./Babidi/MachineGama";
 import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
 import { Kamehameha } from "./Ematron/Kamehameha";
@@ -34,6 +35,7 @@ export function BattleCharacterEffects({
   vastolordLaser = null,
   kamehameha = null,
   granReyCeroEffect = null,
+  babidiMachineGama = null,
 }: Props) {
   return (
     <>
@@ -97,6 +99,13 @@ export function BattleCharacterEffects({
           battleScaleY={battleScaleY}
         />
       )}
+
+      <BabidiMachineGama
+        machineGama={babidiMachineGama}
+        PLAYER_SIZE={PLAYER_SIZE}
+        battleScaleX={battleScaleX}
+        battleScaleY={battleScaleY}
+      />
 
       {granReyCeroEffect && player.character === "marshadow" && (
         <GranReyCero
