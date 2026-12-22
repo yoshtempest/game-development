@@ -341,6 +341,10 @@ A faixa horizontal de acerto é sempre `[min(fromX,toX), max(fromX,toX)]`,
 independente da ordem dos extremos. Novo laser = novo tipo de feixe seguindo
 estas três regras (origem, dano+push, clip-path de criação).
 
+O laser do Machine Gama segue as três, mas não é horizontal: sai dos olhos, bem
+acima do chão, e desce inclinado até o inimigo mais próximo à frente
+(`gameRules/battle/characters/babidi/machineGamaLaser.ts`).
+
 ## Online: co-op 2v1 e duelo PvP
 
 As salas vivem no **tempest-gameroom** (`https://gameroom.buscar.app.br`,

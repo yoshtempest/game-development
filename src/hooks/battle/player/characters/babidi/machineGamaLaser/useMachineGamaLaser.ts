@@ -22,8 +22,8 @@ const LASER_DAMAGE_KIND = getAbilityDamageType("machineGamaLaser");
 /**
  * Laser dos olhos do Machine Gama (#713), disponível só enquanto o jogador o
  * controla. Segue as regras de todo laser: nasce na entidade, causa dano e
- * empurra a cada tick quem está na faixa, e é revelado da entidade para a
- * borda do mapa.
+ * empurra a cada tick quem está na faixa, e é revelado dos olhos até o ponto
+ * em que termina.
  *
  * O feixe acompanha o Machine Gama (posição e direção) em vez de travá-lo no
  * lugar. A duração conta em ticks, não em relógio: tick pausado não anda, então
@@ -84,8 +84,14 @@ export function useMachineGamaLaser({
     playSound,
   ]);
 
+  const aimLine = () =>
+    getMachineGamaLaserLine(player, PLAYER_SIZE, [
+      npc,
+      ...summons.filter((summon) => !summon.isDying && summon.hp > 0),
+    ]);
+
   const strikeRef = useLatestRef(() => {
-    const beam = getMachineGamaLaserLine(player, PLAYER_SIZE);
+    const beam = aimLine();
     const raw =
       combatService.calculatePlayerDamage(char.stats.strength, playerClass) *
       BabidiMachineGamaLaserConstants.DAMAGE_RATIO;
@@ -192,7 +198,7 @@ export function useMachineGamaLaser({
     beam:
       phase === null || !inControl
         ? null
-        : { ...getMachineGamaLaserLine(player, PLAYER_SIZE), phase },
+        : { ...aimLine(), phase },
     press,
     usable: inControl && !firing && remaining <= 0,
     remaining,

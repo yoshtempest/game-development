@@ -108,8 +108,13 @@ export const BabidiMachineGamaLaserConstants = {
   /** Empurrão por tick, para longe do Machine Gama. */
   PUSH_PX: 8,
   BEAM_HEIGHT: 60,
-  /** Altura dos olhos como fração da altura do sprite. */
-  EYE_HEIGHT_RATIO: 0.8,
+  /** Olhos do Machine Gama: altura e avanço, como fração da altura dele. */
+  EYE_HEIGHT_RATIO: 0.7,
+  EYE_FORWARD_RATIO: 0.16,
+  /** Distância mínima da mira: inimigo colado não deixa o feixe na vertical. */
+  MIN_AIM_DISTANCE: 40,
+  /** Meia largura do corpo do alvo na checagem de acerto. */
+  TARGET_HALF_WIDTH: 40,
   COOLDOWN_MS: TEN_THOUSAND_MS,
 } as const;
 
