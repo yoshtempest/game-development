@@ -7,6 +7,7 @@ import { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
 import { BattleSprite } from "./BattleSprite";
+import { YvelWeaponLayer } from "./YvelWeaponLayer";
 import { PlayerShadow } from "./PlayerShadow";
 import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
@@ -18,6 +19,8 @@ import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { isSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
+import { getYvelSpriteFromSrc } from "@/data/characters/yvel/yvelSprites";
+import { isYvelWeapon } from "@/data/characters/yvel/yvelWeapons";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
 import type { PlayerStatusApplication } from "@/gameRules/battle/status/statusEffects";
@@ -146,6 +149,13 @@ export function PlayerBattle(props: PlayerBattleProps) {
     .filter(Boolean)
     .join(" ");
 
+  const yvelSprite = character === "yvel" ? getYvelSpriteFromSrc(src) : null;
+  const yvelWeapon = weapon && isYvelWeapon(weapon) ? weapon : null;
+  const renderWeapon = (layer: "behind" | "front") =>
+    yvelSprite && yvelWeapon ? (
+      <YvelWeaponLayer weapon={yvelWeapon} sprite={yvelSprite} layer={layer} />
+    ) : null;
+
   const sprite = (
     <BattleSprite
       src={src}
@@ -156,6 +166,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
       onError={handleSpriteError}
       isIdle={state === "idle"}
       poisonTint={poisonTint}
+      behind={renderWeapon("behind")}
+      front={renderWeapon("front")}
     />
   );
 

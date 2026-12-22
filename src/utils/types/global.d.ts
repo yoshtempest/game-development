@@ -20,6 +20,7 @@ import type { Character as CharacterDef } from "@/utils/types/player/player";
 import type { DamageKind as DamageKindDef } from "@/utils/types/battle/damageKind";
 import type { PlayerStatus as PlayerStatusDef } from "@/utils/types/battle/status";
 import type { NewPlayerStatus as NewPlayerStatusDef } from "@/utils/types/battle/status";
+import type { YvelWeapon as YvelWeaponDef } from "@/data/characters/yvel/yvelWeapons";
 
 export {};
 
@@ -567,14 +568,7 @@ declare global {
 
   type PlayerClass = "fracote" | "idiota" | "amostradinho" | null;
 
-  type YvelWeapon =
-    | "withDoubleSwords"
-    | "withSniper"
-    | "withPistol"
-    | "withSpear"
-    | "withKunais"
-    | "withStaff"
-    | "withPocketKnife";
+  type YvelWeapon = YvelWeaponDef;
 
   /**
    * Animação de exploração escolhida no menu "Animações". É estado de pose,
