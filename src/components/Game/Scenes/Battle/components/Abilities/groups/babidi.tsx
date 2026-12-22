@@ -2,7 +2,12 @@ import { BombButton } from "@/components/Game/Battle/Buttons/Babidi/Bomb";
 import { NetButton } from "@/components/Game/Battle/Buttons/Babidi/Net";
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
+import { npcPathProjectile, playerAbilityPath } from "@/utils/paths";
 import type { AbilityGroupProps } from "./types";
+
+/** Arte do Machine Gama usada de fundo nos botões dele. */
+const machineGamaArt = (file: string) =>
+  playerAbilityPath("babidi", "domainExpansion", `machineGama/${file}`);
 
 /** Botões do Babidi: bomba, rede, forma tóxica e autodestruição da Gama. */
 export function BabidiGroup({
@@ -113,6 +118,7 @@ export function BabidiGroup({
             <GenericAbilityButton
               characterId="babidi"
               abilityId="machineGamaSelfDestruct"
+              background={npcPathProjectile("/explosion.webp")}
               ready={true}
               disabled={false}
               onClick={babidiMachineGamaSelfDestruct}
@@ -134,6 +140,7 @@ export function BabidiGroup({
               characterId="babidi"
               abilityId="machineGamaThrusters"
               accent="#38bdf8"
+              background={machineGamaArt("falling.webp")}
               ready={!thrustersDisabled}
               disabled={thrustersDisabled}
               onClick={babidiMachineGamaThrustersPress}
@@ -154,6 +161,7 @@ export function BabidiGroup({
               characterId="babidi"
               abilityId="machineGamaLaser"
               accent="#ef4444"
+              background={machineGamaArt("laser.webp")}
               ready={babidiMachineGamaLaser.usable}
               remaining={babidiMachineGamaLaser.remaining}
               disabled={!babidiMachineGamaLaser.usable}
