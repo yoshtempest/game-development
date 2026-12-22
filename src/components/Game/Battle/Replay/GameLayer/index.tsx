@@ -28,6 +28,7 @@ export function ReplayGameLayer({ replay, frame, layout }: Props) {
     >
       <ReplayNpcSprite
         npcType={replay.npcType}
+        isAlfa={replay.isAlfa ?? false}
         frame={frame}
         tileSize={layout.TILE}
       />
