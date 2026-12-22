@@ -33,6 +33,7 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
+import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
@@ -142,6 +143,8 @@ export type Props = {
   fishingNet?: { x: number; y: number } | null;
   /** Efeitos das habilidades da Laricell (parede, brincos, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
+  /** Magias da Camy Kaze e do Levi em cena. */
+  mageVisual?: MageVisual;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

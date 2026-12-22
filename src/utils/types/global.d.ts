@@ -512,6 +512,9 @@ declare global {
   /** Reações que tiram o controle: atordoamento e contenção no chão. */
   type PlayerHitState = "stun" | "fallen";
 
+  /** Magos: pose curta de lançar magia (usa o sprite de ataque). */
+  type PlayerMageState = "castMagic";
+
   /**
    * Estados que seguram o personagem e travam novas ações: qualquer
    * `PlayerChargeState`, o O Abençoado, as habilidades de cast longas (Genki
@@ -528,7 +531,8 @@ declare global {
     | PlayerSphereState
     | PlayerNatsukiDomainState
     | PlayerKamehamehaState
-    | PlayerBabidiPortalState;
+    | PlayerBabidiPortalState
+    | PlayerMageState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */
   type PlayerCantActState =
@@ -598,6 +602,8 @@ declare global {
     /** Ausente = em pé. Qualquer tentativa de andar ou entrar em batalha limpa. */
     emote?: ExploreEmote;
     machineGamaControl?: boolean;
+    /** Magia de velocidade ativa: corre mais e pula três vezes seguidas. */
+    swift?: boolean;
     grabbedUntil?: number;
     /**
      * Postura do combo básico genérico (índice em `BASIC_COMBO_STEPS`) do

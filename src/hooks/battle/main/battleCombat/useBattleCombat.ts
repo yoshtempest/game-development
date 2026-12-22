@@ -28,6 +28,7 @@ import { useNatsukiSpheres } from "@/hooks/battle/player/characters/natsuki/sphe
 import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki/muryokushoExpansion/useMuryokushoExpansion";
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import { useMageSpells } from "@/hooks/battle/player/characters/mage/useMageSpells";
 import { useMageElements } from "@/hooks/battle/player/characters/mage/useMageElements";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
@@ -1192,6 +1193,34 @@ export function useBattleCombat({
   });
 
   const mageElements = useMageElements(battle.isEnding);
+  const mageSpells = useMageSpells({
+    elements: mageElements.elements,
+    player,
+    setPlayer,
+    npc,
+    npcType,
+    npcClass: npcData.class,
+    summons,
+    setSummons,
+    battle,
+    battleManaRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    canCaptureSoul: !training && !coop?.pvp,
+    summonAlly,
+    isPausedRef,
+    freezeActionsUntilRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    barrierRef,
+    npcBlindRef,
+    npcRootedUntilRef,
+    rootedSummonsUntilRef,
+    npcStaggerRef: refs.npcStaggerRef,
+    npcEnchantUntilRef,
+    areaHit: handleAbilityAreaHit,
+    playSound,
+    onUsed: onAbilityUsed,
+  });
 
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
@@ -1609,6 +1638,7 @@ export function useBattleCombat({
     domainBurstActive: domainBurstActive || yvelBladeWorks.introActive,
     yvelBladeWorks,
     mageElements,
+    mageSpells,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

@@ -75,3 +75,6 @@ export const MAHORAGA_NOTIFIED_KEY = "mahoraga_event_notified_today";
 
 /** Posição dos controles touch na tela (global, fora do slot). */
 export const TOUCH_CONTROLS_LAYOUT_KEY = "touch_controls_layout";
+
+/** Monstros cuja alma o mago capturou (Necromancia), por slot. */
+export const CAPTURED_SOULS_KEY = "captured_souls";

@@ -36,6 +36,7 @@ export const ACTION_LOCK_STATES = unionOf(
     "granReyCero",
     "chargingKamehameha",
     "kamehameha",
+    "castMagic",
   ),
   SPHERE_STATES,
   NATSUKI_DOMAIN_STATES,

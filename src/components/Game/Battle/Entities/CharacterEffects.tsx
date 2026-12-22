@@ -5,6 +5,7 @@ import { MugetsuDisintegration } from "@/components/Game/Battle/Effects/Marshado
 import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
 import { Kamehameha } from "./Ematron/Kamehameha";
+import { MageEffects } from "./Mage";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
 import type { BattleEntitiesProps } from "./types";
@@ -34,6 +35,8 @@ export function BattleCharacterEffects({
   vastolordLaser = null,
   kamehameha = null,
   granReyCeroEffect = null,
+  mageVisual,
+  npc,
 }: Props) {
   return (
     <>
@@ -93,6 +96,15 @@ export function BattleCharacterEffects({
       {kamehameha && player.character === "ematron" && (
         <Kamehameha
           effect={kamehameha}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {mageVisual && (
+        <MageEffects
+          visual={mageVisual}
+          npc={npc}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

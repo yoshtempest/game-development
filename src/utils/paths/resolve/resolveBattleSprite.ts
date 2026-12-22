@@ -48,7 +48,7 @@ export function resolveBattleSprite(
   if (marshadow) return marshadow;
 
   // Habilidade genérica cai no golpe básico do mesmo personagem.
-  if (ALL_PREDICATES.isAbilityTrigger(state)) {
+  if (ALL_PREDICATES.isAbilityTrigger(state) || state === "castMagic") {
     return resolveBattleSprite(
       character,
       "attack",
