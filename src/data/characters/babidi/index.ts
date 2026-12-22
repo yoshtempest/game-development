@@ -80,6 +80,8 @@ export const BabidiDomainConstants = {
   /** Raio e força (vezes o dano do personagem) da explosão final. */
   BLAST_RADIUS: 260,
   BLAST_DAMAGE: 4,
+  /** Autodestruição: fração da vida máxima arrancada de quem está no raio. */
+  SELF_DESTRUCT_RATIO: 0.8,
   /** Salto do jogador para fora do Machine Gama que explode. */
   DISMOUNT_JUMP_FORCE: 18,
   DISMOUNT_STEP_PX: 9,

@@ -1310,6 +1310,39 @@ export function useBattleCombat({
     setDelicia: battle.setDelicia,
   });
 
+  /**
+   * Autodestruição do Machine Gama (issue #518): 80% da vida máxima de todo
+   * inimigo no raio. É fração da vida, como um execute, então não passa pela
+   * armadura.
+   */
+  const selfDestructBlast = (x: number, y: number) => {
+    const { BLAST_RADIUS, SELF_DESTRUCT_RATIO } = BabidiDomainConstants;
+    const inRange = (target: { x: number; y: number }) =>
+      Math.hypot(target.x - x, target.y - y) <= BLAST_RADIUS;
+
+    if (battle.npcHP > 0 && inRange(npc)) {
+      const damage = Math.floor(battle.npcMaxHp * SELF_DESTRUCT_RATIO);
+      battle.setNpcHP((hp) => Math.max(0, hp - damage));
+      battle.spawnDamageNumber(damage, npc.x, npc.y, "npc");
+    }
+    const caught = summons.filter(
+      (s) => s.hp > 0 && !s.isDying && inRange(s),
+    );
+    if (caught.length === 0) return;
+    const lossOf = (s: { maxHp: number }) =>
+      Math.floor(s.maxHp * SELF_DESTRUCT_RATIO);
+    for (const summon of caught) {
+      battle.spawnDamageNumber(lossOf(summon), summon.x, summon.y, "summon");
+      if (summon.hp <= lossOf(summon)) giveSummonRewards("rare");
+    }
+    const caughtIds = new Set(caught.map((s) => s.id));
+    setSummons((prev) =>
+      prev.map((s) =>
+        caughtIds.has(s.id) ? { ...s, hp: Math.max(0, s.hp - lossOf(s)) } : s,
+      ),
+    );
+  };
+
   const {
     domainExpansionActive: babidiDomainActive,
     domainExpansionShattering: babidiDomainShattering,
@@ -1335,8 +1368,12 @@ export function useBattleCombat({
     charges: battle.delicia,
     chargesMax: battle.hitsToSpecial,
     playerSize: PLAYER_SIZE,
-    onBlast: ({ x, y }) => {
+    onBlast: ({ x, y }, selfDestruct) => {
       playSound("explosion");
+      if (selfDestruct) {
+        selfDestructBlast(x, y);
+        return;
+      }
       handleAbilityAreaHit(
         "machineGamaSelfDestruct",
         x,
@@ -1351,16 +1388,9 @@ export function useBattleCombat({
   machineGamaHitRef.current = babidiHitMachineGama;
 
   const babidiMachineGamaSelfDestruct = useCallback(() => {
-    if (!player.machineGamaControl) return;
-    const damage = Math.floor(battle.npcMaxHp * 0.8);
-    battle.setNpcHP((hp) => Math.max(0, hp - damage));
-    setPlayer((p) => ({
-      ...p,
-      machineGamaControl: false,
-      machineGamaThrusters: false,
-      state: "idle",
-    }));
-  }, [player.machineGamaControl, battle, setPlayer]);
+    if (!player.machineGamaControl || isPausedRef.current) return;
+    babidiBreakMachineGama(true);
+  }, [player.machineGamaControl, babidiBreakMachineGama, isPausedRef]);
 
   // Propulsores: botão liga/desliga (#712). A subida e a flutuação são da
   // gravidade (`useGravity`); aqui só muda a chave. O lock de ação vale também

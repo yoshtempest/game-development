@@ -27,7 +27,8 @@ export type BabidiDomainExpansionApi = {
   machineGamaShieldRef: React.RefObject<number>;
   /** Espelha na HUD a vida que sobrou depois de um golpe. */
   hitMachineGama: (hp: number) => void;
-  breakMachineGama: () => void;
+  /** `selfDestruct`: acionada pelo jogador, com a explosão mais forte (#518). */
+  breakMachineGama: (selfDestruct?: boolean) => void;
   machineGamaControl: boolean;
 };
 
@@ -48,7 +49,7 @@ export type BabidiDomainExpansionProps = {
   /** Tamanho do sprite do personagem (o Machine Gama é um múltiplo dele). */
   playerSize: number;
   /** Explosão final do Machine Gama, no ponto em que ele estava. */
-  onBlast: (at: { x: number; y: number }) => void;
+  onBlast: (at: { x: number; y: number }, selfDestruct: boolean) => void;
 };
 
 /**
@@ -133,7 +134,7 @@ export function useBabidiDomainExpansion({
    * ser entidades separadas (issue #711). A entidade solta nasce onde a forma
    * controlada estava, então a explosão acontece no lugar certo.
    */
-  const breakMachineGama = useStableCallback(() => {
+  const breakMachineGama = useStableCallback((selfDestruct = false) => {
     if (explodingRef.current) return;
     explodingRef.current = true;
     cancelBoarding();
@@ -163,7 +164,9 @@ export function useBabidiDomainExpansion({
     timers.schedule(() => {
       // Explosão final: dano em área e o sprite vira estilhaços (issue #710).
       setMachineGama((prev) => (prev ? { ...prev, state: "shattered" } : prev));
-      if (blastAt && !battleEndedRef.current) onBlast(blastAt);
+      if (blastAt && !battleEndedRef.current) {
+        onBlast(blastAt, selfDestruct);
+      }
       timers.schedule(() => {
         explodingRef.current = false;
         setMachineGama(null);
