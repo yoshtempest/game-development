@@ -1,12 +1,14 @@
 import { BombButton } from "@/components/Game/Battle/Buttons/Babidi/Bomb";
 import { NetButton } from "@/components/Game/Battle/Buttons/Babidi/Net";
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import type { AbilityGroupProps } from "./types";
 
 /** Botões do Babidi: bomba, rede, forma tóxica e autodestruição da Gama. */
 export function BabidiGroup({
   scene,
   abilitySlotsRef,
+  battleMana,
   controlsDisabled,
   isLocked,
 }: AbilityGroupProps) {
@@ -31,6 +33,12 @@ export function BabidiGroup({
   const bombUnlocked = !isLocked("dimensionalPortal");
   const netUnlocked = !isLocked("fishingNet");
   const toxicFormUnlocked = !isLocked("toxicForm");
+
+  // Sem energia não dá para ligar, mas desligar continua valendo.
+  const thrustersDisabled =
+    !player.machineGamaThrusters &&
+    battleMana != null &&
+    battleMana.playerMana < BabidiDomainConstants.THRUSTERS_COST;
 
   if (bombUnlocked) {
     abilitySlotsRef.current.push({
@@ -117,7 +125,7 @@ export function BabidiGroup({
           // pausa e lock fica no próprio press.
           abilitySlotsRef.current.push({
             click: babidiMachineGamaThrustersPress,
-            disabled: false,
+            disabled: thrustersDisabled,
             hold: false,
             abilityId: "machineGamaThrusters",
           });
@@ -126,7 +134,8 @@ export function BabidiGroup({
               characterId="babidi"
               abilityId="machineGamaThrusters"
               accent="#38bdf8"
-              disabled={false}
+              ready={!thrustersDisabled}
+              disabled={thrustersDisabled}
               onClick={babidiMachineGamaThrustersPress}
             />
           );

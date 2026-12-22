@@ -5,6 +5,7 @@ import {
   domainBurstAbility,
 } from "@/data/characters/abilityFactories";
 import {
+  BabidiDomainConstants,
   BabidiFishingNetConstants,
   BabidiMachineGamaLaserConstants,
   BabidiToxicFormConstants,
@@ -35,8 +36,7 @@ export const BABIDI_ACTIVE_ABILITIES: ActiveAbility[] = [
   createActiveAbility({
     id: "machineGamaThrusters",
     name: "Propulsores",
-    description:
-      "Liga os propulsores do Machine Gama: ele sobe e flutua, ignorando a gravidade. Use de novo (ou dois toques para baixo) para desligar e cair.",
+    description: `Liga os propulsores do Machine Gama: ele sobe e flutua, ignorando a gravidade. Gasta ${(BabidiDomainConstants.THRUSTERS_COST * 1000) / BabidiDomainConstants.THRUSTERS_COST_EVERY_MS} de Energia Dimensional por segundo e desliga quando ela acaba. Use de novo (ou dois toques para baixo) para desligar e cair.`,
     requires: "Machine Gama sob controle",
   }),
   createActiveAbility({

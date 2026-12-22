@@ -89,6 +89,9 @@ export const BabidiDomainConstants = {
   THRUSTERS_HOVER_Y: 220,
   /** Subida por tick da gravidade (16ms) até a altura de voo. */
   THRUSTERS_RISE_PER_TICK: 6,
+  /** Energia dimensional gasta pelos propulsores, e a cada quanto tempo. */
+  THRUSTERS_COST: 1,
+  THRUSTERS_COST_EVERY_MS: 100,
 } as const;
 
 /**
