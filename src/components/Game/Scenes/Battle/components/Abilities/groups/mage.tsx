@@ -1,15 +1,19 @@
 import { MageElementButton } from "@/components/Game/Battle/Buttons/Mage/Element";
+import { MageSpellButton } from "@/components/Game/Battle/Buttons/Mage/Spell";
 import { isMageCharacter } from "@/data/characters/mage/elements";
 import type { AbilityGroupProps } from "./types";
 
-/** Botões dos magos (Camy Kaze e Levi). */
+/** Botões dos magos (Camy Kaze e Levi): seletor de elemento e o kit dele. */
 export function MageGroup({
   scene,
   abilitySlotsRef,
   controlsDisabled,
+  isLocked,
 }: AbilityGroupProps) {
-  const { player, mageElements } = scene;
+  const { player, mageElements, mageSpells } = scene;
   if (!isMageCharacter(player.character)) return null;
+
+  const spells = mageSpells.buttons.filter(({ spell }) => !isLocked(spell.id));
 
   abilitySlotsRef.current.push({
     click: mageElements.openSelector,
@@ -17,12 +21,41 @@ export function MageGroup({
     hold: false,
     label: "O seletor de elementos",
   });
+  for (const { spell, usable, remaining, reason } of spells) {
+    const hold = spell.shape.kind === "channelHeal";
+    abilitySlotsRef.current.push({
+      click: () => mageSpells.cast(spell),
+      press: () => mageSpells.startHeal(spell),
+      release: mageSpells.stopHeal,
+      disabled: controlsDisabled || !usable,
+      hold,
+      abilityId: spell.id,
+      remaining,
+      reason,
+    });
+  }
 
   return (
-    <MageElementButton
-      elements={mageElements.elements}
-      disabled={controlsDisabled}
-      onClick={mageElements.openSelector}
-    />
+    <>
+      <MageElementButton
+        elements={mageElements.elements}
+        disabled={controlsDisabled}
+        onClick={mageElements.openSelector}
+      />
+      {spells.map((state) => (
+        <MageSpellButton
+          key={state.spell.id}
+          state={state}
+          elements={mageElements.elements}
+          disabled={controlsDisabled || !state.usable}
+          onClick={() =>
+            state.spell.shape.kind === "channelHeal"
+              ? mageSpells.startHeal(state.spell)
+              : mageSpells.cast(state.spell)
+          }
+          onRelease={mageSpells.stopHeal}
+        />
+      ))}
+    </>
   );
 }

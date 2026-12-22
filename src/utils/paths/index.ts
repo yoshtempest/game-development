@@ -27,6 +27,7 @@ export { cenariosPath } from "./map/cenariosPath";
 export { jomasioPath } from "./map/jomasioPath";
 export { itemsPath } from "./item/itemsPath";
 export { playerPath } from "./player/playerPath";
+export { magicPath, magicIconPath } from "./player/magicPath";
 export { playerPathMarshadowHabilities } from "./characters/marshadow";
 export { playerPathSrGuaxinimHabilities } from "./characters/srGuaxinim";
 export { playerPathNatsukiHabilities } from "./characters/natsuki";

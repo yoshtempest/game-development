@@ -157,6 +157,7 @@ export const GAME_STATE_KEYS = [
   "babidi_attack_mode",
   "rick_prime_podcast",
   "mercantile_state",
+  "captured_souls",
   "mahoraga_event_last_day",
   "mahoraga_event_last_fought_day",
   "mahoraga_event_notified_today"

@@ -1,0 +1,11 @@
+.button {
+  border: var(--size-2) solid var(--white-25);
+}
+
+.name {
+  font-size: var(--fs-11);
+  font-weight: bold;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 var(--size-4) #000, 0 0 var(--size-4) #000;
+}

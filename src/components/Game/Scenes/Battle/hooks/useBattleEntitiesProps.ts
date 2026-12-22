@@ -58,6 +58,7 @@ type Deps = {
   babidiMissileProjectiles: EntitiesProps["babidiMissileProjectiles"];
   fishingNet: EntitiesProps["fishingNet"];
   laricellVisual: EntitiesProps["laricellVisual"];
+  mageVisual: EntitiesProps["mageVisual"];
   petSkillVisual: EntitiesProps["petSkillVisual"];
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
@@ -128,6 +129,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     babidiMissileProjectiles,
     fishingNet,
     laricellVisual,
+    mageVisual,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -194,6 +196,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiMissileProjectiles,
       fishingNet,
       laricellVisual: laricellVisual,
+      mageVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
@@ -257,6 +260,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiMissileProjectiles,
       fishingNet,
       laricellVisual,
+      mageVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
