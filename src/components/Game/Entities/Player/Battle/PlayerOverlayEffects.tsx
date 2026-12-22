@@ -12,6 +12,7 @@ import { ChargingKiEffect } from "./ChargingKiEffect";
 import { EnergyFlow } from "./EnergyFlow";
 import { HealEffect } from "./HealEffect";
 import { StatusOverlay } from "./StatusOverlay";
+import { WeaponSwitchLightning } from "./WeaponSwitchLightning";
 import type { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import type { PlayerBattleProps } from "./types";
 
@@ -28,6 +29,7 @@ type Props = {
   nameTag: PlayerBattleProps["nameTag"];
   levelUpParticles: boolean;
   healPulse: number;
+  weapon: PlayerBattleProps["weapon"];
 };
 
 /** Efeitos sobrepostos ao sprite do jogador dentro da caixa de batalha. */
@@ -44,6 +46,7 @@ export function PlayerOverlayEffects({
   nameTag,
   levelUpParticles,
   healPulse,
+  weapon,
 }: Props) {
   const energyFrames = getEnergyFrames(character);
 
@@ -67,6 +70,8 @@ export function PlayerOverlayEffects({
       )}
 
       {healPulse > 0 && <HealAura key={healPulse} />}
+
+      {character === "yvel" && <WeaponSwitchLightning weapon={weapon} />}
 
       <StatusOverlay statuses={activeStatuses} />
 

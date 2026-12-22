@@ -30,6 +30,8 @@ import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { useMageElements } from "@/hooks/battle/player/characters/mage/useMageElements";
+import { useYvelFallingWeapons } from "@/hooks/battle/player/characters/yvel/fallingWeapons/useYvelFallingWeapons";
+import { useYvelThrowWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/useYvelThrowWeapon";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import { useMachineGamaLaser } from "@/hooks/battle/player/characters/babidi/machineGamaLaser/useMachineGamaLaser";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
@@ -52,6 +54,7 @@ import { getWeaponEnchantment } from "@/gameRules/battle/equipment";
 import type { Enchantment } from "@/data/equipment/enchantments";
 import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS } from "@/data/characters/laricell/laricell";
+import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 import {
@@ -210,6 +213,7 @@ export function useBattleCombat({
     samuelSummoning,
     cycleSamuelWeapon,
     equipYvelWeapon,
+    dropYvelWeapon,
     babidiShield,
   } = useBattleCore({
     setup,
@@ -1236,20 +1240,63 @@ export function useBattleCombat({
     equipWeapon: equipYvelWeapon,
   });
 
+  const yvelThrow = useYvelThrowWeapon({
+    player,
+    setPlayer,
+    weapon: yvelWeapon,
+    dropWeapon: dropYvelWeapon,
+    npc,
+    summons,
+    isPausedRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    playSound,
+    onUsed: onAbilityUsed,
+    freezeActionsUntilRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    areaHit: handleAbilityAreaHit,
+  });
+
+  const yvelFalling = useYvelFallingWeapons({
+    active: yvelBladeWorks.active,
+    player,
+    weapon: yvelWeapon,
+    equipWeapon: equipYvelWeapon,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    playSound,
+  });
+
   /**
    * Botão de troca do Yvel. Dentro da janela do Unlimited Blade Works ele abre
    * o arsenal (sem mana e sem carga de Expansão — o domínio já foi pago com a
    * barra inteira); fora dela, sorteia pagando mana e rende carga como
-   * qualquer habilidade.
+   * qualquer habilidade. Desarmado, copia a arma do inimigo de graça: cobrar
+   * mana o deixaria preso de mãos vazias.
    */
   const { openSelector: openBladeWorksSelector } = yvelBladeWorks;
   const handleWeaponSwitch = useCallback(() => {
     if (openBladeWorksSelector()) return;
+    const unarmed = yvelWeapon === undefined;
     const mana = battleManaRef.current;
-    if (mana && !mana.consumeMana(YVEL_WEAPON_SWITCH_MANA_COST)) return;
+    if (!unarmed && mana && !mana.consumeMana(YVEL_WEAPON_SWITCH_MANA_COST)) {
+      return;
+    }
     if (!switchWeapon()) return;
+    if (unarmed) {
+      setPlayer((p) =>
+        ALL_PREDICATES.isReady(p.state) ? { ...p, state: "copyArm" } : p,
+      );
+    }
     onAbilityUsed();
-  }, [battleManaRef, onAbilityUsed, openBladeWorksSelector, switchWeapon]);
+  }, [
+    battleManaRef,
+    onAbilityUsed,
+    openBladeWorksSelector,
+    setPlayer,
+    switchWeapon,
+    yvelWeapon,
+  ]);
 
   // Expansão de Domínio do natsuki (Muryōkūsho) ------------------------------
   // Domínio próprio: congela o mundo, segura a pose `rioiki.webp` por 5s e
@@ -1743,6 +1790,8 @@ export function useBattleCombat({
     domainBurstActive: domainBurstActive || yvelBladeWorks.introActive,
     yvelBladeWorks,
     mageElements,
+    yvelThrow,
+    yvelFalling,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

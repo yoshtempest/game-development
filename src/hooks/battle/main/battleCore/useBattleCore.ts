@@ -11,6 +11,7 @@ import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
 import { useGrabThrow } from "@/hooks/battle/throw/useGrabThrow";
 import { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
+import { NPC_COPYABLE_WEAPONS } from "@/data/characters/yvel/throwWeapon";
 import { useYvelWeaponSwitch } from "@/hooks/battle/player/characters/yvel/useYvelWeaponSwitch";
 import { useSamuelGrimoire } from "@/hooks/battle/player/characters/samurion/useGrimoire";
 import {
@@ -177,9 +178,11 @@ export function useBattleCore({
     weapon: yvelWeapon,
     switchWeapon,
     equipWeapon: equipYvelWeapon,
+    dropWeapon: dropYvelWeapon,
   } = useYvelWeaponSwitch({
     character: player.character,
     timeRef: refs.timeRef,
+    copyableWeapon: NPC_COPYABLE_WEAPONS[npcType as NpcType],
   });
 
   const {
@@ -910,6 +913,7 @@ export function useBattleCore({
     samuelSummoning,
     cycleSamuelWeapon,
     equipYvelWeapon,
+    dropYvelWeapon,
     babidiShield,
     onBlockRef: refs.onBlockRef,
     onDamageTakenRef: refs.onDamageTakenRef,

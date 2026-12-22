@@ -223,6 +223,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
           healPulse={healPulse}
+          weapon={weapon}
         />
         {character === "samurion" && isSamuelSummonPose(weapon) && (
           <SamuelGrimoire direction={direction} />

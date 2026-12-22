@@ -1,4 +1,6 @@
 import type { MachineGamaState } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import type { YvelFallingWeapon } from "@/hooks/battle/player/characters/yvel/fallingWeapons/types";
+import type { YvelThrownWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type {
   GroundPaper,
@@ -144,6 +146,10 @@ export type Props = {
   /** Projéteis de energia do ataque básico do babidi. */
   babidiEnergyProjectiles?: BabidiEnergyProjectile[];
   babidiMissileProjectiles?: BabidiMissileProjectile[];
+  /** Chuva de armas do domínio do Yvel. */
+  yvelFallingWeapons?: readonly YvelFallingWeapon[];
+  /** Arma arremessada pelo Yvel, em voo. */
+  yvelThrownWeapon?: YvelThrownWeapon | null;
   fishingNet?: { x: number; y: number } | null;
   /** Efeitos das habilidades da Laricell (parede, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;

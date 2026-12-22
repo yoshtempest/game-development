@@ -192,6 +192,8 @@ export function BattleScene(props: Props) {
     grimoirePress,
     yvelBladeWorks,
     mageElements,
+    yvelThrow,
+    yvelFalling,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -602,6 +604,8 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     healPulse,
+    yvelThrownWeapon: yvelThrow.thrown,
+    yvelFallingWeapons: yvelFalling.weapons,
     yvelWeapon,
     samuelWeapon: battle.berserker.active
       ? BERSERKER_SPRITE_SET
@@ -930,6 +934,8 @@ export function BattleScene(props: Props) {
       grimoirePress,
       yvelBladeWorks,
       mageElements,
+      yvelThrow,
+      yvelFalling,
       openSigilo,
       sphere,
       bluePress,

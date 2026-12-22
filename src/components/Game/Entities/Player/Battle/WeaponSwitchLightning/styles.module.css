@@ -1,0 +1,56 @@
+.lightning {
+  position: absolute;
+  inset: -8% -12%;
+  width: 124%;
+  height: 116%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px #38bdf8) drop-shadow(0 0 10px #2563eb);
+}
+
+.bolt {
+  fill: none;
+  stroke: #dbeafe;
+  stroke-width: 2.5px;
+  stroke-linejoin: bevel;
+  /* A caixa do personagem não é quadrada: sem isto o traço sai achatado. */
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: weaponSwitchBolt 380ms steps(1) both;
+}
+
+/* Pisca em degraus: raio não faz transição suave. */
+@keyframes weaponSwitchBolt {
+  0% {
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 0.2;
+  }
+
+  35% {
+    opacity: 1;
+    stroke: #60a5fa;
+  }
+
+  55% {
+    opacity: 0;
+  }
+
+  70% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bolt {
+    opacity: 0.8;
+    animation: none;
+  }
+}
