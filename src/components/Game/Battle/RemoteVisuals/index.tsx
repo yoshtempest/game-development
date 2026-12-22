@@ -8,7 +8,6 @@ import { DrikaSigiloOverlay } from "@/components/Game/Battle/Overlay/DrikaSigilo
 import { KokusenAnimation } from "@/components/Game/Battle/Effects/Natsuki/KokusenAnimation";
 import { DivergentFistAnimation } from "@/components/Game/Battle/Effects/Natsuki/DivergentFistAnimation";
 import { BlackFlashAnimation } from "@/components/Game/Battle/Effects/Natsuki/BlackFlashAnimation";
-import { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
 import { DOMAIN_EXPANSIONS } from "@/data/characters/domainExpansions";
 import { CHARACTERS, type CharacterId } from "@/data/characters/list";
 import type { MainNpcState } from "@/components/Game/Battle/Entities/types";
@@ -53,11 +52,11 @@ type OverlayProps = {
 
 /**
  * Efeitos de tela das habilidades do outro jogador: intro do special, intro
- * e burst do domínio e a Machine Gama do babidi.
+ * e burst do domínio.
  */
 export function RemoteScreenOverlays({ visuals, paused }: OverlayProps) {
   if (!visuals) return null;
-  const { specialIntro, domain, machineGama } = visuals.scene;
+  const { specialIntro, domain } = visuals.scene;
   const character = asCharacterId(visuals.entities.player.character);
   const domainConfig = character ? DOMAIN_EXPANSIONS[character] : null;
   return (
@@ -85,7 +84,6 @@ export function RemoteScreenOverlays({ visuals, paused }: OverlayProps) {
           paused={paused}
         />
       )}
-      <BabidiMachineGama machineGama={machineGama} />
     </>
   );
 }

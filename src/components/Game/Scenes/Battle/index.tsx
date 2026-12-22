@@ -16,6 +16,11 @@ import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import {
+  BERSERKER_SPRITE_SET,
+  toSamuelSummonPose,
+} from "@/data/characters/samurion/battleSprites";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
@@ -182,6 +187,7 @@ export function BattleScene(props: Props) {
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
     drikaArm,
@@ -222,9 +228,6 @@ export function BattleScene(props: Props) {
     clonePress,
     cloneRelease,
     cloneUsable,
-    kiChargePress,
-    kiChargeRelease,
-    kiChargeUsable,
     genkiDamaVisual,
     genkiDamaPress,
     genkiDamaRelease,
@@ -254,6 +257,8 @@ export function BattleScene(props: Props) {
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
+    babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,
     disintegrating,
@@ -578,6 +583,11 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
+    samuelWeapon: battle.berserker.active
+      ? BERSERKER_SPRITE_SET
+      : samuelWeapon && samuelSummoning
+        ? toSamuelSummonPose(samuelWeapon)
+        : samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -589,6 +599,7 @@ export function BattleScene(props: Props) {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser: babidiMachineGamaLaser.beam,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -609,6 +620,7 @@ export function BattleScene(props: Props) {
     babidiBombDrop,
     babidiAttackVariant,
     babidiMachineGamaControl,
+    babidiMachineGama,
     babidiToxicFormActive,
     babidiShieldSides,
     onBabidiShieldEnd,
@@ -647,8 +659,10 @@ export function BattleScene(props: Props) {
       allies,
       isAlfa,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
+      berserker: samuelWeapon === "gutsSword" ? battle.berserker : undefined,
       machineGamaShield: babidiMachineGamaShield,
-      machineGamaShieldMax: battle.playerMaxHp * 10,
+      machineGamaShieldMax:
+        battle.playerMaxHp * BabidiDomainConstants.MACHINE_GAMA_HP_MULTIPLIER,
       npcSpecialGauge:
         isAlfa && npcType === "hungryDog"
           ? npc.ai?.hungryDog?.specialGauge
@@ -666,6 +680,7 @@ export function BattleScene(props: Props) {
       isAlfa,
       vastolordActive,
       babidiMachineGamaShield,
+      samuelWeapon,
       pvpFriendly,
       npc,
     ],
@@ -715,7 +730,6 @@ export function BattleScene(props: Props) {
         pentagramVisible,
         selectedArmIcon,
         charge,
-        babidiMachineGama,
         playerName: online.playerName,
         coopActive,
       }),
@@ -934,6 +948,8 @@ export function BattleScene(props: Props) {
       fishingNetRemaining,
       babidiMachineGamaControl,
       babidiMachineGamaSelfDestruct,
+      babidiMachineGamaThrustersPress,
+      babidiMachineGamaLaser,
       domainExpansionPress: isPvp
         ? domainClash.domainPress
         : domainExpansionPress,
@@ -943,9 +959,6 @@ export function BattleScene(props: Props) {
       clonePress,
       cloneRelease,
       cloneUsable,
-      kiChargePress,
-      kiChargeRelease,
-      kiChargeUsable,
       genkiDamaPress,
       genkiDamaRelease,
       genkiDamaUsable,
@@ -965,7 +978,6 @@ export function BattleScene(props: Props) {
     battlePaused,
     battleModalsProps,
     abilitiesProps,
-    babidiMachineGama,
     isTraining: isTraining ?? false,
     navigate,
     cutsceneOpen: tvCutsceneOpen,

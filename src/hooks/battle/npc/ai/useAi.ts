@@ -114,6 +114,8 @@ export function useNpcAI({
   spawnDamageRef,
   playerCooldownRef,
   playerHitDamageRef,
+  shieldReflectsRef,
+  onReflectedHit,
   targets,
   localAliveRef,
   npcAuthority = true,
@@ -279,7 +281,13 @@ export function useNpcAI({
    * (melee e projétil) — área não depende de mira.
    */
   const blindMiss = useCallback((): boolean => {
-    if (!rollBlindMiss(npcBlindRef?.current ?? null, Date.now(), Math.random)) {
+    const missed = rollBlindMiss(
+      npcBlindRef?.current ?? null,
+      npcRef.current.x,
+      Date.now(),
+      Math.random,
+    );
+    if (!missed) {
       return false;
     }
     const target = currentTargetRef.current;
@@ -290,7 +298,7 @@ export function useNpcAI({
       "miss",
     );
     return true;
-  }, [npcBlindRef, spawnDamageRef, playerXRef, playerYRef]);
+  }, [npcBlindRef, npcRef, spawnDamageRef, playerXRef, playerYRef]);
 
   const handleMeleeHit = useCallback(
     (multiplier?: number, damageKind?: DamageKind) => {
@@ -489,6 +497,10 @@ export function useNpcAI({
     playerCooldownRef,
     playerHitDamageRef,
     npcAuthority,
+    // O medidor de block lido é o do jogador local: contra o parceiro do co-op
+    // o projétil segue o caminho normal.
+    projectileTarget?.isLocal === false ? undefined : shieldReflectsRef,
+    onReflectedHit,
   );
 
   const resetNpc = (stateOverride?: NPCBattleState["state"]) => {

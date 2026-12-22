@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useEffect, useState } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { getTime } from "@/gameRules/battle/time";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
@@ -29,6 +30,7 @@ export function useBabidiMissile({
   randomSpawn = false,
 }: Props) {
   const { playSound, stopSound } = useSoundEffects();
+  const { isMenuOpen } = useMenuPause();
   const playSoundRef = useLatestRef(playSound);
   const stopSoundRef = useLatestRef(stopSound);
   const [missiles, setMissiles] = useState<BabidiMissileProjectile[]>([]);
@@ -184,11 +186,12 @@ export function useBabidiMissile({
     [playerSizeRef, findNearestTarget, MAX_MISSILES, randomSpawn],
   );
 
+  /** Mísseis que saem direto da origem, sem portal (cabeça do Machine Gama). */
   const fireBurst = useCallback(
-    (player: { x: number; y: number }, count = 4, spacing = 35) => {
-      const spriteHeight = playerSizeRef.current / PLAYER_SPRITE_DIVISOR;
-      const baseY = player.y - spriteHeight * 3;
-      const baseX = player.x;
+    (origin: { x: number; y: number }, count: number, spacing: number) => {
+      const baseY = origin.y;
+      // Centrada na origem: a rajada abre dos dois lados da cabeça.
+      const baseX = origin.x - ((count - 1) * spacing) / 2;
       const newMissiles: BabidiMissileProjectile[] = [];
       for (let i = 0; i < count; i++) {
         const spawnX = baseX + i * spacing;
@@ -212,11 +215,12 @@ export function useBabidiMissile({
       }
       setMissiles((prev) => [...prev, ...newMissiles]);
     },
-    [playerSizeRef, findNearestTarget],
+    [findNearestTarget],
   );
 
   useEffect(() => {
-    if (missiles.length === 0) return;
+    // Menu aberto: mísseis e explosões param onde estão.
+    if (missiles.length === 0 || isMenuOpen) return;
 
     const interval = setInterval(() => {
       setMissiles((prev) => {
@@ -346,6 +350,7 @@ export function useBabidiMissile({
     return () => clearInterval(interval);
   }, [
     missiles.length,
+    isMenuOpen,
     npcRef,
     summonsRef,
     timeRef,

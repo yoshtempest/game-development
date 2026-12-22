@@ -31,6 +31,7 @@ type Deps = {
   extraPunchSprite: EntitiesProps["extraPunchSprite"];
   drikaArm: EntitiesProps["weapon"];
   yvelWeapon: EntitiesProps["weapon"];
+  samuelWeapon: EntitiesProps["weapon"];
   sigiloPhase: EntitiesProps["sigiloPhase"];
   vastolordActive: boolean;
   transformationFrame: EntitiesProps["transformationFrame"];
@@ -42,6 +43,7 @@ type Deps = {
   genkiDamaVisual: EntitiesProps["genkiDamaVisual"];
   vastolordLaser: EntitiesProps["vastolordLaser"];
   kamehameha: EntitiesProps["kamehameha"];
+  machineGamaLaser: EntitiesProps["machineGamaLaser"];
   granReyCeroEffect: EntitiesProps["granReyCeroEffect"];
   specialIntroActive: boolean;
   outroExpression: EntitiesProps["outroExpression"];
@@ -62,6 +64,7 @@ type Deps = {
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
   babidiMachineGamaControl: EntitiesProps["babidiMachineGamaControl"];
+  babidiMachineGama: EntitiesProps["babidiMachineGama"];
   babidiToxicFormActive: EntitiesProps["babidiToxicFormActive"];
   babidiShieldSides: EntitiesProps["babidiShieldSides"];
   onBabidiShieldEnd: EntitiesProps["onBabidiShieldEnd"];
@@ -101,6 +104,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
+    samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -112,6 +116,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -132,6 +137,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     babidiBombDrop,
     babidiAttackVariant,
     babidiMachineGamaControl,
+    babidiMachineGama,
     babidiToxicFormActive,
     babidiShieldSides,
     onBabidiShieldEnd,
@@ -164,7 +170,8 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       explosionSprite,
       extraPunches,
       extraPunchSprite,
-      weapon: player.character === "drika" ? drikaArm : yvelWeapon,
+      weapon: 
+        player.character === "drika" ? drikaArm : (samuelWeapon ?? yvelWeapon),
       sigiloPhase: player.character === "drika" ? sigiloPhase : undefined,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
       transformationFrame,
@@ -176,6 +183,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       cutInEnemie: battle.cutInEnemie,
       npcBleeding: battle.npcBleeding,
@@ -198,6 +206,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,
@@ -230,6 +239,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       extraPunchSprite,
       drikaArm,
       yvelWeapon,
+      samuelWeapon,
       sigiloPhase,
       vastolordActive,
       transformationFrame,
@@ -241,6 +251,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       specialIntroActive,
       outroExpression,
@@ -261,6 +272,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,

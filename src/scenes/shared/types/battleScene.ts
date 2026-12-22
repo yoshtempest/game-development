@@ -1,7 +1,7 @@
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
-import type { useChargeAttack } from "@/hooks/battle/charge/attack/useAttack";
+import type { useChargeEnergy } from "@/hooks/battle/charge/useChargeEnergy";
 import type { useSrGuaxinimOraPunch } from "@/hooks/battle/player/characters/srGuaxinim/oraPunch/useOraPunch";
 import type { useSrGuaxinimKillerQueen } from "@/hooks/battle/player/characters/srGuaxinim/killerQueen/useKillerQueen";
 import type { useKokusenAnimation } from "@/hooks/battle/player/characters/natsuki/useKokusenAnimation";
@@ -78,7 +78,7 @@ export type BattleSceneApi = {
   comboRank: string;
   comboProgress: number;
   nextRank: string | null;
-  charge: ReturnType<typeof useChargeAttack>;
+  charge: ReturnType<typeof useChargeEnergy>;
   defeatElapsed: number;
   victoryElapsed: number;
   bestTime: number;
@@ -109,6 +109,8 @@ export type BattleSceneApi = {
   switchWeapon: () => void;
   /** Arma atual do Samuel (`undefined` para os demais personagens). */
   samuelWeapon: SamuelWeapon | undefined;
+  /** true durante o golpe que faz o grimório aparecer. */
+  samuelSummoning: boolean;
   /** Abre o grimório e avança a arma do Samuel, pagando stamina. */
   grimoirePress: () => void;
   /** Unlimited Blade Works (Expansão do yvel): janela + arsenal pausado. */
@@ -170,9 +172,6 @@ export type BattleSceneApi = {
   clonePress: () => void;
   cloneRelease: () => void;
   cloneUsable: boolean;
-  kiChargePress: () => void;
-  kiChargeRelease: () => void;
-  kiChargeUsable: boolean;
   genkiDamaVisual: ReturnType<typeof useEmatronGenkiDama>["genkiDamaVisual"];
   genkiDamaPress: () => void;
   genkiDamaRelease: () => void;
@@ -200,7 +199,7 @@ export type BattleSceneApi = {
    * "special" universal, que não existe mais.
    */
   activeAbilityPress: () => void;
-  /** Habilidades da Laricell (#517): botões A1–A4 + Mordida e o visual. */
+  /** Habilidades da Laricell (#517): botões A1–A3 + Mordida e o visual. */
   laricell: LaricellAbilitiesApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;

@@ -3,7 +3,6 @@ export { createActiveAbility } from "./base";
 export { killerQueenAbility } from "./groups/abilities1";
 export { stackExplosionAbility } from "./groups/abilities1";
 export { laricellIceWallAbility } from "./groups/abilities1";
-export { laricellEarringsAbility } from "./groups/abilities1";
 export { laricellSmokeBombAbility } from "./groups/abilities1";
 export { laricellVampireFormAbility } from "./groups/abilities1";
 export { laricellBiteAbility } from "./groups/abilities1";

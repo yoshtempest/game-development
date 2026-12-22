@@ -96,7 +96,7 @@ export function generateMercantileOffers(
       offers.push({
         id: uid(),
         give: { itemId: "kwanzas", quantity: 150 + offers.length * 100 },
-        want: { itemId: (BUY_WANT_POOL[offers.length % BUY_WANT_POOL.length] ?? "porcao_arroz") as ItemId, quantity: 1 },
+        want: { itemId: (BUY_WANT_POOL[offers.length % BUY_WANT_POOL.length] ?? "porcao_arroz"), quantity: 1 },
         availableAt: now,
         completed: false,
         mode: "buy",
@@ -104,7 +104,7 @@ export function generateMercantileOffers(
     } else {
       offers.push({
         id: uid(),
-        give: { itemId: (getOfferable(items).find((o) => o.id !== "kwanzas" && o.id !== "hypercoin")?.id ?? "porcao_arroz") as ItemId, quantity: 1 },
+        give: { itemId: (getOfferable(items).find((o) => o.id !== "kwanzas" && o.id !== "hypercoin")?.id ?? "porcao_arroz"), quantity: 1 },
         want: { itemId: "kwanzas", quantity: 120 },
         availableAt: now,
         completed: false,

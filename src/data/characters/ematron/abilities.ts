@@ -5,8 +5,6 @@ import {
 } from "@/data/characters/abilityFactories";
 import {
   EMATRON_CLONE_MAX_COST,
-  EMATRON_KI_CHARGE_PER_TICK,
-  EMATRON_KI_CHARGE_TICK_MS,
   EMATRON_KAMEHAMEHA_CHARGING_MS,
   GENKI_DAMA_INITIAL_COST,
   GENKI_DAMA_MAX_DAMAGE_MULTIPLIER,
@@ -17,11 +15,6 @@ export const EMATRON_ACTIVE_ABILITIES: ActiveAbility[] = [
     id: "clone",
     name: "Instância",
     description: `Segure para criar a cópia fantasma e mova pela arena; solte para teleportar até ela. O custo é proporcional à distância percorrida, até ${EMATRON_CLONE_MAX_COST} de Ki.`,
-  }),
-  createActiveAbility({
-    id: "kiCharge",
-    name: "Carga de Ki",
-    description: `Segure para recarregar +${EMATRON_KI_CHARGE_PER_TICK} de Ki a cada ${EMATRON_KI_CHARGE_TICK_MS}ms. O personagem fica parado e não pode agir enquanto segura.`,
   }),
   createActiveAbility({
     id: "genkiDama",

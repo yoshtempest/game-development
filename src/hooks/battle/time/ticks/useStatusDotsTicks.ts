@@ -17,6 +17,8 @@ export function useStatusDotTicks(params: {
    * ticks congelam: o jogador está em 1 de vida e morreria antes do fim dela.
    */
   lethalProtectionRef?: React.RefObject<boolean>;
+  /** Armadura de Berserker (#385): true quando segurou o dano para depois. */
+  absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   spawnDamageRef: React.RefObject<
     (value: number, x: number, y: number, type: DamageType) => void
   >;
@@ -35,6 +37,7 @@ export function useStatusDotTicks(params: {
     isPausedRef,
     setPlayerHP,
     lethalProtectionRef,
+    absorbDamageRef,
     spawnDamageRef,
     bleedTickDamage,
     burnTickDamage,
@@ -52,7 +55,8 @@ export function useStatusDotTicks(params: {
         return;
       if (lethalProtectionRef?.current) return;
       if (bleedUntilRef.current > Date.now()) {
-        setPlayerHP((hp) => Math.max(0, hp - bleedTickDamage));
+        if (!absorbDamageRef?.current(bleedTickDamage))
+          setPlayerHP((hp) => Math.max(0, hp - bleedTickDamage));
         spawnDamageRef.current?.(
           bleedTickDamage,
           bleedXRef.current,
@@ -61,7 +65,8 @@ export function useStatusDotTicks(params: {
         );
       }
       if (burnUntilRef.current > Date.now()) {
-        setPlayerHP((hp) => Math.max(0, hp - burnTickDamage));
+        if (!absorbDamageRef?.current(burnTickDamage))
+          setPlayerHP((hp) => Math.max(0, hp - burnTickDamage));
         spawnDamageRef.current?.(
           burnTickDamage,
           bleedXRef.current,
@@ -70,7 +75,8 @@ export function useStatusDotTicks(params: {
         );
       }
       if (poisonUntilRef.current > Date.now()) {
-        setPlayerHP((hp) => Math.max(0, hp - poisonTickDamage));
+        if (!absorbDamageRef?.current(poisonTickDamage))
+          setPlayerHP((hp) => Math.max(0, hp - poisonTickDamage));
         spawnDamageRef.current?.(
           poisonTickDamage,
           bleedXRef.current,
@@ -95,5 +101,6 @@ export function useStatusDotTicks(params: {
     poisonUntilRef,
     spawnDamageRef,
     lethalProtectionRef,
+    absorbDamageRef,
   ]);
 }

@@ -28,7 +28,9 @@ export function useExternalDamage({
   surviveLethalHitRef,
   lethalProtectionRef,
   machineGamaShieldRef,
+  onMachineGamaHit,
   onMachineGamaBreak,
+  absorbDamageRef,
 }: Props) {
   const playerShieldRef = useLatestRef(playerShield);
   const playerHPRef = useLatestRef(playerHP);
@@ -41,12 +43,13 @@ export function useExternalDamage({
       // `surviveLethalHitRef`; sem isso, o próximo pacote de dano do combo PvP
       // encontrava a vida em 1 e vencia o round no meio da passiva.
       if (lethalProtectionRef?.current) return false;
+      if (absorbDamageRef?.current(damage)) return false;
       onDamageTakenRef.current?.();
       const shield = machineGamaShieldRef?.current ?? 0;
       if (shield > 0) {
-        const newShield = shield - damage;
-        if (machineGamaShieldRef)
-          machineGamaShieldRef.current = Math.max(0, newShield);
+        const newShield = Math.max(0, shield - damage);
+        if (machineGamaShieldRef) machineGamaShieldRef.current = newShield;
+        onMachineGamaHit?.(newShield);
         if (newShield <= 0) {
           onMachineGamaBreak?.();
         }
@@ -95,7 +98,9 @@ export function useExternalDamage({
       surviveLethalHitRef,
       lethalProtectionRef,
       machineGamaShieldRef,
+      onMachineGamaHit,
       onMachineGamaBreak,
+      absorbDamageRef,
     ],
   );
 

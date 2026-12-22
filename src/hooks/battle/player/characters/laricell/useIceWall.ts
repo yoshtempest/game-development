@@ -42,6 +42,7 @@ export function useIceWall({
     const dir = player.battleDirection === "left" ? -1 : 1;
     const next: BattleBarrier = {
       x: clampX(player.x + dir * LaricellIceWallConstants.OFFSET_PX),
+      y: player.groundY,
       halfWidth: LaricellIceWallConstants.HALF_WIDTH_PX,
       until: Number.POSITIVE_INFINITY,
     };
@@ -60,6 +61,7 @@ export function useIceWall({
     isReady,
     onUsed,
     player.battleDirection,
+    player.groundY,
     player.x,
     playSound,
     timers,

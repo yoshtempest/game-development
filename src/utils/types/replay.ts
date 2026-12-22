@@ -68,6 +68,8 @@ export type ReplayData = {
   npcType: string;
   npcLevel: number;
   npcClass: NPCClass;
+  /** Ausente em replays antigos: tratado como não alfa. */
+  isAlfa?: boolean;
   playerCharacter: CharacterId;
   playerLevel: number;
   background: string;

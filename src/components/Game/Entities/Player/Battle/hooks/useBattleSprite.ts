@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   basicComboSpritePath,
   idleFrameSprite,
+  playerPath,
   resolveBattleSprite,
 } from "@/utils/paths";
 import { resolveSpriteState } from "@/gameRules/battle/playerStates";
@@ -60,7 +61,7 @@ export function useBattleSprite({
   basicComboStep,
   divergentFistActive = false,
 }: UseBattleSpriteParams) {
-  const resolvedState = resolveSpriteState(state);
+  const resolvedState = resolveSpriteState(state, character, form);
 
   // Trava o sprite da habilidade até o fim da animação de ataque: vira true no
   // activation e só volta a false quando o personagem sai de um estado de
@@ -80,7 +81,7 @@ export function useBattleSprite({
 
   const useDivergentSprites = divergentFistActive || divergentFistSpriteOn;
 
-  const plainSrc = resolvePlayerSprite({
+  const stateSrc = resolvePlayerSprite({
     character,
     state,
     weapon,
@@ -93,6 +94,11 @@ export function useBattleSprite({
     hakai,
     sigiloPhase,
   });
+  // Sentar usa a arte da exploração, que não mora em `inFight/`.
+  const plainSrc =
+    state === "sitting" && !outroExpression
+      ? playerPath(`/${character}/movement/sitting.webp`)
+      : stateSrc;
 
   const comboSrc =
     state === "attack" &&
