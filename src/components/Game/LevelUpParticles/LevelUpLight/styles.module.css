@@ -1,0 +1,120 @@
+.marker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* O raio leva 350ms até o chão; clarão e texto esperam esse toque. */
+.light {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  animation: levelUpLight 1100ms ease-in forwards;
+}
+
+.flash {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    rgb(255 244 200 / 85%) 35%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: levelUpFlash 450ms ease-out 350ms both;
+}
+
+.label {
+  position: absolute;
+  height: auto;
+  max-width: 90vw;
+  opacity: 0;
+  transform: translate(-50%, -75%);
+  animation: levelUpLabel 1550ms ease-out 450ms both;
+}
+
+@keyframes levelUpLight {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 1;
+  }
+
+  32% {
+    clip-path: inset(0);
+  }
+
+  65% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+
+  100% {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+
+@keyframes levelUpFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+@keyframes levelUpLabel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -60%) scale(0.3);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -78%) scale(1.1);
+  }
+
+  28%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -75%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -95%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .flash {
+    display: none;
+  }
+
+  .label {
+    opacity: 1;
+    animation: none;
+  }
+}
