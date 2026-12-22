@@ -40,6 +40,7 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
+import type { KartDomainApi } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
 import type { BombKartApi } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
 import type { LaricellAbilitiesApi } from "@/hooks/battle/player/characters/laricell/types";
 
@@ -225,6 +226,7 @@ export type BattleSceneApi = {
   laricell: LaricellAbilitiesApi;
   /** Carrinho-bomba do SrGuaxinim. */
   bombKart: BombKartApi;
+  kartDomain: KartDomainApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;
   mugetsuSweep: ReturnType<typeof useMugetsuExpansion>["mugetsuSweep"];

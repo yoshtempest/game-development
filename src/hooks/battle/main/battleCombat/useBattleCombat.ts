@@ -13,6 +13,7 @@ import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/
 import { usePhaseTransition } from "@/hooks/battle/death/phaseTransition/usePhaseTransition";
 import { getNpcPhaseCount } from "@/data/npc";
 import { useSigilo } from "@/hooks/battle/player/characters/drika/useSigilo";
+import { useKartDomain } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
 import { useBombKart } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/useBombKart";
 import { useLaricellAbilities } from "@/hooks/battle/player/characters/laricell/useLaricellAbilities";
 import { useBattleSync } from "@/hooks/battle/sync/useSync";
@@ -940,6 +941,21 @@ export function useBattleCombat({
     areaHit: handleAbilityAreaHit,
   });
 
+  // Expansão de Domínio do srGuaxinim: carrinhos-bomba dos dois lados.
+  const kartDomain = useKartDomain({
+    player,
+    npc,
+    isPausedRef,
+    freezeActionsUntilRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    areaHit: handleAbilityAreaHit,
+    charges: battle.delicia,
+    chargesMax: battle.hitsToSpecial,
+    setDelicia: battle.setDelicia,
+    playSound,
+  });
+
   const laricell = useLaricellAbilities({
     player,
     setPlayer,
@@ -1837,6 +1853,10 @@ export function useBattleCombat({
       press: escanorDomain.press,
       usable: escanorDomain.usable,
     },
+    kartSwarm: {
+      press: kartDomain.press,
+      usable: kartDomain.usable,
+    },
   } as const;
 
   const domainExpansionAbility =
@@ -1929,6 +1949,7 @@ export function useBattleCombat({
     activeAbilityPress: openActiveAbility,
     laricell,
     bombKart,
+    kartDomain,
     activeAbilityUsable: activeAbilityRemaining <= 0,
     activeAbilityRemaining,
     specialIntroAbility,

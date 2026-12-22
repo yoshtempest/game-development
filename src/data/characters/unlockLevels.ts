@@ -34,6 +34,7 @@ export const DOMAIN_EXPANSION_ABILITY_IDS: ReadonlySet<string> = new Set([
   "hakai",
   "eclipse",
   "cruelSun",
+  "kartDomain",
 ]);
 
 /** Nível a partir do qual a fúria (berserk) do Samurion passa a valer. */

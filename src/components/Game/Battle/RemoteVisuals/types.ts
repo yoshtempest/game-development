@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Props as EntitiesProps } from "@/components/Game/Battle/Entities/types";
 import type { BattleEntitiesBattle } from "@/components/Game/Battle/Entities/types";
+import type { KartDomainPhase } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import type { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import type { ChargeParticles } from "@/components/Game/Battle/Effects/ChargeParticles";
 import type { DamageNumbers } from "@/components/Game/Battle/Effects/DamageNumbers";
@@ -62,6 +63,8 @@ export type RemoteSceneVisuals = {
     backgroundActive: boolean;
     shattering: boolean;
     art: string | null;
+    /** Domínio do srGuaxinim: muda o fundo da arena para os dois jogadores. */
+    kartPhase: KartDomainPhase | null;
   };
   kokusen: { active: boolean; frame: string | null };
   divergentFistFrame: number | null;

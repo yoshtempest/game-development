@@ -1,12 +1,6 @@
 import type { RefObject } from "react";
 
-/** Carrinho em cena: andando pelo chão ou explodindo onde bateu. */
-export type BombKartVisual = {
-  x: number;
-  y: number;
-  facing: "left" | "right";
-  phase: "driving" | "exploding";
-};
+import type { BombKartVisual } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 
 export type Props = {
   player: Player;

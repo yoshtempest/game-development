@@ -1,0 +1,26 @@
+/* Mesma camada do `DomainExpansionBackground`: acima do fundo, abaixo do HUD.
+   `contain` porque o emblema é quase quadrado e o `cover` cortaria as pontas
+   em tela larga; o preto da arte emenda com o do elemento. */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #000 center / contain no-repeat;
+  pointer-events: none;
+  /* 3 piscadas no `KartDomainConstants.BLINK_MS` (1s); depois fica firme. */
+  animation: kartDomainBlink 333ms steps(1, end) 3;
+}
+
+.paused {
+  animation-play-state: paused;
+}
+
+@keyframes kartDomainBlink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}

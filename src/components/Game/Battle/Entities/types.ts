@@ -37,7 +37,10 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
-import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type {
+  BombKartVisual,
+  DomainKart,
+} from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import type { EscanorSun } from "@/gameRules/battle/characters/samurion/escanorDomain";
 import type { GutsSlash } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
@@ -159,6 +162,8 @@ export type Props = {
   laricellVisual?: LaricellVisual | null;
   /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
   bombKartVisual?: BombKartVisual | null;
+  /** Carrinhos da Expansão de Domínio do srGuaxinim. */
+  domainKarts?: readonly DomainKart[];
   /** Magias da Camy Kaze e do Levi em cena. */
   mageVisual?: MageVisual;
   /** Magias e portais da Yra em cena. */

@@ -3,18 +3,24 @@ import {
   playerPathSrGuaxinimHabilities,
 } from "@/utils/paths";
 import { BombKartConstants } from "@/data/characters/srGuaxinim/bombKart";
-import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { BombKartVisual } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 
 import styles from "./styles.module.css";
 
 type Props = {
   kart: BombKartVisual;
+  explosionRadius?: number;
   battleScaleX: number;
   battleScaleY: number;
 };
 
-/** Carrinho-bomba do SrGuaxinim: o kart andando e a explosão da batida. */
-export function BombKart({ kart, battleScaleX, battleScaleY }: Props) {
+/** Carrinho-bomba do SrGuaxinim: o kart andando, piscando e a explosão. */
+export function BombKart({
+  kart,
+  explosionRadius = BombKartConstants.EXPLOSION_RADIUS_PX,
+  battleScaleX,
+  battleScaleY,
+}: Props) {
   const position = { left: kart.x * battleScaleX, top: kart.y * battleScaleY };
 
   if (kart.phase === "exploding") {
@@ -25,7 +31,7 @@ export function BombKart({ kart, battleScaleX, battleScaleY }: Props) {
         alt=""
         style={{
           ...position,
-          width: BombKartConstants.EXPLOSION_RADIUS_PX * 2 * battleScaleX,
+          width: explosionRadius * 2 * battleScaleX,
           animationDuration: `${BombKartConstants.EXPLOSION_MS}ms`,
         }}
       />
@@ -34,7 +40,7 @@ export function BombKart({ kart, battleScaleX, battleScaleY }: Props) {
 
   return (
     <img
-      className={styles.kart}
+      className={`${styles.kart} ${kart.phase === "blinking" ? styles.blinking : ""}`}
       src={playerPathSrGuaxinimHabilities("kart/kart.webp")}
       alt=""
       style={{

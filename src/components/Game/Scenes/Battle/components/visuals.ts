@@ -1,3 +1,4 @@
+import type { KartDomainPhase } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import type { ComponentProps } from "react";
 import type { Props as EntitiesProps } from "@/components/Game/Battle/Entities/types";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
@@ -56,6 +57,7 @@ type BuildVisualsDeps = {
   domainBackgroundActive: boolean;
   domainShattering: boolean;
   domainExpansionArt: string | undefined;
+  kartDomainPhase: KartDomainPhase | null;
   kokusenActive: boolean;
   kokusenFrame: string | null;
   divergentFistFrame: number | null;
@@ -91,6 +93,7 @@ export function buildRemoteBattleVisuals(
     domainBackgroundActive,
     domainShattering,
     domainExpansionArt,
+    kartDomainPhase,
     kokusenActive,
     kokusenFrame,
     divergentFistFrame,
@@ -137,6 +140,7 @@ export function buildRemoteBattleVisuals(
         backgroundActive: domainBackgroundActive,
         shattering: domainShattering,
         art: domainExpansionArt ?? null,
+        kartPhase: kartDomainPhase,
       },
       kokusen: { active: kokusenActive, frame: kokusenFrame },
       divergentFistFrame,

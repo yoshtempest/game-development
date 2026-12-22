@@ -5,4 +5,6 @@ export type Props = {
   adjustedBgY: number;
   shake: { x: number; y: number };
   tvFlash: boolean;
+  /** Fundo em tons de cinza (domínio do srGuaxinim). */
+  monochrome: boolean;
 };

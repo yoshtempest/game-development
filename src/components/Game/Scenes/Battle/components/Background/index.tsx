@@ -8,12 +8,15 @@ export function BattleBackground({
   adjustedBgY,
   shake,
   tvFlash,
+  monochrome,
 }: Props) {
   const bgStyle: CSSProperties = effectiveBackground
     ? {
         backgroundImage: `url(${effectiveBackground})`,
         backgroundSize: `calc(150% * ${zoom})`,
         backgroundPosition: `calc(${adjustedBgX}% + ${shake.x}px) calc(${adjustedBgY}% + ${shake.y}px)`,
+        filter: monochrome ? "grayscale(1)" : "none",
+        transition: "filter 400ms linear",
       }
     : {};
 

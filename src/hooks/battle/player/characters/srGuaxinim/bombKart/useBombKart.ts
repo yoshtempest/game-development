@@ -5,7 +5,8 @@ import { useLaricellCooldown } from "@/hooks/battle/player/characters/laricell/u
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { BombKartConstants } from "@/data/characters/srGuaxinim/bombKart";
-import type { BombKartApi, BombKartVisual, Props } from "./types";
+import type { BombKartVisual } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
+import type { BombKartApi, Props } from "./types";
 
 /**
  * Carrinho-bomba do SrGuaxinim (#722): sai da frente dele, corre pelo chão na

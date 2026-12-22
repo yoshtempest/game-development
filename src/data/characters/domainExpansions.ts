@@ -22,6 +22,8 @@ import { ONE_THOUSAND_FIVE_HUNDRED_MS } from "@/data/ms";
  *   ver `useGutsDomain`.
  * - `cruelSun`: o domínio do samurion com o machado do Escanor — um sol que
  *   executa o inimigo principal — ver `useEscanorDomain`.
+ * - `kartSwarm`: o domínio do srGuaxinim — fundo em tons de cinza e carrinhos-
+ *   bomba saindo dos dois lados sem parar — ver `useKartDomain`.
  * - `burst`: o efeito base universal — explosão de dano especial em todos os
  *   inimigos da arena, mesmo multiplicador para todos — ver
  *   `useDomainExpansionBurst`.
@@ -40,7 +42,8 @@ export type DomainExpansionDefinition = {
     | "machineGama"
     | "unlimitedBladeWorks"
     | "eclipse"
-    | "cruelSun";
+    | "cruelSun"
+    | "kartSwarm";
   /**
    * Tem a arte do domínio em `abilities/domainExpansion/`: a intro
    * (`background.webp`) no `SpecialIntro` e o preenchimento (`expansion.webp`)

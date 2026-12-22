@@ -7,6 +7,7 @@ import { BattleIntro } from "@/components/Game/Battle/Modal/Intro";
 import { TimeRewindOverlay } from "@/components/Game/Battle/Effects/SrGuaxinim/TimeRewindOverlay";
 import { DomainBurstOverlay } from "@/components/Game/Battle/Effects/Domain/DomainBurstOverlay";
 import { DomainExpansionBackground } from "@/components/Game/Battle/Effects/Domain/DomainExpansionBackground";
+import { KartDomainFlash } from "@/components/Game/Battle/Effects/Domain/KartDomainFlash";
 import { MotionLines } from "@/components/Game/Battle/Effects/MotionLines";
 import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
@@ -17,6 +18,7 @@ import {
   RemoteScreenOverlays,
 } from "@/components/Game/Battle/RemoteVisuals";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
+import type { KartDomainPhase } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import { BattleBackground } from "../Background";
 
 const MemoBattleHUD = memo(BattleHUD);
@@ -33,6 +35,8 @@ type Props = {
   domainBackgroundActive: boolean;
   domainExpansionArt: string | undefined;
   domainShattering: boolean;
+  /** Domínio do srGuaxinim, do jogador local ou do outro da sala. */
+  kartDomainPhase: KartDomainPhase | null;
   battlePaused: boolean;
   remoteVisuals: RemoteBattleVisuals | null;
   battleHudProps: ComponentProps<typeof BattleHUD>;
@@ -77,6 +81,7 @@ export function BattleSceneChrome({
   domainBackgroundActive,
   domainExpansionArt,
   domainShattering,
+  kartDomainPhase,
   battlePaused,
   remoteVisuals,
   battleHudProps,
@@ -113,7 +118,11 @@ export function BattleSceneChrome({
         adjustedBgY={adjustedBgY}
         shake={shake}
         tvFlash={tvFlash}
+        monochrome={kartDomainPhase === "monochrome"}
       />
+      {kartDomainPhase === "flashing" && (
+        <KartDomainFlash paused={battlePaused} />
+      )}
       {/* O domínio já traz as próprias linhas de energia. */}
       {airborne && !domainBackgroundActive && (
         <MotionLines variant="streaks" paused={battlePaused} />

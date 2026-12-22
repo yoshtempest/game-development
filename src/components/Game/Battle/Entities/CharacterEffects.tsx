@@ -15,6 +15,7 @@ import { GutsSlashes } from "./Samurion";
 import { EscanorSun } from "./Samurion/EscanorSun";
 import { YraEffects } from "./Yra";
 import { BombKart } from "./srGuaxinim/BombKart";
+import { KartDomainConstants } from "@/data/characters/srGuaxinim/kartDomain";
 import type { BattleEntitiesProps } from "./types";
 
 type Props = BattleEntitiesProps & {
@@ -44,6 +45,7 @@ export function BattleCharacterEffects({
   machineGamaLaser = null,
   granReyCeroEffect = null,
   bombKartVisual = null,
+  domainKarts = [],
   babidiMachineGama = null,
   yvelThrownWeapon = null,
   yvelFallingWeapons = [],
@@ -131,6 +133,15 @@ export function BattleCharacterEffects({
           battleScaleY={battleScaleY}
         />
       )}
+      {domainKarts.map((kart) => (
+        <BombKart
+          key={kart.id}
+          kart={kart}
+          explosionRadius={KartDomainConstants.EXPLOSION_RADIUS_PX}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      ))}
       <BabidiMachineGama
         machineGama={babidiMachineGama}
         PLAYER_SIZE={PLAYER_SIZE}

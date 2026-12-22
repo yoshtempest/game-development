@@ -24,3 +24,18 @@
     transform: translate(-50%, -70%) scale(1.1);
   }
 }
+
+/* O mesmo pisca dos papéis do Maugrelo, mais rápido porque o pavio é curto. */
+.blinking {
+  animation: kartBlink 200ms steps(1, end) infinite;
+}
+
+@keyframes kartBlink {
+  0% {
+    filter: none;
+  }
+
+  50% {
+    filter: brightness(0) invert(1);
+  }
+}

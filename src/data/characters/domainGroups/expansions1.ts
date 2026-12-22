@@ -33,9 +33,9 @@ export const domainExpansions1 = {
   srGuaxinim: {
     name: "Abismo Carmesim",
     description:
-      "Expande um domínio sobre a arena inteira: uma explosão de energia atinge todos os inimigos, causando dano especial.",
+      "A arena perde as cores e carrinhos-bomba surgem sem parar dos dois lados, correm até o inimigo principal, piscam e explodem em área.",
     accent: "#ef4444",
-    kind: "burst",
+    kind: "kartSwarm",
     hasBackgroundArt: true,
   },
   yra: {
