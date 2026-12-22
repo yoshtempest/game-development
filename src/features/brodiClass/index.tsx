@@ -9,6 +9,9 @@ import { useFlags } from "@/contexts/FlagContext";
 
 import { sceneBackgrounds } from "@/data/scene/background";
 
+import { useLibraryPassageCutscene } from "@/hooks/scene/libraryPassage/useLibraryPassageCutscene";
+
+import { LibraryPassageOverlay } from "@/components/Game/Scenes/LibraryPassage";
 import Talking from "@/components/Game/Interactions/Talking";
 import { createBrodiClass } from "@/interactions/brodiClass";
 
@@ -20,6 +23,8 @@ export function BrodiClassScene({ sceneId }: Props) {
   const scene = BRODICLASS_SCENES[sceneId];
   const { addItem } = useInventory();
   const { hasFlag, setFlag } = useFlags();
+
+  const passageCutscene = useLibraryPassageCutscene(sceneId === "one");
 
   const [popup, setPopup] = useState<string | null>(null);
   const gotGoatMeat = hasFlag("picked_goat_meat");
@@ -58,6 +63,8 @@ export function BrodiClassScene({ sceneId }: Props) {
         popup={popup}
         setPopup={setPopup}
       />
+
+      {passageCutscene && <LibraryPassageOverlay cutscene={passageCutscene} />}
 
       {/* ✅ popup continua fora do SceneBase */}
       {popup && <Talking name="Sistema" message={popup} />}
