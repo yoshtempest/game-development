@@ -122,6 +122,8 @@ export type BattleSceneApi = {
   samuelSummoning: boolean;
   /** Abre o grimório e avança a arma do Samuel, pagando stamina. */
   grimoirePress: () => void;
+  /** Segundos de recarga da troca de arma. */
+  grimoireRemaining: number;
   /** Unlimited Blade Works (Expansão do yvel): janela + arsenal pausado. */
   yvelBladeWorks: UnlimitedBladeWorksApi;
   /** Elementos em uso pelo mago e o seletor deles. */

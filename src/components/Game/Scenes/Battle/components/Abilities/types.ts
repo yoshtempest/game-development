@@ -32,6 +32,7 @@ type SceneSlice = Pick<
   | "yvelWeapon"
   | "samuelWeapon"
   | "grimoirePress"
+  | "grimoireRemaining"
   | "yvelBladeWorks"
   | "mageElements"
   | "yvelThrow"

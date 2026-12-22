@@ -22,6 +22,9 @@ export const SAMUEL_WEAPON_LABELS: Record<SamuelWeapon, string> = {
   escanorAxe: "Machado do Escanor",
 };
 
+/** Recarga entre uma troca de arma e a próxima. */
+export const SAMUEL_GRIMOIRE_COOLDOWN_MS = 6000;
+
 /** Duração da invocação do grimório (hitstop + animação da issue #341), em ms. */
 export const SAMUEL_GRIMOIRE_SUMMON_MS = 500;
 

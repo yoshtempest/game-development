@@ -19,11 +19,13 @@ export function SamurionGroup({
   isLocked,
   battleMana,
 }: AbilityGroupProps) {
-  const { player, grimoirePress, samuelWeapon, gutsSkills } = scene;
+  const { player, grimoirePress, grimoireRemaining, samuelWeapon, gutsSkills } =
+    scene;
   if (player.character !== "samurion" || isLocked("grimoire")) return null;
 
   const grimoireDisabled =
     controlsDisabled ||
+    grimoireRemaining > 0 ||
     (battleMana != null &&
       battleMana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST);
   abilitySlotsRef.current.push({
@@ -31,6 +33,7 @@ export function SamurionGroup({
     disabled: grimoireDisabled,
     hold: false,
     abilityId: "grimoire",
+    remaining: grimoireRemaining,
   });
   for (const { id, remaining, usable, press } of gutsSkills.buttons) {
     abilitySlotsRef.current.push({
@@ -47,6 +50,8 @@ export function SamurionGroup({
         characterId="samurion"
         abilityId="grimoire"
         label={samuelWeapon ? SAMUEL_WEAPON_LABELS[samuelWeapon] : undefined}
+        ready={grimoireRemaining <= 0}
+        remaining={grimoireRemaining}
         disabled={grimoireDisabled}
         onClick={grimoirePress}
       />

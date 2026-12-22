@@ -4,6 +4,7 @@ import {
   domainBurstAbility,
 } from "@/data/characters/abilityFactories";
 import {
+  SAMUEL_GRIMOIRE_COOLDOWN_MS,
   SAMUEL_WEAPONS,
   SAMUEL_WEAPON_LABELS,
 } from "@/data/characters/samurion/grimoire";
@@ -24,8 +25,9 @@ import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina
 const grimoireAbility = createActiveAbility({
   id: "grimoire",
   name: "Grimório de 5 Folhas",
-  description: `Abre o grimório e troca para a próxima arma: ${SAMUEL_WEAPONS.map((w) => SAMUEL_WEAPON_LABELS[w]).join(" → ")}.`,
+  description: `Abre o grimório e troca para a próxima arma: ${SAMUEL_WEAPONS.map((w) => SAMUEL_WEAPON_LABELS[w]).join(" → ")}. Cooldown de ${SAMUEL_GRIMOIRE_COOLDOWN_MS / 1000}s.`,
   cost: SAMUEL_GRIMOIRE_STAMINA_COST,
+  cooldownMs: SAMUEL_GRIMOIRE_COOLDOWN_MS,
 });
 
 const GUTS_REQUIREMENT = "Espada do Guts na mão";

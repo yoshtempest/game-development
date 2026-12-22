@@ -127,7 +127,7 @@ O escopo atual abrange:
 | RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
 | RF50 | Escudo do Babidi: bloqueando com medidor de block disponível, projétil comum volta para o NPC e causa o dano base dele, reduzido pela armadura do próprio NPC | Alta |
 | RF51 | Sprites do Samuel em batalha: cada arma do grimório usa o próprio conjunto de poses (`inFight/Diane`, `inFight/Guts`, `inFight/Escanor`); pose que a arma não tem cai no idle dela | Alta |
-| RF52 | Invocação do grimório do Samuel: ele golpeia o ar com a arma que está na mão, o grimório surge na ponta do golpe e a arma troca no fim da animação (500ms) | Alta |
+| RF52 | Invocação do grimório do Samuel: ele golpeia o ar com a arma que está na mão, o grimório surge na ponta do golpe e a arma troca no fim da animação (500ms). Entre uma troca e outra há 6 s de recarga | Alta |
 | RF53 | Fúria do Samuel (espada do Guts): sobe ao acertar (+4) e ao apanhar (+8) e rende até +50% de dano e armadura; em 100 fecha a Armadura de Berserker por 15s, com 3x de ataque, defesa e velocidade. O dano recebido nesse tempo é guardado e cai todo de uma vez quando ela abre; o grimório fica travado enquanto isso | Alta |
 | RF54 | Em sala online o menu de batalha não pausa a luta e nenhuma habilidade congela ou desacelera o mundo, exceto a Expansão de Domínio; o hitstop de impacto e as passivas de sobrevivência continuam iguais | Alta |
 | RF57 | Camy Kaze e Levi escolhem até três elementos num seletor que pausa a batalha e exige confirmação; o primeiro define o kit de magias | Alta |

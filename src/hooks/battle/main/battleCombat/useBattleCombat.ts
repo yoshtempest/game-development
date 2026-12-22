@@ -79,6 +79,8 @@ import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { PetSkillVisualEvent } from "@/gameRules/battle/petSkill/types";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
 import { useGutsSkills } from "@/hooks/battle/player/characters/samurion/guts/useGutsSkills";
+import { useLaricellCooldown } from "@/hooks/battle/player/characters/laricell/useLaricellCooldown";
+import { SAMUEL_GRIMOIRE_COOLDOWN_MS } from "@/data/characters/samurion/grimoire";
 import { useEscanorDomain } from "@/hooks/battle/player/characters/samurion/useEscanorDomain";
 import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
@@ -321,7 +323,16 @@ export function useBattleCombat({
   const summonsConfusedUntilRef = useRef(0);
   /** Domínio do samurion em cena: trocar de arma o deixaria sem dono. */
   const samuelDomainActiveRef = useRef(false);
+  const {
+    arm: armGrimoire,
+    isReady: isGrimoireReady,
+    remaining: grimoireRemaining,
+  } = useLaricellCooldown({
+    isPausedRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+  });
   const handleGrimoire = useCallback(() => {
+    if (!isGrimoireReady()) return;
     // A armadura é da espada: trocar de arma com ela fechada deixaria o
     // dano guardado sem dono.
     if (berserkerActive || samuelDomainActiveRef.current) return;
@@ -329,12 +340,15 @@ export function useBattleCombat({
     const mana = battleManaRef.current;
     if (mana && mana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST) return;
     if (!cycleSamuelWeapon()) return;
+    armGrimoire(SAMUEL_GRIMOIRE_COOLDOWN_MS);
     mana?.consumeMana(SAMUEL_GRIMOIRE_STAMINA_COST);
     onAbilityUsed();
   }, [
+    armGrimoire,
     battleManaRef,
     berserkerActive,
     cycleSamuelWeapon,
+    isGrimoireReady,
     onAbilityUsed,
     player.state,
   ]);
@@ -1883,6 +1897,7 @@ export function useBattleCombat({
     samuelWeapon,
     samuelSummoning,
     grimoirePress: handleGrimoire,
+    grimoireRemaining,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
