@@ -202,6 +202,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
           atomicHalo={atomicHalo}
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
+          weapon={weapon}
         />
       </div>
     </>
