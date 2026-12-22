@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 
 import { NameTag } from "@/components/Game/Entities/NameTag";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
+import { getEnergyFrames } from "@/data/sprites/energyFrames";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 
 import { AtomicHalo } from "./AtomicHalo";
 import { BabidiShield } from "./BabidiShield";
 import { ChargingKiEffect } from "./ChargingKiEffect";
+import { EnergyFlow } from "./EnergyFlow";
 import { HealEffect } from "./HealEffect";
 import { StatusOverlay } from "./StatusOverlay";
 import type { getPlayerDimensions } from "./utils/getPlayerDimensions";
@@ -40,6 +42,8 @@ export function PlayerOverlayEffects({
   nameTag,
   levelUpParticles,
 }: Props) {
+  const energyFrames = getEnergyFrames(character);
+
   return (
     <>
       {isChargingKi && (
@@ -50,6 +54,10 @@ export function PlayerOverlayEffects({
       )}
 
       {sprite}
+
+      {state === "charging" && energyFrames.length > 0 && (
+        <EnergyFlow frames={energyFrames} />
+      )}
 
       {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
         <HealEffect strong={state === "heal2"} />
