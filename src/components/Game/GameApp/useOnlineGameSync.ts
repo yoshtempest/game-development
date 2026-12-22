@@ -66,6 +66,8 @@ export function useOnlineStateSync({
       direction: player.direction,
       moving: player.moving ?? false,
       hasPeru: player.hasPeru ?? false,
+      // `null` e não ausente: é ele que avisa os outros que o jogador levantou.
+      emote: player.emote ?? null,
       accountUsername: username,
       accountTag: tag ?? undefined,
     });
@@ -77,6 +79,7 @@ export function useOnlineStateSync({
     player.character,
     player.direction,
     player.hasPeru,
+    player.emote,
     player.moving,
     updateState,
     username,

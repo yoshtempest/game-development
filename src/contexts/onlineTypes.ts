@@ -10,6 +10,8 @@ export type OnlinePlayer = {
   direction?: string;
   moving?: boolean;
   hasPeru?: boolean;
+  /** Animação em curso (ex.: sentado); `null` = em pé. */
+  emote?: ExploreEmote | null;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;
@@ -33,6 +35,8 @@ export type PlayerStatePatch = {
   direction?: string;
   moving?: boolean;
   hasPeru?: boolean;
+  /** Animação em curso (ex.: sentado); `null` = em pé. */
+  emote?: ExploreEmote | null;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;

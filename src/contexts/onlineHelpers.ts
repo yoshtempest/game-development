@@ -2,6 +2,7 @@ import {
   ONLINE_ROOM_SESSION_KEY,
   ONLINE_SEAT_SESSION_KEY,
 } from "@/data/storageKeys";
+import { EXPLORE_EMOTES } from "@/data/player/emotes";
 import type {
   Room,
   RoomMessage,
@@ -27,6 +28,7 @@ const PLAYER_STATE_KEYS = [
   "direction",
   "moving",
   "hasPeru",
+  "emote",
   "guildId",
   "accountUsername",
   "accountTag",
@@ -98,6 +100,10 @@ export function pickPlayerState(msg: RoomMessage): PlayerStatePatch {
     if ((key === "x" || key === "y") && typeof value === "number") patch[key] = value;
     else if ((key === "moving" || key === "hasPeru") && typeof value === "boolean") {
       patch[key] = value;
+    } else if (key === "emote") {
+      if (value === null) patch.emote = null;
+      const known = EXPLORE_EMOTES.find((option) => option.id === value);
+      if (known) patch.emote = known.id;
     } else if (key === "guildId" && (typeof value === "string" || value === null)) {
       patch.guildId = value;
     } else if (

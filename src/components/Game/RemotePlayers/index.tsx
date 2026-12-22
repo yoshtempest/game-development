@@ -83,6 +83,7 @@ function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE, isFriend }: RemotePlayer
       PLAYER_SIZE={PLAYER_SIZE}
       hasPeru={player.hasPeru ?? false}
       moving={moving}
+      emote={player.emote ?? undefined}
       remoteName={player.name}
       remoteFriend={isFriend}
     />
