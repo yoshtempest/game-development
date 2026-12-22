@@ -10,6 +10,7 @@ import { DomainExpansionBackground } from "@/components/Game/Battle/Effects/Doma
 import { MotionLines } from "@/components/Game/Battle/Effects/MotionLines";
 import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
+import { BerserkerCutIn } from "@/components/Game/Battle/Effects/BerserkerCutIn";
 import { AlfaAbility } from "@/components/Game/Battle/Effects/Ability/AlfaAbility";
 import {
   RemoteDomainBackground,
@@ -184,6 +185,7 @@ export function BattleSceneChrome({
       )}
 
       <RemoteScreenOverlays visuals={remoteVisuals} paused={battlePaused} />
+      <BerserkerCutIn active={battleHudProps.berserker?.active ?? false} />
       <AlfaAbility active={alfaDigActive} npcType={npcType} />
     </>
   );

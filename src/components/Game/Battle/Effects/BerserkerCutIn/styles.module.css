@@ -1,0 +1,41 @@
+.cutIn {
+  position: absolute;
+  inset: 25% 0 auto;
+  height: 38%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  animation: berserkerCutIn ease-out;
+}
+
+.cutIn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@keyframes berserkerCutIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(50% 0);
+  }
+
+  15%,
+  80% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+
+  100% {
+    opacity: 0;
+    clip-path: inset(50% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutIn {
+    animation: none;
+  }
+}

@@ -109,6 +109,8 @@ export type BattleSceneApi = {
   switchWeapon: () => void;
   /** Arma atual do Samuel (`undefined` para os demais personagens). */
   samuelWeapon: SamuelWeapon | undefined;
+  /** true durante o golpe que faz o grimório aparecer. */
+  samuelSummoning: boolean;
   /** Abre o grimório e avança a arma do Samuel, pagando stamina. */
   grimoirePress: () => void;
   /** Unlimited Blade Works (Expansão do yvel): janela + arsenal pausado. */

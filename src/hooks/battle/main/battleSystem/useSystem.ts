@@ -64,6 +64,7 @@ import { useArenaBurnTicks } from "@/hooks/battle/time/ticks/useArenaBurnTicks";
 import { useNpcBleedTicks } from "@/hooks/battle/time/ticks/useNpcBleedTicks";
 import { useManaRegenTick } from "@/hooks/battle/time/ticks/useManaRegenTick";
 import { useSamuelStamina } from "@/hooks/battle/player/characters/samurion/useStamina";
+import { useBerserkerArmor } from "@/hooks/battle/player/characters/samurion/useBerserkerArmor";
 import { usePlayerPullAnimation } from "@/hooks/battle/player/usePlayerPullAnimation";
 import { useMarshadowCutInEnemie } from "@/hooks/battle/player/characters/marshadow/useMarshadowCutInEnemie";
 import { NO_PET_BLIND } from "@/gameRules/battle/petSkill/blind";
@@ -123,6 +124,8 @@ export function useBattleSystem(props: BattleSystemProps) {
     isPvp = false,
     pvpFriendly = false,
     weapon,
+    samuelWeapon,
+    berserkerMultiplierRef,
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
@@ -131,6 +134,7 @@ export function useBattleSystem(props: BattleSystemProps) {
   } = props;
 
   const [npcPhase, setNpcPhase] = useState(1);
+  const { npcCooldown, isEnding } = useBattleCooldowns();
 
   const stats = useBattleStats({
     npcType,
@@ -191,6 +195,7 @@ export function useBattleSystem(props: BattleSystemProps) {
       if (isMahoraga && kind) {
         setMahoragaAdaptation((prev) => registerMahoragaHit(prev, kind));
       }
+      if (amount > 0) berserker.onHitDealt();
       onDamageDealtRef?.current?.(amount);
     },
   );
@@ -217,6 +222,24 @@ export function useBattleSystem(props: BattleSystemProps) {
         }
       : baseVampirism;
   }, [baseVampirism, vastolordActive, bonusUniversalVampirism]);
+
+  // O dano guardado pela armadura só pode ser devolvido pelo funil de vida,
+  // que nasce mais abaixo; a ref liga os dois.
+  const releaseBerserkerRef = useRef<(damage: number) => void>(() => {});
+  const berserker = useBerserkerArmor({
+    enabled: player.character === "samurion" && samuelWeapon === "gutsSword",
+    setPlayer,
+    isEndingRef: isEnding,
+    isMenuRef,
+    isPausedRef,
+    multiplierRef: berserkerMultiplierRef,
+    onRelease: (damage) => releaseBerserkerRef.current(damage),
+  });
+  /** Armadura com que o golpe é reduzido: a do equipamento vezes a da forma. */
+  const effectiveArmor = useMemo(
+    () => scaleArmor(totalArmor, berserker.multiplier),
+    [totalArmor, berserker.multiplier],
+  );
 
   const { blockGauge, setBlockGauge, blockLimit, resetBlockGauge } =
     useBlockGauge(char.level, getBlockArmor(totalArmor));
@@ -271,8 +294,6 @@ export function useBattleSystem(props: BattleSystemProps) {
           }));
         }
       : undefined;
-
-  const { npcCooldown, isEnding } = useBattleCooldowns();
 
   const effects = useBattleEffects({ character: player.character });
 
@@ -414,8 +435,9 @@ export function useBattleSystem(props: BattleSystemProps) {
     playerY,
     player,
     totalArmor: vastolordActive
-      ? scaleArmor(totalArmor, VASTOLORD_MULTIPLIER)
-      : totalArmor,
+      ? scaleArmor(effectiveArmor, VASTOLORD_MULTIPLIER)
+      : effectiveArmor,
+    absorbDamageRef: berserker.absorbDamageRef,
     blockGauge,
     playerShield,
     playerHP,
@@ -436,6 +458,10 @@ export function useBattleSystem(props: BattleSystemProps) {
     onMachineGamaHit,
     onMachineGamaBreak,
   });
+  releaseBerserkerRef.current = (damage) => {
+    damagePlayerHp(damage);
+    spawnDamageRef.current?.(damage, playerX, playerY, "summon");
+  };
 
   const {
     pet,
@@ -491,7 +517,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcX,
     npcY,
     player,
-    totalArmor,
+    totalArmor: effectiveArmor,
     damagePlayerHp,
     setPlayer,
     setNpcHP,
@@ -546,6 +572,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     isPausedRef,
     setPlayerHP,
     lethalProtectionRef,
+    absorbDamageRef: berserker.absorbDamageRef,
     spawnDamageRef,
     bleedTickDamage,
     burnTickDamage,
@@ -564,6 +591,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     isPausedRef,
     setPlayerHP,
     lethalProtectionRef,
+    absorbDamageRef: berserker.absorbDamageRef,
     spawnDamageRef,
     playerXRef: bleedXRef,
     playerYRef: bleedYRef,
@@ -650,6 +678,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcBleedTickDamageRef.current = NPC_BLEED_BASE_TICK;
     marshadowCutIn.reset();
     energy.resetEnergy();
+    berserker.reset();
     battleMana?.resetMana();
     setPlayer((p) => ({
       ...clearPlayerStatuses(p),
@@ -764,5 +793,6 @@ export function useBattleSystem(props: BattleSystemProps) {
     tenacityReduction: stats.tenacityReduction,
     halfHealReduction,
     applyStatus,
+    berserker,
   };
 }

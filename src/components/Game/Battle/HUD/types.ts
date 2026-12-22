@@ -36,7 +36,15 @@ export type BattleHudPartner = {
   maxHp: number;
 };
 
+/** Fúria e Armadura de Berserker do Samuel, só com a espada do Guts na mão. */
+export type BerserkerHud = {
+  fury: number;
+  active: boolean;
+  remainingMs: number;
+};
+
 export type BattleHudProps = {
+  berserker?: BerserkerHud;
   battle: BattleHUDState;
   npcStats: NpcStats;
   npcType?: string;

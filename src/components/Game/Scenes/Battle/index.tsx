@@ -16,6 +16,10 @@ import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import {
+  BERSERKER_SPRITE_SET,
+  toSamuelSummonPose,
+} from "@/data/characters/samurion/battleSprites";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { getDomainExpansion } from "@/data/characters/domainExpansions";
@@ -183,6 +187,7 @@ export function BattleScene(props: Props) {
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
     drikaArm,
@@ -581,6 +586,11 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
+    samuelWeapon: battle.berserker.active
+      ? BERSERKER_SPRITE_SET
+      : samuelWeapon && samuelSummoning
+        ? toSamuelSummonPose(samuelWeapon)
+        : samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -652,6 +662,7 @@ export function BattleScene(props: Props) {
       allies,
       isAlfa,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
+      berserker: samuelWeapon === "gutsSword" ? battle.berserker : undefined,
       machineGamaShield: babidiMachineGamaShield,
       machineGamaShieldMax:
         battle.playerMaxHp * BabidiDomainConstants.MACHINE_GAMA_HP_MULTIPLIER,
@@ -672,6 +683,7 @@ export function BattleScene(props: Props) {
       isAlfa,
       vastolordActive,
       babidiMachineGamaShield,
+      samuelWeapon,
       pvpFriendly,
       npc,
     ],

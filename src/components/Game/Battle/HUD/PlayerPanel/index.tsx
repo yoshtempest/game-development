@@ -4,8 +4,14 @@ import { Deliciometro } from "@/components/Game/Battle/HUD/Deliciometro";
 import { BlockGauge } from "@/components/Game/Battle/HUD/BlockGauge";
 import { EnergyBar } from "@/components/Game/Battle/HUD/EnergyBar";
 import { ElementBadges } from "@/components/Game/Battle/HUD/ElementBadges";
+import { ONE_THOUSAND_MS } from "@/data/ms";
 import { playerPath } from "@/utils/paths";
 import type { ElementType } from "@/utils/types/battle/element";
+import type { BerserkerHud } from "@/components/Game/Battle/HUD/types";
+import {
+  BERSERKER_ARMOR_DURATION_MS,
+  BERSERKER_FURY_MAX,
+} from "@/data/characters/samurion/berserker";
 import styles from "@/components/Game/Battle/HUD/styles.module.css";
 import { getEnergyName, hasManaBar } from "@/gameRules/battle/mana";
 // import { characterFaceStyle } from "@/utils/character/elementFace";
@@ -23,6 +29,7 @@ type Props = {
   hp: number;
   maxHp: number;
   shield: number;
+  berserker?: BerserkerHud;
   machineGamaShield?: number;
   machineGamaShieldMax?: number;
   delicia: number;
@@ -44,6 +51,7 @@ export function PlayerHUDPanel({
   hp,
   maxHp,
   shield,
+  berserker,
   machineGamaShield = 0,
   machineGamaShieldMax = 0,
   delicia,
@@ -122,6 +130,22 @@ export function PlayerHUDPanel({
                 value={mana}
                 max={maxMana}
                 tone={character === "natsuki" ? "cursed" : "mana"}
+              />
+            )}
+            {berserker && (
+              <EnergyBar
+                label={berserker.active ? "BERSERKER" : "FÚRIA"}
+                value={
+                  berserker.active
+                    ? Math.ceil(berserker.remainingMs / ONE_THOUSAND_MS)
+                    : berserker.fury
+                }
+                max={
+                  berserker.active
+                    ? BERSERKER_ARMOR_DURATION_MS / ONE_THOUSAND_MS
+                    : BERSERKER_FURY_MAX
+                }
+                tone="cursed"
               />
             )}
             <Deliciometro delicia={delicia} hitsToSpecial={hitsToSpecial} />
