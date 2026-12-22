@@ -1,5 +1,12 @@
 export type Task =
-  "moveLeft" | "moveRight" | "jump" | "attack" | "crounch" | "block" | "done";
+  | "moveLeft"
+  | "moveRight"
+  | "jump"
+  | "attack"
+  | "crounch"
+  | "block"
+  | "charge"
+  | "done";
 
 export const TASKS: Task[] = [
   "moveLeft",
@@ -8,6 +15,7 @@ export const TASKS: Task[] = [
   "attack",
   "crounch",
   "block",
+  "charge",
   "done",
 ];
 
@@ -18,7 +26,8 @@ export const TASK_ORDER: Record<Task, number> = {
   attack: 4,
   crounch: 5,
   block: 6,
-  done: 7,
+  charge: 7,
+  done: 8,
 };
 
 export interface TaskInstruction {
@@ -43,6 +52,9 @@ export const TASK_INSTRUCTIONS: Record<Task, TaskInstruction> = {
   },
   block: {
     text: "Pressione B para bloquear ataques",
+  },
+  charge: {
+    text: "Segure L para carregar sua energia. Ela é gasta pelas suas habilidades!",
   },
   done: {
     text: "Parabéns! Fim do tutorial, te vejo por ai",

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { useAuth } from "@/contexts/AuthContext";
+import { useStableCallback } from "@/hooks/useStableCallback";
 import { api, type RankedLeague, type RankedMatch, type RankedPlayer } from "@/utils/api";
 import styles from "./styles.module.css";
 
@@ -23,7 +24,7 @@ export function RankedPanel({ onClose }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function refresh() {
+  const refresh = useStableCallback(async () => {
     if (!isAuthenticated) return;
     try {
       const [me, lg] = await Promise.all([api.getRankedMe(), api.getRankedLeague()]);
@@ -36,14 +37,14 @@ export function RankedPanel({ onClose }: Props) {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro ao carregar rankeada");
     }
-  }
+  });
 
-  useEffect(() => { void refresh(); }, [isAuthenticated]);
+  useEffect(() => { void refresh(); }, [isAuthenticated, refresh]);
   useEffect(() => {
     if (!isAuthenticated) return;
     const id = window.setInterval(() => { void refresh(); }, 4000);
     return () => window.clearInterval(id);
-  }, [isAuthenticated]);
+  }, [isAuthenticated, refresh]);
 
   async function join() {
     setBusy(true); setError(null);

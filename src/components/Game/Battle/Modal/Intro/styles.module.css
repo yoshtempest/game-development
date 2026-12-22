@@ -17,15 +17,41 @@
 
   image-rendering: pixelated;
 
-  animation: zoom 500ms ease;
+  transform-origin: center bottom;
 }
 
+/*
+ * Os lutadores entram pelos lados, respiram enquanto o "Ready?" está na tela e
+ * avançam no "Fight!". Cada animação mexe numa propriedade própria
+ * (`translate`, `scale`, `rotate`), então rodam juntas sem brigar com o
+ * `transform` que espelha o NPC.
+ */
 .left img {
-  transform: scaleX(1);
+  --lunge: 7%;
+  --lean: 4deg;
+  animation:
+    enterFromLeft 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    fighterBreathe 1.5s ease-in-out 500ms infinite,
+    fighterLunge 450ms ease-out 1.15s,
+    fighterLean 450ms ease-out 1.15s;
 }
 
 .right img {
+  --lunge: -7%;
+  --lean: -4deg;
   transform: scaleX(-1);
+  animation:
+    enterFromRight 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    fighterBreathe 1.7s ease-in-out 500ms infinite,
+    fighterLunge 450ms ease-out 1.15s,
+    fighterLean 450ms ease-out 1.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left img,
+  .right img {
+    animation: none;
+  }
 }
 
 /* Texto central "Ready? → Fight!": ocupa a mesma faixa central (ex-"VS").
@@ -195,15 +221,60 @@
   }
 }
 
-@keyframes zoom {
+@keyframes enterFromLeft {
   from {
     opacity: 0;
-    transform: scale(0.5);
+    translate: -120% 0;
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+    translate: 0 0;
+  }
+}
+
+@keyframes enterFromRight {
+  from {
+    opacity: 0;
+    translate: 120% 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fighterBreathe {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+
+  50% {
+    scale: 1.012 1.03;
+  }
+}
+
+@keyframes fighterLunge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  40% {
+    translate: var(--lunge) -2%;
+  }
+}
+
+@keyframes fighterLean {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  40% {
+    rotate: var(--lean);
   }
 }
 

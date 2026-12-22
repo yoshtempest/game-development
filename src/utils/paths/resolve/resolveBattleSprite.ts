@@ -12,8 +12,10 @@ import {
   resolveBabidiSprite,
   resolveDrikaSprite,
   resolveEmatronSprite,
+  resolveLaricellSprite,
   resolveMarshadowSprite,
   resolveNatsukiSprite,
+  resolveSamurionSprite,
   resolveSrGuaxinimSprite,
 } from "./characterSprites";
 
@@ -44,6 +46,9 @@ export function resolveBattleSprite(
   const ematron = resolveEmatronSprite(character, state);
   if (ematron) return ematron;
 
+  const laricell = resolveLaricellSprite(character, state);
+  if (laricell) return laricell;
+
   const marshadow = resolveMarshadowSprite(character, state, form);
   if (marshadow) return marshadow;
 
@@ -57,6 +62,9 @@ export function resolveBattleSprite(
       babidiAttackVariant,
     );
   }
+  const samurion = resolveSamurionSprite(character, state, weapon);
+  if (samurion) return samurion;
+
   // Não existe sprite de dash: reaproveita o `run` do mesmo conjunto de pastas.
   if (state === "dash") {
     return resolveBattleSprite(
