@@ -95,7 +95,8 @@ export const NPC = memo(function NPC({
         loading="lazy"
         decoding="async"
         src={resolveAsset(src)}
-        className={`${moveMs ? "" : styles.breathing} ${className ?? ""}`}
+        // Efeito de cena (teleport etc.) traz a própria animação e tem prioridade.
+        className={className ?? styles.breathing}
         style={{
           position: "absolute",
           width: spriteSize,

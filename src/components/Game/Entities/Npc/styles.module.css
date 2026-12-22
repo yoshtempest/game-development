@@ -1,8 +1,7 @@
 /*
- * Respiração do NPC parado na exploração. CSS, e não Motion, porque o mapa pode
+ * Respiração do NPC na exploração. CSS, e não Motion, porque o mapa pode
  * ter muitos NPCs e isto não custa nada ao React. `scale`/`rotate` são
- * independentes do `transform` inline que espelha o sprite. Quem anda
- * (`moveMs`) não respira: o deslize entre tiles já é a animação dele.
+ * independentes do `transform` inline que espelha o sprite.
  */
 .breathing {
   transform-origin: center bottom;
