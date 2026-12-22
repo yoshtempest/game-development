@@ -68,6 +68,9 @@ export function groundUnder(
   obstacles: BattleObstacle[] = NO_OBSTACLES,
 ): number {
   if (dest.kind === "ground") return dest.y;
+  // Portal em pé já apoiado (os da Yra): sondar lá embaixo acharia o piso sob a
+  // plataforma e derrubaria quem saísse dele.
+  if (getGroundAtX(dest.y, dest.x, obstacles) === dest.y) return dest.y;
   return getGroundAtX(
     dest.y + BabidiPortalConstants.AIR_HEIGHT + 2,
     dest.x,

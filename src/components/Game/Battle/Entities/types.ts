@@ -38,6 +38,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
 import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
@@ -158,6 +159,8 @@ export type Props = {
   bombKartVisual?: BombKartVisual | null;
   /** Magias da Camy Kaze e do Levi em cena. */
   mageVisual?: MageVisual;
+  /** Magias e portais da Yra em cena. */
+  yraVisual?: YraVisual;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

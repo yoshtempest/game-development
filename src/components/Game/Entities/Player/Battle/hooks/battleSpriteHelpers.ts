@@ -84,6 +84,9 @@ export function resolveBabidiMachineGamaSprite(
   return playerAbilityPath("babidi", "domainExpansion", `machineGama/${file}`);
 }
 
+/** Sprites de batalha da Yra que já deram 404 nesta sessão. */
+export const MISSING_YRA_SPRITES = new Set<string>();
+
 /** Estado seguro de fallback para erros de sprite (pré-estados viram o alvo). */
 export function getBattleFallbackState(
   resolvedState: PlayerState,

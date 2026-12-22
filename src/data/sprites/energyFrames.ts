@@ -15,7 +15,7 @@ const ENERGY_FRAMES: Partial<Record<CharacterId, readonly string[]>> = {
 
 /** Pose de quem tem uma arte própria para carregar energia, em `inFight/`. */
 const ENERGY_POSES: Partial<Record<CharacterId, string>> = {
-  yra: "habilities/canalizating",
+  yra: "habilities/stamps/canalizating",
 };
 
 /** Sprite do personagem carregando; `null` segue a pose padrão do estado. */

@@ -61,6 +61,14 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
 
   castMagic: { next: "idle", duration: THREE_HUNDRED_MS },
 
+  // Selos da Yra: a sequência canalizar -> selo é do tick do `useYraSeals`.
+  yraPreparing: null,
+  yraCanalizating: null,
+  yraConjuration: null,
+  yraSpill: null,
+  yraFocus: null,
+  yraMix: null,
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   // Carregar energia (#737): dura enquanto o botão estiver pressionado — quem

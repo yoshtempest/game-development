@@ -533,6 +533,18 @@ declare global {
   type PlayerYvelWeaponState = "throwArm" | "copyArm";
 
   /**
+   * Selos da Yra (`habilities/stamps/`): preparar, canalizar e a pose de cada
+   * selo. Quem conduz a sequência é o `useYraSeals`.
+   */
+  type PlayerYraSealState =
+    | "yraPreparing"
+    | "yraCanalizating"
+    | "yraConjuration"
+    | "yraSpill"
+    | "yraFocus"
+    | "yraMix";
+
+  /**
    * Estados que seguram o personagem e travam novas ações: qualquer
    * `PlayerChargeState`, o O Abençoado, as habilidades de cast longas (Genki
    * Dama, o Laser da Forma Vastolord, o Gran Rey Cero, as esferas do natsuki),
@@ -551,7 +563,8 @@ declare global {
     | PlayerKamehamehaState
     | PlayerBabidiPortalState
     | PlayerYvelWeaponState
-    | PlayerMageState;
+    | PlayerMageState
+    | PlayerYraSealState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */
   type PlayerCantActState =

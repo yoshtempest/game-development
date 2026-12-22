@@ -345,6 +345,15 @@ O laser do Machine Gama segue as três, mas não é horizontal: sai dos olhos, b
 acima do chão, e desce inclinado até o inimigo mais próximo à frente
 (`gameRules/battle/characters/babidi/machineGamaLaser.ts`).
 
+O jato da Yra (`yraHydroPump`) também segue as três.
+
+## Selos da Yra
+
+O combo é dado: `data/characters/yra/seals.ts` (`YRA_SEAL_MENUS` diz o que cada
+selo abre ou lança; `YRA_SPELLS`, os números). Um único tick em `useYraSeals`
+conduz pose, magias, recargas e portais. Os portais reusam a travessia de
+`src/legacy/babidiPortals`: mexer lá mexe na Yra.
+
 ## Online: co-op 2v1 e duelo PvP
 
 As salas vivem no **tempest-gameroom** (`https://gameroom.buscar.app.br`,

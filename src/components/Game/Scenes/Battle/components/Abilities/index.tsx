@@ -27,6 +27,7 @@ import { SrGuaxinimGroup } from "./groups/srGuaxinim";
 import { LaricellGroup } from "./groups/laricell";
 import { BabidiGroup } from "./groups/babidi";
 import { MageGroup } from "./groups/mage";
+import { YraGroup } from "./groups/yra";
 import { DomainGroup } from "./groups/domain";
 
 export function BattleAbilities({
@@ -197,6 +198,7 @@ export function BattleAbilities({
       <LaricellGroup {...groupProps} />
       <BabidiGroup {...groupProps} />
       <MageGroup {...groupProps} />
+      <YraGroup {...groupProps} />
       <DomainGroup
         {...groupProps}
         domainLocked={domainLocked}

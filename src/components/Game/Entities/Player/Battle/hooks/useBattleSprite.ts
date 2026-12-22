@@ -11,6 +11,7 @@ import {
   getBasicComboStep,
   usesBasicCombo,
 } from "@/gameRules/battle/basicCombo";
+import { getYraStandInSprite } from "@/utils/paths/resolve/characterSprites";
 import { getEnergyPose } from "@/data/sprites/energyFrames";
 import { getIdleFrames, IDLE_FRAME_MS } from "@/data/sprites/idleFrames";
 
@@ -21,6 +22,7 @@ import {
   DIVERGENT_FIST_ATTACK_STATES,
   MISSING_DIVERGENT_FIST_SPRITES,
   MISSING_TOXIC_SPRITES,
+  MISSING_YRA_SPRITES,
   getBattleFallbackState,
   missingComboSprites,
   resolveBattleBaseSprite,
@@ -163,7 +165,14 @@ export function useBattleSprite({
     setErrorSrc(null);
   }, [baseSrc, resolvedState]);
 
-  const src = errorSrc ?? idleFrameSprite(baseSrc, idleFrames, idleFrame);
+  // Lembrar a falha evita pedir de novo o arquivo (e piscar a imagem quebrada)
+  // a cada troca de estado.
+  const standInSrc =
+    character === "yra" && MISSING_YRA_SPRITES.has(baseSrc)
+      ? getYraStandInSprite(state)
+      : null;
+  const src =
+    errorSrc ?? standInSrc ?? idleFrameSprite(baseSrc, idleFrames, idleFrame);
 
   const handleSpriteError = () => {
     if (divergentCandidate !== null && baseSrc === divergentCandidate) {
@@ -218,6 +227,12 @@ export function useBattleSprite({
     if (usableComboSrc && baseSrc === usableComboSrc) {
       missingComboSprites.add(usableComboSrc);
       setErrorSrc(plainSrc);
+      return;
+    }
+
+    if (character === "yra" && !standInSrc) {
+      MISSING_YRA_SPRITES.add(baseSrc);
+      setErrorSrc(getYraStandInSprite(state));
       return;
     }
 

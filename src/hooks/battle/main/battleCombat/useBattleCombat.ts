@@ -30,6 +30,7 @@ import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { useMageSpells } from "@/hooks/battle/player/characters/mage/useMageSpells";
+import { useYraSeals } from "@/hooks/battle/player/characters/yra/useYraSeals";
 import { useMageElements } from "@/hooks/battle/player/characters/mage/useMageElements";
 import { useYvelFallingWeapons } from "@/hooks/battle/player/characters/yvel/fallingWeapons/useYvelFallingWeapons";
 import { useYvelThrowWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/useYvelThrowWeapon";
@@ -1258,6 +1259,33 @@ export function useBattleCombat({
     onUsed: onAbilityUsed,
   });
 
+  const yraSeals = useYraSeals({
+    player,
+    setPlayer,
+    npc,
+    npcHP: battle.npcHP,
+    summons,
+    setSummons,
+    allies,
+    setAllies,
+    pet: battle.pet,
+    setPet: battle.setPet,
+    obstacles,
+    battleManaRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    isPausedRef,
+    freezeActionsUntilRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    timeRef: refs.timeRef,
+    npcRootedUntilRef,
+    rootedSummonsUntilRef,
+    npcStaggerRef: refs.npcStaggerRef,
+    areaHit: handleAbilityAreaHit,
+    playSound,
+    onUsed: onAbilityUsed,
+  });
+
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
     player,
@@ -1825,6 +1853,7 @@ export function useBattleCombat({
     yvelThrow,
     yvelFalling,
     mageSpells,
+    yraSeals,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

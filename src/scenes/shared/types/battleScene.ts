@@ -19,6 +19,7 @@ import type { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomi
 import type { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import type { useGranReyCero } from "@/hooks/battle/player/characters/marshadow/granReyCero/useGranReyCero";
 import type { MageSpellsApi } from "@/hooks/battle/player/characters/mage/types";
+import type { YraSealsApi } from "@/hooks/battle/player/characters/yra/types";
 import type { MageElementsApi } from "@/hooks/battle/player/characters/mage/useMageElements";
 import type { YvelFallingWeaponsApi } from "@/hooks/battle/player/characters/yvel/fallingWeapons/types";
 import type { YvelThrowApi } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
@@ -128,6 +129,8 @@ export type BattleSceneApi = {
   yvelFalling: YvelFallingWeaponsApi;
   /** Magias do kit em uso e o que elas desenham. */
   mageSpells: MageSpellsApi;
+  /** Selos da Yra: opções abertas, magias e portais em cena. */
+  yraSeals: YraSealsApi;
   drikaArm?: string;
   sigiloPhase?: string;
   sigiloOpen?: boolean;

@@ -1,0 +1,19 @@
+.open {
+  outline: var(--size-2) solid #4fd8ff;
+}
+
+.name {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  font-size: var(--fs-11);
+  font-weight: bold;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0 var(--size-4) #000,
+    0 0 var(--size-4) #000;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}

@@ -302,3 +302,16 @@ Para cada magia são duas imagens, com fundo transparente e desenhadas **viradas
 | Natura | Margarida | `daisy` | 1:1 |
 
 Opcional: uma pose de conjurar para cada um. Hoje a magia usa `/assets/player/<camyKaze|levi>/inFight/attacks/attack.webp`.
+
+## 5. Batalha da Yra
+
+Ela ainda não tem sprites de luta fora dos selos. Enquanto o arquivo não existe, o jogo usa uma imagem dela que já existe (coluna "Hoje"); a arte nova aparece sozinha assim que for colocada na pasta. Todas olham para a direita.
+
+| Arquivo em `/assets/player/yra/inFight/` | Hoje |
+| ---------------------------------------- | ---- |
+| `idle/idle.webp`, `idle/idleCrounched.webp` | `movement/right.webp` da exploração |
+| `movement/walk.webp`, `run.webp`, `walkCrounched.webp` | `movement/movingRight.webp` da exploração (agachada: `right.webp`) |
+| `jump/jump.webp`, `jump/falling.webp` | exploração |
+| `attacks/preAttack.webp`, `attacks/attack.webp`, `attacks/blockAttack.webp` | `stamps/preparing.webp` e `stamps/conjuration.webp` |
+| `blocked.webp` | `stamps/preparing.webp` |
+| `habilities/hydroPump/beam.webp` (jato horizontal, ~10:1, sem a personagem) | faixa de água em CSS; avisar para ligar a arte no código |

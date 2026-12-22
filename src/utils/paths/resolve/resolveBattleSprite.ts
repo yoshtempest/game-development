@@ -17,6 +17,7 @@ import {
   resolveNatsukiSprite,
   resolveSamurionSprite,
   resolveSrGuaxinimSprite,
+  resolveYraSprite,
   resolveYvelSprite,
 } from "./characterSprites";
 
@@ -52,6 +53,9 @@ export function resolveBattleSprite(
 
   const marshadow = resolveMarshadowSprite(character, state, form);
   if (marshadow) return marshadow;
+
+  const yra = resolveYraSprite(character, state);
+  if (yra) return yra;
 
   const yvel = resolveYvelSprite(character, state, weapon);
   if (yvel) return yvel;
