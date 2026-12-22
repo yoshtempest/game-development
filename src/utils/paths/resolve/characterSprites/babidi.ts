@@ -16,6 +16,9 @@ export function resolveBabidiSprite(
   if (state === "preAbility" || state === "ability") {
     return playerPath("/babidi/inFight/habilities/fishingNet/pointing.webp");
   }
+  if (state === "falling") {
+    return playerPath("/babidi/inFight/landing.webp");
+  }
   // Não existe `blocked.webp`: o shield é um overlay e o corpo fica no idle.
   if (state === "blocked") {
     return playerPath(`/babidi/inFight/${getBabidiAttackMode()}/idle/idle.webp`);

@@ -108,6 +108,7 @@ O escopo atual abrange:
 | RF31 | Todo golpe declara sua natureza (físico, mágico ou verdadeiro); não declarado significa físico                                                  | Alta       |
 | RF32 | Dano verdadeiro ignora qualquer armadura                                                                                                        | Alta       |
 | RF33 | A armadura é aplicada antes do multiplicador elemental                                                                                          | Alta       |
+| RF55 | Andar contra o limite da arena toca uma animação de esforço (o corpo comprime contra a parede); o Natsuki usa a pose de mãos espalmadas | Alta |
 | RF34 | O menu de Status distribui 5 stats primários — Força, Resistência, Sorte, Técnica e Espírito — e cada um lista os status derivados que ele move | Alta       |
 | RF35 | A vida máxima é derivada da Resistência (não existe mais stat primário de HP)                                                                   | Alta       |
 | RF36 | O golpe de habilidade físico escala com Técnica e o mágico com Espírito, derivados da natureza do golpe                                         | Alta       |
@@ -123,7 +124,10 @@ O escopo atual abrange:
 | RF46 | A revanche só começa quando os dois jogadores pedem                                                                                             | Média      |
 | RF47 | No co-op 2v1, quem cai vira espectador; a derrota só acontece quando os dois jogadores caem                                                     | Alta       |
 | RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
-| RF50 | Andar contra o limite da arena toca uma animação de esforço (o corpo comprime contra a parede); o Natsuki usa a pose de mãos espalmadas | Alta |
+| RF50 | Escudo do Babidi: bloqueando com medidor de block disponível, projétil comum volta para o NPC e causa o dano base dele, reduzido pela armadura do próprio NPC | Alta |
+| RF51 | Sprites do Samuel em batalha: cada arma do grimório usa o próprio conjunto de poses (`inFight/Diane`, `inFight/Guts`, `inFight/Escanor`); pose que a arma não tem cai no idle dela | Alta |
+| RF52 | Invocação do grimório do Samuel: ele golpeia o ar com a arma que está na mão, o grimório surge na ponta do golpe e a arma troca no fim da animação (500ms) | Alta |
+| RF53 | Fúria do Samuel (espada do Guts): sobe ao acertar (+4) e ao apanhar (+8) e rende até +50% de dano e armadura; em 100 fecha a Armadura de Berserker por 15s, com 3x de ataque, defesa e velocidade. O dano recebido nesse tempo é guardado e cai todo de uma vez quando ela abre; o grimório fica travado enquanto isso | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

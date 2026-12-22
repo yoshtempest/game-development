@@ -14,9 +14,9 @@ type Props = BattleEntitiesProps & {
 
 /** Projéteis e efeitos do Babidi, da Laricell e das habilidades de pet. */
 export function BattleBabidiEntities({
-  npc,
   player,
   TILE_SIZE,
+  PLAYER_SIZE,
   battleScaleX,
   battleScaleY,
   babidiEnergyProjectiles = [],
@@ -55,7 +55,7 @@ export function BattleBabidiEntities({
 
       <LaricellEffects
         visual={laricellVisual}
-        npc={npc}
+        PLAYER_SIZE={PLAYER_SIZE}
         player={player}
         battleScaleX={battleScaleX}
         battleScaleY={battleScaleY}

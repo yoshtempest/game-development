@@ -64,6 +64,53 @@ export const BabidiFishingNetConstants = {
 export const BabidiDomainConstants = {
   /** Vida do Machine Gama como múltiplo da vida máxima do jogador. */
   MACHINE_GAMA_HP_MULTIPLIER: 10,
+  /** Tamanho do Machine Gama em relação ao personagem (issue #706). */
+  MACHINE_GAMA_SCALE: 3,
+  /** Mísseis disparados sozinhos durante o domínio, e o intervalo entre eles. */
+  DOMAIN_MISSILES: 8,
+  DOMAIN_MISSILE_EVERY_MS: FIVE_HUNDRED_MS,
+  /** Rajada do ataque sob controle, espaço entre os mísseis e recarga. */
+  ATTACK_MISSILES: 4,
+  ATTACK_MISSILE_SPACING: 14,
+  ATTACK_COOLDOWN_MS: 900,
+  /** Tremor e explosões pequenas, antes da explosão final. */
+  EXPLOSION_MS: 1400,
+  /** Estilhaços voando e sumindo, depois da explosão final. */
+  SHATTER_MS: 1500,
+  /** Raio e força (vezes o dano do personagem) da explosão final. */
+  BLAST_RADIUS: 260,
+  BLAST_DAMAGE: 4,
+  /** Autodestruição: fração da vida máxima arrancada de quem está no raio. */
+  SELF_DESTRUCT_RATIO: 0.8,
+  /** Salto do jogador para fora do Machine Gama que explode. */
+  DISMOUNT_JUMP_FORCE: 18,
+  DISMOUNT_STEP_PX: 9,
+  /** Altura (px lógicos) em que os propulsores seguram o Machine Gama. */
+  THRUSTERS_HOVER_Y: 220,
+  /** Subida por tick da gravidade (16ms) até a altura de voo. */
+  THRUSTERS_RISE_PER_TICK: 6,
+  /** Energia dimensional gasta pelos propulsores, e a cada quanto tempo. */
+  THRUSTERS_COST: 1,
+  THRUSTERS_COST_EVERY_MS: 100,
+} as const;
+
+/**
+ * Laser dos olhos do Machine Gama (#713). Valores são default de balanceamento
+ * ainda não validado pelo autor (decisão para revisar no PR).
+ */
+export const BabidiMachineGamaLaserConstants = {
+  DURATION_MS: 2_000,
+  /** Revelação e recolhimento do feixe. */
+  TRANSITION_MS: 300,
+  TICK_MS: 100,
+  /** Fração do dano base por tick (~5x o dano base no disparo inteiro). */
+  DAMAGE_RATIO: 0.25,
+  /** Empurrão por tick, para longe do Machine Gama. */
+  PUSH_PX: 8,
+  BEAM_HEIGHT: 60,
+  /** Altura dos olhos como fração da altura do sprite. */
+  EYE_HEIGHT_RATIO: 0.8,
+  COOLDOWN_MS: TEN_THOUSAND_MS,
 } as const;
 
 /**
