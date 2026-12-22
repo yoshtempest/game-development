@@ -71,7 +71,7 @@ export function rollNextYvelWeapon(current: YvelWeapon): YvelWeapon {
 }
 
 /**
- * Arma "útil para a situação" forjada ao soltar o ataque carregado (issue
+ * Arma "útil para a situação" forjada ao soltar uma carga completa (issue
  * #217): sorteia entre as armas cujo alcance cobre a distância até o inimigo,
  * para a próxima troca de golpes já acertar de onde o yvel está. Se nenhuma
  * alcança, a de maior alcance é a única útil.

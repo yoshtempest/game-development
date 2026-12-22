@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { LevelUpLight } from "./LevelUpLight";
 import styles from "./styles.module.css";
 
 /** Duração da animação de partículas do level up (2s). */
@@ -113,6 +114,7 @@ export function LevelUpParticles({ character, size }: Props) {
           />
         );
       })}
+      <LevelUpLight />
       <span className={styles.ring} style={{ animationDelay: "0.02s" }} />
       <span className={styles.ring} style={{ animationDelay: "0.18s" }} />
     </div>

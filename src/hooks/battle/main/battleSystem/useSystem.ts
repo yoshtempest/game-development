@@ -129,6 +129,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
+    onMachineGamaHit,
     onMachineGamaBreak,
   } = props;
 
@@ -454,6 +455,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
+    onMachineGamaHit,
     onMachineGamaBreak,
   });
   releaseBerserkerRef.current = (damage) => {
@@ -778,6 +780,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     critRate,
     totalArmor,
     npcArmor,
+    npcDamage,
     vampirism,
     totalReflect,
     titleDamageBonus: titleBonus.damage,

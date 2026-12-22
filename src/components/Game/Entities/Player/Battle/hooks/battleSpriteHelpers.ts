@@ -69,19 +69,18 @@ export function resolveBabidiMachineGamaSprite(
           ? "walk.webp"
           : resolvedState === "run" || resolvedState === "preRun"
             ? "run.webp"
-            : resolvedState === "preJump"
-              ? "preJump.webp"
-              : resolvedState === "jump"
-                ? "jump.webp"
-                : resolvedState === "falling"
-                  ? "falling.webp"
-                  : resolvedState === "preAttack"
-                    ? "preAttack.webp"
-                    : resolvedState === "attack" ||
-                        resolvedState === "ability" ||
-                        resolvedState === "preAbility"
-                      ? "attack.webp"
-                      : "idle.webp";
+            : // Não há arte de `preJump` na pasta: o pulo inteiro usa `jump`.
+              resolvedState === "preJump" || resolvedState === "jump"
+              ? "jump.webp"
+              : resolvedState === "falling"
+                ? "falling.webp"
+                : resolvedState === "preAttack"
+                  ? "preAttack.webp"
+                  : resolvedState === "attack" ||
+                      resolvedState === "ability" ||
+                      resolvedState === "preAbility"
+                    ? "attack.webp"
+                    : "idle.webp";
   return playerAbilityPath("babidi", "domainExpansion", `machineGama/${file}`);
 }
 

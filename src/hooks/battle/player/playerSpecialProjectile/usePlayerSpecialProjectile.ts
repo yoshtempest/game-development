@@ -5,6 +5,8 @@ import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { PlayerSpecialConstants, ProjectileConstants } from "@/data/projectile";
 import { PLAYER_SPHERE_TIME_ID } from "@/gameRules/battle/time";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
+import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
 
 const SPHERE_OFFSET_X = PlayerSpecialConstants.SPHERE_OFFSET_X;
 const FIRE_DURATION = PlayerSpecialConstants.FIRE_DURATION;
@@ -31,6 +33,16 @@ export function usePlayerSpecialProjectile({
   onFireRef.current = onFire;
   const setTimeScaleRef = useRef(setTimeScale);
   setTimeScaleRef.current = setTimeScale;
+
+  // Menu aberto para a esfera no lugar. Uma fase que começou com o menu já
+  // aberto recomeça do zero no fechamento, senão o início cairia no futuro.
+  const { isMenuOpen } = useMenuPause();
+  useMenuPauseShift(isMenuOpen, ({ pausedMs, pauseStart }) => {
+    phaseStartRef.current =
+      phaseStartRef.current > pauseStart
+        ? Date.now()
+        : phaseStartRef.current + pausedMs;
+  });
 
   const isAbilityAnimating = ALL_PREDICATES.isAbilityTrigger(player.state);
 
@@ -150,6 +162,7 @@ export function usePlayerSpecialProjectile({
       animatingRef.current = false;
       return;
     }
+    if (isMenuOpen) return;
 
     if (animatingRef.current) return;
     animatingRef.current = true;
@@ -214,7 +227,7 @@ export function usePlayerSpecialProjectile({
       cancelAnimationFrame(rafRef.current);
       animatingRef.current = false;
     };
-  }, [isAbilityAnimating, timeScaleRef]);
+  }, [isAbilityAnimating, isMenuOpen, timeScaleRef]);
 
   return { playerProjectile: projectileRef.current };
 }

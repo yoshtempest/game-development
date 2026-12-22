@@ -43,6 +43,7 @@ type Deps = {
   genkiDamaVisual: EntitiesProps["genkiDamaVisual"];
   vastolordLaser: EntitiesProps["vastolordLaser"];
   kamehameha: EntitiesProps["kamehameha"];
+  machineGamaLaser: EntitiesProps["machineGamaLaser"];
   granReyCeroEffect: EntitiesProps["granReyCeroEffect"];
   specialIntroActive: boolean;
   outroExpression: EntitiesProps["outroExpression"];
@@ -63,6 +64,7 @@ type Deps = {
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
   babidiMachineGamaControl: EntitiesProps["babidiMachineGamaControl"];
+  babidiMachineGama: EntitiesProps["babidiMachineGama"];
   babidiToxicFormActive: EntitiesProps["babidiToxicFormActive"];
   babidiShieldSides: EntitiesProps["babidiShieldSides"];
   onBabidiShieldEnd: EntitiesProps["onBabidiShieldEnd"];
@@ -114,6 +116,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     genkiDamaVisual,
     vastolordLaser,
     kamehameha,
+    machineGamaLaser,
     granReyCeroEffect,
     specialIntroActive,
     outroExpression,
@@ -134,6 +137,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     babidiBombDrop,
     babidiAttackVariant,
     babidiMachineGamaControl,
+    babidiMachineGama,
     babidiToxicFormActive,
     babidiShieldSides,
     onBabidiShieldEnd,
@@ -179,6 +183,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       cutInEnemie: battle.cutInEnemie,
       npcBleeding: battle.npcBleeding,
@@ -201,6 +206,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,
@@ -245,6 +251,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       genkiDamaVisual,
       vastolordLaser,
       kamehameha,
+      machineGamaLaser,
       granReyCeroEffect,
       specialIntroActive,
       outroExpression,
@@ -265,6 +272,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiBombDrop,
       babidiAttackVariant,
       babidiMachineGamaControl,
+      babidiMachineGama,
       babidiToxicFormActive,
       babidiShieldSides,
       onBabidiShieldEnd,

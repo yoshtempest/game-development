@@ -1,3 +1,4 @@
+import { formatCompactNumber } from "@/utils/formatCompactNumber";
 import { HealthBar } from "@/components/Game/Battle/HUD/HealthBar";
 import { Deliciometro } from "@/components/Game/Battle/HUD/Deliciometro";
 import { BlockGauge } from "@/components/Game/Battle/HUD/BlockGauge";
@@ -51,8 +52,8 @@ export function PlayerHUDPanel({
   maxHp,
   shield,
   berserker,
-  machineGamaShield,
-  machineGamaShieldMax,
+  machineGamaShield = 0,
+  machineGamaShieldMax = 0,
   delicia,
   hitsToSpecial,
   blockGauge,
@@ -61,6 +62,8 @@ export function PlayerHUDPanel({
   mana,
   maxMana,
 }: Props) {
+  const hasMachineGama = machineGamaShield > 0 && machineGamaShieldMax > 0;
+
   return (
     <div className={styles.container} style={{ left: 10, top: 10 }}>
       <div>
@@ -88,7 +91,26 @@ export function PlayerHUDPanel({
 
         <div className="hudFlexRow">
           <div>
-            <HealthBar hp={hp} maxHp={maxHp} />
+            {hasMachineGama ? (
+              // Uma barra em duas metades: a vida do Machine Gama é gasta antes
+              // e passa do máximo do personagem (issue #709).
+              <div className={styles.splitHealth}>
+                <HealthBar hp={hp} maxHp={maxHp} />
+                <div className={styles.gamaTrack} title="Vida do Machine Gama">
+                  <div
+                    className={styles.gamaFill}
+                    style={{
+                      width: `${Math.min(100, (machineGamaShield / machineGamaShieldMax) * 100)}%`,
+                    }}
+                  />
+                  <span className={styles.gamaText}>
+                    MG {formatCompactNumber(Math.ceil(machineGamaShield))}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <HealthBar hp={hp} maxHp={maxHp} />
+            )}
             {shield > 0 && (
               <div className="shieldTrack">
                 <div
@@ -99,20 +121,6 @@ export function PlayerHUDPanel({
                 />
               </div>
             )}
-            {machineGamaShield != null &&
-              machineGamaShieldMax != null &&
-              machineGamaShieldMax > 0 && (
-                <div className="shieldTrack" style={{ marginTop: 4 }}>
-                  <div
-                    className="shieldFill"
-                    style={{
-                      width: `${Math.min(100, (machineGamaShield / machineGamaShieldMax) * 100)}%`,
-                      background: "#d946ef",
-                    }}
-                  />
-                </div>
-              )}
-
             {energy != null && <EnergyBar label="REIRYOKU" value={energy} />}
             {hasManaBar(character) && mana != null && maxMana != null && (
               <EnergyBar

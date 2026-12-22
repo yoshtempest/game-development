@@ -1,5 +1,14 @@
 /* A aba compartilha o `.containerOfNavbar` com o cabeçalho de abas. */
 .container {
+  /* As telas usam os tokens neutros do tema; aqui eles assumem a paleta do
+     `.containerOfNavbar`, e popups e cards de dentro acompanham (issue #646). */
+  --surface-card: rgba(12, 30, 61, 0.72);
+  --surface-primary: var(--nav-panel-top);
+  --surface-deep: var(--nav-panel-deep);
+  --border-default: var(--nav-panel-line-soft);
+  --border-medium: rgba(34, 211, 238, 0.55);
+  --accent-color: var(--nav-panel-line);
+
   display: flex;
   flex-direction: column;
   align-items: stretch;

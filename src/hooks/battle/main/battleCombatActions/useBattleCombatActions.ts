@@ -2,7 +2,7 @@ import { useComboSystem } from "@/hooks/battle/effects/useComboSystem";
 import { useStatCallbacks } from "@/hooks/battle/effects/statCallbacks/useStatCallbacks";
 import { useActiveSkills } from "@/hooks/battle/utilities/activeSkills/useActiveSkills";
 import { usePlayerBattleActions } from "@/hooks/battle/player/playerActions/usePlayerActions";
-import { useChargeAttack } from "@/hooks/battle/charge/attack/useAttack";
+import { useChargeEnergy } from "@/hooks/battle/charge/useChargeEnergy";
 import { getBabidiAttackMode } from "@/utils/character/babidiAttackMode";
 import { clampX } from "@/gameRules/movement/clampX";
 
@@ -24,7 +24,6 @@ export function useBattleCombatActions({
   player,
   setPlayer,
   playerClass,
-  npcType,
   npcClass,
   npcLevel,
   progress,
@@ -45,7 +44,6 @@ export function useBattleCombatActions({
   babidiOnHitRef,
   babidiMissileFireRef,
   babidiMissileOnHitRef,
-  vastolordMultiplierRef,
   cursedEnergyEnabled,
   battleManaRef,
   honoredOneActiveRef,
@@ -59,6 +57,7 @@ export function useBattleCombatActions({
   incrementDodgeCounter,
   incrementDamageDealt,
   babidiShield,
+  isPausedRef,
 }: BattleCombatActionsProps) {
   // ── Combo ─────────────────────────────────────────────────────────────────
   const {
@@ -147,37 +146,19 @@ export function useBattleCombatActions({
     });
 
   // ── Charge ────────────────────────────────────────────────────────────────
-  const charge = useChargeAttack({
+  const charge = useChargeEnergy({
     player,
-    setPlayer,
     npcX: npc.x,
     npcY: npc.y,
-    npcType,
-    npcArmor: battle.npcArmor,
-    npcClass,
-    char: battle.char,
-    playerClass,
-    critRate: battle.critRate,
-    titleDamageBonus: battle.titleDamageBonus,
-    elementDamageBonus: battle.elementDamageBonus,
-    setNpcHP: battle.setNpcHP,
     playerCooldown: battle.playerCooldown,
     isEnding: battle.isEnding,
+    isPausedRef,
+    battleManaRef,
     timeRef: refs.timeRef,
-    spawnDamageRef: refs.spawnDamageRef,
-    registerHitRef: refs.registerHitRef,
+    setPlayer,
     setPlayerState,
-    summons,
-    setSummons,
-    setDelicia: battle.setDelicia,
-    hitsToSpecial: battle.hitsToSpecial,
-    setPlayerHP: battle.setPlayerHP,
-    playerHP: battle.playerHP,
-    playerMaxHp: battle.playerMaxHp,
-    vampirism: battle.vampirism,
     weapon,
     equipWeapon: equipYvelWeapon,
-    vastolordMultiplierRef,
   });
 
   // ── Estatísticas da batalha ───────────────────────────────────────────────

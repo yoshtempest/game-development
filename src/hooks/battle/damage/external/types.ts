@@ -33,6 +33,8 @@ export type Props = {
   lethalProtectionRef?: React.RefObject<boolean>;
   /** Escudo Machine Gama: HP extra (ref). */
   machineGamaShieldRef?: React.RefObject<number>;
+  /** Vida que sobrou ao Machine Gama depois de cada golpe. */
+  onMachineGamaHit?: (hp: number) => void;
   /** Callback quando o escudo quebra. */
   onMachineGamaBreak?: () => void;
 };

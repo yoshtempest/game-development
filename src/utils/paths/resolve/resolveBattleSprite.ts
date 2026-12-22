@@ -12,6 +12,7 @@ import {
   resolveBabidiSprite,
   resolveDrikaSprite,
   resolveEmatronSprite,
+  resolveLaricellSprite,
   resolveMarshadowSprite,
   resolveNatsukiSprite,
   resolveSamurionSprite,
@@ -44,6 +45,9 @@ export function resolveBattleSprite(
 
   const ematron = resolveEmatronSprite(character, state);
   if (ematron) return ematron;
+
+  const laricell = resolveLaricellSprite(character, state);
+  if (laricell) return laricell;
 
   const marshadow = resolveMarshadowSprite(character, state, form);
   if (marshadow) return marshadow;
