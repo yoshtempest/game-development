@@ -52,6 +52,17 @@
   line-height: 1;
 }
 
+.dialogueBadge {
+  color: #111;
+  background: #fff;
+}
+
+/* Já ouvida: parada e apagada, só para lembrar que dá para conversar. */
+.dialogueHeard {
+  opacity: 0.6;
+  animation: none;
+}
+
 @keyframes arrowPulse {
   0%,
   100% {

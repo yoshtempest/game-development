@@ -151,6 +151,7 @@ export const GAME_STATE_KEYS = [
   "replays",
   "visitedLocations",
   "scene_memories_seen",
+  "heard_npc_dialogues",
   "tombstones",
   "ground_items",
   "footballcourt_dog_spots",

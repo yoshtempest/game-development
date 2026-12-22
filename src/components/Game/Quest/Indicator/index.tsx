@@ -51,6 +51,33 @@ export const QuestNPCBadge = memo(function QuestNPCBadge({
   );
 });
 
+type NpcDialogueBadgeProps = QuestNPCBadgeProps & {
+  /** `!` = conversa nova; `?` = já ouvida. */
+  icon: "!" | "?";
+};
+
+/** Mesmo lugar do selo de quest, em cor neutra para não ser confundido. */
+export const NpcDialogueBadge = memo(function NpcDialogueBadge({
+  gridX,
+  gridY,
+  icon,
+  TILE_SIZE,
+}: NpcDialogueBadgeProps) {
+  return (
+    <div
+      className={`${styles.badge} ${styles.dialogueBadge} ${
+        icon === "?" ? styles.dialogueHeard : ""
+      }`}
+      style={{
+        left: gridX * TILE_SIZE - 40 + (TILE_SIZE * 1.7) / 2 - 10,
+        top: gridY * TILE_SIZE - 48,
+      }}
+    >
+      {icon}
+    </div>
+  );
+});
+
 type QuestDirectionArrowProps = {
   gridX: number;
   gridY: number;
