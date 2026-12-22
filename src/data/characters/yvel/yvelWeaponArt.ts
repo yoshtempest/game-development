@@ -32,7 +32,7 @@ export type WeaponArt = {
  */
 export const YVEL_WEAPON_ART: Record<YvelWeapon, WeaponArt> = {
   withDoubleSwords: {
-    src: npcPath("/yvel/inFight/arms/doubleSwords.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/doubleSwords.webp"),
     aspect: 357 / 238,
     size: 0.62,
     pieces: [
@@ -73,7 +73,7 @@ export const YVEL_WEAPON_ART: Record<YvelWeapon, WeaponArt> = {
     ],
   },
   withPocketKnife: {
-    src: npcPath("/yvel/inFight/arms/pocketKnife.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/pocketKnife.webp"),
     aspect: 405 / 303,
     size: 0.3,
     pieces: [
@@ -97,7 +97,7 @@ export const YVEL_WEAPON_ART: Record<YvelWeapon, WeaponArt> = {
     pieces: [{ grip: { x: 17, y: 80 }, angle: -49 }],
   },
   withKunais: {
-    src: npcPath("/yvel/inFight/arms/kunais.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/kunais.webp"),
     aspect: 164 / 266,
     size: 0.24,
     pieces: [{ grip: { x: 50, y: 80 }, angle: -90 }],
@@ -123,19 +123,19 @@ export const YVEL_WEAPON_ART: Record<YvelWeapon, WeaponArt> = {
     pieces: [{ grip: { x: 62, y: 64 }, angle: -111 }],
   },
   withSpear: {
-    src: npcPath("/yvel/inFight/arms/spear.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/spear.webp"),
     aspect: 692 / 125,
     size: 1.25,
     pieces: [{ grip: { x: 38, y: 50 }, angle: 0 }],
   },
   withStaff: {
-    src: npcPath("/yvel/inFight/arms/staff.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/staff.webp"),
     aspect: 98 / 223,
     size: 1,
     pieces: [{ grip: { x: 48, y: 45 }, angle: -90 }],
   },
   withPistol: {
-    src: npcPath("/yvel/inFight/arms/pistol.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/pistol.webp"),
     aspect: 303 / 152,
     size: 0.24,
     pieces: [{ grip: { x: 12, y: 70 }, angle: 0 }],
@@ -148,13 +148,13 @@ export const YVEL_WEAPON_ART: Record<YvelWeapon, WeaponArt> = {
     pieces: [{ grip: { x: 15, y: 18 }, angle: 53 }],
   },
   withSniper: {
-    src: npcPath("/yvel/inFight/arms/sniper.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/sniper.webp"),
     aspect: 569 / 149,
     size: 0.8,
     pieces: [{ grip: { x: 27, y: 45 }, angle: 0 }],
   },
   withBow: {
-    src: npcPath("/yvel/inFight/arms/bow.webp"),
+    src: npcPath("/characters/yvel/inFight/arms/bow.webp"),
     aspect: 60 / 217,
     flip: true,
     size: 0.8,
