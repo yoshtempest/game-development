@@ -11,6 +11,7 @@ import { getViewportSize } from "@/utils/viewport";
 import { useHitFlash } from "@/hooks/battle/visuals/useHitFlash";
 import { usePushedPose } from "@/hooks/battle/visuals/usePushedPose";
 import { hasPushedSprite } from "@/data/npc";
+import { getNpcOutroSprite } from "@/data/npc/outroSprites";
 import { isPetFollowSpritePath } from "@/utils/character/petVisuals";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
@@ -116,7 +117,7 @@ export function NPCBattle({
 
   const src = resolveNpcBattleSrc({
     isExploding,
-    outroResult,
+    outroSrc: outroResult ? getNpcOutroSprite(npcType, outroResult) : null,
     isHungryDeathRunning,
     runFrame,
     basePath,

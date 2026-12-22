@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { getNpcOutroSprite } from "@/data/npc/outroSprites";
 import { npcPath } from "@/utils/paths";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 
@@ -12,18 +13,19 @@ type Props = {
 };
 
 /**
- * Arquivos tentados, em ordem, para o retrato do NPC no outro. O sprite
- * dedicado (`victory.webp`/`defeat.webp`) ainda não existe para a maioria dos
- * NPCs, então cai no `face.webp` (o mesmo da lista de summons do HUD) e por fim no
- * `default.webp`, que todo NPC tem — o outro nunca mostra imagem quebrada.
+ * Arquivos tentados, em ordem, para o retrato do NPC no outro. A maioria dos
+ * NPCs não tem o sprite dedicado (`victory.webp`/`defeat.webp`), então cai no
+ * `face.webp` (o mesmo da lista de summons do HUD) e por fim no `default.webp`.
  */
 function getPortraitCandidates(
   npcType: string,
   result: BattleOutroResult,
 ): string[] {
-  return [`${result}.webp`, "face.webp", "default.webp"].map((file) =>
+  const outroSprite = getNpcOutroSprite(npcType, result);
+  const fallbacks = ["face.webp", "default.webp"].map((file) =>
     npcPath(`/${npcType}/${file}`),
   );
+  return outroSprite ? [outroSprite, ...fallbacks] : fallbacks;
 }
 
 /**
