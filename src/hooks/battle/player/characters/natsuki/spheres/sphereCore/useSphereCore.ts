@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
@@ -76,6 +77,7 @@ export function useSphereCore({
   const { attemptRef } = useBattleAttempt();
   const cooldownAttemptRef = useRef(attemptRef.current);
 
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const { isMenuOpen } = useMenuPause();
   useMenuPauseShift(isMenuOpen, ({ pausedMs, pauseStart }) => {
     if (sphereRef.current && phaseStartRef.current !== 0) {
@@ -127,12 +129,13 @@ export function useSphereCore({
 
   const freezeWorld = useCallback(
     (ms: number) => {
+      if (!freezeAllowedRef.current) return;
       timeRef.current = applyTime(
         timeRef.current,
         freezeWorldSpec(SPHERE_TIME_ID, ms, []),
       );
     },
-    [timeRef],
+    [freezeAllowedRef, timeRef],
   );
 
   const releaseWorldFreeze = useCallback(() => {

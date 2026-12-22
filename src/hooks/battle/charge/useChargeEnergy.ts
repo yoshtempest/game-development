@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useChargeParticles } from "@/hooks/battle/charge/useParticles";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { applyTime, clearTime, freezeWorldSpec } from "@/gameRules/battle/time";
 import {
   isPlayerFrozen,
@@ -57,8 +58,9 @@ export function useChargeEnergy({
    * pela regra de time (NPC, summons, projéteis...) — o player segue livre
    * porque não é `TimeKind`. Soltar, cancelar ou desmontar sempre limpa o
    * efeito; o teto `YVEL_CHARGE_FREEZE_MAX_MS` cobre o caso de segurar
-   * indefinidamente.
+   * indefinidamente. Em sala online o mundo não congela (#624).
    */
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const freezesWorld = player.character === "yvel";
 
   function startCharge() {
@@ -73,7 +75,7 @@ export function useChargeEnergy({
     playSound(chargeSound, true);
     logPlay(chargeSound, true);
     setPlayerState("charging");
-    if (freezesWorld) {
+    if (freezesWorld && freezeAllowedRef.current) {
       timeRef.current = applyTime(
         timeRef.current,
         freezeWorldSpec(YVEL_CHARGE_FREEZE_TIME_ID, YVEL_CHARGE_FREEZE_MAX_MS),

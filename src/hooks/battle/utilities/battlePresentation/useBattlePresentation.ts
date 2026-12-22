@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useGameAudio } from "@/hooks/game/useGameAudio";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import {
   useVastolordForm,
   VASTOLORD_DURATION_MS,
@@ -34,13 +35,14 @@ export function useBattlePresentation({
     useBlackFlashAnimation();
   const onBlackFlashRef = useLatestRef(triggerBlackFlash);
 
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   useEffect(() => {
-    if (blackFlashActive) {
+    if (blackFlashActive && freezeAllowedRef.current) {
       setTimeScale(BLACK_FLASH_TIME_SCALE);
     } else {
       resetTimeScale();
     }
-  }, [blackFlashActive, setTimeScale, resetTimeScale]);
+  }, [blackFlashActive, freezeAllowedRef, setTimeScale, resetTimeScale]);
 
   const { blinkVisual, triggerBlink, clearBlink } = useBlinkAnimation();
 
