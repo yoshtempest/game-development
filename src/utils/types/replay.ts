@@ -53,6 +53,9 @@ export type ReplayFrame = {
   petType: string | null;
 
   comboAction: PlayerState | null;
+
+  /** Projéteis em cena. Ausente em replays gravados antes do campo. */
+  pj?: ReplayProjectile[];
 };
 
 export type AudioLogEvent = {
@@ -78,6 +81,25 @@ export type ReplayData = {
   duration: number;
   frames: ReplayFrame[];
   audioEvents: AudioLogEvent[];
+};
+
+/**
+ * Projétil já resolvido para desenho: o frame guarda só o que aparece na tela,
+ * porque os replays salvos ficam no `localStorage`.
+ */
+export type ReplayProjectile = {
+  /** Chave em `REPLAY_PROJECTILE_SPRITES`. */
+  s: string;
+  x: number;
+  y: number;
+  /** Largura na batalha, em pixels de tela. */
+  w: number;
+  /** Ponto da imagem que fica em (x, y). Ausente = canto superior esquerdo. */
+  a?: "center" | "middleLeft" | "sphere" | "above";
+  /** Rotação em graus. */
+  r?: number;
+  /** Espelhado na horizontal (`h`) ou na vertical (`v`). */
+  f?: "h" | "v";
 };
 
 export type PlayerSnap = {
