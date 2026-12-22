@@ -4,6 +4,7 @@ import { ONE_THOUSAND_MS, THREE_THOUSAND_MS } from "@/data/ms";
 import type { MarshadowBattleForm } from "@/utils/paths";
 import { useSettings } from "@/hooks/settings/useSetting";
 import { usePlayerActions } from "@/contexts/PlayerContext";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { usePausableTimers } from "@/hooks/battle/utilities/pausableTimers/usePausableTimers";
 
 export const SPECIAL_INTRO_DURATION = ONE_THOUSAND_MS;
@@ -51,6 +52,7 @@ export function useSpecialIntro({
     ability?: string;
     form?: MarshadowBattleForm;
   } | null>(null);
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const activeRef = useRef(false);
   const onActivateRef = useRef<(() => void) | null>(null);
   const onCancelRef = useRef<(() => void) | null>(null);
@@ -79,7 +81,11 @@ export function useSpecialIntro({
       onActivateRef.current = onActivate;
       onCancelRef.current = onCancel ?? null;
       setSpecialIntro({ character, ability, form });
-      setTimeScale(SPECIAL_INTRO_TIME_SCALE);
+      // Online só a Expansão de Domínio desacelera o mundo; nas outras o
+      // overlay aparece e a luta segue.
+      if (freezeAllowedRef.current || ability === "domainExpansion") {
+        setTimeScale(SPECIAL_INTRO_TIME_SCALE);
+      }
 
       timers.clear();
       timers.schedule(() => {
@@ -98,6 +104,7 @@ export function useSpecialIntro({
       return true;
     },
     [
+      freezeAllowedRef,
       setTimeScale,
       resetTimeScale,
       showAbilityIntro,

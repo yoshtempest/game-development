@@ -1,34 +1,96 @@
-# Relatório de resolução das issues
+# Issues resolvidas
 
-Análise das 50 issues mais recentes (#712 a #762; a #721 não aparece na lista). Base: `main` em `15f282ee`.
+Issues com a solução completa em Pull Request. Situação dos PRs em 2026-12-22.
+As que não puderam ser resolvidas, ou só em parte, estão em [ISSUES_NAO_RESOLVIDAS.md](ISSUES_NAO_RESOLVIDAS.md).
 
-## Resumo geral
+Total: 70. O projeto não tem suíte de testes; o que foi verificado em cada caso está no próprio PR.
 
-| Resultado | Quantidade |
-|---|---|
-| Analisadas | 50 |
-| Resolvidas em branch própria | 22 |
-| Pull requests abertos | 22 |
-| Precisam de esclarecimento | 14 |
-| Não aplicáveis | 10 |
-| Bloqueadas | 4 |
+## Ordem de merge
 
-Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
+- **Yvel:** #785, depois #786 e #787, depois #788 e #791.
+- **Magos:** #792, #793, #794, #795 e #796.
+- Nessas pilhas cada PR aponta para a branch do anterior. Troque a base para `main` antes de mesclar, senão o código não chega à `main`.
+- **Conflitam com outro PR aberto:** #770, #845 e #846. Cada um está mesclável hoje, mas vai precisar de ajuste depois que os outros entrarem.
+- Os outros 28 PRs com base na `main` foram combinados num teste: sem conflitos, TypeScript e ESLint limpos.
 
-### Como mesclar
+## Lista
 
-- **#737 antes de #738 e #740**, que foram feitas em cima dela. Os PRs das duas apontam para a branch da #737: depois de mesclá-la, troque a base deles para `main`.
-- Três pares mexem nos mesmos arquivos e vão gerar conflito no segundo merge: **#712 e #713**, **#716 e #744**, **#731 e #732**.
-- As demais se combinam sem conflito de texto.
+| Issue | Título | Pull Request |
+|---|---|---|
+| [#837](https://github.com/yoshtempest/game-development/issues/837) | A cutscene de Neimito e Ematron deve ocorrer assim que o jogador recebe a missão na Brodiclass, o jogador deve visualizar a library com a cutscene | [#844](https://github.com/yoshtempest/game-development/pull/844) (aberto) |
+| [#833](https://github.com/yoshtempest/game-development/issues/833) | Adicionar imagens de fundo para as habilidades dos buttons de machineGama | [#843](https://github.com/yoshtempest/game-development/pull/843) (aberto) |
+| [#832](https://github.com/yoshtempest/game-development/issues/832) | MachineGama deve utilizar o laser dos olhos, atualmente o laser está saindo das pernas dele | [#842](https://github.com/yoshtempest/game-development/pull/842) (aberto) |
+| [#829](https://github.com/yoshtempest/game-development/issues/829) | Os projéteis não estão sendo exibidos no battleHighlights, ajustar isso | [#841](https://github.com/yoshtempest/game-development/pull/841) (aberto) |
+| [#828](https://github.com/yoshtempest/game-development/issues/828) | As linhas passando durante a batalha são legais mas ela dificulta ao jogador focar no inimigo e saber o que é um ataque e o que não é | [#840](https://github.com/yoshtempest/game-development/pull/840) (aberto) |
+| [#827](https://github.com/yoshtempest/game-development/issues/827) | Quando um npc com battleOutro vence ou perde, ele deve trocar para a sprite correspondente a expression dele, mas ao invés disso está retornando 404 na imagem | [#839](https://github.com/yoshtempest/game-development/pull/839) (aberto) |
+| [#826](https://github.com/yoshtempest/game-development/issues/826) | O fallingAttack da forma vastolord está usando a sprite de Marshadow na forma Default ao invés do FallingAttack próprio da forma Vastolord | [#838](https://github.com/yoshtempest/game-development/pull/838) (aberto) |
+| [#762](https://github.com/yoshtempest/game-development/issues/762) | Por algum motivo não dá para o jogador usar o PWA pelo celular, analisar a causa | [#784](https://github.com/yoshtempest/game-development/pull/784) (mesclado) |
+| [#761](https://github.com/yoshtempest/game-development/issues/761) | Em habilidades que o jogador precisa manter pressionada para utilizar, o TOAST está sendo exibido informando que não pode utilizar a habilidade | [#783](https://github.com/yoshtempest/game-development/pull/783) (mesclado) |
+| [#759](https://github.com/yoshtempest/game-development/issues/759) | Montarias de terreno | [#782](https://github.com/yoshtempest/game-development/pull/782) (aberto) |
+| [#757](https://github.com/yoshtempest/game-development/issues/757) | Criar animação de craft de ferramentas | [#781](https://github.com/yoshtempest/game-development/pull/781) (aberto) |
+| [#753](https://github.com/yoshtempest/game-development/issues/753) | Após o jogador receber a missão "save_ematron" | [#780](https://github.com/yoshtempest/game-development/pull/780) (mesclado) |
+| [#750](https://github.com/yoshtempest/game-development/issues/750) | Yvel segurar armas plano | [#786](https://github.com/yoshtempest/game-development/pull/786) (aberto) |
+| [#749](https://github.com/yoshtempest/game-development/issues/749) | Observar se o efeito sonoro critical está funcionando para Ematron | [#779](https://github.com/yoshtempest/game-development/pull/779) (aberto) |
+| [#747](https://github.com/yoshtempest/game-development/issues/747) | Utilizar o efeito sonoro "fatality.mp3" quando o jogador ou o inimigo principal morre | [#778](https://github.com/yoshtempest/game-development/pull/778) (mesclado) |
+| [#746](https://github.com/yoshtempest/game-development/issues/746) | Utilizar efeito sonoro "readyFight.mp3" no começo da luta | [#777](https://github.com/yoshtempest/game-development/pull/777) (mesclado) |
+| [#745](https://github.com/yoshtempest/game-development/issues/745) | Quando Laricell pula, a parede está subindo em Y junto a personagem, ajustar para que a wall fique Fixa na mesma posição em Y | [#776](https://github.com/yoshtempest/game-development/pull/776) (mesclado) |
+| [#744](https://github.com/yoshtempest/game-development/issues/744) | A habilidade "Brincos" e a "Explosion", são a mesma coisa, remover a habilidade Brincos de Laricell | [#775](https://github.com/yoshtempest/game-development/pull/775) (mesclado) |
+| [#741](https://github.com/yoshtempest/game-development/issues/741) | Quando a batalha é pausada, os projéteis devem parar de se mover, eles param até que a batalha seja despausada | [#774](https://github.com/yoshtempest/game-development/pull/774) (mesclado) |
+| [#740](https://github.com/yoshtempest/game-development/issues/740) | Sprites dos personagens durante o carregamento de energia | [#773](https://github.com/yoshtempest/game-development/pull/773) (mesclado), [#836](https://github.com/yoshtempest/game-development/pull/836) (mesclado) |
+| [#738](https://github.com/yoshtempest/game-development/issues/738) | Adicionar ao combatTutorial o ensinamento sobre como carregar energia, como se agachar e como bloquear golpes. | [#772](https://github.com/yoshtempest/game-development/pull/772) (mesclado) |
+| [#737](https://github.com/yoshtempest/game-development/issues/737) | Ataques carregados | [#763](https://github.com/yoshtempest/game-development/pull/763) (mesclado) |
+| [#735](https://github.com/yoshtempest/game-development/issues/735) | Criar animação de cura usando os 2 novos sprites de Heal para a batalha e que também pode servir no modo Explore | [#789](https://github.com/yoshtempest/game-development/pull/789) (aberto) |
+| [#734](https://github.com/yoshtempest/game-development/issues/734) | Criar animação para o LevelUp do personagem durante a batalha, irei usar as 2 novas sprites de levelUp para essa animação | [#790](https://github.com/yoshtempest/game-development/pull/790) (mesclado) |
+| [#733](https://github.com/yoshtempest/game-development/issues/733) | O background da habilidade bitesTheDust de SrGuaxinim não está sendo exibida no <SpecialIntro>, ajustar isso | [#771](https://github.com/yoshtempest/game-development/pull/771) (mesclado) |
+| [#732](https://github.com/yoshtempest/game-development/issues/732) | As animações que o jogador usa como por exemplo "sitting" não estão sendo exibidas no modo multiplayer, ajustar para que seja visível para todos os jogadores | [#770](https://github.com/yoshtempest/game-development/pull/770) (aberto) |
+| [#731](https://github.com/yoshtempest/game-development/issues/731) | No modo multiplayer, o pet que o jogador está usando deve ser visível para todos os jogadores, isso se aplica tanto no modo Explore quanto na batalha | [#769](https://github.com/yoshtempest/game-development/pull/769) (aberto) |
+| [#730](https://github.com/yoshtempest/game-development/issues/730) | Caso o personagem utilize a habilidade ThrowArm e fique sem nenhuma arma | [#787](https://github.com/yoshtempest/game-development/pull/787) (aberto) |
+| [#728](https://github.com/yoshtempest/game-development/issues/728) | Kit de magias proporcionado por cada elemento | [#793](https://github.com/yoshtempest/game-development/pull/793) (aberto) |
+| [#727](https://github.com/yoshtempest/game-development/issues/727) | Magias dos magos: | [#793](https://github.com/yoshtempest/game-development/pull/793) (aberto) |
+| [#726](https://github.com/yoshtempest/game-development/issues/726) | Os magos irão possuir um button de habilidade que irá servir para selecionar o tipo elemental que será usado, visto que elementos diferentes possuem propriedades e habilidades diferentes | [#792](https://github.com/yoshtempest/game-development/pull/792) (aberto) |
+| [#725](https://github.com/yoshtempest/game-development/issues/725) | Ao fundir magias para criar uma magia com ambas as propriedades, a magia custa 1.75x o custo padrão da mana | [#796](https://github.com/yoshtempest/game-development/pull/796) (aberto) |
+| [#724](https://github.com/yoshtempest/game-development/issues/724) | Os magos usam magia elemental e combinam elementos entre si, os elementos usados pelos magos são | [#794](https://github.com/yoshtempest/game-development/pull/794) (aberto) |
+| [#723](https://github.com/yoshtempest/game-development/issues/723) | As habilidades dos magos precisam de tempo, conforme o tempo passa a habilidade vai aumentando em barrinhas que ficam ao redor da habilidade | [#795](https://github.com/yoshtempest/game-development/pull/795) (aberto) |
+| [#722](https://github.com/yoshtempest/game-development/issues/722) | Criar habilidade do carrinho de bomba para SrGuaxinim | [#768](https://github.com/yoshtempest/game-development/pull/768) (aberto) |
+| [#717](https://github.com/yoshtempest/game-development/issues/717) | Apesar de possuir as sprites idleCrounched, walkCrounched e jump, a forma Vastolord de Marshadow não está as utilizando | [#767](https://github.com/yoshtempest/game-development/pull/767) (mesclado) |
+| [#716](https://github.com/yoshtempest/game-development/issues/716) | Laricell smokeBomb habilitie | [#766](https://github.com/yoshtempest/game-development/pull/766) (mesclado), [#834](https://github.com/yoshtempest/game-development/pull/834) (mesclado) |
+| [#713](https://github.com/yoshtempest/game-development/issues/713) | Adicionar habilidade de sair raios lasers pelos olhos de MachineGama, já tem a habilidade mas tá faltando as sprites | [#765](https://github.com/yoshtempest/game-development/pull/765) (mesclado) |
+| [#712](https://github.com/yoshtempest/game-development/issues/712) | O jogador só está conseguindo fazer MachineGama subir uma vez em Y | [#764](https://github.com/yoshtempest/game-development/pull/764) (mesclado), [#831](https://github.com/yoshtempest/game-development/pull/831) (mesclado) |
+| [#711](https://github.com/yoshtempest/game-development/issues/711) | Durante a explosão de MachineGama (fechada) | [#803](https://github.com/yoshtempest/game-development/pull/803) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#710](https://github.com/yoshtempest/game-development/issues/710) | MachineGama explosion (fechada) | [#804](https://github.com/yoshtempest/game-development/pull/804) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#709](https://github.com/yoshtempest/game-development/issues/709) | MachineGama HpBar (fechada) | [#802](https://github.com/yoshtempest/game-development/pull/802) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#708](https://github.com/yoshtempest/game-development/issues/708) | Enquanto Babidi faz a animação de pular em direção a MachineGama (fechada) | [#801](https://github.com/yoshtempest/game-development/pull/801) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#707](https://github.com/yoshtempest/game-development/issues/707) | Quando Babidi ativa sua expansão de domínio (fechada) | [#800](https://github.com/yoshtempest/game-development/pull/800) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#706](https://github.com/yoshtempest/game-development/issues/706) | Quando o personagem passa a usar o sprite de machineGama/ | [#798](https://github.com/yoshtempest/game-development/pull/798) (mesclado) |
+| [#705](https://github.com/yoshtempest/game-development/issues/705) | Quando MachineGama ataca, ela não deve gerar um portal para que o míssel saía desse portal (fechada) | [#799](https://github.com/yoshtempest/game-development/pull/799) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#704](https://github.com/yoshtempest/game-development/issues/704) | A rede de pesca de Babidi só deve conceder 5 cargas, mas devido aos ataques de mísseis que ela gera, ela está carregando mais do que 5 cargas (fechada) | [#797](https://github.com/yoshtempest/game-development/pull/797) (mesclado) |
+| [#703](https://github.com/yoshtempest/game-development/issues/703) | Adicionar tratamento de imagem no BattleHighlights para ser igual ao tratamento de imagem que o player e o npc tem na batalha (fechada) | [#808](https://github.com/yoshtempest/game-development/pull/808) (mesclado) |
+| [#699](https://github.com/yoshtempest/game-development/issues/699) | No PVP, a imageFace do outro jogador está exibindo o personagemDefault ao invés da face.webp | [#806](https://github.com/yoshtempest/game-development/pull/806) (aberto) |
+| [#694](https://github.com/yoshtempest/game-development/issues/694) | Ajustar visual para o domainClash parecer com essa imagem | [#811](https://github.com/yoshtempest/game-development/pull/811) (aberto) |
+| [#685](https://github.com/yoshtempest/game-development/issues/685) | Ajustar backgrounds de batalha para que ao invés de ficarem estáticos, tenha alguma coisa sempre acontecendo no background (fechada) | [#812](https://github.com/yoshtempest/game-development/pull/812) (mesclado) |
+| [#660](https://github.com/yoshtempest/game-development/issues/660) | Durante a expansão de domínio de Yvel, ficarão caindo várias armas do "céu" topo do mapa, | [#791](https://github.com/yoshtempest/game-development/pull/791) (aberto) |
+| [#658](https://github.com/yoshtempest/game-development/issues/658) | Ajustar Yvel para que ele de fato possa usar todas as armas | [#785](https://github.com/yoshtempest/game-development/pull/785) (aberto) |
+| [#646](https://github.com/yoshtempest/game-development/issues/646) | Melhorar a consistência visual do menu de equipamentos e do inventário com base nas cores do containerOfNavbar (fechada) | [#814](https://github.com/yoshtempest/game-development/pull/814) (mesclado) |
+| [#645](https://github.com/yoshtempest/game-development/issues/645) | Acho que posso aproveitar essas animações do modo Explore e colocar na batalha também para que caso o jogador queira brincar, ele possa fazer alguma animação como sitting durante a batalha (fechada) | [#810](https://github.com/yoshtempest/game-development/pull/810) (mesclado) |
+| [#638](https://github.com/yoshtempest/game-development/issues/638) | Adicionar icones como "!" ou "?" Para indicar que existem diálogos para os npcs | [#813](https://github.com/yoshtempest/game-development/pull/813) (aberto) |
+| [#624](https://github.com/yoshtempest/game-development/issues/624) | No modo multiplayer nenhuma entidade poderá ser congelada ao abrir a navbar ou utilizar uma habilidade que não seja uma expansão de domínio | [#821](https://github.com/yoshtempest/game-development/pull/821) (aberto) |
+| [#617](https://github.com/yoshtempest/game-development/issues/617) | O jogador poderá clicar no icone de outro jogador dentro do menu de multiplayer, para ver informações da conta do outro jogador | [#824](https://github.com/yoshtempest/game-development/pull/824) (aberto) |
+| [#608](https://github.com/yoshtempest/game-development/issues/608) | Melhorar visual da batalha | [#817](https://github.com/yoshtempest/game-development/pull/817) (aberto) |
+| [#601](https://github.com/yoshtempest/game-development/issues/601) | No começo de toda batalha, o cooldown das habilidades deve resetar | [#807](https://github.com/yoshtempest/game-development/pull/807) (aberto) |
+| [#550](https://github.com/yoshtempest/game-development/issues/550) | A câmera do jogador caído deve focar o seu companheiro de guilda que ainda está vivo e ficar seguindo ele. | [#809](https://github.com/yoshtempest/game-development/pull/809) (aberto) |
+| [#519](https://github.com/yoshtempest/game-development/issues/519) | Poção de cura | [#848](https://github.com/yoshtempest/game-development/pull/848) (aberto) |
+| [#518](https://github.com/yoshtempest/game-development/issues/518) | Habilidades da expansão de domínio de Babidi (fechada) | [#805](https://github.com/yoshtempest/game-development/pull/805) (mesclado), [#830](https://github.com/yoshtempest/game-development/pull/830) (mesclado) |
+| [#515](https://github.com/yoshtempest/game-development/issues/515) | Adicionar animação de Motion para os npcs também | [#816](https://github.com/yoshtempest/game-development/pull/816) (aberto) |
+| [#413](https://github.com/yoshtempest/game-development/issues/413) | Criar animação de raios azuis ao redor do personagem Yvel enquanto ele troca de arma | [#788](https://github.com/yoshtempest/game-development/pull/788) (aberto) |
+| [#385](https://github.com/yoshtempest/game-development/issues/385) | Adicionar habilidade para Samuel equipado com a espada do Guts ativar o modo da armadura de berserker (fechada) | [#818](https://github.com/yoshtempest/game-development/pull/818) (mesclado), [#820](https://github.com/yoshtempest/game-development/pull/820) (mesclado) |
+| [#341](https://github.com/yoshtempest/game-development/issues/341) | Samuel deve ter uma animação com cada arma para a invocação do grimório (fechada) | [#818](https://github.com/yoshtempest/game-development/pull/818) (mesclado), [#819](https://github.com/yoshtempest/game-development/pull/819) (mesclado) |
+| [#325](https://github.com/yoshtempest/game-development/issues/325) | Os personagens precisarão de uma animação para que não fiquem estáticos quando colidam com uma parede durante a batalha | [#823](https://github.com/yoshtempest/game-development/pull/823) (aberto) |
+| [#323](https://github.com/yoshtempest/game-development/issues/323) | Todo personagem deve ter uma animação durante a BattleIntro ao invés de ser apenas uma imagem estática (fechada) | [#815](https://github.com/yoshtempest/game-development/pull/815) (mesclado) |
+| [#314](https://github.com/yoshtempest/game-development/issues/314) | O Escudo de Babidi bem que poderia ter um encantamento para refletir projéteis (fechada) | [#822](https://github.com/yoshtempest/game-development/pull/822) (mesclado) |
 
-### O que foi verificado
+## Detalhes do primeiro lote
 
-- **Cada branch:** TypeScript do app sem erros e ESLint sem erros nos arquivos alterados (a #762 só altera o manifest).
-- **Conjunto:** 19 branches juntas (sem #713, #732 e #744, por causa dos conflitos) passaram no TypeScript e no build do app. O build do service worker não foi rodado.
-- **No jogo:** #716, #722, #737, #740, #753, #757 e #759 foram testadas num navegador automatizado, nesse conjunto. **As outras 15 não foram testadas no jogo.**
-- O projeto não tem suíte de testes.
-
-## Detalhamento individual
+Texto escrito quando os PRs foram abertos.
 
 ### #762 — Por algum motivo não dá para o jogador usar o PWA pelo celular, analisar a causa
 
@@ -51,12 +113,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
 - **Arquivos modificados (1):**
   - `src/hooks/battle/useAbilityShortcuts.ts`
 
-### #760 — o jogador poderá voar no zecaUrubu sobrevoando a cidade após fazer alguma missão relacionada ao ato de voar.
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** A missão de voo e o sobrevoo da cidade não estão definidos.
-- **O que seria necessário:** Descrever a missão, a tela de voo e o que o jogador pode fazer.
-
 ### #759 — Montarias de terreno
 
 - **Classificação:** Resolúvel (resolvida)
@@ -72,12 +128,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/data/characters/pets/petSkills/pets/duque.ts`
   - `src/data/characters/pets/petSkills/pets/lupita.ts`
   - `src/utils/character/petVisuals.ts`
-
-### #758 — Ideias de batalhas
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** São ideias de batalhas aquáticas, de fogo e aéreas.
-- **O que seria necessário:** Definir batalhas, regras e pets de cada uma.
 
 ### #757 — Criar animação de craft de ferramentas
 
@@ -95,21 +145,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/data/professions/craftAnimation.ts`
   - `src/hooks/menu/professions/useProfessionDetail.ts`
 
-### #756 — A pcsRoomSixDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #755 — A pcsRoomFiveDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #754 — A pcsRoomFourDialogue deve possuir um AutoStartDialogue
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
 ### #753 — Após o jogador receber a missão "save_ematron"
 
 - **Classificação:** Resolúvel (resolvida)
@@ -126,23 +161,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/hooks/scene/libraryPassage/types.ts`
   - `src/hooks/scene/libraryPassage/useLibraryPassageCutscene.ts`
 
-### #752 — Em BrodiClassDialogue, todos os diálogos de Marshadow estão retornando a imagem defeat.webp
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #751 — Sempre que YRA procede no combo de selos, o efeito sonoro de assistência do LOL é disparado
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Não encontrei no código um combo de selos da Yra nem um som identificável como o do LOL. Também pode ser um pedido para adicionar o som.
-- **O que seria necessário:** Dizer se é bug ou pedido, e qual arquivo de som.
-
-### #750 — Yvel segurar armas plano
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** É um plano grande: posturas, encaixes, editor no Admin.
-- **O que seria necessário:** Dividir em etapas e definir as coordenadas de encaixe.
-
 ### #749 — Observar se o efeito sonoro critical está funcionando para Ematron
 
 - **Classificação:** Resolúvel (resolvida)
@@ -154,11 +172,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/data/player/attackSounds.ts`
   - `src/gameRules/battle/applyHit/applyBasicHit.ts`
   - `src/utils/audio/playAttackSound.ts`
-
-### #748 — Ajustar para que os ataques de Natsuki e Ematron também possuam som
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
 
 ### #747 — Utilizar o efeito sonoro "fatality.mp3" quando o jogador ou o inimigo principal morre
 
@@ -220,16 +233,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/scenes/shared/types/battleScene.ts`
   - `src/utils/paths/player/playerAbilityBackgroundPath.ts`
 
-### #743 — Quando a personagem Laricell utiliza a habilidade e invoca a parede que bloqueia alguns ataques
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #742 — A sombra na batalha tá expandida, ela deve se adaptar a silhueta da imagem do personagem, então ela não possui um formato quadrado
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
 ### #741 — Quando a batalha é pausada, os projéteis devem parar de se mover, eles param até que a batalha seja despausada
 
 - **Classificação:** Resolúvel (resolvida)
@@ -275,12 +278,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/hooks/battle/player/characters/ematron/kiCharge/useKiCharge.ts`
   - `src/scenes/shared/types/battleScene.ts`
 
-### #739 — O carregamento de energia para cada personagem irá consistir em
-
-- **Classificação:** Bloqueada
-- **Motivo da não resolução:** Só a Yra tem a pasta `energy/`; a issue pede 2 ou 3 sprites por personagem.
-- **O que seria necessário:** As pastas `inFight/energy/` dos outros personagens. A base já está na #737.
-
 ### #738 — Adicionar ao combatTutorial o ensinamento sobre como carregar energia, como se agachar e como bloquear golpes.
 
 - **Classificação:** Resolúvel (resolvida)
@@ -320,23 +317,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/hooks/battle/main/battleCombatActions/types.ts`
   - `src/hooks/battle/main/battleCombatActions/useBattleCombatActions.ts`
   - `src/scenes/shared/types/battleScene.ts`
-
-### #736 — O  DeepSeek V4.1 Flash (Free) é o melhor modelo para refatoração
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** É uma opinião sobre um modelo de IA, não um problema do jogo.
-
-### #735 — Criar animação de cura usando os 2 novos sprites de Heal para a batalha e que também pode servir no modo Explore
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Não dá para saber quais são os "2 novos sprites". `heal.webp` e `heal2.webp` do Natsuki já são usados na batalha.
-- **O que seria necessário:** Dizer quais sprites são e quando a cura deve animar na exploração.
-
-### #734 — Criar animação para o LevelUp do personagem durante a batalha, irei usar as 2 novas sprites de levelUp para essa animação
-
-- **Classificação:** Bloqueada
-- **Motivo da não resolução:** Os dois sprites de levelUp não estão no repositório.
-- **O que seria necessário:** Adicionar as imagens do raio central e do "levelUp" em `public/assets/`.
 
 ### #733 — O background da habilidade bitesTheDust de SrGuaxinim não está sendo exibida no <SpecialIntro>, ajustar isso
 
@@ -380,54 +360,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/hooks/scene/pet/useExplorePet.ts`
   - `src/utils/character/explorePet.ts`
 
-### #730 — Caso o personagem utilize a habilidade ThrowArm e fique sem nenhuma arma
-
-- **Classificação:** Bloqueada
-- **Motivo da não resolução:** Depende da habilidade ThrowArm, que hoje só existe como sprite (`yvel/inFight/habilities/throwArm`).
-- **O que seria necessário:** Implementar o arremesso de arma da #729 primeiro.
-
-### #729 — Yvel, pensar nas habilidades do personagem com cada arma
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** É um planejamento: lista ideias de habilidades por arma do Yvel.
-- **O que seria necessário:** Escolher quais entram primeiro e dividir em issues menores.
-
-### #728 — Kit de magias proporcionado por cada elemento
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. É o kit de cada elemento.
-- **O que seria necessário:** Efeito, dano e sprites de cada kit, depois da #727.
-
-### #727 — Magias dos magos:
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. É a lista de magias.
-- **O que seria necessário:** Efeito, dano e sprites de cada magia.
-
-### #726 — Os magos irão possuir um button de habilidade que irá servir para selecionar o tipo elemental que será usado, visto que elementos diferentes possuem propriedades e habilidades diferentes
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. Trata do seletor de elemento.
-- **O que seria necessário:** Definir quem usa e como a seleção aparece na tela.
-
-### #725 — Ao fundir magias para criar uma magia com ambas as propriedades, a magia custa 1.75x o custo padrão da mana
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. Trata do custo de fusão.
-- **O que seria necessário:** Depende de #724 e #726.
-
-### #724 — Os magos usam magia elemental e combinam elementos entre si, os elementos usados pelos magos são
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. Trata dos elementos e suas propriedades.
-- **O que seria necessário:** Definir os números (duração, chance, dano) de cada elemento.
-
-### #723 — As habilidades dos magos precisam de tempo, conforme o tempo passa a habilidade vai aumentando em barrinhas que ficam ao redor da habilidade
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Faz parte do sistema de magos, que ainda não existe no código. Trata do acúmulo em 3 níveis.
-- **O que seria necessário:** Definir quais personagens são magos e entregar as #723–#728 como um projeto por etapas.
-
 ### #722 — Criar habilidade do carrinho de bomba para SrGuaxinim
 
 - **Classificação:** Resolúvel (resolvida)
@@ -455,22 +387,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/scenes/shared/types/battleScene.ts`
   - `src/utils/soundEffects.ts`
   - `src/utils/types/global.d.ts`
-
-### #720 — Tá sem nada para fazer? E o personagem Sr Guaxinim, ele tem sprites mas tá sem as habilidades em, escreve as Issues ai pô
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #719 — Adicionar animação para as esferas de Natsuki possuirem alguns feixes brancos que ficam girando ao redor delas, elas ficarão girando também
-
-- **Classificação:** Não aplicável
-- **Motivo da não resolução:** Fechada como concluída no GitHub.
-
-### #718 — Para Samurion, sempre que ele entrar em uma forma diferente, o personagem fica idle e recebe um flash deixando o personagem todo branco
-
-- **Classificação:** Bloqueada
-- **Motivo da não resolução:** As formas do Samurion (Guts, Escanor, Diane) não existem no código, e a issue pede artes novas.
-- **O que seria necessário:** As imagens de Escanor e Diane e a definição de quando cada forma entra.
 
 ### #717 — Apesar de possuir as sprites idleCrounched, walkCrounched e jump, a forma Vastolord de Marshadow não está as utilizando
 
@@ -514,18 +430,6 @@ Há um PR aberto para cada issue resolvida (#763 a #784). Nenhum foi mesclado.
   - `src/utils/paths/resolve/resolveBattleSprite.ts`
   - `src/utils/types/battle/npcControl.ts`
   - `src/utils/types/global.d.ts`
-
-### #715 — Cadê as magias da personagem Camy Kaze e do personagem Levy? Crie as issues, planeje e faça, vamos
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** As magias de Camy Kaze e Levy não estão definidas.
-- **O que seria necessário:** Lista de magias, efeitos e sprites de cada um.
-
-### #714 — Olha um pouco a personagem de Larissa pra tu ver se não acha mt problema
-
-- **Classificação:** Necessita de esclarecimentos
-- **Motivo da não resolução:** Não diz qual é o problema da personagem.
-- **O que seria necessário:** Descrever o que está errado na Larissa.
 
 ### #713 — Adicionar habilidade de sair raios lasers pelos olhos de MachineGama, já tem a habilidade mas tá faltando as sprites
 

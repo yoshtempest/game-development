@@ -39,7 +39,8 @@ export function resolveNpcBattleSprite(params: {
 
 export function resolveNpcBattleSrc(params: {
   isExploding: boolean;
-  outroResult: string | null;
+  /** Arte de vitória/derrota; `null` mantém o sprite do estado atual. */
+  outroSrc: string | null;
   isHungryDeathRunning: boolean;
   runFrame: number;
   basePath: string;
@@ -48,7 +49,7 @@ export function resolveNpcBattleSrc(params: {
 }): string {
   const {
     isExploding,
-    outroResult,
+    outroSrc,
     isHungryDeathRunning,
     runFrame,
     basePath,
@@ -56,7 +57,7 @@ export function resolveNpcBattleSrc(params: {
     npcPath,
   } = params;
   if (isExploding) return npcPathProjectile("/explosion.webp");
-  if (outroResult) return npcPath(`/${params.outroResult}.webp`);
+  if (outroSrc) return outroSrc;
   if (isHungryDeathRunning) return npcPath(`/hungryDeath/run${runFrame + 1}.webp`);
   return `${basePath}`;
 }

@@ -5,7 +5,7 @@ import {
   YVEL_WEAPON_LABELS,
   type YvelWeapon,
 } from "@/data/characters/yvel/yvelWeapons";
-import { playerPath } from "@/utils/paths";
+import { YVEL_WEAPON_ART } from "@/data/characters/yvel/yvelWeaponArt";
 
 import styles from "./styles.module.css";
 
@@ -22,9 +22,8 @@ type Props = {
  * Arsenal do Unlimited Blade Works (issue #219): todas as armas do yvel, a
  * batalha pausada por trás. Clicar fora fecha sem trocar.
  *
- * O ícone reusa o mesmo arquivo do botão de troca (`/yvel/<arma>.webp`). Arma
- * sem sprite ainda (o autor adiciona aos poucos) cai no rótulo: o `onError`
- * esconde a imagem quebrada em vez de mostrar o ícone de erro do browser.
+ * O ícone é a própria arte da arma, a mesma desenhada na mão do personagem. Se
+ * a imagem falhar, o `onError` a esconde e sobra o rótulo.
  */
 export function YvelArsenal({
   open,
@@ -64,7 +63,7 @@ export function YvelArsenal({
               >
                 {!missingIcons.has(weapon) && (
                   <img
-                    src={playerPath(`/yvel/${weapon}.webp`)}
+                    src={YVEL_WEAPON_ART[weapon].src}
                     alt=""
                     width={48}
                     height={48}

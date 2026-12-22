@@ -1,0 +1,32 @@
+/*
+ * Respiração do NPC na exploração. CSS, e não Motion, porque o mapa pode
+ * ter muitos NPCs e isto não custa nada ao React. `scale`/`rotate` são
+ * independentes do `transform` inline que espelha o sprite.
+ */
+.breathing {
+  transform-origin: center bottom;
+  animation: npcBreathe 3s ease-in-out infinite;
+}
+
+@keyframes npcBreathe {
+  0%,
+  100% {
+    scale: 1 1;
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 0.5deg;
+  }
+  50% {
+    scale: 1 1.015;
+  }
+  75% {
+    rotate: -0.5deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing {
+    animation: none;
+  }
+}

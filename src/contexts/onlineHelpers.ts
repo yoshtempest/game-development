@@ -2,6 +2,7 @@ import {
   ONLINE_ROOM_SESSION_KEY,
   ONLINE_SEAT_SESSION_KEY,
 } from "@/data/storageKeys";
+import { EXPLORE_EMOTES } from "@/data/player/emotes";
 import type {
   Room,
   RoomMessage,
@@ -19,6 +20,12 @@ const PLAYER_ID_KEY = "jomasio_online_player_id";
  */
 export const PLAYER_STATE_INTERVAL_MS = 100;
 
+/**
+ * O `petType` vira caminho de imagem de quem recebe: só nome de pasta simples,
+ * nada de `/` ou `..`.
+ */
+const PET_TYPE_PATTERN = /^[\w-]{1,40}$/;
+
 const PLAYER_STATE_KEYS = [
   "scene",
   "x",
@@ -27,6 +34,9 @@ const PLAYER_STATE_KEYS = [
   "direction",
   "moving",
   "hasPeru",
+  "emote",
+  "petType",
+  "petStars",
   "guildId",
   "accountUsername",
   "accountTag",
@@ -95,9 +105,17 @@ export function pickPlayerState(msg: RoomMessage): PlayerStatePatch {
   for (const key of PLAYER_STATE_KEYS) {
     const value = msg[key];
     if (value === undefined) continue;
-    if ((key === "x" || key === "y") && typeof value === "number") patch[key] = value;
+    if ((key === "x" || key === "y" || key === "petStars") && typeof value === "number") patch[key] = value;
     else if ((key === "moving" || key === "hasPeru") && typeof value === "boolean") {
       patch[key] = value;
+    } else if (key === "emote") {
+      if (value === null) patch.emote = null;
+      const known = EXPLORE_EMOTES.find((option) => option.id === value);
+      if (known) patch.emote = known.id;
+    } else if (key === "petType") {
+      if (value === null || (typeof value === "string" && PET_TYPE_PATTERN.test(value))) {
+        patch.petType = value;
+      }
     } else if (key === "guildId" && (typeof value === "string" || value === null)) {
       patch.guildId = value;
     } else if (

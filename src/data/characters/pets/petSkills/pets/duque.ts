@@ -18,4 +18,7 @@ export const pet_duque: PetSkillDefinition = def(
     cooldownMs: PET_SKILL_COOLDOWN_MS,
   },
   { kind: "damage", multiplier: 3 },
+  // Luta (role "dano") e também é montaria de terreno (#759).
+  undefined,
+  true,
 );

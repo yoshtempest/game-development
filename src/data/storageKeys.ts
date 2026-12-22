@@ -35,6 +35,8 @@ export const CHAR_UNLOCK_DATES_KEY = "char_unlock_dates";
 export const DIFFICULTY_KEY = "difficulty";
 export const VISITED_LOCATIONS_KEY = "visitedLocations";
 export const SCENE_MEMORIES_KEY = "scene_memories_seen";
+/** Diálogos de NPC já ouvidos (ícone "!" vira "?"). */
+export const HEARD_DIALOGUES_KEY = "heard_npc_dialogues";
 export const SHOW_COMBO_ACTION_KEY = "showComboAction";
 export const SHOW_HIGHLIGHT_KEY = "showHighlight";
 export const SHOW_ABILITY_INTRO_KEY = "showAbilityIntro";

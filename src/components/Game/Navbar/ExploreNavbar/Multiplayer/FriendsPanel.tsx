@@ -15,6 +15,7 @@ type Props = {
   friendRequests: FriendRequest[];
   sortedFriends: FriendInfo[];
   run: (action: () => Promise<void>) => Promise<void>;
+  onOpenProfile: (playerId: number) => void;
 };
 
 /** Aba Amigos do painel Multiplayer. */
@@ -28,6 +29,7 @@ export function FriendsPanel({
   friendRequests,
   sortedFriends,
   run,
+  onOpenProfile,
 }: Props) {
   return (
     <div className={styles.list}>
@@ -92,13 +94,20 @@ export function FriendsPanel({
         sortedFriends.map((f) => (
           <div key={f.id} className={styles.row}>
             <div className={styles.left}>
-              <img
-                className={styles.face}
-                src={playerPath(
-                  `${f.character ?? "drika"}/expressions/default.webp`,
-                )}
-                alt=""
-              />
+              <button
+                type="button"
+                className={styles.faceButton}
+                onClick={() => onOpenProfile(f.id)}
+                aria-label={`Ver perfil de ${f.username}`}
+              >
+                <img
+                  className={styles.face}
+                  src={playerPath(
+                    `${f.character ?? "drika"}/expressions/default.webp`,
+                  )}
+                  alt=""
+                />
+              </button>
               <div>
                 <p className={styles.name}>
                   {f.username}#{f.tag}

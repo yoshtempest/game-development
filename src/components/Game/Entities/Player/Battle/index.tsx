@@ -1,15 +1,18 @@
 import styles from "./styles.module.css";
 import type { PlayerBattleProps } from "./types";
 import { useBattleSprite } from "./hooks/useBattleSprite";
+import { useFormFlash } from "./hooks/useFormFlash";
 import { useHonoredRotation } from "./hooks/useHonoredRotation";
 import { useSrGuaxinimSeeingSound } from "./hooks/useSrGuaxinimSeeingSound";
 import { getPlayerDimensions } from "./utils/getPlayerDimensions";
 import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
 import { BattleSprite } from "./BattleSprite";
+import { YvelWeaponLayer } from "./YvelWeaponLayer";
 import { PlayerShadow } from "./PlayerShadow";
 import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
+import { WALL_PUSH_POSE, isPushingWall } from "@/gameRules/battle/wallPush";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
@@ -18,6 +21,8 @@ import { computeEntityShadow } from "@/utils/shadow/entityShadow";
 import { isSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
+import { getYvelSpriteFromSrc } from "@/data/characters/yvel/yvelSprites";
+import { isYvelWeapon } from "@/data/characters/yvel/yvelWeapons";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
 import type { PlayerStatusApplication } from "@/gameRules/battle/status/statusEffects";
@@ -49,6 +54,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     atomicFlash = false,
     mugetsuBlink = null,
     levelUpParticles = false,
+    healPulse = 0,
     babidiAttackVariant,
     sigiloPhase,
     nameTag,
@@ -76,9 +82,17 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   const showFlipped = isGrabbed && grabFlipped;
 
+  const formFlash = useFormFlash(character, weapon);
+
   const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
     character,
-    state,
+    state: formFlash ? "idle" : state,
+  const pushingWall =
+    outroExpression === null && isPushingWall({ x, state, direction });
+
+  const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
+    character,
+    state: pushingWall ? (WALL_PUSH_POSE[character] ?? state) : state,
     weapon,
     form,
     transformationFrame,
@@ -139,12 +153,21 @@ export function PlayerBattle(props: PlayerBattleProps) {
   const spriteClassName = [
     blink.className,
     atomicFlash ? styles.atomicFlash : "",
+    formFlash ? styles.formFlash : "",
     mugetsuBlink === "out" ? styles.mugetsuBlinkOut : "",
     mugetsuBlink === "in" ? styles.mugetsuBlinkIn : "",
     toxicPlaceholder ? styles.babidiToxicPlaceholder : "",
+    pushingWall ? styles.wallPush : "",
   ]
     .filter(Boolean)
     .join(" ");
+
+  const yvelSprite = character === "yvel" ? getYvelSpriteFromSrc(src) : null;
+  const yvelWeapon = weapon && isYvelWeapon(weapon) ? weapon : null;
+  const renderWeapon = (layer: "behind" | "front") =>
+    yvelSprite && yvelWeapon ? (
+      <YvelWeaponLayer weapon={yvelWeapon} sprite={yvelSprite} layer={layer} />
+    ) : null;
 
   const sprite = (
     <BattleSprite
@@ -156,6 +179,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
       onError={handleSpriteError}
       isIdle={state === "idle"}
       poisonTint={poisonTint}
+      behind={renderWeapon("behind")}
+      front={renderWeapon("front")}
     />
   );
 
@@ -196,6 +221,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
           atomicHalo={atomicHalo}
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
+          healPulse={healPulse}
         />
         {character === "samurion" && isSamuelSummonPose(weapon) && (
           <SamuelGrimoire direction={direction} />

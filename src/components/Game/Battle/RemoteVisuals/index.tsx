@@ -9,6 +9,7 @@ import { KokusenAnimation } from "@/components/Game/Battle/Effects/Natsuki/Kokus
 import { DivergentFistAnimation } from "@/components/Game/Battle/Effects/Natsuki/DivergentFistAnimation";
 import { BlackFlashAnimation } from "@/components/Game/Battle/Effects/Natsuki/BlackFlashAnimation";
 import { DOMAIN_EXPANSIONS } from "@/data/characters/domainExpansions";
+import { hasEnergyFrames } from "@/data/sprites/energyFrames";
 import { CHARACTERS, type CharacterId } from "@/data/characters/list";
 import type { MainNpcState } from "@/components/Game/Battle/Entities/types";
 import type { RemoteBattleVisuals } from "./types";
@@ -155,7 +156,9 @@ export function RemoteWorldEffects({
         pentagramVisible={scene.sigilo.pentagramVisible}
         selectedArmIcon={scene.sigilo.selectedArmIcon}
       />
-      <ChargeParticles {...scene.charge} playerX={x} playerY={y} />
+      {!hasEnergyFrames(character) && (
+        <ChargeParticles {...scene.charge} playerX={x} playerY={y} />
+      )}
       <KokusenAnimation
         active={scene.kokusen.active}
         frame={scene.kokusen.frame}

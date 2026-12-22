@@ -1,3 +1,4 @@
+import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNavigate, useLocation } from "react-router";
@@ -20,6 +21,7 @@ import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useBattlePauseShift } from "@/hooks/battle/utilities/useBattlePauseShift";
 import { VASTOLORD_TRANSFORM_MS } from "@/hooks/battle/player/characters/marshadow/vastolordForm/useVastolordForm";
 import { useBattleRecording } from "@/hooks/battle/recording/battleRecording/useBattleRecording";
+import type { ReplayProjectileSources } from "@/hooks/battle/recording/buildReplayProjectiles";
 import { useRewind } from "@/hooks/battle/rewind/useRewind";
 import { useBattleSnapshots } from "@/hooks/battle/time/battleSnapshots/useBattleSnapshots";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
@@ -230,7 +232,6 @@ export function useBattleScene({
     refs,
     freezeActionsUntilRef,
     resetTimeScale,
-    battleManaRef,
     honoredRiseStartRef,
     honoredRiseStartYRef,
     honoredFallRef,
@@ -597,6 +598,7 @@ export function useBattleScene({
     samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
+    mageElements,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -657,6 +659,7 @@ export function useBattleScene({
     atomicRemaining,
     activeAbilityPress,
     laricell,
+    bombKart,
     petSkillVisual,
     activeAbilityUsable,
     activeAbilityRemaining,
@@ -794,6 +797,16 @@ export function useBattleScene({
     controlsDisabled,
   });
 
+  const projectileSourcesRef = useLatestRef<ReplayProjectileSources>({
+    npcProjectiles: npc.projectiles,
+    playerProjectile,
+    energyProjectiles: babidiEnergyProjectiles,
+    missileProjectiles: babidiMissileProjectiles,
+    bombDrop: babidiBombDrop,
+    sphere,
+    genkiDama: genkiDamaVisual,
+  });
+
   const {
     isRecording,
     startRecording,
@@ -808,6 +821,7 @@ export function useBattleScene({
     petRef: petSnapshotRef,
     comboRef: comboSnapshotRef,
     comboActionRef,
+    projectileSourcesRef,
     npcType: training ? "__training" : npcType,
     npcLevel,
     npcClass: npcData.class,
@@ -969,12 +983,14 @@ export function useBattleScene({
     runDefeatRef.current();
   }, [coopSpectator, coopActive, coopAuthoritative, coopRemoteAlive]);
 
+  const { startNewAttempt } = useBattleAttempt();
   const handleRetry = useCallback(() => {
     setCoopSpectator(false);
     coopDefeatRanRef.current = false;
+    startNewAttempt();
     handleRetryBase();
     applyLocalSpawn();
-  }, [handleRetryBase, applyLocalSpawn]);
+  }, [startNewAttempt, handleRetryBase, applyLocalSpawn]);
 
   /**
    * Derrota local disparada de fora (guest recebendo o `battleEnd` do líder):
@@ -1086,6 +1102,7 @@ export function useBattleScene({
     samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
+    mageElements,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -1148,6 +1165,7 @@ export function useBattleScene({
     atomicRemaining,
     activeAbilityPress,
     laricell,
+    bombKart,
     activeAbilityUsable,
     activeAbilityRemaining,
     mugetsuSweep,

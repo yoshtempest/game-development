@@ -48,6 +48,11 @@ export type SaveData = {
   playerClass: PlayerClass;
   character: string;
   progress?: CharactersProgress;
+  /**
+   * Resumo que os outros jogadores veem (issue #617). Vai só para a nuvem: no
+   * aparelho o progresso e o tempo de jogo têm chaves próprias.
+   */
+  profile?: { levels: Record<string, number>; playTime: number };
   /** Epoch ms do último salvamento local (opcional para compat com saves antigos). */
   savedAt?: number;
 };

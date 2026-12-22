@@ -22,6 +22,7 @@ type Props = {
   guildMessages: GuildMessage[];
   busy: boolean;
   run: (action: () => Promise<void>) => Promise<void>;
+  onOpenProfile: (playerId: number) => void;
 };
 
 /** Aba Guilda do painel Multiplayer. */
@@ -38,6 +39,7 @@ export function GuildPanel({
   guildMessages,
   busy,
   run,
+  onOpenProfile,
 }: Props) {
   return (
     <div className={styles.list}>
@@ -103,9 +105,13 @@ export function GuildPanel({
           </div>
           {sortedMembers.map((m) => (
             <div key={m.id} className={styles.row}>
-              <span className={styles.name}>
+              <button
+                type="button"
+                className={styles.nameButton}
+                onClick={() => onOpenProfile(m.id)}
+              >
                 {m.username} {m.role === "owner" ? "(Líder)" : ""}
-              </span>
+              </button>
               <span className={styles.level}>Nv. {m.max_level ?? 0}</span>
             </div>
           ))}

@@ -8,6 +8,7 @@ import { ReplayDamageNumbers } from "@/components/Game/Battle/Replay/DamageNumbe
 import type { ReplayFrame } from "@/utils/types/replay";
 import type { ReplayData } from "@/utils/types/replay";
 import { ReplaySummons } from "@/components/Game/Battle/Replay/Summons";
+import { ReplayProjectiles } from "@/components/Game/Battle/Replay/Projectiles";
 import { ReplayPet } from "@/components/Game/Battle/Replay/Pet";
 
 type Props = {
@@ -38,6 +39,8 @@ export function ReplayGameLayer({ replay, frame, layout }: Props) {
       <ReplayPet frame={frame} tileSize={layout.TILE} />
 
       <ReplayPlayerSprite frame={frame} playerSize={layout.PLAYER} />
+
+      <ReplayProjectiles projectiles={frame.pj} />
 
       <ReplayDamageNumbers
         damage={frame.dmg}

@@ -8,20 +8,32 @@ import { SFX_KEY } from "@/data/storageKeys";
  */
 const pausedByPause = new Set<HTMLAudioElement>();
 
+/** Todos os elementos que o personagem pode estar tocando (pool + crítico). */
+function getConfigAudios(
+  config: NonNullable<(typeof ATTACK_SOUNDS)[Player["character"]]>,
+): HTMLAudioElement[] {
+  return config.critSound
+    ? [...config.sounds, config.critSound]
+    : config.sounds;
+}
+
 /**
- * Toca um som de ataque aleatório do personagem.
+ * Toca um som de ataque aleatório do personagem, ou o som de crítico quando o
+ * golpe foi crítico e o personagem tem um próprio.
  *
  * Os elementos já vêm prontos da tabela (`ATTACK_SOUNDS`, um singleton por
  * arquivo via `charactersSoundPath`): aqui só é preciso respeitar o volume
  * configurado e reiniciar o playback — sem pool local.
  */
-export function playAttackSound(character: Player["character"]) {
+export function playAttackSound(character: Player["character"], isCrit = false) {
   const config = ATTACK_SOUNDS[character];
 
   if (!config) return;
 
   const audio =
-    config.sounds[Math.floor(Math.random() * config.sounds.length)] ?? null;
+    (isCrit ? config.critSound : undefined) ??
+    config.sounds[Math.floor(Math.random() * config.sounds.length)] ??
+    null;
 
   if (!audio) return;
 
@@ -42,7 +54,7 @@ export function playAttackSound(character: Player["character"]) {
 export function pauseAttackSounds() {
   for (const config of Object.values(ATTACK_SOUNDS)) {
     if (!config) continue;
-    for (const audio of config.sounds) {
+    for (const audio of getConfigAudios(config)) {
       if (audio.paused || audio.ended) continue;
       audio.pause();
       pausedByPause.add(audio);

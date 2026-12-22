@@ -6,6 +6,7 @@ import type {
   DamageNum,
   SummonSnap,
   PetSnap,
+  ReplayProjectile,
 } from "@/utils/types/replay";
 import type { ComboRank } from "@/utils/types/battle/combo";
 
@@ -23,6 +24,7 @@ type FrameSnapshots = {
     nextRank: ComboRank | null;
   } | null;
   comboAction: PlayerState | null;
+  projectiles: ReplayProjectile[];
 };
 
 export function buildFrame(snaps: FrameSnapshots, t: number): ReplayFrame {
@@ -35,6 +37,7 @@ export function buildFrame(snaps: FrameSnapshots, t: number): ReplayFrame {
     pet,
     combo,
     comboAction,
+    projectiles,
   } = snaps;
 
   return {
@@ -95,5 +98,7 @@ export function buildFrame(snaps: FrameSnapshots, t: number): ReplayFrame {
     petType: pet?.npcType ?? null,
 
     comboAction: comboAction,
+
+    pj: projectiles,
   };
 }

@@ -31,6 +31,7 @@ type Deps = {
   extraPunchSprite: EntitiesProps["extraPunchSprite"];
   drikaArm: EntitiesProps["weapon"];
   yvelWeapon: EntitiesProps["weapon"];
+  healPulse: EntitiesProps["healPulse"];
   samuelWeapon: EntitiesProps["weapon"];
   sigiloPhase: EntitiesProps["sigiloPhase"];
   vastolordActive: boolean;
@@ -60,6 +61,7 @@ type Deps = {
   babidiMissileProjectiles: EntitiesProps["babidiMissileProjectiles"];
   fishingNet: EntitiesProps["fishingNet"];
   laricellVisual: EntitiesProps["laricellVisual"];
+  bombKartVisual: EntitiesProps["bombKartVisual"];
   petSkillVisual: EntitiesProps["petSkillVisual"];
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
@@ -133,6 +135,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     babidiMissileProjectiles,
     fishingNet,
     laricellVisual,
+    bombKartVisual,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -145,6 +148,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     purpleHole,
     hakai,
     divergentFistActive,
+    healPulse,
   } = deps;
 
   return useMemo(
@@ -202,6 +206,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiMissileProjectiles,
       fishingNet,
       laricellVisual: laricellVisual,
+      bombKartVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
@@ -214,6 +219,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       purpleHole,
       hakai,
       divergentFistActive,
+      healPulse,
     }),
     [
       hideMainNpc,
@@ -268,6 +274,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       babidiMissileProjectiles,
       fishingNet,
       laricellVisual,
+      bombKartVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
@@ -280,6 +287,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       purpleHole,
       hakai,
       divergentFistActive,
+      healPulse,
     ],
   );
 }

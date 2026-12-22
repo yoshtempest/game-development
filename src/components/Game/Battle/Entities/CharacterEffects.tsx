@@ -9,6 +9,7 @@ import { MachineGamaLaser } from "./Babidi/MachineGamaLaser";
 import { Kamehameha } from "./Ematron/Kamehameha";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
+import { BombKart } from "./srGuaxinim/BombKart";
 import type { BattleEntitiesProps } from "./types";
 
 type Props = BattleEntitiesProps & {
@@ -37,6 +38,7 @@ export function BattleCharacterEffects({
   kamehameha = null,
   machineGamaLaser = null,
   granReyCeroEffect = null,
+  bombKartVisual = null,
   babidiMachineGama = null,
 }: Props) {
   return (
@@ -110,6 +112,13 @@ export function BattleCharacterEffects({
         />
       )}
 
+      {bombKartVisual && (
+        <BombKart
+          kart={bombKartVisual}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
       <BabidiMachineGama
         machineGama={babidiMachineGama}
         PLAYER_SIZE={PLAYER_SIZE}

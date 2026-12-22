@@ -20,5 +20,10 @@ export type BattleConfig = {
    * cava ou teleporta controla o próprio `y` e ignoraria o terreno.
    */
   map?: BattleMapConfig;
+  /**
+   * Batalha fora do chão: liga os traços de movimento no fundo. No chão eles
+   * se confundem com os ataques do inimigo, então ausente = sem traços.
+   */
+  airborne?: boolean;
 };
 

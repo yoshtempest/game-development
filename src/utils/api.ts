@@ -1,6 +1,7 @@
 import { authApi } from "./api/auth";
 import { friendsApi } from "./api/friends";
 import { guildApi } from "./api/guild";
+import { playersApi } from "./api/players";
 import { rankedApi } from "./api/ranked";
 import { saveApi } from "./api/save";
 
@@ -13,6 +14,7 @@ export type {
   GuildMember,
   GuildMeResponse,
   GuildMessage,
+  PlayerProfile,
   RankedLeague,
   RankedMatch,
   RankedPlayer,
@@ -26,4 +28,5 @@ export const api = {
   ...guildApi,
   ...friendsApi,
   ...rankedApi,
+  ...playersApi,
 };

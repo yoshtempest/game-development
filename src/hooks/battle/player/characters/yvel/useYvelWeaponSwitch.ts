@@ -4,6 +4,7 @@ import {
   rollNextYvelWeapon,
   type YvelWeapon,
 } from "@/data/characters/yvel/yvelWeapons";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { applyHitstop } from "@/gameRules/battle/time";
 
 export const YVEL_WEAPON_SWITCH_DURATION_MS = 600;
@@ -25,6 +26,7 @@ export function useYvelWeaponSwitch({
   timeRef,
 }: Props) {
   const [weapon, setWeapon] = useState<YvelWeapon>(DEFAULT_YVEL_WEAPON);
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const switchingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -37,10 +39,12 @@ export function useYvelWeaponSwitch({
     if (switchingRef.current) return false;
 
     switchingRef.current = true;
-    timeRef.current = applyHitstop(
-      timeRef.current,
-      YVEL_WEAPON_SWITCH_DURATION_MS,
-    );
+    if (freezeAllowedRef.current) {
+      timeRef.current = applyHitstop(
+        timeRef.current,
+        YVEL_WEAPON_SWITCH_DURATION_MS,
+      );
+    }
 
     const next = rollNextYvelWeapon(weapon);
     setWeapon(next);
@@ -51,7 +55,7 @@ export function useYvelWeaponSwitch({
       timerRef.current = null;
     }, YVEL_WEAPON_SWITCH_DURATION_MS);
     return true;
-  }, [available, isEndingRef, timeRef, weapon]);
+  }, [available, freezeAllowedRef, isEndingRef, timeRef, weapon]);
 
   /**
    * Equipa uma arma escolhida (o arsenal do Unlimited Blade Works). Sem

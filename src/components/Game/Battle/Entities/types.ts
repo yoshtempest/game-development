@@ -35,6 +35,7 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
+import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
@@ -146,6 +147,8 @@ export type Props = {
   fishingNet?: { x: number; y: number } | null;
   /** Efeitos das habilidades da Laricell (parede, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
+  /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
+  bombKartVisual?: BombKartVisual | null;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];
@@ -184,6 +187,8 @@ export type Props = {
    * nos estados que têm arte. Viaja no `battleVisuals` para o outro cliente.
    */
   divergentFistActive?: boolean;
+  /** Contador de curas do jogador, para a animação de cura. */
+  healPulse?: number;
 };
 
 export type BattleEntitiesProps = Props & {

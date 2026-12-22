@@ -13,14 +13,18 @@ import type { LibraryPassageCutscene } from "./types";
 
 /**
  * Cutscene da biblioteca (#753): com a missão "save_ematron" em mãos, o jogador
- * flagra Neimito abrindo as estantes e entrando com Ematron na passagem.
+ * vê Neimito abrindo as estantes e entrando com Ematron na passagem.
+ *
+ * `enabled` diz se a tela atual exibe a cutscene: a Brodiclass, assim que a
+ * missão é entregue (#837), e a própria biblioteca, para quem já tinha a missão
+ * em um save anterior.
  *
  * Roda uma vez por save. A flag só é gravada no fim, então sair no meio faz a
  * cena tocar de novo; quem já derrotou o Neimito não a vê, porque a história já
  * passou desse ponto.
  */
 export function useLibraryPassageCutscene(
-  sceneId: SceneId,
+  enabled: boolean,
 ): LibraryPassageCutscene | null {
   const { quests } = useQuests();
   const { hasFlag, setFlag } = useFlags();
@@ -28,7 +32,7 @@ export function useLibraryPassageCutscene(
   const [stepIndex, setStepIndex] = useState(0);
 
   const active =
-    sceneId === "one" &&
+    enabled &&
     hasQuest(quests, "save_ematron") &&
     !hasFlag("library_passage_seen") &&
     !hasFlag("neimito");

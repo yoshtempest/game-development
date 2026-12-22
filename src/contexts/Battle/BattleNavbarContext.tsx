@@ -9,6 +9,7 @@ import {
 import type { BattleNavLocation } from "@/utils/types/player/battleNavbar";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useToggle } from "@/hooks/useToggle";
+import { useOnline } from "@/contexts/OnlineContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 
 type BattleNavbarContextType = {
@@ -49,6 +50,8 @@ export function BattleNavbarProvider({ children }: { children: ReactNode }) {
   const [isSelectorPauseOpen, setIsSelectorPauseOpen] = useState(false);
 
   const { player, setMode, restoreMode } = usePlayer();
+  const { connected } = useOnline();
+  const connectedRef = useLatestRef(connected);
 
   const isSelectorPauseOpenRef = useLatestRef(isSelectorPauseOpen);
   const locationRef = useLatestRef(location);
@@ -61,12 +64,14 @@ export function BattleNavbarProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Pausa a batalha: modo "menu" congela gravidade/animações e o tempo de batalha.
+  // Em sala online o modo continua "battle": o outro jogador segue lutando, e
+  // o `restoreMode` do fechamento já é neutro nesse modo.
   const openBattleNavbar = useCallback(() => {
     if (playerModeRef.current !== "battle") return;
     setIsClosing(false);
-    setMode("menu");
+    if (!connectedRef.current) setMode("menu");
     openToggle();
-  }, [openToggle, playerModeRef, setMode]);
+  }, [connectedRef, openToggle, playerModeRef, setMode]);
 
   const closeBattleNavbar = useCallback(() => {
     if (!isBattleNavOpenRef.current && !isClosingRef.current) return;

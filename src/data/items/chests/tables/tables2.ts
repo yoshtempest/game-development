@@ -1,6 +1,10 @@
 export const chestTables2 = {
   legendary: {
-    materialWeights: { legendary_fragment: 100, xp_potion_legendary: 5 },
+    materialWeights: {
+      legendary_fragment: 100,
+      xp_potion_legendary: 5,
+      semente_dos_deuses: 2,
+    },
     equipmentRankWeights: {
       1: 0,
       2: 0,
@@ -21,6 +25,7 @@ export const chestTables2 = {
       boss_soul: 60,
       legendary_fragment: 100,
       xp_potion_legendary: 5,
+      semente_dos_deuses: 3,
     },
     equipmentRankWeights: {
       1: 0,
@@ -41,6 +46,7 @@ export const chestTables2 = {
     materialWeights: {
       legendary_fragment: 100,
       xp_potion_legendary: 10,
+      semente_dos_deuses: 5,
     },
     equipmentRankWeights: {
       1: 0,

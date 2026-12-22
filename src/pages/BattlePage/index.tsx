@@ -100,6 +100,7 @@ export default function BattlePage() {
         audioSrc={config.audioSrc}
         introAudioSrc={config.introAudioSrc}
         map={config.map}
+        airborne={config.airborne}
         training={training}
         isAlfa={isAlfa}
       />

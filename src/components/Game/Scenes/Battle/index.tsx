@@ -30,6 +30,7 @@ import {
   usePvpProxy,
 } from "@/hooks/battle/pvp/usePvpProxy";
 import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
+import { useHealPulse } from "@/hooks/battle/player/useHealPulse";
 import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
@@ -190,6 +191,7 @@ export function BattleScene(props: Props) {
     samuelSummoning,
     grimoirePress,
     yvelBladeWorks,
+    mageElements,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -250,6 +252,7 @@ export function BattleScene(props: Props) {
     atomicRemaining,
     activeAbilityPress,
     laricell,
+    bombKart,
     activeAbilityUsable,
     activeAbilityRemaining,
     mugetsuSweep,
@@ -467,6 +470,12 @@ export function BattleScene(props: Props) {
 
   const { setBattleCollision } = usePlayerActions();
 
+  const healPulse = useHealPulse({
+    playerHP: battle.playerHP,
+    playerMaxHp: battle.playerMaxHp,
+    state: player.state,
+  });
+
   const {
     screenWidth,
     containerWidth,
@@ -485,6 +494,15 @@ export function BattleScene(props: Props) {
       (p.dirX > 0 ? p.x < player.x : p.x > player.x),
   );
 
+  // Caído no co-op: a câmera passa a seguir quem ainda está de pé. O líder lê
+  // o parceiro direto; o guest, do snapshot do líder.
+  const partnerPosition =
+    interpRemotePlayer ??
+    remotePlayerState ??
+    interpolatedRemoteSnapshot?.player ??
+    null;
+  const spectatorFocus = coopSpectator ? partnerPosition : null;
+
   const camera = useBattleCamera({
     containerWidth,
     containerHeight,
@@ -502,6 +520,7 @@ export function BattleScene(props: Props) {
         x: number;
       }>;
     },
+    spectatorFocus,
     cameraFocus,
     sphereFocus,
     mugetsuSweep,
@@ -582,6 +601,7 @@ export function BattleScene(props: Props) {
     extraPunches,
     extraPunchSprite,
     drikaArm,
+    healPulse,
     yvelWeapon,
     samuelWeapon: battle.berserker.active
       ? BERSERKER_SPRITE_SET
@@ -616,6 +636,7 @@ export function BattleScene(props: Props) {
     babidiMissileProjectiles,
     fishingNet,
     laricellVisual: laricell.visual,
+    bombKartVisual: bombKart.kart,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -829,6 +850,7 @@ export function BattleScene(props: Props) {
     adjustedBgY,
     shake,
     tvFlash,
+    airborne: props.airborne ?? false,
     domainBackgroundActive,
     domainExpansionArt,
     domainShattering,
@@ -907,6 +929,7 @@ export function BattleScene(props: Props) {
       samuelWeapon,
       grimoirePress,
       yvelBladeWorks,
+      mageElements,
       openSigilo,
       sphere,
       bluePress,
@@ -935,6 +958,7 @@ export function BattleScene(props: Props) {
       vastolordLaserStacks,
       activeAbilityPress,
       laricell,
+      bombKart,
       activeAbilityUsable,
       activeAbilityRemaining,
       babidiBombDropPress,
@@ -997,6 +1021,12 @@ export function BattleScene(props: Props) {
       title: domainConfig.name,
       onSelect: yvelBladeWorks.selectWeapon,
       onClose: yvelBladeWorks.closeSelector,
+    },
+    mageElementPanelProps: {
+      open: mageElements.selectorOpen,
+      current: mageElements.elements,
+      onConfirm: mageElements.confirm,
+      onClose: mageElements.closeSelector,
     },
     sigiloSelectorProps: {
       open: !!sigiloOpen,

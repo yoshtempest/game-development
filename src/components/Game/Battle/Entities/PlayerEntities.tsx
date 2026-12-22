@@ -36,6 +36,7 @@ export function BattlePlayerEntities({
   layer = "full",
   playerNameTag,
   divergentFistActive = false,
+  healPulse = 0,
   hidePlayer = false,
 }: Props) {
   return (
@@ -44,6 +45,32 @@ export function BattlePlayerEntities({
 
       <Pet pet={pet} TILE_SIZE={TILE_SIZE} />
 
+      <Player
+        player={player}
+        PLAYER_SIZE={PLAYER_SIZE}
+        weapon={weapon}
+        grabFlipped={grabFlipped}
+        form={playerForm}
+        transformationFrame={transformationFrame}
+        blinkVisual={blinkVisual}
+        teleportSprite={ematronClone != null}
+        preAtomic={preAtomic}
+        outroExpression={outroExpression}
+        atomicHalo={atomicHalo}
+        atomicFlash={atomicFlash}
+        mugetsuBlink={mugetsuBlink}
+        babidiAttackVariant={babidiAttackVariant}
+        babidiMachineGamaControl={babidiMachineGamaControl}
+        babidiToxicForm={babidiToxicFormActive}
+        babidiShieldSides={babidiShieldSides}
+        onBabidiShieldEnd={onBabidiShieldEnd}
+        hakai={hakai}
+        sigiloPhase={sigiloPhase}
+        levelUpParticles={layer === "full"}
+        nameTag={playerNameTag}
+        divergentFistActive={divergentFistActive}
+        healPulse={healPulse}
+      />
       {!hidePlayer && (
         <Player
           player={player}
@@ -69,6 +96,7 @@ export function BattlePlayerEntities({
           levelUpParticles={layer === "full"}
           nameTag={playerNameTag}
           divergentFistActive={divergentFistActive}
+          healPulse={healPulse}
         />
       )}
     </>
