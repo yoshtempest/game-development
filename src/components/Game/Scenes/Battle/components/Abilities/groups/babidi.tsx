@@ -35,9 +35,12 @@ export function BabidiGroup({
   } = scene;
   if (player.character !== "babidi") return null;
 
-  const bombUnlocked = !isLocked("dimensionalPortal");
-  const netUnlocked = !isLocked("fishingNet");
-  const toxicFormUnlocked = !isLocked("toxicForm");
+  // Dentro do Machine Gama só valem as habilidades dele: as do Babidi somem da
+  // barra (e dos atalhos) até ele voltar à própria forma.
+  const isBabidiForm = !player.machineGamaControl;
+  const bombUnlocked = isBabidiForm && !isLocked("dimensionalPortal");
+  const netUnlocked = isBabidiForm && !isLocked("fishingNet");
+  const toxicFormUnlocked = isBabidiForm && !isLocked("toxicForm");
 
   // Sem energia não dá para ligar, mas desligar continua valendo.
   const thrustersDisabled =
