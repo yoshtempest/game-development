@@ -33,6 +33,8 @@ type Deps = {
   yvelWeapon: EntitiesProps["weapon"];
   healPulse: EntitiesProps["healPulse"];
   samuelWeapon: EntitiesProps["weapon"];
+  yvelFallingWeapons: EntitiesProps["yvelFallingWeapons"];
+  yvelThrownWeapon: EntitiesProps["yvelThrownWeapon"];
   sigiloPhase: EntitiesProps["sigiloPhase"];
   vastolordActive: boolean;
   transformationFrame: EntitiesProps["transformationFrame"];
@@ -62,6 +64,7 @@ type Deps = {
   fishingNet: EntitiesProps["fishingNet"];
   laricellVisual: EntitiesProps["laricellVisual"];
   bombKartVisual: EntitiesProps["bombKartVisual"];
+  mageVisual: EntitiesProps["mageVisual"];
   petSkillVisual: EntitiesProps["petSkillVisual"];
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
@@ -107,6 +110,8 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     drikaArm,
     yvelWeapon,
     samuelWeapon,
+    yvelThrownWeapon,
+    yvelFallingWeapons,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -136,6 +141,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     fishingNet,
     laricellVisual,
     bombKartVisual,
+    mageVisual,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -174,8 +180,10 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       explosionSprite,
       extraPunches,
       extraPunchSprite,
-      weapon: 
+      weapon:
         player.character === "drika" ? drikaArm : (samuelWeapon ?? yvelWeapon),
+      yvelThrownWeapon,
+      yvelFallingWeapons,
       sigiloPhase: player.character === "drika" ? sigiloPhase : undefined,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
       transformationFrame,
@@ -207,6 +215,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       fishingNet,
       laricellVisual: laricellVisual,
       bombKartVisual,
+      mageVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
@@ -244,6 +253,8 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       extraPunches,
       extraPunchSprite,
       drikaArm,
+      yvelThrownWeapon,
+    yvelFallingWeapons,
       yvelWeapon,
       samuelWeapon,
       sigiloPhase,
@@ -275,6 +286,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       fishingNet,
       laricellVisual,
       bombKartVisual,
+      mageVisual,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,

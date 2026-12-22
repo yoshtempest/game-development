@@ -13,6 +13,11 @@ import {
 import { stepNpcVertical } from "@/gameRules/battle/npc/npcPlatform";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
+import {
+  getFearX,
+  getNpcMind,
+  rollConfusedMiss,
+} from "@/gameRules/battle/npcMind";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { logPlay, logStop } from "@/utils/replay/audioEventLog";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
@@ -88,6 +93,7 @@ export function useNpcAI({
   honoredFleeRef,
   barrierRef,
   npcBlindRef,
+  npcMindRef,
   npcHpRef,
   npcMaxHpRef,
   npcBlockedRef,
@@ -281,12 +287,14 @@ export function useNpcAI({
    * (melee e projétil) — área não depende de mira.
    */
   const blindMiss = useCallback((): boolean => {
-    const missed = rollBlindMiss(
-      npcBlindRef?.current ?? null,
-      npcRef.current.x,
-      Date.now(),
-      Math.random,
-    );
+    const now = Date.now();
+    const missed =
+      rollBlindMiss(
+        npcBlindRef?.current ?? null,
+        npcRef.current.x,
+        now,
+        Math.random,
+      ) || rollConfusedMiss(npcMindRef?.current, now, Math.random);
     if (!missed) {
       return false;
     }
@@ -298,7 +306,14 @@ export function useNpcAI({
       "miss",
     );
     return true;
-  }, [npcBlindRef, npcRef, spawnDamageRef, playerXRef, playerYRef]);
+  }, [
+    npcBlindRef,
+    npcMindRef,
+    npcRef,
+    spawnDamageRef,
+    playerXRef,
+    playerYRef,
+  ]);
 
   const handleMeleeHit = useCallback(
     (multiplier?: number, damageKind?: DamageKind) => {
@@ -598,6 +613,26 @@ export function useNpcAI({
         return;
       }
 
+      // Com medo o NPC só foge: não escolhe alvo nem ataca neste tick.
+      if (getNpcMind(npcMindRef?.current, Date.now()) === "fear") {
+        const rootedNow = (rootedUntilRef?.current ?? 0) > Date.now();
+        const fleeX = rootedNow
+          ? n.x
+          : clampToBarrier(
+              n.x,
+              getFearX(n.x, playerXRef.current, npcTime.speed),
+              barrierRef?.current ?? null,
+              Date.now(),
+            );
+        commit(n, {
+          ...n,
+          x: fleeX,
+          direction: n.x >= playerXRef.current ? "right" : "left",
+          state: "walk",
+        });
+        return;
+      }
+
       // ── Escolha do alvo ─────────────────────────────────────────────────
       // Com dois jogadores, o NPC persegue o mais próximo (com histerese). O
       // estado escolhido alimenta o projétil e os wrappers de golpe; a ref é
@@ -698,7 +733,9 @@ export function useNpcAI({
       // tick. Escalar o delta aqui (em vez de editar os 20 `chasePlayer`)
       // faz o slow-movement valer para todo comportamento — perseguir,
       // dash, investida — sem que cada um precise saber da regra.
-      const scaledX = n.x + (result.x - n.x) * npcTime.speed;
+      const confused = getNpcMind(npcMindRef?.current, now) === "confuse";
+      const scaledX =
+        n.x + (result.x - n.x) * npcTime.speed * (confused ? -1 : 1);
       const barrier = barrierRef?.current ?? null;
       const nextX = rooted ? n.x : clampToBarrier(n.x, scaledX, barrier, now);
 
@@ -774,6 +811,7 @@ export function useNpcAI({
     fishingNetRef,
     honoredFleeRef,
     barrierRef,
+    npcMindRef,
     projectilesRef,
     onProjectileDestroyed,
     npcPhaseRef,

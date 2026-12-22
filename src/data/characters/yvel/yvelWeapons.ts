@@ -88,7 +88,7 @@ export function isYvelWeapon(value: string): value is YvelWeapon {
 }
 
 /** Sorteia uma arma diferente da atual. */
-export function rollNextYvelWeapon(current: YvelWeapon): YvelWeapon {
+export function rollNextYvelWeapon(current: YvelWeapon | null): YvelWeapon {
   const candidates = YVEL_WEAPONS.filter((w) => w !== current);
   const index = Math.floor(Math.random() * candidates.length);
   return candidates[index]!;

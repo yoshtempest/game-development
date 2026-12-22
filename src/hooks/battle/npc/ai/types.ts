@@ -5,7 +5,7 @@ import type { ProjectileHitDamageFn } from "@/utils/types/battle/projectileHit";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
 import type { NpcTarget } from "@/gameRules/battle/npc/targeting";
 import type { NpcHitIntent } from "@/hooks/battle/coop/types";
-import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
+import type { BattleBarrier, NpcBlind, NpcMind } from "@/utils/types/battle/npcControl";
 
 export type Props = {
   playerX: number;
@@ -39,6 +39,8 @@ export type Props = {
   barrierRef?: React.RefObject<BattleBarrier | null>;
   /** Cegueira (Bomba de Fumaça): chance de cada golpe do NPC errar. */
   npcBlindRef?: React.RefObject<NpcBlind | null>;
+  /** Medo ou confusão (magia Darkus). */
+  npcMindRef?: React.RefObject<NpcMind | null>;
   npcHpRef?: React.RefObject<number>;
   npcMaxHpRef?: React.RefObject<number>;
   npcBlockedRef?: React.RefObject<boolean>;

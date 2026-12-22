@@ -1,4 +1,6 @@
 import type { MachineGamaState } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import type { YvelFallingWeapon } from "@/hooks/battle/player/characters/yvel/fallingWeapons/types";
+import type { YvelThrownWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type {
   GroundPaper,
@@ -36,6 +38,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { NatsukiSphere } from "@/utils/types/character/natsuki";
@@ -144,11 +147,17 @@ export type Props = {
   /** Projéteis de energia do ataque básico do babidi. */
   babidiEnergyProjectiles?: BabidiEnergyProjectile[];
   babidiMissileProjectiles?: BabidiMissileProjectile[];
+  /** Chuva de armas do domínio do Yvel. */
+  yvelFallingWeapons?: readonly YvelFallingWeapon[];
+  /** Arma arremessada pelo Yvel, em voo. */
+  yvelThrownWeapon?: YvelThrownWeapon | null;
   fishingNet?: { x: number; y: number } | null;
   /** Efeitos das habilidades da Laricell (parede, fumaça, forma). */
   laricellVisual?: LaricellVisual | null;
   /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
   bombKartVisual?: BombKartVisual | null;
+  /** Magias da Camy Kaze e do Levi em cena. */
+  mageVisual?: MageVisual;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

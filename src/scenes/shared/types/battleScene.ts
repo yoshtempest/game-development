@@ -18,7 +18,10 @@ import type { useKamehameha } from "@/hooks/battle/player/characters/ematron/kam
 import type { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomic/useAtomic";
 import type { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import type { useGranReyCero } from "@/hooks/battle/player/characters/marshadow/granReyCero/useGranReyCero";
+import type { MageSpellsApi } from "@/hooks/battle/player/characters/mage/types";
 import type { MageElementsApi } from "@/hooks/battle/player/characters/mage/useMageElements";
+import type { YvelFallingWeaponsApi } from "@/hooks/battle/player/characters/yvel/fallingWeapons/types";
+import type { YvelThrowApi } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { UnlimitedBladeWorksApi } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import type { CameraFocus } from "@/hooks/battle/effects/cameraSequence/useCameraSequence";
 import type { CharacterId } from "@/data/characters/list";
@@ -119,6 +122,12 @@ export type BattleSceneApi = {
   yvelBladeWorks: UnlimitedBladeWorksApi;
   /** Elementos em uso pelo mago e o seletor deles. */
   mageElements: MageElementsApi;
+  /** Arremesso de arma do Yvel. */
+  yvelThrow: YvelThrowApi;
+  /** Chuva de armas do domínio do Yvel. */
+  yvelFalling: YvelFallingWeaponsApi;
+  /** Magias do kit em uso e o que elas desenham. */
+  mageSpells: MageSpellsApi;
   drikaArm?: string;
   sigiloPhase?: string;
   sigiloOpen?: boolean;

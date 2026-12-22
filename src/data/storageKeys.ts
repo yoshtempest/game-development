@@ -83,3 +83,6 @@ export const TOUCH_CONTROLS_LAYOUT_KEY = "touch_controls_layout";
  * é ferramenta de desenvolvimento, não progresso do save.
  */
 export const YVEL_PLACEMENT_OVERRIDES_KEY = "yvel_weapon_placement_overrides";
+
+/** Monstros cuja alma o mago capturou (Necromancia), por slot. */
+export const CAPTURED_SOULS_KEY = "captured_souls";

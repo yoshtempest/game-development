@@ -7,7 +7,9 @@ import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
 import { MachineGamaLaser } from "./Babidi/MachineGamaLaser";
 import { Kamehameha } from "./Ematron/Kamehameha";
+import { MageEffects } from "./Mage";
 import { GranReyCero } from "./Marshadow/GranReyCero";
+import { ThrownWeapon } from "./Yvel/ThrownWeapon";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
 import { BombKart } from "./srGuaxinim/BombKart";
 import type { BattleEntitiesProps } from "./types";
@@ -40,6 +42,10 @@ export function BattleCharacterEffects({
   granReyCeroEffect = null,
   bombKartVisual = null,
   babidiMachineGama = null,
+  yvelThrownWeapon = null,
+  yvelFallingWeapons = [],
+  mageVisual,
+  npc,
 }: Props) {
   return (
     <>
@@ -125,6 +131,34 @@ export function BattleCharacterEffects({
         battleScaleX={battleScaleX}
         battleScaleY={battleScaleY}
       />
+
+      {yvelFallingWeapons.map((item) => (
+        <ThrownWeapon
+          key={item.id}
+          thrown={item}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      ))}
+
+      {yvelThrownWeapon && (
+        <ThrownWeapon
+          thrown={yvelThrownWeapon}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {mageVisual && (
+        <MageEffects
+          visual={mageVisual}
+          npc={npc}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
 
       {granReyCeroEffect && player.character === "marshadow" && (
         <GranReyCero
