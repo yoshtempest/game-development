@@ -84,15 +84,16 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   const formFlash = useFormFlash(character, weapon);
 
-  const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
-    character,
-    state: formFlash ? "idle" : state,
+  // No clarão da troca de forma o personagem fica parado, mesmo contra a parede.
   const pushingWall =
-    outroExpression === null && isPushingWall({ x, state, direction });
+    !formFlash &&
+    outroExpression === null &&
+    isPushingWall({ x, state, direction });
+  const poseState = pushingWall ? (WALL_PUSH_POSE[character] ?? state) : state;
 
   const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
     character,
-    state: pushingWall ? (WALL_PUSH_POSE[character] ?? state) : state,
+    state: formFlash ? "idle" : poseState,
     weapon,
     form,
     transformationFrame,
