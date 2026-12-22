@@ -58,8 +58,7 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // devolve ao idle é o release (`useChargeEnergy`).
   charging: null,
 
-  // Carga de Ki do ematron: estado controlado pelo hold do botão (useEmatronKiCharge),
-  // não avança sozinho — o release volta para idle.
+  // Só nome de sprite: a pose do ematron ao carregar energia (#740).
   chargingKi: null,
 
   blocked: null,
