@@ -757,7 +757,15 @@ export function useBattleCombat({
     // `startSpecialIntro` devolve false só quando já existe um intro em
     // andamento (nesse caso o onActivate nunca roda): o cooldown não arma,
     // senão a habilidade sumiria junto com o cooldown pago.
-    const started = startSpecialIntro(player.character, activate);
+    // A Killer Queen tem fundo próprio em `habilities/bitesTheDust/`; sem a
+    // pasta o intro procura um `specialBackground.webp` que não existe.
+    const introAbility =
+      player.character === "srGuaxinim" ? "bitesTheDust" : undefined;
+    const started = startSpecialIntro(
+      player.character,
+      activate,
+      introAbility,
+    );
     if (!started) return;
     const cooldownMs = applyCooldownReduction(
       player.character === "srGuaxinim"
