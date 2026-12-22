@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useStableCallback } from "@/hooks/useStableCallback";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { usePausableTimers } from "@/hooks/battle/utilities/pausableTimers/usePausableTimers";
+
+import { useMachineGamaBoarding } from "./useMachineGamaBoarding";
 
 export type MachineGamaState = {
   x: number;
@@ -39,14 +42,17 @@ export type BabidiDomainExpansionProps = {
   setDelicia: (fn: (d: number) => number) => void;
   charges: number;
   chargesMax: number;
+  /** Tamanho do sprite do personagem (o Machine Gama é um múltiplo dele). */
+  playerSize: number;
 };
 
 /**
- * Expansão de Domínio do babidi: o Machine Gama entra andando, o domínio dura
- * 8s e, ao se desfazer, o jogador passa a controlar o Machine Gama.
+ * Expansão de Domínio do babidi: o Machine Gama entra andando, o jogador vai
+ * até ele por conta própria, pula no topo e assume o controle (issue #707). O
+ * domínio em si dura 8s, contados à parte.
  *
  * Pausa (menu aberto): a duração do domínio, o fade de quebra e a remoção do
- * Machine Gama explodido são timers pausáveis, e a caminhada de entrada não
+ * Machine Gama explodido são timers pausáveis, e a coreografia de entrada não
  * avança — o domínio congela e retoma com o tempo que faltava.
  */
 export function useBabidiDomainExpansion({
@@ -62,16 +68,15 @@ export function useBabidiDomainExpansion({
   setDelicia,
   charges,
   chargesMax,
+  playerSize,
 }: BabidiDomainExpansionProps): BabidiDomainExpansionApi {
   const [active, setActive] = useState(false);
   const [shattering, setShattering] = useState(false);
   const [machineGama, setMachineGama] = useState<MachineGamaState>(null);
   const [machineGamaShield, setMachineGamaShield] = useState(0);
-  const [machineGamaControl, setMachineGamaControl] = useState(false);
   const activeRef = useRef(false);
   const { isMenuOpen, isMenuOpenRef } = useMenuPause();
   const timers = usePausableTimers(isMenuOpen);
-  const animRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const chargesRef = useLatestRef(charges);
   const chargesMaxRef = useLatestRef(chargesMax);
@@ -89,11 +94,32 @@ export function useBabidiDomainExpansion({
     extraCancel: () => !activeRef.current,
   });
 
+  /** O jogador entrou no Machine Gama: a entidade solta vira a forma dele. */
+  const takeControl = useStableCallback((x: number, y: number) => {
+    setMachineGama(null);
+    setPlayer((p) => ({
+      ...p,
+      x,
+      y,
+      velY: 0,
+      state: "idle",
+      machineGamaControl: true,
+    }));
+  });
+
+  const { startBoarding, cancelBoarding } = useMachineGamaBoarding({
+    player,
+    setPlayer,
+    setMachineGama,
+    onBoarded: takeControl,
+    freezeActionsUntilRef,
+    isPausedRef: isMenuOpenRef,
+    battleEndedRef,
+    playerSize,
+  });
+
   const breakMachineGama = useCallback(() => {
-    if (animRef.current) {
-      clearInterval(animRef.current);
-      animRef.current = null;
-    }
+    cancelBoarding();
     setMachineGama((prev) => (prev ? { ...prev, state: "exploding" } : prev));
     shieldRef.current = 0;
     setMachineGamaShield(0);
@@ -103,7 +129,7 @@ export function useBabidiDomainExpansion({
     timers.schedule(() => {
       setMachineGama(null);
     }, 1200);
-  }, [setPlayer, shieldRef, timers]);
+  }, [cancelBoarding, setPlayer, shieldRef, timers]);
 
   const press = useCallback(() => {
     if (activeRef.current) return;
@@ -119,46 +145,8 @@ export function useBabidiDomainExpansion({
     setMachineGamaShield(machineGamaHp);
     shieldRef.current = machineGamaHp;
 
-    // Bloqueia controles durante a animação de entrada.
-    freezeActionsUntilRef.current = Date.now() + 4000;
-
-    startSpecialIntro(
-      "babidi",
-      () => {
-        // playSound("domainExpansion");
-      },
-      "domainExpansion",
-    );
-
-    // Machine Gama surge da esquerda em walk e se aproxima do jogador.
-    const groundY = player.groundY;
-    const targetX = player.x;
-    setMachineGama({ x: -120, y: groundY, state: "walk" });
-
-    if (animRef.current) clearInterval(animRef.current);
-    animRef.current = setInterval(() => {
-      if (isMenuOpenRef.current) return;
-      setMachineGama((prev) => {
-        if (!prev) return prev;
-        if (prev.state === "walk") {
-          const nextX = prev.x + 6;
-          if (nextX >= targetX - 60) {
-            // Ao chegar perto, troca para entering e faz o jogador pular.
-            setPlayer((p) => ({ ...p, state: "jump" }));
-            return { ...prev, x: targetX - 60, state: "entering" };
-          }
-          return { ...prev, x: nextX };
-        }
-        if (prev.state === "entering") {
-          // Após a animação de entrada, fica idle.
-          setTimeout(() => {
-            setMachineGama((p) => (p ? { ...p, state: "idle" } : p));
-          }, 800);
-          return prev;
-        }
-        return prev;
-      });
-    }, 50);
+    // A coreografia começa quando a apresentação da habilidade sai da tela.
+    startSpecialIntro("babidi", startBoarding, "domainExpansion");
 
     // Duração do domínio: 8s. Ao fim, o domínio se desfaz (shattering), mas o
     // Machine Gama permanece em batalha em vez de desaparecer.
@@ -168,10 +156,6 @@ export function useBabidiDomainExpansion({
         activeRef.current = false;
         setActive(false);
         setShattering(false);
-        // Babidi desaparece e o jogador passa a controlar o Machine Gama.
-        setMachineGama(null);
-        setMachineGamaControl(true);
-        setPlayer((p) => ({ ...p, machineGamaControl: true, state: "idle" }));
       }, 1500);
     }, 8000);
   }, [
@@ -180,20 +164,11 @@ export function useBabidiDomainExpansion({
     chargesMaxRef,
     setDeliciaRef,
     startSpecialIntro,
-    freezeActionsUntilRef,
-    player,
-    setPlayer,
+    startBoarding,
     playerMaxHp,
     shieldRef,
-    isMenuOpenRef,
     timers,
   ]);
-
-  useEffect(() => {
-    return () => {
-      if (animRef.current) clearInterval(animRef.current);
-    };
-  }, []);
 
   return {
     domainExpansionActive: active,
@@ -204,6 +179,6 @@ export function useBabidiDomainExpansion({
     machineGamaShield,
     machineGamaShieldRef: shieldRef,
     breakMachineGama,
-    machineGamaControl,
+    machineGamaControl: !!player.machineGamaControl,
   };
 }

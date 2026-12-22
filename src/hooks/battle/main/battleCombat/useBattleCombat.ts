@@ -1332,6 +1332,7 @@ export function useBattleCombat({
     setDelicia: battle.setDelicia,
     charges: battle.delicia,
     chargesMax: battle.hitsToSpecial,
+    playerSize: PLAYER_SIZE,
   });
 
   machineGamaBreakRef.current = babidiBreakMachineGama;
