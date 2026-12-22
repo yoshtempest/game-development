@@ -1,5 +1,6 @@
 import { YVEL_WEAPON_SWITCH_MANA_COST } from "@/gameRules/battle/mana";
 import { WeaponSwitchButton } from "@/components/Game/Battle/Buttons/WeaponSwitch";
+import { GrabWeaponButton } from "@/components/Game/Battle/Buttons/Yvel/GrabWeapon";
 import { ThrowWeaponButton } from "@/components/Game/Battle/Buttons/Yvel/ThrowWeapon";
 import type { AbilityGroupProps } from "./types";
 
@@ -11,7 +12,8 @@ export function YvelGroup({
   isLocked,
   battleMana,
 }: AbilityGroupProps) {
-  const { player, switchWeapon, yvelWeapon, yvelBladeWorks, yvelThrow } = scene;
+  const { player, switchWeapon, yvelWeapon, yvelBladeWorks, yvelThrow, yvelFalling } =
+    scene;
   if (player.character !== "yvel" || isLocked("weaponSwitch")) return null;
 
   const weaponSwitchDisabled =
@@ -40,6 +42,17 @@ export function YvelGroup({
     });
   }
 
+  // Só existe slot enquanto há arma ao alcance: é o último da lista do Yvel e o
+  // domínio, que vem depois, está em uso nessa hora.
+  const { reachable } = yvelFalling;
+  if (reachable) {
+    abilitySlotsRef.current.push({
+      click: yvelFalling.grab,
+      disabled: controlsDisabled,
+      hold: false,
+    });
+  }
+
   return (
     <>
       <WeaponSwitchButton
@@ -53,6 +66,13 @@ export function YvelGroup({
           remaining={yvelThrow.remaining}
           disabled={throwDisabled}
           onClick={yvelThrow.press}
+        />
+      )}
+      {reachable && (
+        <GrabWeaponButton
+          weapon={reachable.weapon}
+          disabled={controlsDisabled}
+          onClick={yvelFalling.grab}
         />
       )}
     </>

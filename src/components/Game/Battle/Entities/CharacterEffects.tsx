@@ -36,6 +36,7 @@ export function BattleCharacterEffects({
   kamehameha = null,
   granReyCeroEffect = null,
   yvelThrownWeapon = null,
+  yvelFallingWeapons = [],
 }: Props) {
   return (
     <>
@@ -99,6 +100,16 @@ export function BattleCharacterEffects({
           battleScaleY={battleScaleY}
         />
       )}
+
+      {yvelFallingWeapons.map((item) => (
+        <ThrownWeapon
+          key={item.id}
+          thrown={item}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      ))}
 
       {yvelThrownWeapon && (
         <ThrownWeapon

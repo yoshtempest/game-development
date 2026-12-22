@@ -1,15 +1,17 @@
 import { YVEL_WEAPON_ART } from "@/data/characters/yvel/yvelWeaponArt";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
-import type { YvelThrownWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
+import type { YvelWeapon } from "@/data/characters/yvel/yvelWeapons";
 
 type Props = {
-  thrown: YvelThrownWeapon;
+  /** Arma arremessada, caindo do céu ou largada no chão. */
+  thrown: { weapon: YvelWeapon; x: number; y: number; spin: number };
   /** Altura do sprite do jogador: a arma voa no tamanho em que era segurada. */
   PLAYER_SIZE: number;
   battleScaleX: number;
   battleScaleY: number;
 };
 
+/** Arma do Yvel solta na arena, fora da mão dele. */
 export function ThrownWeapon({
   thrown,
   PLAYER_SIZE,

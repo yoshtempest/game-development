@@ -28,6 +28,7 @@ import { useNatsukiSpheres } from "@/hooks/battle/player/characters/natsuki/sphe
 import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki/muryokushoExpansion/useMuryokushoExpansion";
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import { useYvelFallingWeapons } from "@/hooks/battle/player/characters/yvel/fallingWeapons/useYvelFallingWeapons";
 import { useYvelThrowWeapon } from "@/hooks/battle/player/characters/yvel/throwWeapon/useYvelThrowWeapon";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
@@ -1224,6 +1225,16 @@ export function useBattleCombat({
     areaHit: handleAbilityAreaHit,
   });
 
+  const yvelFalling = useYvelFallingWeapons({
+    active: yvelBladeWorks.active,
+    player,
+    weapon: yvelWeapon,
+    equipWeapon: equipYvelWeapon,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    playSound,
+  });
+
   /**
    * Botão de troca do Yvel. Dentro da janela do Unlimited Blade Works ele abre
    * o arsenal (sem mana e sem carga de Expansão — o domínio já foi pago com a
@@ -1642,6 +1653,7 @@ export function useBattleCombat({
     domainBurstActive: domainBurstActive || yvelBladeWorks.introActive,
     yvelBladeWorks,
     yvelThrow,
+    yvelFalling,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,
