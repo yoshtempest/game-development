@@ -31,6 +31,7 @@ type Deps = {
   extraPunchSprite: EntitiesProps["extraPunchSprite"];
   drikaArm: EntitiesProps["weapon"];
   yvelWeapon: EntitiesProps["weapon"];
+  yvelThrownWeapon: EntitiesProps["yvelThrownWeapon"];
   sigiloPhase: EntitiesProps["sigiloPhase"];
   vastolordActive: boolean;
   transformationFrame: EntitiesProps["transformationFrame"];
@@ -101,6 +102,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
+    yvelThrownWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
@@ -165,6 +167,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       extraPunches,
       extraPunchSprite,
       weapon: player.character === "drika" ? drikaArm : yvelWeapon,
+      yvelThrownWeapon,
       sigiloPhase: player.character === "drika" ? sigiloPhase : undefined,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
       transformationFrame,
@@ -229,6 +232,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       extraPunches,
       extraPunchSprite,
       drikaArm,
+      yvelThrownWeapon,
       yvelWeapon,
       sigiloPhase,
       vastolordActive,

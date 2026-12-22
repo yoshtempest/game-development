@@ -33,6 +33,7 @@ type SceneSlice = Pick<
   | "samuelWeapon"
   | "grimoirePress"
   | "yvelBladeWorks"
+  | "yvelThrow"
   | "openSigilo"
   | "sphere"
   | "bluePress"

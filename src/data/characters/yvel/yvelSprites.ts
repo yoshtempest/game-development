@@ -68,6 +68,8 @@ const YVEL_STATE_SPRITES: Partial<Record<PlayerState, YvelSprite>> = {
   kick: "kickOne",
   lowKick: "kickOne",
   airKick: "kickTwo",
+  throwArm: "throw",
+  copyArm: "copying",
 };
 
 const WINDUP_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([

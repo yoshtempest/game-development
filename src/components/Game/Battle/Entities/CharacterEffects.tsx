@@ -6,6 +6,7 @@ import { EmatronClone } from "./Ematron/Clone";
 import { GenkiDama } from "./Ematron/GenkiDama";
 import { Kamehameha } from "./Ematron/Kamehameha";
 import { GranReyCero } from "./Marshadow/GranReyCero";
+import { ThrownWeapon } from "./Yvel/ThrownWeapon";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
 import type { BattleEntitiesProps } from "./types";
 
@@ -34,6 +35,7 @@ export function BattleCharacterEffects({
   vastolordLaser = null,
   kamehameha = null,
   granReyCeroEffect = null,
+  yvelThrownWeapon = null,
 }: Props) {
   return (
     <>
@@ -93,6 +95,15 @@ export function BattleCharacterEffects({
       {kamehameha && player.character === "ematron" && (
         <Kamehameha
           effect={kamehameha}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {yvelThrownWeapon && (
+        <ThrownWeapon
+          thrown={yvelThrownWeapon}
+          PLAYER_SIZE={PLAYER_SIZE}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />
