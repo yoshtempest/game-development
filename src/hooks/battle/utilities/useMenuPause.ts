@@ -2,6 +2,7 @@ import { type RefObject } from "react";
 
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
+import { useOnline } from "@/contexts/OnlineContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 type MenuPause = {
@@ -25,6 +26,9 @@ type MenuPause = {
  * Blade Works) entra aqui de propósito: ela precisa do mesmo congelamento do
  * menu (IA, ticks, sons, prazos estendidos pelo `useMenuPauseShift`).
  *
+ * Em sala online o menu NÃO pausa (issue #624): a luta também é do outro
+ * jogador. O seletor continua pausando porque só a Expansão de Domínio o usa.
+ *
  * A pausa que interrompe a batalha de verdade (vitória, derrota, cutscene,
  * rewind) é o `isPaused` amplo do `useScene`: ela cancela tudo.
  */
@@ -32,7 +36,10 @@ export function useMenuPause(): MenuPause {
   const { isNavOpen } = useNavbar();
   const { isBattleNavOpen, isSelectorPauseOpen } = useBattleNavbar();
 
-  const isMenuOpen = isNavOpen || isBattleNavOpen || isSelectorPauseOpen;
+  const { connected } = useOnline();
+
+  const isMenuOpen =
+    (!connected && (isNavOpen || isBattleNavOpen)) || isSelectorPauseOpen;
   const isMenuOpenRef = useLatestRef(isMenuOpen);
 
   return { isMenuOpen, isMenuOpenRef };

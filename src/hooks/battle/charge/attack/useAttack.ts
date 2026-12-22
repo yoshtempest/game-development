@@ -1,6 +1,7 @@
 import type { Props } from "./types";
 import { useState, useRef, useEffect } from "react";
 import { useChargeParticles } from "@/hooks/battle/charge/useParticles";
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { useChargeDash } from "@/hooks/battle/charge/dash/useDash";
 import { CHARGE_TIME } from "@/data/battle/charge";
 import {
@@ -92,6 +93,7 @@ export function useChargeAttack(props: Props) {
    * efeito; o teto `YVEL_CHARGE_FREEZE_MAX_MS` cobre o caso de segurar
    * indefinidamente.
    */
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const freezesWorld = player.character === "yvel";
 
   function unfreezeWorld() {
@@ -114,7 +116,7 @@ export function useChargeAttack(props: Props) {
     playSound("chargingAttack", true);
     logPlay("chargingAttack", true);
     setPlayerState("charging");
-    if (freezesWorld) {
+    if (freezesWorld && freezeAllowedRef.current) {
       timeRef.current = applyTime(
         timeRef.current,
         freezeWorldSpec(YVEL_CHARGE_FREEZE_TIME_ID, YVEL_CHARGE_FREEZE_MAX_MS),
