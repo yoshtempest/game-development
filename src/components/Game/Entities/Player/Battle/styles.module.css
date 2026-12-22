@@ -17,6 +17,11 @@
   animation: atomicFlash 400ms linear;
 }
 
+/* Mesma duração de `FORM_FLASH_MS`. */
+.formFlash {
+  animation: formFlash 400ms ease-out;
+}
+
 .mugetsuBlinkOut {
   animation: mugetsuBlinkOut 300ms linear forwards;
 }
@@ -40,6 +45,18 @@
   60% {
     opacity: 1;
     filter: brightness(1.4);
+  }
+}
+
+/* Silhueta branca segura metade do tempo e depois revela a forma nova. */
+@keyframes formFlash {
+  0%,
+  50% {
+    filter: brightness(0) invert(1);
+  }
+
+  100% {
+    filter: brightness(1) invert(0);
   }
 }
 

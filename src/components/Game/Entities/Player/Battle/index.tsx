@@ -1,6 +1,7 @@
 import styles from "./styles.module.css";
 import type { PlayerBattleProps } from "./types";
 import { useBattleSprite } from "./hooks/useBattleSprite";
+import { useFormFlash } from "./hooks/useFormFlash";
 import { useHonoredRotation } from "./hooks/useHonoredRotation";
 import { useSrGuaxinimSeeingSound } from "./hooks/useSrGuaxinimSeeingSound";
 import { getPlayerDimensions } from "./utils/getPlayerDimensions";
@@ -76,9 +77,11 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   const showFlipped = isGrabbed && grabFlipped;
 
+  const formFlash = useFormFlash(character, weapon);
+
   const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
     character,
-    state,
+    state: formFlash ? "idle" : state,
     weapon,
     form,
     transformationFrame,
@@ -139,6 +142,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
   const spriteClassName = [
     blink.className,
     atomicFlash ? styles.atomicFlash : "",
+    formFlash ? styles.formFlash : "",
     mugetsuBlink === "out" ? styles.mugetsuBlinkOut : "",
     mugetsuBlink === "in" ? styles.mugetsuBlinkIn : "",
     toxicPlaceholder ? styles.babidiToxicPlaceholder : "",
