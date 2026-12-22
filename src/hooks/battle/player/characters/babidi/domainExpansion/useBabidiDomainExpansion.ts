@@ -14,7 +14,7 @@ export type MachineGamaState = {
   x: number;
   y: number;
   state:
-    "walk" | "entering" | "idle" | "attack" | "run" | "falling" | "exploding";
+    "walk" | "entering" | "idle" | "attack" | "run" | "falling" | "exploding" | "shattered";
 } | null;
 
 export type BabidiDomainExpansionApi = {
@@ -47,6 +47,8 @@ export type BabidiDomainExpansionProps = {
   chargesMax: number;
   /** Tamanho do sprite do personagem (o Machine Gama é um múltiplo dele). */
   playerSize: number;
+  /** Explosão final do Machine Gama, no ponto em que ele estava. */
+  onBlast: (at: { x: number; y: number }) => void;
 };
 
 /**
@@ -73,6 +75,7 @@ export function useBabidiDomainExpansion({
   charges,
   chargesMax,
   playerSize,
+  onBlast,
 }: BabidiDomainExpansionProps): BabidiDomainExpansionApi {
   const [active, setActive] = useState(false);
   const [shattering, setShattering] = useState(false);
@@ -155,15 +158,23 @@ export function useBabidiDomainExpansion({
       }));
     }
 
+    const at = riding ? player : machineGama;
+    const blastAt = at ? { x: at.x, y: at.y } : null;
     timers.schedule(() => {
-      explodingRef.current = false;
-      setMachineGama(null);
+      // Explosão final: dano em área e o sprite vira estilhaços (issue #710).
+      setMachineGama((prev) => (prev ? { ...prev, state: "shattered" } : prev));
+      if (blastAt && !battleEndedRef.current) onBlast(blastAt);
+      timers.schedule(() => {
+        explodingRef.current = false;
+        setMachineGama(null);
+      }, BabidiDomainConstants.SHATTER_MS);
     }, BabidiDomainConstants.EXPLOSION_MS);
   });
 
   // Deslocamento lateral do salto de saída, enquanto o jogador está no ar.
   const airborne = player.y < player.groundY || player.velY < 0;
-  const exploding = machineGama?.state === "exploding";
+  const exploding =
+    machineGama?.state === "exploding" || machineGama?.state === "shattered";
   useEffect(() => {
     if (!exploding || !airborne) return;
     const id = setInterval(() => {
