@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 import { TransformationAura } from "@/components/Game/Battle/Effects/TransformationAura";
 import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
-import { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
 import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";
 import Talking from "@/components/Game/Interactions/Talking";
 import { YvelArsenal } from "@/components/Game/Battle/YvelArsenal";
@@ -28,7 +27,6 @@ type Props = {
   battlePaused: boolean;
   battleModalsProps: ComponentProps<typeof BattleModals>;
   abilitiesProps: ComponentProps<typeof BattleAbilities>;
-  babidiMachineGama: ComponentProps<typeof BabidiMachineGama>["machineGama"];
   isTraining: boolean;
   navigate: (n: number) => void;
   cutsceneOpen: boolean;
@@ -58,7 +56,6 @@ export function BattleSceneOverlays({
   battlePaused,
   battleModalsProps,
   abilitiesProps,
-  babidiMachineGama,
   isTraining,
   navigate,
   cutsceneOpen,
@@ -86,7 +83,6 @@ export function BattleSceneOverlays({
 
       <BattleAbilities {...abilitiesProps} />
 
-      <BabidiMachineGama machineGama={babidiMachineGama} />
       {isTraining && <TrainingOverlay onLeave={() => navigate(-1)} />}
 
       {cutsceneOpen && cutsceneDialogue && (

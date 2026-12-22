@@ -3,7 +3,6 @@ import type { Props as EntitiesProps } from "@/components/Game/Battle/Entities/t
 import type { BattleEntitiesBattle } from "@/components/Game/Battle/Entities/types";
 import type { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import type { ChargeParticles } from "@/components/Game/Battle/Effects/ChargeParticles";
-import type { BabidiMachineGama } from "@/components/Game/Battle/Entities/Babidi/MachineGama";
 import type { DamageNumbers } from "@/components/Game/Battle/Effects/DamageNumbers";
 
 /**
@@ -70,7 +69,6 @@ export type RemoteSceneVisuals = {
   target: { x: number; y: number; height: number };
   sigilo: { pentagramVisible: boolean; selectedArmIcon: string | null };
   charge: Omit<ComponentProps<typeof ChargeParticles>, "playerX" | "playerY">;
-  machineGama: ComponentProps<typeof BabidiMachineGama>["machineGama"];
   /** HP e nick do remetente: barra do parceiro no HUD do 2v1 (#548). */
   vitals: { hp: number; maxHp: number; name: string };
   /**

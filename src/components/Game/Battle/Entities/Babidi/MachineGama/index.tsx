@@ -1,12 +1,29 @@
+import { getPlayerDimensions } from "@/components/Game/Entities/Player/Battle/utils/getPlayerDimensions";
+import { BabidiDomainConstants } from "@/data/characters/babidi";
 import type { MachineGamaState } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { npcPathProjectile, playerAbilityPath } from "@/utils/paths";
 
 type Props = {
   machineGama: MachineGamaState;
+  PLAYER_SIZE: number;
+  battleScaleX: number;
+  battleScaleY: number;
 };
 
-export function BabidiMachineGama({ machineGama }: Props) {
+/** Machine Gama sozinho na arena, no mesmo tamanho da forma controlada. */
+export function BabidiMachineGama({
+  machineGama,
+  PLAYER_SIZE,
+  battleScaleX,
+  battleScaleY,
+}: Props) {
   if (!machineGama) return null;
+
+  const size =
+    getPlayerDimensions(PLAYER_SIZE).height *
+    BabidiDomainConstants.MACHINE_GAMA_SCALE;
+  const left = machineGama.x * battleScaleX;
+  const top = machineGama.y * battleScaleY;
 
   return (
     <>
@@ -32,11 +49,11 @@ export function BabidiMachineGama({ machineGama }: Props) {
         )}
         style={{
           position: "absolute",
-          left: machineGama.x,
-          top: machineGama.y,
+          left,
+          top,
           transform: "translate(-50%, -100%)",
-          width: 200,
-          height: 200,
+          width: size,
+          height: size,
           // O sprite muda de proporção por estado (laser é largo, idle é quase
           // quadrado): `contain` evita esticar o WebP na caixa fixa.
           objectFit: "contain",
@@ -60,8 +77,8 @@ export function BabidiMachineGama({ machineGama }: Props) {
             src={npcPathProjectile("/explosion.webp")}
             style={{
               position: "absolute",
-              left: machineGama.x + Math.cos((i / 8) * Math.PI * 2) * 60,
-              top: machineGama.y + Math.sin((i / 8) * Math.PI * 2) * 60,
+              left: left + Math.cos((i / 8) * Math.PI * 2) * 60,
+              top: top + Math.sin((i / 8) * Math.PI * 2) * 60,
               width: 60,
               height: 60,
               zIndex: 16,
