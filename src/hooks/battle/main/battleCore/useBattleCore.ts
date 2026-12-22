@@ -13,7 +13,10 @@ import { useGrabThrow } from "@/hooks/battle/throw/useGrabThrow";
 import { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
 import { useYvelWeaponSwitch } from "@/hooks/battle/player/characters/yvel/useYvelWeaponSwitch";
 import { useSamuelGrimoire } from "@/hooks/battle/player/characters/samurion/useGrimoire";
-import { useCooldownPauseTick } from "@/hooks/battle/utilities/useCooldowns";
+import {
+  ABILITY_COOLDOWN_TICK_MS,
+  useCooldownPauseTick,
+} from "@/hooks/battle/utilities/useCooldowns";
 import {
   BATTLE_LIMITS,
   BLOCK_ATTACK_PUSH_DISTANCE,
@@ -269,6 +272,17 @@ export function useBattleCore({
     readyAtRef: fishingNetReadyAtRef,
     isPausedRef,
   });
+
+  // Sem este countdown o restante ficava parado no valor inicial e a rede só
+  // podia ser usada uma vez por batalha.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!fishingNetCooldownTick()) return;
+      const left = (fishingNetReadyAtRef.current - Date.now()) / 1000;
+      setFishingNetRemaining(Math.max(0, left));
+    }, ABILITY_COOLDOWN_TICK_MS);
+    return () => clearInterval(id);
+  }, [fishingNetCooldownTick]);
 
   /** +1 stack de VastolordLaser ao derrotar um inimigo com a forma ativa. */
   const addVastolordLaserChargeRef = useRef<() => void>(() => {});
@@ -881,7 +895,6 @@ export function useBattleCore({
     fishingNetPushTimerRef,
     fishingNetRemaining,
     fishingNetReadyAtRef,
-    fishingNetCooldownTick,
     addVastolordLaserChargeRef,
     alfaIntroFiredRef,
     isDragging,
