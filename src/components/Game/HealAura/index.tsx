@@ -1,3 +1,5 @@
+import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { effectsPath } from "@/utils/paths";
 
 import styles from "./styles.module.css";
@@ -15,9 +17,15 @@ type Props = {
  * A Conversão de Energia do Natsuki tem efeito próprio (`HealEffect`).
  */
 export function HealAura({ loop = false }: Props) {
+  // A poção é usada com o inventário aberto por cima do jogo: a animação espera
+  // o menu fechar para não acabar escondida atrás dele.
+  const { isNavOpen } = useNavbar();
+  const { isBattleNavOpen } = useBattleNavbar();
+  const paused = isNavOpen || isBattleNavOpen;
+
   return (
     <span
-      className={`${styles.aura} ${loop ? styles.loop : ""}`}
+      className={`${styles.aura} ${loop ? styles.loop : ""} ${paused ? styles.paused : ""}`}
       aria-hidden
     >
       <img

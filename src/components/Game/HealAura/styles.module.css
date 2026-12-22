@@ -35,6 +35,11 @@
   animation-iteration-count: infinite;
 }
 
+.paused .first,
+.paused .second {
+  animation-play-state: paused;
+}
+
 @keyframes healAuraFirst {
   0% {
     opacity: 0;
