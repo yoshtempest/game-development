@@ -287,7 +287,9 @@ export function usePlayerBattle({
 
       if (onHalfHeal) onHalfHeal();
 
-      resetCooldownRef(PLAYER_BASIC_COOLDOWN, playerCooldown);
+      if (!options?.keepCooldown) {
+        resetCooldownRef(PLAYER_BASIC_COOLDOWN, playerCooldown);
+      }
     },
     [
       isEnding,

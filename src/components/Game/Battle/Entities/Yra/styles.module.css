@@ -16,6 +16,48 @@
   transform: translate(-50%, -100%);
 }
 
+/* Atrás da Yra, que está em 10: dá para saber qual das duas é a de verdade. */
+.clone {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.cloneSprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: brightness(0.75) saturate(0.7);
+  transition: opacity ease-out;
+}
+
+.smoke {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #ffffff 0,
+    rgb(225 230 240 / 90%) 55%,
+    transparent 100%
+  );
+  animation: yraCloneSmoke ease-out forwards;
+}
+
+@keyframes yraCloneSmoke {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
 /* Atrás da Yra: a água da pose dela cobre o começo do jato. */
 .beam {
   position: absolute;

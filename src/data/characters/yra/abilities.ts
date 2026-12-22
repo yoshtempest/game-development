@@ -61,5 +61,11 @@ export const YRA_ACTIVE_ABILITIES: ActiveAbility[] = [
     "Preparar > Misturar > Conjurar",
     `Um vórtice arremessa o inimigo mais próximo para cima e causa ${YRA_SPELLS.yraVortex.damage}x o ataque básico.`,
   ),
+  sealSpell(
+    "yraClone",
+    "Clone de Sombra",
+    "Preparar > Misturar > Preparar",
+    `Kagebunshin no Jutsu: cria um clone que luta sozinho por ${YraConstants.CLONE_MS / 1000}s. Ele se aproxima do inimigo mais próximo e arremessa uma lâmina d'água por segundo, com ${YRA_SPELLS.yraClone.damage}x o ataque básico.`,
+  ),
   domainBurstAbility("yra"),
 ];

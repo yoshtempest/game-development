@@ -2,6 +2,7 @@ import { YraSealButton } from "@/components/Game/Battle/Buttons/Yra/Seal";
 import { getActiveAbility } from "@/data/characters/abilities";
 import type { YraSpellId } from "@/data/characters/yra/seals";
 import {
+  yraClonePath,
   yraSkillPath,
   yraStampPath,
 } from "@/utils/paths/characters/yra/yraSkillPath";
@@ -14,6 +15,7 @@ const SPELL_IMAGES: Record<YraSpellId, string> = {
   yraCage: yraSkillPath("cage"),
   yraPortal: yraSkillPath("portal"),
   yraVortex: yraSkillPath("vortex"),
+  yraClone: yraClonePath("idle"),
 };
 
 /** Botões da Yra: "Preparar" e, com os selos abertos, as opções deles. */
@@ -63,7 +65,7 @@ export function YraGroup({
           title={
             option.spell
               ? (getActiveAbility("yra", option.spell)?.name ?? option.label)
-              : "Misturar: abre Portal e Vórtice"
+              : "Misturar: abre Portal, Vórtice e Clone de Sombra"
           }
           image={
             option.spell ? SPELL_IMAGES[option.spell] : yraStampPath("mix")

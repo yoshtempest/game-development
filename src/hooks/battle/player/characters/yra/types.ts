@@ -12,6 +12,7 @@ import type {
 } from "@/gameRules/battle/characters/yra/sealEffects";
 import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { BabidiPortal } from "@/legacy/babidiPortals/types";
+import type { BasicHitOptions } from "@/utils/types/battle/basicHitOptions";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { PlaySound } from "@/utils/types/audio";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
@@ -60,6 +61,7 @@ export type YraSealsProps = YraPortalsProps & {
     y: number,
     radius: number,
     multiplier: number,
+    options?: BasicHitOptions,
   ) => void;
   /** Colisão da lâmina do ataque básico: resolve o dano básico. */
   onBasicHit: (target: YraEnemy) => void;

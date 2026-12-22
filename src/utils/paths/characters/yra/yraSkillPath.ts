@@ -17,6 +17,14 @@ export function yraSkillPath(file: keyof typeof YRA_SKILL_FILES): string {
   return playerPath(`${BASE}/${YRA_SKILL_FILES[file]}.webp`);
 }
 
+/** Clone de sombra: usa as artes da própria Yra. */
+export function yraClonePath(pose: "idle" | "walk" | "throw"): string {
+  if (pose === "throw") return yraStampPath("mix");
+  return playerPath(
+    `/yra/movement/${pose === "walk" ? "movingRight" : "right"}.webp`,
+  );
+}
+
 export type YraStamp =
   | "preparing"
   | "canalizating"

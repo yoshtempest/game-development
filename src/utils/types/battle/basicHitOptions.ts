@@ -30,6 +30,12 @@ export type BasicHitOptions = {
    */
   keepPose?: boolean;
   /**
+   * Não reinicia a recarga do ataque básico: quem bateu não foi o jogador (o
+   * clone de sombra da Yra), e o golpe dele não pode engolir o próximo ataque
+   * dela. Ausente = reinicia.
+   */
+  keepCooldown?: boolean;
+  /**
    * Chamado depois que o golpe passou pelo prelúdio (cegueira, bloqueio,
    * confusão) e o dano foi aplicado no NPC principal. É o gancho para debuff
    * que só pode pegar quando o golpe conecta de fato — por isso não é

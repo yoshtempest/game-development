@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { getPlayerDimensions } from "@/components/Game/Entities/Player/Battle/utils/getPlayerDimensions";
 import { YraConstants as C } from "@/data/characters/yra/seals";
 import {
   getBeamReveal,
@@ -7,19 +8,28 @@ import {
 } from "@/gameRules/battle/characters/yra/sealEffects";
 import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
 import { BabidiPortalConstants } from "@/legacy/babidiPortals/constants";
-import { yraSkillPath } from "@/utils/paths/characters/yra/yraSkillPath";
+import {
+  yraClonePath,
+  yraSkillPath,
+} from "@/utils/paths/characters/yra/yraSkillPath";
 
 import styles from "./styles.module.css";
 
 type Props = {
   visual: YraVisual;
+  PLAYER_SIZE: number;
   battleScaleX: number;
   battleScaleY: number;
 };
 
 type EffectProps = Omit<Props, "visual"> & { effect: YraEffect };
 
-function SealEffect({ effect, battleScaleX, battleScaleY }: EffectProps) {
+function SealEffect({
+  effect,
+  PLAYER_SIZE,
+  battleScaleX,
+  battleScaleY,
+}: EffectProps) {
   switch (effect.kind) {
     case "blade": {
       const diagonal = effect.angle >= C.BLADE_DIAGONAL_FROM_DEG;
@@ -87,11 +97,50 @@ function SealEffect({ effect, battleScaleX, battleScaleY }: EffectProps) {
           }}
         />
       );
+    case "clone": {
+      const { height } = getPlayerDimensions(PLAYER_SIZE);
+      const leaving = effect.ageMs >= C.CLONE_MS - C.CLONE_SMOKE_MS;
+      const smokeStyle = { animationDuration: `${C.CLONE_SMOKE_MS}ms` };
+      return (
+        <div
+          className={styles.clone}
+          style={{
+            left: effect.x * battleScaleX,
+            top: effect.y * battleScaleY,
+            width: height,
+            height,
+          }}
+        >
+          <img
+            className={styles.cloneSprite}
+            src={yraClonePath(effect.pose)}
+            alt=""
+            style={{
+              transform: `scaleX(${effect.dir})`,
+              // Some dentro da fumaça de saída.
+              opacity: leaving ? 0 : 1,
+              transitionDuration: `${C.CLONE_SMOKE_MS}ms`,
+            }}
+          />
+          <div
+            // Elemento novo na saída: a animação da fumaça recomeça do zero.
+            key={leaving ? "leaving" : "arriving"}
+            className={styles.smoke}
+            style={smokeStyle}
+          />
+        </div>
+      );
+    }
   }
 }
 
 /** Portais e magias da Yra na arena. */
-export function YraEffects({ visual, battleScaleX, battleScaleY }: Props) {
+export function YraEffects({
+  visual,
+  PLAYER_SIZE,
+  battleScaleX,
+  battleScaleY,
+}: Props) {
   return (
     <>
       {visual.portals.map((portal) => (
@@ -111,6 +160,7 @@ export function YraEffects({ visual, battleScaleX, battleScaleY }: Props) {
         <SealEffect
           key={effect.id}
           effect={effect}
+          PLAYER_SIZE={PLAYER_SIZE}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

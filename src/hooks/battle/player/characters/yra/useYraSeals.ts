@@ -11,6 +11,8 @@ import {
   getNearestYraTarget,
   isBeamPulse,
   moveBlade,
+  stepClone,
+  type YraBlade,
   type YraEffect,
   type YraEnemy,
 } from "@/gameRules/battle/characters/yra/sealEffects";
@@ -25,6 +27,7 @@ import {
   isPlayerParalyzed,
 } from "@/gameRules/battle/status/statusEffects";
 import { clampX } from "@/gameRules/movement/clampX";
+import type { BasicHitOptions } from "@/utils/types/battle/basicHitOptions";
 import {
   YRA_SEAL_MENUS,
   YRA_SPELLS,
@@ -43,6 +46,16 @@ import type {
 
 /** Pose em curso. Com `option`, ela canaliza e o selo sai quando terminar. */
 type Pose = { leftMs: number; option: YraSealOption | null };
+
+/**
+ * Golpe do clone: quem bate é ele, então não mexe na pose nem na recarga do
+ * ataque da Yra, e não enche a barra sozinho.
+ */
+const CLONE_HIT: BasicHitOptions = {
+  grantCharge: false,
+  keepPose: true,
+  keepCooldown: true,
+};
 
 const NO_TARGET_REASON = "Nenhum inimigo ao alcance.";
 
@@ -157,7 +170,11 @@ export function useYraSeals({
     };
   }
 
-  function hit(spell: YraSpellId, targets: readonly YraEnemy[]) {
+  function hit(
+    spell: YraSpellId,
+    targets: readonly YraEnemy[],
+    options?: BasicHitOptions,
+  ) {
     const struck: YraEnemy[] = [];
     for (const enemy of targets) {
       // O golpe é de área e já pega quem está colado; repetir dobraria o dano.
@@ -172,6 +189,7 @@ export function useYraSeals({
         enemy.y,
         C.HIT_CLUSTER_PX,
         YRA_SPELLS[spell].damage,
+        options,
       );
     }
     if (struck.length > 0) playSound("impact");
@@ -179,7 +197,24 @@ export function useYraSeals({
 
   // ── Magias em cena ────────────────────────────────────────────────────────
 
-  function stepEffect(effect: YraEffect): YraEffect | null {
+  /** Lâmina reta saindo da altura das mãos de quem tem os pés em `(x, y)`. */
+  function createBlade(
+    feet: { x: number; y: number },
+    dir: 1 | -1,
+    source: Pick<YraBlade, "basic" | "fromClone">,
+  ): YraBlade {
+    const id = nextIdRef.current++;
+    const x = feet.x + dir * C.BLADE_SPAWN_OFFSET_PX;
+    const y = feet.y - C.HAND_HEIGHT_PX;
+    portals.holdOutPoint(`yra-blade-${id}`, x, y);
+    return { kind: "blade", id, x, y, dir, angle: 0, ...source };
+  }
+
+  /** Avança a magia um tick; `spawn` põe em cena o que ela criar. */
+  function stepEffect(
+    effect: YraEffect,
+    spawn: (created: YraEffect) => void,
+  ): YraEffect | null {
     switch (effect.kind) {
       case "blade": {
         const moved = moveBlade(effect);
@@ -189,6 +224,7 @@ export function useYraSeals({
         const enemy = findBladeHit(blade, enemiesRef.current);
         if (!enemy) return blade;
         if (blade.basic) onBasicHit(enemy);
+        else if (blade.fromClone) hit("yraClone", [enemy], CLONE_HIT);
         else hit("yraBlades", [enemy]);
         return null;
       }
@@ -219,6 +255,13 @@ export function useYraSeals({
         holdEnemy(enemy.id);
         moveEnemy(enemy.id, { y: effect.baseY - getLaunchHeight(ageMs) });
         return { ...effect, ageMs, x: enemy.x };
+      }
+      case "clone": {
+        const stepped = stepClone(effect, enemiesRef.current);
+        if (!stepped) return null;
+        const { clone, throws } = stepped;
+        if (throws) spawn(createBlade(clone, clone.dir, { fromClone: true }));
+        return clone;
       }
     }
   }
@@ -265,6 +308,23 @@ export function useYraSeals({
       case "yraPortal":
         portals.open();
         return [];
+      case "yraClone": {
+        // Surge atrás dela, para não tapar a luta; encostada na borda, à frente.
+        const behind = player.x - dir * C.CLONE_OFFSET_PX;
+        const fits = clampX(behind) === behind;
+        return [
+          {
+            kind: "clone",
+            id: id(),
+            x: fits ? behind : player.x + dir * C.CLONE_OFFSET_PX,
+            y: player.groundY,
+            dir,
+            pose: "idle",
+            ageMs: 0,
+            throwInMs: C.CLONE_SMOKE_MS,
+          },
+        ];
+      }
       case "yraCage":
       case "yraVortex": {
         const target = getNearestYraTarget(player.x, enemiesRef.current);
@@ -302,7 +362,12 @@ export function useYraSeals({
       return;
     }
     battleManaRef.current?.consumeMana(cost);
-    update([...effectsRef.current, ...spawned]);
+    // Um clone por vez: o novo substitui o que ainda estiver em cena.
+    const kept =
+      spell === "yraClone"
+        ? effectsRef.current.filter((e) => e.kind !== "clone")
+        : effectsRef.current;
+    update([...kept, ...spawned]);
     cooldownsRef.current = {
       ...cooldownsRef.current,
       [spell]: applyCooldownReduction(cooldownMs, cooldownReduction),
@@ -326,13 +391,9 @@ export function useYraSeals({
       return false;
     }
     const dir = player.battleDirection === "left" ? -1 : 1;
-    const x = player.x + dir * C.BLADE_SPAWN_OFFSET_PX;
-    const y = player.y - C.HAND_HEIGHT_PX;
-    const id = nextIdRef.current++;
-    portals.holdOutPoint(`yra-blade-${id}`, x, y);
     update([
       ...effectsRef.current,
-      { kind: "blade", id, x, y, dir, angle: 0, basic: true },
+      createBlade(player, dir, { basic: true }),
     ]);
     return true;
   });
@@ -381,7 +442,7 @@ export function useYraSeals({
     tickPose();
     const next: YraEffect[] = [];
     for (const effect of effectsRef.current) {
-      const stepped = stepEffect(effect);
+      const stepped = stepEffect(effect, (created) => next.push(created));
       if (stepped) next.push(stepped);
     }
     update(next);

@@ -3,7 +3,7 @@
  * combinação deles que decide a magia. Distâncias em px da arena.
  */
 
-/** Menu de selos aberto: os quatro primeiros ou os dois que saem do "mix". */
+/** Menu de selos aberto: os quatro primeiros ou os que saem do "mix". */
 export type YraSealMenu = "seals" | "mix";
 
 export type YraSpellId =
@@ -11,7 +11,8 @@ export type YraSpellId =
   | "yraHydroPump"
   | "yraCage"
   | "yraPortal"
-  | "yraVortex";
+  | "yraVortex"
+  | "yraClone";
 
 export type YraSealOption = {
   id: string;
@@ -48,6 +49,12 @@ export const YRA_SEAL_MENUS: Record<YraSealMenu, readonly YraSealOption[]> = {
       pose: "yraConjuration",
       spell: "yraVortex",
     },
+    {
+      id: "mixPreparing",
+      label: "Preparar",
+      pose: "yraPreparing",
+      spell: "yraClone",
+    },
   ],
 };
 
@@ -63,6 +70,8 @@ export const YRA_SPELLS: Record<
   yraCage: { cost: 25, cooldownMs: 12000, damage: 0 },
   yraPortal: { cost: 20, cooldownMs: 4000, damage: 0 },
   yraVortex: { cost: 22, cooldownMs: 9000, damage: 1.6 },
+  /** Por lâmina que o clone arremessa. */
+  yraClone: { cost: 30, cooldownMs: 18000, damage: 0.5 },
 };
 
 export const YraConstants = {
@@ -116,6 +125,17 @@ export const YraConstants = {
   VORTEX_LINGER_MS: 180,
   VORTEX_HEIGHT_PX: 200,
   VORTEX_WIDTH_PX: 200,
+
+  /** Clone de sombra: quanto dura, onde surge e como luta. */
+  CLONE_MS: 10000,
+  CLONE_OFFSET_PX: 70,
+  CLONE_SPEED_PX: 5,
+  /** Distância do inimigo em que ele para de andar e passa a arremessar. */
+  CLONE_RANGE_PX: 260,
+  CLONE_THROW_EVERY_MS: 1000,
+  CLONE_THROW_POSE_MS: 300,
+  /** Fumaça com que ele aparece e some. */
+  CLONE_SMOKE_MS: 450,
 
   /**
    * Folga da trava de quem está preso ou no ar. A trava é renovada a cada

@@ -180,6 +180,7 @@ export function BattleCharacterEffects({
       {yraVisual && (
         <YraEffects
           visual={yraVisual}
+          PLAYER_SIZE={PLAYER_SIZE}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

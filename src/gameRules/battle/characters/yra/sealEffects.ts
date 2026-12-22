@@ -13,6 +13,8 @@ export type YraBlade = {
   angle: number;
   /** Lâmina do ataque básico, e não do selo Conjurar. */
   basic?: boolean;
+  /** Arremessada pelo clone de sombra. */
+  fromClone?: boolean;
 };
 
 export type YraBeam = {
@@ -45,8 +47,21 @@ export type YraVortex = {
   ageMs: number;
 };
 
+export type YraClone = {
+  kind: "clone";
+  id: number;
+  x: number;
+  /** Pés dele. */
+  y: number;
+  dir: 1 | -1;
+  pose: "idle" | "walk" | "throw";
+  ageMs: number;
+  /** Tempo até a próxima lâmina. */
+  throwInMs: number;
+};
+
 /** Magia da Yra em cena: a simulação e o que a arena desenha. */
-export type YraEffect = YraBlade | YraBeam | YraCage | YraVortex;
+export type YraEffect = YraBlade | YraBeam | YraCage | YraVortex | YraClone;
 
 /** O golpe mira o meio do corpo; o `y` do inimigo é o dos pés. */
 function isAtHeight(
@@ -127,4 +142,37 @@ export function getNearestYraTarget(
     if (!best || distance < Math.abs(best.x - x)) best = enemy;
   }
   return best;
+}
+
+/**
+ * Um tick do clone de sombra: ele chega perto do inimigo mais próximo e, dali,
+ * arremessa uma lâmina por vez. `null` = o tempo dele acabou.
+ */
+export function stepClone(
+  clone: YraClone,
+  enemies: readonly YraEnemy[],
+): { clone: YraClone; throws: boolean } | null {
+  const ageMs = clone.ageMs + C.TICK_MS;
+  if (ageMs >= C.CLONE_MS) return null;
+  const throwInMs = Math.max(0, clone.throwInMs - C.TICK_MS);
+  const next: YraClone = { ...clone, ageMs, throwInMs, pose: "idle" };
+
+  // A pose do arremesso termina antes de ele voltar a andar.
+  if (throwInMs > C.CLONE_THROW_EVERY_MS - C.CLONE_THROW_POSE_MS) {
+    return { clone: { ...next, pose: "throw" }, throws: false };
+  }
+  const target = getNearestYraTarget(clone.x, enemies);
+  if (!target) return { clone: next, throws: false };
+
+  if (target.x !== clone.x) next.dir = target.x > clone.x ? 1 : -1;
+  if (Math.abs(target.x - clone.x) > C.CLONE_RANGE_PX) {
+    next.x = clone.x + next.dir * C.CLONE_SPEED_PX;
+    next.pose = "walk";
+    return { clone: next, throws: false };
+  }
+  if (throwInMs > 0) return { clone: next, throws: false };
+  return {
+    clone: { ...next, pose: "throw", throwInMs: C.CLONE_THROW_EVERY_MS },
+    throws: true,
+  };
 }
