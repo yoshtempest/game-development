@@ -1,5 +1,6 @@
 import { YVEL_WEAPON_LABELS } from "@/data/characters/yvel/yvelWeapons";
 import { YVEL_WEAPON_ART } from "@/data/characters/yvel/yvelWeaponArt";
+import { playerPath } from "@/utils/paths";
 
 import styles from "./styles.module.css";
 import { AbilityButton } from "@/components/Game/Battle/Buttons/AbilityButton";
@@ -24,10 +25,11 @@ export function WeaponSwitchButton({
   disabled = false,
   onClick,
 }: Props) {
-  if (!weapon) return null;
-
-  const label = YVEL_WEAPON_LABELS[weapon];
-  const imageUrl = YVEL_WEAPON_ART[weapon].src;
+  // Desarmado (depois do arremesso) o botão copia a arma do inimigo.
+  const label = weapon ? YVEL_WEAPON_LABELS[weapon] : "Copiar arma";
+  const imageUrl = weapon
+    ? YVEL_WEAPON_ART[weapon].src
+    : playerPath("/yvel/inFight/habilities/copyArm/copying.webp");
 
   return (
     <AbilityButton

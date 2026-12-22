@@ -18,6 +18,7 @@ import type { useKamehameha } from "@/hooks/battle/player/characters/ematron/kam
 import type { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomic/useAtomic";
 import type { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import type { useGranReyCero } from "@/hooks/battle/player/characters/marshadow/granReyCero/useGranReyCero";
+import type { YvelThrowApi } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { UnlimitedBladeWorksApi } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import type { CameraFocus } from "@/hooks/battle/effects/cameraSequence/useCameraSequence";
 import type { CharacterId } from "@/data/characters/list";
@@ -113,6 +114,8 @@ export type BattleSceneApi = {
   grimoirePress: () => void;
   /** Unlimited Blade Works (Expansão do yvel): janela + arsenal pausado. */
   yvelBladeWorks: UnlimitedBladeWorksApi;
+  /** Arremesso de arma do Yvel. */
+  yvelThrow: YvelThrowApi;
   drikaArm?: string;
   sigiloPhase?: string;
   sigiloOpen?: boolean;

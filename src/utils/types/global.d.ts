@@ -514,6 +514,12 @@ declare global {
   type PlayerHitState = "stun" | "fallen";
 
   /**
+   * Yvel: arremesso da arma (`throw.webp`) e cópia da arma do inimigo
+   * (`copying.webp`).
+   */
+  type PlayerYvelWeaponState = "throwArm" | "copyArm";
+
+  /**
    * Estados que seguram o personagem e travam novas ações: qualquer
    * `PlayerChargeState`, o O Abençoado, as habilidades de cast longas (Genki
    * Dama, o Laser da Forma Vastolord, o Gran Rey Cero, as esferas do natsuki),
@@ -529,7 +535,8 @@ declare global {
     | PlayerSphereState
     | PlayerNatsukiDomainState
     | PlayerKamehamehaState
-    | PlayerBabidiPortalState;
+    | PlayerBabidiPortalState
+    | PlayerYvelWeaponState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */
   type PlayerCantActState =

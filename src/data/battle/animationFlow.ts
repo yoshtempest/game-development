@@ -52,6 +52,9 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   // conduzida pelo hook; o estado não avança sozinho.
   babidiPortalAttack: null,
 
+  throwArm: { next: "idle", duration: FOUR_HUNDRED_MS },
+  copyArm: { next: "idle", duration: FIVE_HUNDRED_MS },
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   charging: { next: "idle", duration: FIVE_HUNDRED_MS },
