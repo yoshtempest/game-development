@@ -14,7 +14,7 @@ export function applyBasicHit(params: BasicHitParams) {
   playAttackSound(params.player.character, isCrit);
   navigator.vibrate?.(20);
 
-  if (isCrit && params.player.character !== "natsuki")
+  if (isCrit && !params.keepPose && params.player.character !== "natsuki")
     params.setPlayer((p) => ({ ...p, state: "crit" }));
 
   if (isCrit && params.player.character === "natsuki") {

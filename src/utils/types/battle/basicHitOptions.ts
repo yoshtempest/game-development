@@ -22,6 +22,13 @@ export type BasicHitOptions = {
    * combo básico tem mais chance de crítico). Ausente = 0.
    */
   critBonus?: number;
+  /** Multiplica a chance de crítico só neste golpe. Ausente = 1. */
+  critMultiplier?: number;
+  /**
+   * O crítico não troca a pose do jogador: a habilidade tem pose própria, ou o
+   * golpe vem de algo que já saiu da mão dele. Ausente = pose de crítico.
+   */
+  keepPose?: boolean;
   /**
    * Chamado depois que o golpe passou pelo prelúdio (cegueira, bloqueio,
    * confusão) e o dano foi aplicado no NPC principal. É o gancho para debuff

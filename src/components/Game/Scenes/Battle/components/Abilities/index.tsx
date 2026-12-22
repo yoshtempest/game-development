@@ -4,7 +4,11 @@ import { getEnergyName } from "@/gameRules/battle/mana";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
 import { getActiveAbility } from "@/data/characters/abilities";
-import { getDomainExpansion } from "@/data/characters/domainExpansions";
+import {
+  getDomainExpansion,
+  getDomainExpansionForm,
+} from "@/data/characters/domainExpansions";
+import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
 import { playerAbilityBackgroundPath } from "@/utils/paths";
 import { useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
@@ -69,11 +73,14 @@ export function BattleAbilities({
 
   const domainConfig = getDomainExpansion(
     player.character,
-    vastolordActive ? "vastolord" : null,
+    getDomainExpansionForm(vastolordActive, scene.samuelWeapon),
   );
-  const domainBackground = domainConfig.hasBackgroundArt
-    ? playerAbilityBackgroundPath(player.character, "domainExpansion")
-    : undefined;
+  const domainBackground =
+    domainConfig.kind === "eclipse"
+      ? gutsSkillPath("domain")
+      : domainConfig.hasBackgroundArt
+        ? playerAbilityBackgroundPath(player.character, "domainExpansion")
+        : undefined;
 
   const notifyUnavailable = useAbilityFeedback();
 

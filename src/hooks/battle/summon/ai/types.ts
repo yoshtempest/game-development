@@ -39,4 +39,6 @@ export type Props = {
   petBlindRef?: React.RefObject<Record<string, PetBlind>>;
   /** Zona da Bomba de Fumaça: cega todo inimigo que estiver nela. */
   npcBlindRef?: React.RefObject<NpcBlind | null>;
+  /** Fim da confusão de todos os summons (ms): andam ao contrário e erram. */
+  confusedUntilRef?: React.RefObject<number>;
 };

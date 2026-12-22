@@ -66,6 +66,7 @@ type Deps = {
   bombKartVisual: EntitiesProps["bombKartVisual"];
   mageVisual: EntitiesProps["mageVisual"];
   yraVisual: EntitiesProps["yraVisual"];
+  gutsSlashes: EntitiesProps["gutsSlashes"];
   petSkillVisual: EntitiesProps["petSkillVisual"];
   babidiBombDrop: EntitiesProps["babidiBombDrop"];
   babidiAttackVariant: EntitiesProps["babidiAttackVariant"];
@@ -144,6 +145,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     bombKartVisual,
     mageVisual,
     yraVisual,
+    gutsSlashes,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -219,6 +221,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       bombKartVisual,
       mageVisual,
       yraVisual,
+      gutsSlashes,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,
@@ -291,6 +294,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       bombKartVisual,
       mageVisual,
       yraVisual,
+      gutsSlashes,
       petSkillVisual,
       babidiBombDrop,
       babidiAttackVariant,

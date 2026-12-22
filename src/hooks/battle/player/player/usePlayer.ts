@@ -147,7 +147,7 @@ export function usePlayerBattle({
           ? (srGuaxinimOraMultiplierRef.current() ?? damageMultiplier)
           : damageMultiplier) * vastolordMult;
 
-      const hitCritRate = critRate + (options?.critBonus ?? 0);
+      const hitCritRate = critRate * (options?.critMultiplier ?? 1) + (options?.critBonus ?? 0);
 
       const guard = evaluateStatusGuards(player);
       if (guard === "frozen") return;
@@ -260,6 +260,7 @@ export function usePlayerBattle({
           npcY,
           spawnPiercing,
           setDelicia: hitSetDelicia,
+          keepPose: options?.keepPose,
           setStacks,
           HITS_TO_SPECIAL,
         });

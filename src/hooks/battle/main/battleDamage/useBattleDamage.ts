@@ -19,6 +19,7 @@ import {
   DOMAIN_BURST_SUMMON_MULTIPLIER,
 } from "@/hooks/battle/utilities/domainExpansionBurst/useDomainExpansionBurst";
 import type { AtomicBoomPayload } from "@/utils/types/battle/atomic";
+import type { BasicHitOptions } from "@/utils/types/battle/basicHitOptions";
 import type { BattleDamageProps } from "./types";
 import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
 
@@ -123,13 +124,14 @@ export function useBattleDamage({
       y: number,
       radius: number,
       multiplier: number,
+      options?: BasicHitOptions,
     ) => {
       if (battle.isEnding.current) return;
 
       const abilityDamageKind = getAbilityDamageType(abilityId);
 
       if (Math.hypot(npc.x - x, npc.y - y) <= radius) {
-        battle.playerHit(multiplier, true, true, abilityDamageKind);
+        battle.playerHit(multiplier, true, true, abilityDamageKind, options);
       }
 
       for (const summon of summons) {
@@ -151,7 +153,8 @@ export function useBattleDamage({
           spawnDamageRef: refs.spawnDamageRef,
           registerHitRef: refs.registerHitRef,
           setPlayerHP: battle.setPlayerHP,
-          deliciaSetter: battle.setDelicia,
+          deliciaSetter:
+            options?.grantCharge === false ? undefined : battle.setDelicia,
           hitsToSpecial: battle.hitsToSpecial,
           isPvp,
         });

@@ -17,6 +17,8 @@ import { clampX } from "@/gameRules/movement/clampX";
 import { SUMMON_SHOUTS } from "@/data/npc";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
 import { rollBlindMiss } from "@/gameRules/battle/laricell/npcControl";
+import { rollConfusedMiss } from "@/gameRules/battle/npcMind";
+import type { NpcMind } from "@/utils/types/battle/npcControl";
 import { getPetBlindMissChance } from "@/gameRules/battle/petSkill/blind";
 /** Velocidade acima da qual o hungryDog é considerado correndo (usa run.webp). */
 const HUNGRY_DOG_RUN_SPEED = 1.5;
@@ -39,6 +41,7 @@ export function useSummonAI({
   honoredFleeRef,
   petBlindRef,
   npcBlindRef,
+  confusedUntilRef,
   onSummonKilled,
   applyStatus,
 }: Props) {
@@ -123,6 +126,11 @@ export function useSummonAI({
         status?: NewPlayerStatus;
       }[] = [];
       let missEvents = 0;
+      const mind: NpcMind = {
+        kind: "confuse",
+        until: confusedUntilRef?.current ?? 0,
+      };
+      const confused = mind.until > Date.now();
 
       const next = apply(summonsRef.current, (s) => {
         if (s.isDying || s.hp <= 0) {
@@ -181,7 +189,9 @@ export function useSummonAI({
         let newX = s.x;
 
         if (!rooted && Math.abs(dx) > 40) {
-          newX += dx > 0 ? moveStep : -moveStep;
+          const step = dx > 0 ? moveStep : -moveStep;
+          // Quem anda ao contrário iria embora da arena.
+          newX = confused ? clampX(s.x - step) : s.x + step;
         }
 
         const running =
@@ -211,7 +221,8 @@ export function useSummonAI({
                 s.x,
                 now,
                 Math.random,
-              );
+              ) ||
+              rollConfusedMiss(mind, now, Math.random);
 
             if (blindMiss) {
               missEvents += 1;
@@ -275,6 +286,7 @@ export function useSummonAI({
     applyStatusRef,
     petBlindRef,
     npcBlindRef,
+    confusedUntilRef,
   ]);
 
   useEffect(() => {

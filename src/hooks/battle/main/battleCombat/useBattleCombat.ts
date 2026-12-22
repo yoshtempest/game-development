@@ -48,7 +48,10 @@ import { useBankai } from "@/hooks/battle/player/characters/marshadow/bankai/use
 import { useDomainExpansionBurst } from "@/hooks/battle/utilities/domainExpansionBurst/useDomainExpansionBurst";
 import { VASTOLORD_KILL_EXTEND_MS } from "@/hooks/battle/player/characters/marshadow/vastolordForm/useVastolordForm";
 import { getAbilityDamageType } from "@/data/characters/abilities";
-import { getDomainExpansion } from "@/data/characters/domainExpansions";
+import {
+  getDomainExpansion,
+  getDomainExpansionForm,
+} from "@/data/characters/domainExpansions";
 import { getProjectileDestructionHpByKind } from "@/gameRules/npc/projectile/projectileHp";
 import { gainAbilityCharge, gainSpecial } from "@/gameRules/battle/special";
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
@@ -74,6 +77,8 @@ import {
 import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { PetSkillVisualEvent } from "@/gameRules/battle/petSkill/types";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
+import { useGutsSkills } from "@/hooks/battle/player/characters/samurion/guts/useGutsSkills";
+import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 
 export function useBattleCombat({
@@ -310,16 +315,27 @@ export function useBattleCombat({
    * todo — cobrar uma invocação que o hitstop recusou seria punição invisível.
    */
   const berserkerActive = battle.berserker.active;
+  /** Confusão do domínio do modo Guts sobre os summons inimigos. */
+  const summonsConfusedUntilRef = useRef(0);
+  /** Domínio do modo Guts abrindo: a armadura fecha logo em seguida. */
+  const gutsDomainActiveRef = useRef(false);
   const handleGrimoire = useCallback(() => {
     // A armadura é da espada: trocar de arma com ela fechada deixaria o
     // dano guardado sem dono.
-    if (berserkerActive) return;
+    if (berserkerActive || gutsDomainActiveRef.current) return;
+    if (isGutsState(player.state)) return;
     const mana = battleManaRef.current;
     if (mana && mana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST) return;
     if (!cycleSamuelWeapon()) return;
     mana?.consumeMana(SAMUEL_GRIMOIRE_STAMINA_COST);
     onAbilityUsed();
-  }, [battleManaRef, berserkerActive, cycleSamuelWeapon, onAbilityUsed]);
+  }, [
+    battleManaRef,
+    berserkerActive,
+    cycleSamuelWeapon,
+    onAbilityUsed,
+    player.state,
+  ]);
 
   const handleSigiloSelect = useCallback(
     (arm: string) => {
@@ -356,6 +372,7 @@ export function useBattleCombat({
     lootActiveRef,
     honoredFleeRef,
     npcBlindRef,
+    summonsConfusedUntilRef,
     npcRootedUntilRef,
     rootedSummonsUntilRef,
     PLAYER_SIZE,
@@ -1207,7 +1224,7 @@ export function useBattleCombat({
   // (#498), que roda pelo burst com fatores próprios.
   const domainConfig = getDomainExpansion(
     player.character,
-    vastolordActive ? "vastolord" : null,
+    getDomainExpansionForm(vastolordActive, samuelWeapon),
   );
   const {
     active: domainBurstActive,
@@ -1297,6 +1314,36 @@ export function useBattleCombat({
   });
 
   yraFireRef.current = yraSeals.fireBasic;
+
+  // Habilidades do samurion com a espada do Guts -------------------------------
+  const gutsSkills = useGutsSkills({
+    enabled: samuelWeapon === "gutsSword" && !samuelSummoning,
+    player,
+    setPlayer,
+    npc,
+    npcHP: battle.npcHP,
+    summons,
+    setSummons,
+    obstacles,
+    battleManaRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    freezeActionsUntilRef,
+    isPausedRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    areaHit: handleAbilityAreaHit,
+    charges: battle.delicia,
+    chargesMax: battle.hitsToSpecial,
+    setDelicia: battle.setDelicia,
+    npcMindRef,
+    summonsConfusedUntilRef,
+    summonsBleedUntilRef,
+    applyNpcBleed: battle.applyNpcBleed,
+    activateBerserker: battle.berserker.activate,
+    playSound,
+    onUsed: onAbilityUsed,
+  });
+  gutsDomainActiveRef.current = gutsSkills.domain.active;
 
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
@@ -1613,11 +1660,13 @@ export function useBattleCombat({
     domainExpansionActive ||
     natsukiDomainActive ||
     ematronHakaiActive ||
+    gutsSkills.domain.active ||
     babidiDomainActive;
   const domainShattering =
     domainExpansionShattering ||
     natsukiDomainShattering ||
     ematronHakaiShattering ||
+    gutsSkills.domain.shattering ||
     babidiDomainShattering;
 
   // "Gran Rey Cero" do marshadow ------------------------------------------------
@@ -1748,6 +1797,10 @@ export function useBattleCombat({
       press: yvelBladeWorks.press,
       usable: yvelBladeWorks.usable,
     },
+    eclipse: {
+      press: gutsSkills.domain.press,
+      usable: gutsSkills.domain.usable,
+    },
   } as const;
 
   const domainExpansionAbility =
@@ -1866,6 +1919,7 @@ export function useBattleCombat({
     yvelFalling,
     mageSpells,
     yraSeals,
+    gutsSkills,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

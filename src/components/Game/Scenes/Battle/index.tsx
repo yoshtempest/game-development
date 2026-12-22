@@ -22,7 +22,11 @@ import {
 } from "@/data/characters/samurion/battleSprites";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
-import { getDomainExpansion } from "@/data/characters/domainExpansions";
+import {
+  getDomainExpansion,
+  getDomainExpansionForm,
+} from "@/data/characters/domainExpansions";
+import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import { useBattleVisualsSync } from "@/hooks/battle/visuals/useBattleVisualsSync";
 import {
@@ -196,6 +200,7 @@ export function BattleScene(props: Props) {
     yvelFalling,
     mageSpells,
     yraSeals,
+    gutsSkills,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -381,11 +386,18 @@ export function BattleScene(props: Props) {
   // Domínio atual (também usado pelo clash PvP).
   const domainConfig = getDomainExpansion(
     player.character,
-    vastolordActive ? "vastolord" : null,
+    getDomainExpansionForm(vastolordActive, samuelWeapon),
   );
-  const domainExpansionArt = domainConfig.hasBackgroundArt
-    ? playerAbilityPath(player.character, "domainExpansion", "expansion.webp")
-    : undefined;
+  const domainExpansionArt =
+    domainConfig.kind === "eclipse"
+      ? gutsSkillPath("domain")
+      : domainConfig.hasBackgroundArt
+        ? playerAbilityPath(
+            player.character,
+            "domainExpansion",
+            "expansion.webp",
+          )
+        : undefined;
 
   const domainClash = usePvpDomainClash({
     enabled: isPvp,
@@ -645,6 +657,7 @@ export function BattleScene(props: Props) {
     bombKartVisual: bombKart.kart,
     mageVisual: mageSpells.visual,
     yraVisual: yraSeals.visual,
+    gutsSlashes: gutsSkills.slashes,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,
@@ -942,6 +955,7 @@ export function BattleScene(props: Props) {
       yvelFalling,
       mageSpells,
       yraSeals,
+      gutsSkills,
       openSigilo,
       sphere,
       bluePress,

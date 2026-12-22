@@ -11,6 +11,7 @@ import { MageEffects } from "./Mage";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { ThrownWeapon } from "./Yvel/ThrownWeapon";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
+import { GutsSlashes } from "./Samurion";
 import { YraEffects } from "./Yra";
 import { BombKart } from "./srGuaxinim/BombKart";
 import type { BattleEntitiesProps } from "./types";
@@ -47,6 +48,7 @@ export function BattleCharacterEffects({
   yvelFallingWeapons = [],
   mageVisual,
   yraVisual,
+  gutsSlashes,
   npc,
 }: Props) {
   return (
@@ -165,6 +167,14 @@ export function BattleCharacterEffects({
       {yraVisual && (
         <YraEffects
           visual={yraVisual}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {gutsSlashes && (
+        <GutsSlashes
+          slashes={gutsSlashes}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

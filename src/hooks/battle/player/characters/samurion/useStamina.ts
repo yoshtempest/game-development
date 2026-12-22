@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
+import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 
 import {
@@ -93,6 +94,9 @@ export function useSamuelStamina({
       lastXRef.current = x;
       if (isEndingRef.current || isMenuRef?.current || isPausedRef?.current)
         return;
+      // Habilidade tem custo próprio, e o dash teleporta: cobrar a distância
+      // esvaziaria a barra.
+      if (isGutsState(playerStateRef.current)) return;
       const mana = battleManaRef.current;
       if (distance > 0) {
         pendingDrainRef.current += distance / SAMUEL_STAMINA_PX_PER_POINT;

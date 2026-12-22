@@ -33,6 +33,8 @@ export type BattleEntitiesProps = {
   lootActiveRef: RefObject<boolean>;
   honoredFleeRef: RefObject<boolean>;
   npcBlindRef: RefObject<NpcBlind | null>;
+  /** Fim da confusão dos summons inimigos (ms). */
+  summonsConfusedUntilRef: RefObject<number>;
   /** Fim da raiz do NPC principal (ms). */
   npcRootedUntilRef: RefObject<number>;
   /** Fim da raiz de cada summon enraizado (id → ms). */

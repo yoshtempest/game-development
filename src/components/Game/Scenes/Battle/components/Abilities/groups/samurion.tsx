@@ -1,9 +1,17 @@
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 import { SAMUEL_WEAPON_LABELS } from "@/data/characters/samurion/grimoire";
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import type { GutsSkillId } from "@/data/characters/samurion/guts";
+import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
 import type { AbilityGroupProps } from "./types";
 
-/** Botão do grimório do Samurion. */
+const GUTS_SKILL_IMAGES: Record<GutsSkillId, string> = {
+  airSlash: gutsSkillPath("airSlash"),
+  gutsDash: gutsSkillPath("dash"),
+  gutsThrust: gutsSkillPath("thrust"),
+};
+
+/** Grimório do Samurion e, com a espada do Guts na mão, as habilidades dela. */
 export function SamurionGroup({
   scene,
   abilitySlotsRef,
@@ -11,7 +19,7 @@ export function SamurionGroup({
   isLocked,
   battleMana,
 }: AbilityGroupProps) {
-  const { player, grimoirePress, samuelWeapon } = scene;
+  const { player, grimoirePress, samuelWeapon, gutsSkills } = scene;
   if (player.character !== "samurion" || isLocked("grimoire")) return null;
 
   const grimoireDisabled =
@@ -24,13 +32,36 @@ export function SamurionGroup({
     hold: false,
     abilityId: "grimoire",
   });
+  for (const { id, remaining, usable, press } of gutsSkills.buttons) {
+    abilitySlotsRef.current.push({
+      click: press,
+      disabled: controlsDisabled || !usable,
+      hold: false,
+      abilityId: id,
+      remaining,
+    });
+  }
   return (
-    <GenericAbilityButton
-      characterId="samurion"
-      abilityId="grimoire"
-      label={samuelWeapon ? SAMUEL_WEAPON_LABELS[samuelWeapon] : undefined}
-      disabled={grimoireDisabled}
-      onClick={grimoirePress}
-    />
+    <>
+      <GenericAbilityButton
+        characterId="samurion"
+        abilityId="grimoire"
+        label={samuelWeapon ? SAMUEL_WEAPON_LABELS[samuelWeapon] : undefined}
+        disabled={grimoireDisabled}
+        onClick={grimoirePress}
+      />
+      {gutsSkills.buttons.map(({ id, remaining, usable, press }) => (
+        <GenericAbilityButton
+          key={id}
+          characterId="samurion"
+          abilityId={id}
+          background={GUTS_SKILL_IMAGES[id]}
+          ready={remaining <= 0}
+          remaining={remaining}
+          disabled={controlsDisabled || !usable}
+          onClick={press}
+        />
+      ))}
+    </>
   );
 }

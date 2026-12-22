@@ -67,6 +67,21 @@ export function useBerserkerArmor({
     setRemainingMs(0);
   }, []);
 
+  /**
+   * Fecha a armadura com a fúria em qualquer ponto. Já fechada, só renova o
+   * tempo: o dano guardado continua à espera de quando ela abrir.
+   */
+  const activate = useCallback(() => {
+    if (!enabledRef.current || isEndingRef.current) return;
+    if (!activeRef.current) storedDamageRef.current = 0;
+    activeRef.current = true;
+    furyRef.current = BERSERKER_FURY_MAX;
+    remainingRef.current = BERSERKER_ARMOR_DURATION_MS;
+    setFury(BERSERKER_FURY_MAX);
+    setRemainingMs(BERSERKER_ARMOR_DURATION_MS);
+    setActive(true);
+  }, [enabledRef, isEndingRef]);
+
   const gainFury = useCallback(
     (amount: number) => {
       if (!enabledRef.current || activeRef.current || isEndingRef.current)
@@ -74,15 +89,9 @@ export function useBerserkerArmor({
       const next = Math.min(BERSERKER_FURY_MAX, furyRef.current + amount);
       furyRef.current = next;
       setFury(next);
-      if (next < BERSERKER_FURY_MAX) return;
-
-      activeRef.current = true;
-      storedDamageRef.current = 0;
-      remainingRef.current = BERSERKER_ARMOR_DURATION_MS;
-      setRemainingMs(BERSERKER_ARMOR_DURATION_MS);
-      setActive(true);
+      if (next >= BERSERKER_FURY_MAX) activate();
     },
-    [enabledRef, isEndingRef],
+    [activate, enabledRef, isEndingRef],
   );
 
   const onHitDealt = useCallback(
@@ -160,6 +169,7 @@ export function useBerserkerArmor({
     active,
     remainingMs,
     multiplier,
+    activate,
     onHitDealt,
     absorbDamageRef,
     reset: close,

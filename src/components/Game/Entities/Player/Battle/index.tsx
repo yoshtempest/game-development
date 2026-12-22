@@ -159,6 +159,8 @@ export function PlayerBattle(props: PlayerBattleProps) {
     mugetsuBlink === "in" ? styles.mugetsuBlinkIn : "",
     toxicPlaceholder ? styles.babidiToxicPlaceholder : "",
     pushingWall ? styles.wallPush : "",
+    state === "gutsVanish" ? styles.gutsVanish : "",
+    state === "gutsDash" ? styles.gutsAppear : "",
   ]
     .filter(Boolean)
     .join(" ");

@@ -7,6 +7,13 @@ import {
   SAMUEL_WEAPONS,
   SAMUEL_WEAPON_LABELS,
 } from "@/data/characters/samurion/grimoire";
+import {
+  GUTS_SKILLS,
+  GutsConstants,
+  type GutsSkillId,
+} from "@/data/characters/samurion/guts";
+import { getDomainExpansion } from "@/data/characters/domainExpansions";
+import { GRAN_REY_CERO_MAX_TICKS } from "@/data/characters/marshadow/granReyCero";
 import { SAMUEL_GRIMOIRE_STAMINA_COST } from "@/data/characters/samurion/stamina";
 
 /**
@@ -21,7 +28,50 @@ const grimoireAbility = createActiveAbility({
   cost: SAMUEL_GRIMOIRE_STAMINA_COST,
 });
 
+const GUTS_REQUIREMENT = "Espada do Guts na mão";
+
+/** Habilidade que só existe com a espada do Guts: não ocupa slot de nível. */
+function gutsAbility(
+  id: GutsSkillId,
+  name: string,
+  description: string,
+): ActiveAbility {
+  const { cost, cooldownMs } = GUTS_SKILLS[id];
+  return createActiveAbility({
+    id,
+    name,
+    description: `${description} Cooldown de ${cooldownMs / 1000}s.`,
+    cost,
+    cooldownMs,
+    requires: GUTS_REQUIREMENT,
+    damageType: "physical",
+  });
+}
+
+const eclipse = getDomainExpansion("samurion", "guts");
+
 export const SAMUEL_ACTIVE_ABILITIES: ActiveAbility[] = [
   grimoireAbility,
   domainBurstAbility("samurion"),
+  gutsAbility(
+    "airSlash",
+    "Corte Aéreo",
+    `Dois golpes lançam um corte que percorre a arena. Ao encostar em um inimigo ele rasteja, causando até ${GRAN_REY_CERO_MAX_TICKS} vezes ${GUTS_SKILLS.airSlash.damage}x o ataque básico e empurrando.`,
+  ),
+  gutsAbility(
+    "gutsDash",
+    "Investida Sombria",
+    `Avança, some nas sombras e reaparece nas costas do inimigo mais próximo com ${GUTS_SKILLS.gutsDash.damage}x o ataque básico e ${GutsConstants.DASH_CRIT_MULTIPLIER}x a chance de crítico.`,
+  ),
+  gutsAbility(
+    "gutsThrust",
+    "Estocada",
+    `Estocada que atinge os inimigos logo à frente com ${GUTS_SKILLS.gutsThrust.damage}x o ataque básico.`,
+  ),
+  createActiveAbility({
+    id: "eclipse",
+    name: eclipse.name,
+    description: eclipse.description,
+    requires: GUTS_REQUIREMENT,
+  }),
 ];

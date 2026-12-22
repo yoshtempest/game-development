@@ -38,6 +38,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { GutsSlash } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
 import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
 import type { LaricellVisual } from "@/hooks/battle/player/characters/laricell/types";
@@ -161,6 +162,8 @@ export type Props = {
   mageVisual?: MageVisual;
   /** Magias e portais da Yra em cena. */
   yraVisual?: YraVisual;
+  /** Cortes do airSlash do samurion em voo. */
+  gutsSlashes?: readonly GutsSlash[];
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

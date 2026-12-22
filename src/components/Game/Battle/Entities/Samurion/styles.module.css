@@ -1,0 +1,13 @@
+.slash {
+  position: absolute;
+  z-index: 16;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Mesma duração de `GRAN_REY_CERO_FADE_OUT_MS`. */
+.fading {
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+}

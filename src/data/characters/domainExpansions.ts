@@ -17,6 +17,9 @@ import { ONE_THOUSAND_FIVE_HUNDRED_MS } from "@/data/ms";
  *   de arma vira escolha (qualquer arma, a qualquer momento, sem custo de
  *   mana), com a batalha pausada enquanto o arsenal está aberto — ver
  *   `useUnlimitedBladeWorks`.
+ * - `eclipse`: o domínio do samurion com a espada do Guts — sangramento e
+ *   confusão em todos os inimigos e a Armadura de Berserker fechada na hora —
+ *   ver `useGutsDomain`.
  * - `burst`: o efeito base universal — explosão de dano especial em todos os
  *   inimigos da arena, mesmo multiplicador para todos — ver
  *   `useDomainExpansionBurst`.
@@ -33,7 +36,8 @@ export type DomainExpansionDefinition = {
     | "hakai"
     | "burst"
     | "machineGama"
-    | "unlimitedBladeWorks";
+    | "unlimitedBladeWorks"
+    | "eclipse";
   /**
    * Tem a arte do domínio em `abilities/domainExpansion/`: a intro
    * (`background.webp`) no `SpecialIntro` e o preenchimento (`expansion.webp`)
@@ -53,10 +57,20 @@ export type DomainExpansionDefinition = {
 
 /**
  * Formas que trocam a Expansão de Domínio do personagem enquanto estão ativas.
- * Hoje só a Forma Vastolord do marshadow (#498); forma nova entra na union e
- * em `DOMAIN_EXPANSION_FORM_VARIANTS`.
+ * Hoje a Forma Vastolord do marshadow (#498) e a espada do Guts do samurion;
+ * forma nova entra na union, em `getDomainExpansionForm` e em
+ * `DOMAIN_EXPANSION_FORM_VARIANTS`.
  */
-export type DomainExpansionForm = "vastolord";
+export type DomainExpansionForm = "vastolord" | "guts";
+
+/** Forma que decide o domínio agora; `null` = o domínio base do personagem. */
+export function getDomainExpansionForm(
+  vastolordActive: boolean,
+  samuelWeapon: string | undefined,
+): DomainExpansionForm | null {
+  if (vastolordActive) return "vastolord";
+  return samuelWeapon === "gutsSword" ? "guts" : null;
+}
 
 /**
  * Duração da saída do `expansion.webp` quando algum inimigo sobrevive ao
@@ -102,6 +116,15 @@ export const DOMAIN_EXPANSION_FORM_VARIANTS: Partial<
     Partial<Record<DomainExpansionForm, DomainExpansionDefinition>>
   >
 > = {
+  samurion: {
+    guts: {
+      name: "Eclipse",
+      description:
+        "Só com a Espada do Guts: abre um domínio em que todos os inimigos sofrem sangramento e confusão, e fecha a Armadura de Berserker na hora.",
+      accent: "#b91c1c",
+      kind: "eclipse",
+    },
+  },
   marshadow: {
     vastolord: {
       name: "Hueco Mundo",

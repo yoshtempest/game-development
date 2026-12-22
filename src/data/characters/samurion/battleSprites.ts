@@ -13,6 +13,21 @@ type SamuelSpriteSet = {
 };
 
 /**
+ * Poses das habilidades da espada do Guts. Valem também com a armadura fechada:
+ * ela só tem a pose parada, e sem isto o golpe sairia sem animação.
+ */
+const GUTS_SKILL_SPRITES: Record<PlayerGutsState, string> = {
+  gutsSlashOne: "Guts/habilities/airSlash/one",
+  gutsSlashTwo: "Guts/habilities/airSlash/two",
+  gutsPreDash: "Guts/habilities/dash/preDash",
+  gutsVanish: "Guts/habilities/dash/dash",
+  gutsDash: "Guts/habilities/dash/dash",
+  gutsPreThrust: "Guts/habilities/thrust/preThrust",
+  gutsThrust: "Guts/habilities/thrust/thrust",
+  gutsOpeningDomain: "Guts/habilities/domainExpansion/openingDomain",
+};
+
+/**
  * Sprites de batalha do Samuel por arma, relativos a `samurion/inFight/`.
  *
  * Cada arma foi desenhada com um conjunto diferente de poses (só a espada tem
@@ -46,6 +61,7 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
   gutsSword: {
     fallback: "Guts/idle/idle",
     states: {
+      ...GUTS_SKILL_SPRITES,
       idleCrounched: "Guts/idle/idleCrounched",
       walkCrounched: "Guts/movement/walkCrounched",
       walk: "Guts/movement/run",
@@ -57,14 +73,14 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
       jump: "Guts/jump/jump",
       falling: "Guts/jump/jump",
       fallingAttack: "Guts/jump/fallingAttack",
-      preAttack: "Guts/habilities/airSlash/preAirSlash",
-      preKick: "Guts/habilities/airSlash/preAirSlash",
+      preAttack: "Guts/habilities/airSlash/one",
+      preKick: "Guts/habilities/airSlash/one",
       attack: "Guts/attacks/attack",
       punch: "Guts/attacks/attack",
       kick: "Guts/attacks/attack",
       lowKick: "Guts/attacks/attack",
       blockAttack: "Guts/attacks/attack",
-      crit: "Guts/habilities/airSlash/crit",
+      crit: "Guts/attacks/crit",
     },
   },
   escanorAxe: {
@@ -85,7 +101,10 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
     },
   },
   // Só existe a pose parada da armadura; as demais estão em IMAGENS_FALTANDO.
-  berserkerArmor: { fallback: "Guts/idle/berserkArmor", states: {} },
+  berserkerArmor: {
+    fallback: "Guts/idle/berserkArmor",
+    states: GUTS_SKILL_SPRITES,
+  },
 };
 
 /**

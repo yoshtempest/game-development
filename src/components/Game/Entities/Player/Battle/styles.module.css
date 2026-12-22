@@ -22,6 +22,47 @@
   animation: formFlash 400ms ease-out;
 }
 
+/* Mesma duração de `GUTS_POSE_MS.gutsVanish`. */
+.gutsVanish {
+  animation: gutsVanish 300ms linear forwards;
+}
+
+.gutsAppear {
+  animation: gutsAppear 150ms linear;
+}
+
+/* Keyframes próprios: com o mesmo nome o navegador trataria como a animação
+   anterior, já terminada, e ele reapareceria de uma vez. */
+@keyframes gutsAppear {
+  from {
+    opacity: 0;
+    filter: brightness(0);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Escurece primeiro e só depois some. */
+@keyframes gutsVanish {
+  from {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(0);
+  }
+
+  to {
+    opacity: 0;
+    filter: brightness(0);
+  }
+}
+
 .mugetsuBlinkOut {
   animation: mugetsuBlinkOut 300ms linear forwards;
 }

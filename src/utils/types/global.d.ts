@@ -545,6 +545,21 @@ declare global {
     | "yraMix";
 
   /**
+   * Habilidades do Samuel com a espada do Guts (`Guts/habilities/`). Quem
+   * conduz a sequência é o `useGutsSkills`; `gutsVanish` é a arte do dash
+   * escurecendo até sumir.
+   */
+  type PlayerGutsState =
+    | "gutsSlashOne"
+    | "gutsSlashTwo"
+    | "gutsPreDash"
+    | "gutsVanish"
+    | "gutsDash"
+    | "gutsPreThrust"
+    | "gutsThrust"
+    | "gutsOpeningDomain";
+
+  /**
    * Estados que seguram o personagem e travam novas ações: qualquer
    * `PlayerChargeState`, o O Abençoado, as habilidades de cast longas (Genki
    * Dama, o Laser da Forma Vastolord, o Gran Rey Cero, as esferas do natsuki),
@@ -564,7 +579,8 @@ declare global {
     | PlayerBabidiPortalState
     | PlayerYvelWeaponState
     | PlayerMageState
-    | PlayerYraSealState;
+    | PlayerYraSealState
+    | PlayerGutsState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */
   type PlayerCantActState =

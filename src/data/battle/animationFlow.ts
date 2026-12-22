@@ -69,6 +69,16 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   yraFocus: null,
   yraMix: null,
 
+  // Modo Guts do Samuel: a sequência das poses é do tick do `useGutsSkills`.
+  gutsSlashOne: null,
+  gutsSlashTwo: null,
+  gutsPreDash: null,
+  gutsVanish: null,
+  gutsDash: null,
+  gutsPreThrust: null,
+  gutsThrust: null,
+  gutsOpeningDomain: null,
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   // Carregar energia (#737): dura enquanto o botão estiver pressionado — quem
