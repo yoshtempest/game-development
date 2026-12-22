@@ -312,6 +312,8 @@ export function useProjectile(
     strike,
     destroy,
     enabled,
+    shieldReflectsRef,
+    onReflectedHitRef,
     isMenuOpen,
   ]);
 
