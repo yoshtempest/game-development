@@ -76,6 +76,8 @@ export type BasicHitParams = BaseHitParams & {
   setDelicia: React.Dispatch<React.SetStateAction<number>>;
   setStacks: React.Dispatch<React.SetStateAction<number>>;
   HITS_TO_SPECIAL: number;
+  /** Ver `BasicHitOptions.isBasicAttack`. */
+  isBasicAttack?: boolean;
   /** Ver `BasicHitOptions.keepPose`. */
   keepPose?: boolean;
 };

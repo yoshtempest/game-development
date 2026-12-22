@@ -10,8 +10,11 @@ export function applyBasicHit(params: BasicHitParams) {
     type: dmgType,
   } = calculateBasicHitDamage(params);
 
-  // Depois da conta: o som depende de o golpe ter sido crítico.
-  playAttackSound(params.player.character, isCrit);
+  // Depois da conta: o som depende de o golpe ter sido crítico. Habilidade passa
+  // por este mesmo funil, mas o som é só do ataque básico (#853).
+  if (params.isBasicAttack) {
+    playAttackSound(params.player.character, isCrit);
+  }
   navigator.vibrate?.(20);
 
   if (isCrit && !params.keepPose && params.player.character !== "natsuki")

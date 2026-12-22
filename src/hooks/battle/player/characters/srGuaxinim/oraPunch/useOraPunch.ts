@@ -131,7 +131,7 @@ export function useSrGuaxinimOraPunch({
       },
     ]);
 
-    // Punch em summon não passa pelo applyBasicHit (sem som de ataque).
+    // No inimigo principal quem toca o som é o `handleExtraPunch`.
     if (!target.isMain) playSound("ORA");
     armFinalize();
   }, [

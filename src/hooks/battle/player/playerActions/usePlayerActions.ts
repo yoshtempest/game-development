@@ -191,7 +191,7 @@ export function usePlayerBattleActions({
       }
 
       if (!hitMain && !bypassCharge) {
-        playAttackSound(player.character);
+        if (!isSpecial) playAttackSound(player.character);
         resetCooldownRef(
           isSpecial ? PLAYER_SPECIAL_COOLDOWN : PLAYER_BASIC_COOLDOWN,
           battle.playerCooldown,
@@ -398,6 +398,8 @@ export function usePlayerBattleActions({
 
       if (mainTarget && isInAttackRange(mainTarget)) {
         battle.playerHit(multiplier, true, true);
+        // O ORA é o ataque básico dele segurado: o soco extra também grita.
+        playAttackSound(player.character);
         return { x: mainTarget.x, y: mainTarget.y, isMain: true };
       }
 
@@ -416,7 +418,14 @@ export function usePlayerBattleActions({
 
       return null;
     },
-    [battle, getTargets, isInAttackRange, summons, hitSummon],
+    [
+      battle,
+      getTargets,
+      isInAttackRange,
+      summons,
+      hitSummon,
+      player.character,
+    ],
   );
 
   const handleSpecialHit = useCallback(() => {

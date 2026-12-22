@@ -260,6 +260,7 @@ export function usePlayerBattle({
           npcY,
           spawnPiercing,
           setDelicia: hitSetDelicia,
+          isBasicAttack: options?.isBasicAttack,
           keepPose: options?.keepPose,
           setStacks,
           HITS_TO_SPECIAL,
