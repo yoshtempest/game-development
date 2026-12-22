@@ -251,5 +251,6 @@ Depois de criar um sprite do emote, registre o personagem em `EMOTE_CHARACTERS` 
 | #42         | Sobreposição visual de cada status (queimadura, congelamento…)                                                    |
 | #29         | Fundo da Home por capítulo da história                                                                            |
 | #419        | Ajustar as imagens do jogador que ficam pequenas por causa da largura                                             |
+| #325        | Pose de cada personagem empurrando a parede da arena (hoje só o Natsuki troca de pose, reusando `inFight/blocked.webp`) |
 | #329        | Samuel com o machado: `samurion/inFight/Escanor/attacks/attack.webp` (hoje reusa `preAttack`) e `Escanor/movement/walk.webp` (hoje desliza parado); com o martelo: agachado, andando agachado e pulo |
 | #385        | Armadura de Berserker do Samuel: só existe `Guts/idle/berserkArmor.webp`; faltam corrida, ataque, pulo e bloqueio (hoje toda pose usa a imagem parada) |

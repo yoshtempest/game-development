@@ -108,6 +108,7 @@ O escopo atual abrange:
 | RF31 | Todo golpe declara sua natureza (físico, mágico ou verdadeiro); não declarado significa físico                                                  | Alta       |
 | RF32 | Dano verdadeiro ignora qualquer armadura                                                                                                        | Alta       |
 | RF33 | A armadura é aplicada antes do multiplicador elemental                                                                                          | Alta       |
+| RF55 | Andar contra o limite da arena toca uma animação de esforço (o corpo comprime contra a parede); o Natsuki usa a pose de mãos espalmadas | Alta |
 | RF34 | O menu de Status distribui 5 stats primários — Força, Resistência, Sorte, Técnica e Espírito — e cada um lista os status derivados que ele move | Alta       |
 | RF35 | A vida máxima é derivada da Resistência (não existe mais stat primário de HP)                                                                   | Alta       |
 | RF36 | O golpe de habilidade físico escala com Técnica e o mágico com Espírito, derivados da natureza do golpe                                         | Alta       |

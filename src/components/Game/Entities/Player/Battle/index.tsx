@@ -11,6 +11,7 @@ import { YvelWeaponLayer } from "./YvelWeaponLayer";
 import { PlayerShadow } from "./PlayerShadow";
 import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
+import { WALL_PUSH_POSE, isPushingWall } from "@/gameRules/battle/wallPush";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
@@ -80,9 +81,12 @@ export function PlayerBattle(props: PlayerBattleProps) {
 
   const showFlipped = isGrabbed && grabFlipped;
 
+  const pushingWall =
+    outroExpression === null && isPushingWall({ x, state, direction });
+
   const { src, handleSpriteError, toxicPlaceholder } = useBattleSprite({
     character,
-    state,
+    state: pushingWall ? (WALL_PUSH_POSE[character] ?? state) : state,
     weapon,
     form,
     transformationFrame,
@@ -146,6 +150,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     mugetsuBlink === "out" ? styles.mugetsuBlinkOut : "",
     mugetsuBlink === "in" ? styles.mugetsuBlinkIn : "",
     toxicPlaceholder ? styles.babidiToxicPlaceholder : "",
+    pushingWall ? styles.wallPush : "",
   ]
     .filter(Boolean)
     .join(" ");
