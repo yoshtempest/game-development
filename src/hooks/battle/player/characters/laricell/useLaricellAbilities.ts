@@ -64,7 +64,11 @@ export function useLaricellAbilities({
   };
 
   const { wall, ...iceWall } = useIceWall({ ...deps, barrierRef, timers });
-  const { smokeActive, ...smokeBomb } = useSmokeBomb({
+  const {
+    smoke,
+    bomb: thrownBomb,
+    ...smokeBomb
+  } = useSmokeBomb({
     ...deps,
     setPlayer,
     npcBlindRef,
@@ -90,11 +94,12 @@ export function useLaricellAbilities({
   const visual = useMemo(
     () => ({
       wall,
-      smokeActive,
+      smokeBomb: thrownBomb,
+      smoke,
       vampireActive,
       bite: biteVisual,
     }),
-    [wall, smokeActive, vampireActive, biteVisual],
+    [wall, thrownBomb, smoke, vampireActive, biteVisual],
   );
 
   return {

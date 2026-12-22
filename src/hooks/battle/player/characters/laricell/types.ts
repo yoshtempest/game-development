@@ -19,11 +19,27 @@ export type LaricellAbilityDeps = {
   onUsed: () => void;
 };
 
+/**
+ * Granada de fumaça: `preThrow` e `throw` a mostram na mão da Laricell (uma
+ * posição por pose); em `flying` ela vai da mão até o alvo no chão.
+ */
+export type LaricellSmokeBomb = {
+  id: number;
+  phase: "preThrow" | "throw" | "flying";
+  /** Laricell no momento do arremesso (a mão sai daqui). */
+  x: number;
+  y: number;
+  facing: "left" | "right";
+  targetX: number;
+  targetY: number;
+};
+
 /** O que a cena precisa para desenhar as habilidades da Laricell. */
 export type LaricellVisual = {
   wall: BattleBarrier | null;
-  /** Nuvem de fumaça sobre o NPC enquanto ele está cego. */
-  smokeActive: boolean;
+  smokeBomb: LaricellSmokeBomb | null;
+  /** Centro da nuvem de fumaça no chão, enquanto ela dura. */
+  smoke: { x: number; y: number } | null;
   vampireActive: boolean;
   /** Mordida em curso (posição do alvo, para o flash). */
   bite: { x: number; y: number } | null;

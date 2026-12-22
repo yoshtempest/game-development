@@ -60,9 +60,9 @@ function AbilitySprite({ ability, file, className, style }: SpriteProps) {
 }
 
 /**
- * Efeitos das habilidades da Laricell na arena: Parede de Gelo, nuvem da
- * Bomba de Fumaça sobre o NPC, aura da Forma Vampira e o flash da Mordida. É só apresentação — o efeito de jogo
- * (bloqueio, erro, dano, cura) já foi resolvido nos hooks.
+ * Efeitos das habilidades da Laricell na arena: Parede de Gelo, granada e nuvem
+ * da Bomba de Fumaça, aura da Forma Vampira e o flash da Mordida. É só
+ * apresentação — o efeito de jogo (bloqueio, erro, dano, cura) já foi resolvido nos hooks.
  */
 export function LaricellEffects({
   visual,
