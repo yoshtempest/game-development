@@ -494,6 +494,15 @@ export function BattleScene(props: Props) {
       (p.dirX > 0 ? p.x < player.x : p.x > player.x),
   );
 
+  // Caído no co-op: a câmera passa a seguir quem ainda está de pé. O líder lê
+  // o parceiro direto; o guest, do snapshot do líder.
+  const partnerPosition =
+    interpRemotePlayer ??
+    remotePlayerState ??
+    interpolatedRemoteSnapshot?.player ??
+    null;
+  const spectatorFocus = coopSpectator ? partnerPosition : null;
+
   const camera = useBattleCamera({
     containerWidth,
     containerHeight,
@@ -511,6 +520,7 @@ export function BattleScene(props: Props) {
         x: number;
       }>;
     },
+    spectatorFocus,
     cameraFocus,
     sphereFocus,
     mugetsuSweep,
