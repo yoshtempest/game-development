@@ -63,7 +63,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
     STATUS_SPRITE_TINTS.has(status),
   );
 
-  const isChargingKi = character === "ematron" && state === "chargingKi";
+  const isChargingKi = character === "ematron" && state === "charging";
 
   const isCrouching = ALL_PREDICATES.isCrouched(state);
 

@@ -18,7 +18,7 @@ export function ReplayPlayerSprite({ frame, playerSize }: Props) {
 
   const playerSrc = resolveBattleSprite(
     frame.pchar,
-    resolveSpriteState(frame.ps),
+    resolveSpriteState(frame.ps, frame.pchar),
   );
 
   return (

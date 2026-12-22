@@ -170,9 +170,6 @@ export type BattleSceneApi = {
   clonePress: () => void;
   cloneRelease: () => void;
   cloneUsable: boolean;
-  kiChargePress: () => void;
-  kiChargeRelease: () => void;
-  kiChargeUsable: boolean;
   genkiDamaVisual: ReturnType<typeof useEmatronGenkiDama>["genkiDamaVisual"];
   genkiDamaPress: () => void;
   genkiDamaRelease: () => void;

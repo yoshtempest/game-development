@@ -60,7 +60,7 @@ export function useBattleSprite({
   basicComboStep,
   divergentFistActive = false,
 }: UseBattleSpriteParams) {
-  const resolvedState = resolveSpriteState(state);
+  const resolvedState = resolveSpriteState(state, character, form);
 
   // Trava o sprite da habilidade até o fim da animação de ataque: vira true no
   // activation e só volta a false quando o personagem sai de um estado de
