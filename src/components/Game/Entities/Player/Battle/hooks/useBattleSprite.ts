@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
   basicComboSpritePath,
   idleFrameSprite,
+  playerPath,
   resolveBattleSprite,
 } from "@/utils/paths";
 import { resolveSpriteState } from "@/gameRules/battle/playerStates";
@@ -80,7 +81,7 @@ export function useBattleSprite({
 
   const useDivergentSprites = divergentFistActive || divergentFistSpriteOn;
 
-  const plainSrc = resolvePlayerSprite({
+  const stateSrc = resolvePlayerSprite({
     character,
     state,
     weapon,
@@ -93,6 +94,11 @@ export function useBattleSprite({
     hakai,
     sigiloPhase,
   });
+  // Sentar usa a arte da exploração, que não mora em `inFight/`.
+  const plainSrc =
+    state === "sitting" && !outroExpression
+      ? playerPath(`/${character}/movement/sitting.webp`)
+      : stateSrc;
 
   const comboSrc =
     state === "attack" &&

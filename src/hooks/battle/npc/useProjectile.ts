@@ -9,7 +9,10 @@ import {
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { resetCooldownRef } from "@/utils/battle/cooldown";
 import { getProjectileCenter } from "@/gameRules/npc/projectile/projectileDamage";
+import { shiftProjectileClock } from "@/gameRules/npc/projectile/shiftProjectileClock";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
+import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
 import { applyPlayerStrike } from "./apply/applyPlayerStrike";
 import { handleGroundProjectile } from "./handle/handleGroundProjectile";
 import { handleLinearProjectile } from "./handle/handleLinearProjectile";
@@ -68,6 +71,18 @@ export function useProjectile(
   const npcClassRef = useLatestRef(npcClass);
   const npcXRef = useLatestRef(_npcX);
   const npcYRef = useLatestRef(_npcY);
+
+  // Menu aberto para os projéteis no ar; eles seguem do mesmo ponto no
+  // fechamento. No guest (`enabled` false) quem conta o tempo é o líder.
+  const { isMenuOpen } = useMenuPause();
+  useMenuPauseShift(isMenuOpen, ({ pausedMs }) => {
+    if (!enabled) return;
+    setProjectiles((prev) =>
+      prev.length === 0
+        ? prev
+        : prev.map((p) => shiftProjectileClock(p, pausedMs)),
+    );
+  });
 
   const destroy = useCallback(() => {
     onProjectileDestroyedRef.current?.();
@@ -172,7 +187,7 @@ export function useProjectile(
   );
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || isMenuOpen) return;
     const count = projectiles.length;
     if (count === 0) return;
 
@@ -297,8 +312,7 @@ export function useProjectile(
     strike,
     destroy,
     enabled,
-    shieldReflectsRef,
-    onReflectedHitRef,
+    isMenuOpen,
   ]);
 
   return { strikeProjectiles };

@@ -22,6 +22,9 @@ export type BattleEmoteHandler = {
   usable: boolean;
   /** Entra na pose; a regra de elegibilidade continua dentro da cena. */
   trigger: () => void;
+  /** O personagem pode sentar durante a luta. */
+  sitAvailable: boolean;
+  sit: () => void;
 };
 
 type BattleEmoteContextType = {

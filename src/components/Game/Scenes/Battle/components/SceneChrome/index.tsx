@@ -7,6 +7,7 @@ import { BattleIntro } from "@/components/Game/Battle/Modal/Intro";
 import { TimeRewindOverlay } from "@/components/Game/Battle/Effects/SrGuaxinim/TimeRewindOverlay";
 import { DomainBurstOverlay } from "@/components/Game/Battle/Effects/Domain/DomainBurstOverlay";
 import { DomainExpansionBackground } from "@/components/Game/Battle/Effects/Domain/DomainExpansionBackground";
+import { MotionLines } from "@/components/Game/Battle/Effects/MotionLines";
 import { SpecialIntro } from "@/components/Game/Battle/Effects/SpecialIntro";
 import { DomainExpansionIntro } from "@/components/Game/Battle/Effects/Domain/DomainExpansionIntro";
 import { AlfaAbility } from "@/components/Game/Battle/Effects/Ability/AlfaAbility";
@@ -109,6 +110,10 @@ export function BattleSceneChrome({
         shake={shake}
         tvFlash={tvFlash}
       />
+      {/* O domínio já traz as próprias linhas de energia. */}
+      {!domainBackgroundActive && (
+        <MotionLines variant="streaks" paused={battlePaused} />
+      )}
       {/* Preenchimento do domínio: PRIMEIRO filho do `.Master`, para pintar
           como o `backgroundImage` da batalha — acima do fundo, abaixo de todo
           o resto (HUD do jogador e do NPC, ComboDisplay, SceneMap, intros) por
@@ -125,6 +130,7 @@ export function BattleSceneChrome({
         localActive={domainBackgroundActive}
         paused={battlePaused}
       />
+
 
       <MemoBattleHUD {...battleHudProps} partner={hudPartner} />
       <ComboDisplay

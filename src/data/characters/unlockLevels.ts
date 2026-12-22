@@ -1,7 +1,7 @@
 /**
  * Marcos de nível do personagem (issue #485). Fonte única dos números: a
- * battle, o menu de Status e os gates legados (fúria do Samurion, ataque
- * carregado) leem daqui em vez de repetir literal no código.
+ * battle, o menu de Status e os gates legados (fúria do Samurion) leem daqui em
+ * vez de repetir literal no código.
  *
  * A tabela completa da issue é: nv.1 → habilidade 1, nv.5 → habilidade 2,
  * nv.10 → habilidade 3, nv.15 → passiva, nv.20 → sistema mercantil, nv.25 →
@@ -33,9 +33,6 @@ export const DOMAIN_EXPANSION_ABILITY_IDS: ReadonlySet<string> = new Set([
   "muryokusho",
   "hakai",
 ]);
-
-/** Nível a partir do qual o ataque carregado é liberado. */
-export const CHARGE_ATTACK_MIN_LEVEL = 15;
 
 /** Nível a partir do qual a fúria (berserk) do Samurion passa a valer. */
 export const SAMURION_BERSERK_MIN_LEVEL = 20;

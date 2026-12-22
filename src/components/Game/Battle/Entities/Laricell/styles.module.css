@@ -1,6 +1,4 @@
 .iceWall,
-.earrings,
-.earringsExplosion,
 .smoke,
 .vampireAura,
 .bite {
@@ -11,8 +9,6 @@
 }
 
 .iceWall img,
-.earrings img,
-.earringsExplosion img,
 .smoke img,
 .vampireAura img,
 .bite img {
@@ -32,29 +28,6 @@
   );
   box-shadow: 0 0 18px rgb(125 211 252 / 0.8);
   animation: iceRise 200ms ease-out both;
-}
-
-.earrings {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fde68a, #ca8a04);
-  box-shadow: 0 0 10px #facc15;
-  animation: earringsPulse 200ms ease-in-out infinite alternate;
-}
-
-.earringsExplosion {
-  width: 340px;
-  height: 340px;
-  transform: translate(-50%, -70%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(254 240 138 / 0.95),
-    rgb(249 115 22 / 0.6) 55%,
-    transparent 70%
-  );
-  animation: earringsBoom 400ms ease-out both;
 }
 
 .smoke {

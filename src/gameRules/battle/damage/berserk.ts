@@ -6,9 +6,8 @@ import type { CharacterId } from "@/data/characters/list";
 /**
  * Multiplicador da passiva Berserk sobre o dano que o player causa.
  *
- * Existe para os três funis de dano do player (`computeHitDamage`,
- * `damageSummon` e `useDash`) lerem a mesma verdade que o menu de Status
- * exibe: quem tem a passiva e em que nível ela libera vêm de
+ * Existe para os dois funis de dano do player (`computeHitDamage` e
+ * `damageSummon`) lerem a mesma verdade que o menu de Status exibe: quem tem a passiva e em que nível ela libera vêm de
  * `CHARACTER_PASSIVES`, não de um `character === "samurion"` repetido em cada
  * caminho. A curva fica em `CombatService.getBerserkMultiplier` (1x com vida
  * cheia até 2x com 10% de HP ou menos).
