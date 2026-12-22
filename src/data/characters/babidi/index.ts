@@ -66,6 +66,13 @@ export const BabidiDomainConstants = {
   MACHINE_GAMA_HP_MULTIPLIER: 10,
   /** Tamanho do Machine Gama em relação ao personagem (issue #706). */
   MACHINE_GAMA_SCALE: 3,
+  /** Mísseis disparados sozinhos durante o domínio, e o intervalo entre eles. */
+  DOMAIN_MISSILES: 8,
+  DOMAIN_MISSILE_EVERY_MS: FIVE_HUNDRED_MS,
+  /** Rajada do ataque sob controle, espaço entre os mísseis e recarga. */
+  ATTACK_MISSILES: 4,
+  ATTACK_MISSILE_SPACING: 14,
+  ATTACK_COOLDOWN_MS: 900,
   /** Altura (px lógicos) em que os propulsores seguram o Machine Gama. */
   THRUSTERS_HOVER_Y: 220,
   /** Subida por tick da gravidade (16ms) até a altura de voo. */
