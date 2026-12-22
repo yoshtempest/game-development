@@ -8,6 +8,7 @@ import { useExplorePet } from "@/hooks/scene/pet/useExplorePet";
 import { usePetFollower } from "@/hooks/scene/pet/usePetFollower";
 // import { LevelSteps } from "@/components/Game/LevelSteps";
 import { useDialogue } from "@/hooks/interaction/useDialogue";
+import { useNpcDialogueHints } from "@/hooks/scene/npcDialogueHints/useNpcDialogueHints";
 import { useSceneDialogue } from "@/hooks/interaction/useSceneDialogue";
 import { useGoodPowderEncounter } from "@/hooks/interaction/goodPowderEncounter/useGoodPowderEncounter";
 import { useSansTalking } from "@/hooks/interaction/useSansTalking";
@@ -211,6 +212,17 @@ export function ExploreScene({
     ],
   );
 
+  const {
+    hints: dialogueHints,
+    markSceneHeard,
+    markNpcHeard,
+  } = useNpcDialogueHints({
+    route: location.pathname,
+    npcs: resolvedNpcs,
+    map,
+    dialogueData: resolvedDialogueData,
+  });
+
   const resolvedInitialPosition =
     typeof initialPosition === "function"
       ? initialPosition(lastPage) // ⚠️ aqui falta o lastPage ainda
@@ -287,6 +299,7 @@ export function ExploreScene({
 
       if (npc?.interaction) {
         npc.interaction(dialogueSystem);
+        markNpcHeard(npc);
         return true;
       }
 
@@ -324,7 +337,10 @@ export function ExploreScene({
       }
 
       // fallback
-      return onInteract?.(tile, x, y) ?? false;
+      const handled = onInteract?.(tile, x, y) ?? false;
+      // Sem dono, o tile 2 abre o diálogo da cena logo depois deste callback.
+      if (!handled && tile === 2) markSceneHeard();
+      return handled;
     },
     isReady,
   });
@@ -337,11 +353,17 @@ export function ExploreScene({
     if (resolvedAutoStartDialogue && !hasStarted.current) {
       hasStarted.current = true;
       dialogueSystem.start();
+      markSceneHeard();
       if (!dialogueSystem.nextSoundSrc) {
         playSansTalking();
       }
     }
-  }, [resolvedAutoStartDialogue, dialogueSystem, playSansTalking]);
+  }, [
+    resolvedAutoStartDialogue,
+    dialogueSystem,
+    playSansTalking,
+    markSceneHeard,
+  ]);
 
   useEffect(() => {
     if (resolvedAutoStartDialogue) return;
@@ -472,6 +494,7 @@ export function ExploreScene({
           cutscene={cutscene}
           handleCutsceneEnd={handleCutsceneEnd}
           TILE_SIZE={TILE_SIZE}
+          dialogueHints={dialogueSystem.isOpen ? [] : dialogueHints}
           questNpcPositions={questNpcPositions}
           questHighlightTiles={questHighlightTiles}
           plates={plates}
