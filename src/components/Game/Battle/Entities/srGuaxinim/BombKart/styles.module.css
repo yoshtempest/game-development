@@ -1,0 +1,26 @@
+.kart,
+.explosion {
+  position: absolute;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.kart {
+  width: 110px;
+}
+
+.explosion {
+  transform: translate(-50%, -70%);
+  animation: kartExplosion ease-out both;
+}
+
+@keyframes kartExplosion {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(1.1);
+  }
+}

@@ -61,6 +61,7 @@ type SceneSlice = Pick<
   | "vastolordLaserStacks"
   | "activeAbilityPress"
   | "laricell"
+  | "bombKart"
   | "activeAbilityUsable"
   | "activeAbilityRemaining"
   | "babidiBombDropPress"

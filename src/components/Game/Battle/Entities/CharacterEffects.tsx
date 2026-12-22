@@ -7,6 +7,7 @@ import { GenkiDama } from "./Ematron/GenkiDama";
 import { Kamehameha } from "./Ematron/Kamehameha";
 import { GranReyCero } from "./Marshadow/GranReyCero";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
+import { BombKart } from "./srGuaxinim/BombKart";
 import type { BattleEntitiesProps } from "./types";
 
 type Props = BattleEntitiesProps & {
@@ -34,6 +35,7 @@ export function BattleCharacterEffects({
   vastolordLaser = null,
   kamehameha = null,
   granReyCeroEffect = null,
+  bombKartVisual = null,
 }: Props) {
   return (
     <>
@@ -93,6 +95,14 @@ export function BattleCharacterEffects({
       {kamehameha && player.character === "ematron" && (
         <Kamehameha
           effect={kamehameha}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {bombKartVisual && (
+        <BombKart
+          kart={bombKartVisual}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />
