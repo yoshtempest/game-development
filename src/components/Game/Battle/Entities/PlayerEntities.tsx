@@ -8,7 +8,7 @@ type Props = BattleEntitiesProps & {
   battleScaleY: number;
 };
 
-/** Aliados, pet e sprite(s) do jogador (duplicado quando a camada pede). */
+/** Aliados, pet e sprite do jogador. */
 export function BattlePlayerEntities({
   allies = [],
   pet,
@@ -88,6 +88,7 @@ export function BattlePlayerEntities({
           mugetsuBlink={mugetsuBlink}
           babidiAttackVariant={babidiAttackVariant}
           babidiMachineGamaControl={babidiMachineGamaControl}
+          babidiToxicForm={babidiToxicFormActive}
           babidiShieldSides={babidiShieldSides}
           onBabidiShieldEnd={onBabidiShieldEnd}
           hakai={hakai}
