@@ -82,7 +82,7 @@ export function LaricellEffects({
           ability="iceWall"
           file="wall.webp"
           className={styles.iceWall}
-          style={at(visual.wall.x, player.y)}
+          style={at(visual.wall.x, visual.wall.y)}
         />
       )}
       {visual.smokeActive && (
