@@ -24,10 +24,6 @@ export function ReplayPlayerSprite({ frame, playerSize }: Props) {
     preAtomic: false,
   });
 
-  const playerSrc = resolveBattleSprite(
-    frame.pchar,
-    resolveSpriteState(frame.ps, frame.pchar),
-  );
   const isCrouching = ALL_PREDICATES.isCrouched(frame.ps);
   const size =
     (playerSize / PLAYER_SPRITE_DIVISOR) * getPlayerSpriteScale(src);
