@@ -28,6 +28,7 @@ export function useExternalDamage({
   surviveLethalHitRef,
   lethalProtectionRef,
   machineGamaShieldRef,
+  onMachineGamaHit,
   onMachineGamaBreak,
 }: Props) {
   const playerShieldRef = useLatestRef(playerShield);
@@ -44,9 +45,9 @@ export function useExternalDamage({
       onDamageTakenRef.current?.();
       const shield = machineGamaShieldRef?.current ?? 0;
       if (shield > 0) {
-        const newShield = shield - damage;
-        if (machineGamaShieldRef)
-          machineGamaShieldRef.current = Math.max(0, newShield);
+        const newShield = Math.max(0, shield - damage);
+        if (machineGamaShieldRef) machineGamaShieldRef.current = newShield;
+        onMachineGamaHit?.(newShield);
         if (newShield <= 0) {
           onMachineGamaBreak?.();
         }
@@ -95,6 +96,7 @@ export function useExternalDamage({
       surviveLethalHitRef,
       lethalProtectionRef,
       machineGamaShieldRef,
+      onMachineGamaHit,
       onMachineGamaBreak,
     ],
   );

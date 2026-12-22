@@ -58,10 +58,13 @@ export function useAbilityShortcuts({
       }
       const isDomainSlot =
         slot.abilityId === "domainExpansion" || slot.abilityId === "domainBurst";
-      // Sob o Machine Gama os controles ficam sempre travados; o laser é dele e
-      // guarda pausa e lock no próprio press.
+      // Sob o Machine Gama as habilidades do Babidi ficam travadas; os
+      // propulsores, o laser e a autodestruição são dele e se guardam no
+      // próprio press.
       const ignoresControlsLock =
+        slot.abilityId === "machineGamaThrusters" ||
         slot.abilityId === "machineGamaLaser" ||
+        slot.abilityId === "machineGamaSelfDestruct" ||
         (domainClashActive && isDomainSlot);
       if (controlsDisabled && !ignoresControlsLock) {
         onUnavailable?.(slot);

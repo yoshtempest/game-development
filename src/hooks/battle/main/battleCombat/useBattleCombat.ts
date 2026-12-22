@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBattleCore } from "@/hooks/battle/main/battleCore/useBattleCore";
+import { getMachineGamaHead } from "@/gameRules/battle/characters/babidi/machineGamaHead";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useThrowAnimation } from "@/hooks/battle/throw/useThrowAnimation";
 import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIntro";
@@ -32,7 +33,10 @@ import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/us
 import { useMachineGamaLaser } from "@/hooks/battle/player/characters/babidi/machineGamaLaser/useMachineGamaLaser";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
 import { useBabidiToxicForm } from "@/hooks/battle/player/characters/babidi/toxicForm/useToxicForm";
-import { BabidiToxicFormConstants } from "@/data/characters/babidi";
+import {
+  BabidiDomainConstants,
+  BabidiToxicFormConstants,
+} from "@/data/characters/babidi";
 import { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomic/useAtomic";
 import { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import { useBankai } from "@/hooks/battle/player/characters/marshadow/bankai/useBankai";
@@ -167,6 +171,7 @@ export function useBattleCombat({
     incrementDamageDealt,
     machineGamaShieldRef,
     machineGamaBreakRef,
+    machineGamaHitRef,
     executePetSkillRef,
     srGuaxinimOraMultiplierRef,
     cancelSpecialIntroRef,
@@ -370,7 +375,12 @@ export function useBattleCombat({
     ((player: { x: number; y: number }) => boolean) | null
   >(null);
   const babidiMissileFireBurstRef = useRef<
-    ((player: { x: number; y: number }) => void) | null
+    | ((
+        origin: { x: number; y: number },
+        count: number,
+        spacing: number,
+      ) => void)
+    | null
   >(null);
   const babidiMissileOnHitRef = useRef<((target: BabidiTarget) => void) | null>(
     null,
@@ -585,8 +595,7 @@ export function useBattleCombat({
     },
   });
   babidiMissileFireRef.current = (player) => babidiMissile.fire(player);
-  babidiMissileFireBurstRef.current = (player) =>
-    babidiMissile.fireBurst(player, 4, 35);
+  babidiMissileFireBurstRef.current = babidiMissile.fireBurst;
 
   const {
     oraPress,
@@ -698,16 +707,19 @@ export function useBattleCombat({
 
   // Carregar energia vale para todos desde o nível 1 (#737). O SrGuaxinim fica
   // de fora porque segurar o ataque dele já é o ORA ORA.
-  const canCharge = player.character !== "srGuaxinim";
+  const canCharge =
+    player.character !== "srGuaxinim" && !player.machineGamaControl;
 
-  const baseControlsDisabled =
+  const battleLocked =
     isPausedRef.current ||
     honoredSequence ||
     isPhaseTransitioning ||
     isThrown ||
     alfaIntroActive ||
-    isDragging ||
-    !!player.machineGamaControl;
+    isDragging;
+
+  // Sob o Machine Gama as habilidades do Babidi ficam travadas; o ataque não.
+  const baseControlsDisabled = battleLocked || !!player.machineGamaControl;
 
   const controlsDisabled = baseControlsDisabled || babidiPassiveDebuff;
 
@@ -799,20 +811,35 @@ export function useBattleCombat({
     return () => clearInterval(id);
   }, [activeAbilityCooldownTick]);
 
+  // Ataque do Machine Gama: rajada que sai da cabeça dele, sem portal (#705).
+  const machineGamaAttackReadyAtRef = useRef(0);
+  const fireMachineGama = () => {
+    const now = Date.now();
+    if (now < machineGamaAttackReadyAtRef.current) return;
+    machineGamaAttackReadyAtRef.current =
+      now + BabidiDomainConstants.ATTACK_COOLDOWN_MS;
+    babidiMissileFireBurstRef.current?.(
+      getMachineGamaHead(player, PLAYER_SIZE),
+      BabidiDomainConstants.ATTACK_MISSILES,
+      BabidiDomainConstants.ATTACK_MISSILE_SPACING,
+    );
+  };
+
   useBattleControls({
     // O debuff da passiva do babidi desabilita habilidades, mas NÃO o ataque básico.
-    disabled: baseControlsDisabled,
+    disabled: battleLocked,
     attack: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
       if (isGrabbedRef.current && grabFlippedRef.current) return;
       if (player.machineGamaControl) {
-        babidiMissileFireBurstRef.current?.(player);
+        fireMachineGama();
         return;
       }
       attack();
       oraPress();
     },
     blockStart: () => {
+      if (player.machineGamaControl) return;
       if (freezeActionsUntilRef.current > Date.now()) return;
       if (player.state !== "blocked") {
         lastBlockPressRef.current = Date.now();
@@ -1278,6 +1305,39 @@ export function useBattleCombat({
     setDelicia: battle.setDelicia,
   });
 
+  /**
+   * Autodestruição do Machine Gama (issue #518): 80% da vida máxima de todo
+   * inimigo no raio. É fração da vida, como um execute, então não passa pela
+   * armadura.
+   */
+  const selfDestructBlast = (x: number, y: number) => {
+    const { BLAST_RADIUS, SELF_DESTRUCT_RATIO } = BabidiDomainConstants;
+    const inRange = (target: { x: number; y: number }) =>
+      Math.hypot(target.x - x, target.y - y) <= BLAST_RADIUS;
+
+    if (battle.npcHP > 0 && inRange(npc)) {
+      const damage = Math.floor(battle.npcMaxHp * SELF_DESTRUCT_RATIO);
+      battle.setNpcHP((hp) => Math.max(0, hp - damage));
+      battle.spawnDamageNumber(damage, npc.x, npc.y, "npc");
+    }
+    const caught = summons.filter(
+      (s) => s.hp > 0 && !s.isDying && inRange(s),
+    );
+    if (caught.length === 0) return;
+    const lossOf = (s: { maxHp: number }) =>
+      Math.floor(s.maxHp * SELF_DESTRUCT_RATIO);
+    for (const summon of caught) {
+      battle.spawnDamageNumber(lossOf(summon), summon.x, summon.y, "summon");
+      if (summon.hp <= lossOf(summon)) giveSummonRewards("rare");
+    }
+    const caughtIds = new Set(caught.map((s) => s.id));
+    setSummons((prev) =>
+      prev.map((s) =>
+        caughtIds.has(s.id) ? { ...s, hp: Math.max(0, s.hp - lossOf(s)) } : s,
+      ),
+    );
+  };
+
   const {
     domainExpansionActive: babidiDomainActive,
     domainExpansionShattering: babidiDomainShattering,
@@ -1285,6 +1345,7 @@ export function useBattleCombat({
     usable: babidiDomainUsable,
     machineGama: babidiMachineGama,
     machineGamaShield: babidiMachineGamaShield,
+    hitMachineGama: babidiHitMachineGama,
     breakMachineGama: babidiBreakMachineGama,
     machineGamaControl: babidiMachineGamaControl,
   } = useBabidiDomainExpansion({
@@ -1301,21 +1362,44 @@ export function useBattleCombat({
     setDelicia: battle.setDelicia,
     charges: battle.delicia,
     chargesMax: battle.hitsToSpecial,
+    playerSize: PLAYER_SIZE,
+    onBlast: ({ x, y }, selfDestruct) => {
+      playSound("explosion");
+      if (selfDestruct) {
+        selfDestructBlast(x, y);
+        return;
+      }
+      handleAbilityAreaHit(
+        "machineGamaSelfDestruct",
+        x,
+        y,
+        BabidiDomainConstants.BLAST_RADIUS,
+        BabidiDomainConstants.BLAST_DAMAGE,
+      );
+    },
   });
 
   machineGamaBreakRef.current = babidiBreakMachineGama;
+  machineGamaHitRef.current = babidiHitMachineGama;
 
   const babidiMachineGamaSelfDestruct = useCallback(() => {
-    if (!player.machineGamaControl) return;
-    const damage = Math.floor(battle.npcMaxHp * 0.8);
-    battle.setNpcHP((hp) => Math.max(0, hp - damage));
-    setPlayer((p) => ({
-      ...p,
-      machineGamaControl: false,
-      machineGamaThrusters: false,
-      state: "idle",
-    }));
-  }, [player.machineGamaControl, battle, setPlayer]);
+    if (!player.machineGamaControl || isPausedRef.current) return;
+    babidiBreakMachineGama(true);
+  }, [player.machineGamaControl, babidiBreakMachineGama, isPausedRef]);
+
+  // Propulsores: botão liga/desliga (#712). A subida e a flutuação são da
+  // gravidade (`useGravity`); aqui só muda a chave. O lock de ação vale também
+  // para ela, senão daria para voar no meio de uma cutscene.
+  const babidiMachineGamaThrustersPress = useCallback(() => {
+    if (freezeActionsUntilRef.current > Date.now()) return;
+    if (isPausedRef.current) return;
+    setPlayer((p) => {
+      if (!p.machineGamaControl || p.throwStartTime > 0) return p;
+      return p.machineGamaThrusters
+        ? { ...p, machineGamaThrusters: false, velY: 0, state: "falling" }
+        : { ...p, machineGamaThrusters: true, velY: 0, state: "jump" };
+    });
+  }, [freezeActionsUntilRef, isPausedRef, setPlayer]);
 
   const babidiMachineGamaLaser = useMachineGamaLaser({
     player,
@@ -1340,40 +1424,54 @@ export function useBattleCombat({
     playSound,
   });
 
-  // Machine Gama: consumo de energia dimensional enquanto flutua.
+  // Propulsores gastam a energia dimensional enquanto o Machine Gama flutua;
+  // sem energia ele cai, mas continua sob controle: quem o tira da luta é a
+  // vida dele (#709). Descontar com ele no chão encerrava a forma em segundos.
+  const thrustersOn = !!player.machineGamaControl && !!player.machineGamaThrusters;
+  const { setDelicia, delicia } = battle;
   useEffect(() => {
-    if (!player.machineGamaControl) return;
+    if (!thrustersOn) return;
     const interval = setInterval(() => {
-      battle.setDelicia((d) => {
-        if (d <= 0) {
-          setPlayer((p) => ({
-            ...p,
-            machineGamaControl: false,
-            machineGamaThrusters: false,
-            state: "falling",
-          }));
-          return 0;
-        }
-        return d - 1;
-      });
+      if (isPausedRef.current) return;
+      setDelicia((d) => Math.max(0, d - 1));
     }, 100);
     return () => clearInterval(interval);
-  }, [player.machineGamaControl, battle, setPlayer]);
+  }, [thrustersOn, setDelicia, isPausedRef]);
 
-  // Domínio Machine Gama: dispara 8 mísseis (1 a cada 500ms) ao ativar.
+  useEffect(() => {
+    if (!thrustersOn || delicia > 0) return;
+    setPlayer((p) => ({
+      ...p,
+      machineGamaThrusters: false,
+      state: "falling",
+    }));
+  }, [thrustersOn, delicia, setPlayer]);
+
+  // Domínio Machine Gama: mísseis automáticos que saem da cabeça dele, esteja
+  // ele chegando sozinho ou já sob controle. Lê a posição por ref: com o player
+  // nas deps, cada passo reiniciava a contagem e os mísseis não acabavam.
+  const machineGamaOriginRef = useLatestRef(
+    babidiMachineGama ?? (player.machineGamaControl ? player : null),
+  );
   useEffect(() => {
     if (!babidiDomainActive) return;
     let count = 0;
     const interval = setInterval(() => {
-      if (count >= 8) {
-        clearInterval(interval);
-        return;
-      }
+      if (isPausedRef.current) return;
+      const origin = machineGamaOriginRef.current;
+      if (!origin) return;
       count += 1;
-      babidiMissileFireRef.current?.(player);
-    }, 500);
+      babidiMissileFireBurstRef.current?.(
+        getMachineGamaHead(origin, PLAYER_SIZE),
+        1,
+        0,
+      );
+      if (count >= BabidiDomainConstants.DOMAIN_MISSILES) {
+        clearInterval(interval);
+      }
+    }, BabidiDomainConstants.DOMAIN_MISSILE_EVERY_MS);
     return () => clearInterval(interval);
-  }, [babidiDomainActive, player]);
+  }, [babidiDomainActive, isPausedRef, machineGamaOriginRef, PLAYER_SIZE]);
 
   // Preenchimento (`expansion.webp`) e quebra do vidro são um só para toda
   // Expansão de Domínio: o marshadow mostra durante a varredura, o natsuki
@@ -1619,6 +1717,7 @@ export function useBattleCombat({
     babidiMachineGama,
     babidiMachineGamaControl,
     babidiMachineGamaSelfDestruct,
+    babidiMachineGamaThrustersPress,
     babidiMachineGamaLaser,
     babidiMachineGamaShield,
     mugetsuBlink,

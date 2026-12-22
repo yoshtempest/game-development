@@ -126,6 +126,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
+    onMachineGamaHit,
     onMachineGamaBreak,
   } = props;
 
@@ -432,6 +433,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
+    onMachineGamaHit,
     onMachineGamaBreak,
   });
 
