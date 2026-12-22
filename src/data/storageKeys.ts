@@ -75,3 +75,9 @@ export const MAHORAGA_NOTIFIED_KEY = "mahoraga_event_notified_today";
 
 /** Posição dos controles touch na tela (global, fora do slot). */
 export const TOUCH_CONTROLS_LAYOUT_KEY = "touch_controls_layout";
+
+/**
+ * Encaixes de arma do Yvel ajustados no editor do Admin. Global ao aparelho:
+ * é ferramenta de desenvolvimento, não progresso do save.
+ */
+export const YVEL_PLACEMENT_OVERRIDES_KEY = "yvel_weapon_placement_overrides";

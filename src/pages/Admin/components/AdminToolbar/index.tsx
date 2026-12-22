@@ -20,6 +20,7 @@ const TAB_ENTRIES: readonly { id: Tab; label: string }[] = [
   { id: "npcs", label: "NPCs no Mapa" },
   { id: "quests", label: "Missões" },
   { id: "characters", label: "Personagens" },
+  { id: "yvelWeapons", label: "Armas do Yvel" },
 ];
 
 /** Abas do catálogo, busca e contador de resultados. */
