@@ -132,6 +132,7 @@ export function GameApp() {
     quests,
     playerClass,
     character: player.character,
+    progress,
     isAuthenticated,
     setItems,
     setQuests,

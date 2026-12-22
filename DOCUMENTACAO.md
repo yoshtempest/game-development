@@ -123,6 +123,7 @@ O escopo atual abrange:
 | RF45 | O duelo mostra o placar da série, o round atual e, no fim, vitória/derrota com as opções Revanche e Sair                                        | Média      |
 | RF46 | A revanche só começa quando os dois jogadores pedem                                                                                             | Média      |
 | RF47 | No co-op 2v1, quem cai vira espectador; a derrota só acontece quando os dois jogadores caem                                                     | Alta       |
+| RF56 | No menu Multiplayer, clicar no ícone de um amigo (ou no nome, em Guilda e Ranking) abre o perfil público: níveis por personagem, tempo de jogo e posição no ranking do servidor | Alta |
 | RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
 | RF50 | Escudo do Babidi: bloqueando com medidor de block disponível, projétil comum volta para o NPC e causa o dano base dele, reduzido pela armadura do próprio NPC | Alta |
 | RF51 | Sprites do Samuel em batalha: cada arma do grimório usa o próprio conjunto de poses (`inFight/Diane`, `inFight/Guts`, `inFight/Escanor`); pose que a arma não tem cai no idle dela | Alta |
