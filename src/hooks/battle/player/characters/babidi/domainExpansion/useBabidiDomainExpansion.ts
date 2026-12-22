@@ -24,6 +24,8 @@ export type BabidiDomainExpansionApi = {
   machineGama: MachineGamaState;
   machineGamaShield: number;
   machineGamaShieldRef: React.RefObject<number>;
+  /** Espelha na HUD a vida que sobrou depois de um golpe. */
+  hitMachineGama: (hp: number) => void;
   breakMachineGama: () => void;
   machineGamaControl: boolean;
 };
@@ -178,6 +180,7 @@ export function useBabidiDomainExpansion({
     machineGama,
     machineGamaShield,
     machineGamaShieldRef: shieldRef,
+    hitMachineGama: setMachineGamaShield,
     breakMachineGama,
     machineGamaControl: !!player.machineGamaControl,
   };

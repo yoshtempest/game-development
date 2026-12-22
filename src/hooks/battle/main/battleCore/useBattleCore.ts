@@ -248,6 +248,7 @@ export function useBattleCore({
   const fishingNetReadyAtRef = useRef(0);
   const machineGamaShieldRef = useRef(0);
   const machineGamaBreakRef = useRef<() => void>(() => {});
+  const machineGamaHitRef = useRef<(hp: number) => void>(() => {});
 
   useEffect(() => {
     return () => {
@@ -693,6 +694,7 @@ export function useBattleCore({
     lastAttackPressRef,
     npcPhaseRef,
     machineGamaShieldRef,
+    onMachineGamaHit: (hp) => machineGamaHitRef.current(hp),
     onMachineGamaBreak: () => machineGamaBreakRef.current(),
     onBeforeNpcHitRef: targeting.onBeforeNpcHitRef,
     // Os callbacks de estatística moram no bag compartilhado: as refs
@@ -742,6 +744,7 @@ export function useBattleCore({
     targeting,
     alfaIntroActive,
     machineGamaBreakRef,
+    machineGamaHitRef,
     lastBlockPressRef,
     isGrabbedRef,
     grabFlipped,
