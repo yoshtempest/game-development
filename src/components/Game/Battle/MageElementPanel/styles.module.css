@@ -1,0 +1,76 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 60%);
+  z-index: 100000;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--size-16);
+  background: #1a1a2e;
+  border: var(--size-2) solid var(--white-25);
+  border-radius: var(--size-8);
+  color: #fff;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-16);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(88px, 1fr));
+  gap: var(--size-12);
+}
+
+.element {
+  position: relative;
+  min-height: 56px;
+  border: var(--size-2) solid transparent;
+  border-radius: var(--size-8);
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 0 4px #000, 0 0 4px #000;
+  cursor: pointer;
+}
+
+.element[aria-pressed="true"] {
+  border-color: #fff;
+}
+
+.element:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.order {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+}
+
+.confirm {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--size-8);
+  background: #2e7d32;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confirm:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -25,7 +25,7 @@ type Props = {
 
 export function LibraryScene({ sceneId }: Props) {
   const baseScene = LIBRARY_SCENES[sceneId];
-  const cutscene = useLibraryPassageCutscene(sceneId);
+  const cutscene = useLibraryPassageCutscene(sceneId === "one");
   const navigate = useNavigate();
   const location = useLocation();
   const { addItem } = useInventory();

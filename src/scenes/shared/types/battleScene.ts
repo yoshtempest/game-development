@@ -18,6 +18,7 @@ import type { useKamehameha } from "@/hooks/battle/player/characters/ematron/kam
 import type { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomic/useAtomic";
 import type { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import type { useGranReyCero } from "@/hooks/battle/player/characters/marshadow/granReyCero/useGranReyCero";
+import type { MageElementsApi } from "@/hooks/battle/player/characters/mage/useMageElements";
 import type { UnlimitedBladeWorksApi } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import type { CameraFocus } from "@/hooks/battle/effects/cameraSequence/useCameraSequence";
 import type { CharacterId } from "@/data/characters/list";
@@ -33,6 +34,7 @@ import type {
   BabidiShieldSides,
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
+import type { BombKartApi } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
 import type { LaricellAbilitiesApi } from "@/hooks/battle/player/characters/laricell/types";
 
 type Battle = ReturnType<typeof useBattleSystem>;
@@ -115,6 +117,8 @@ export type BattleSceneApi = {
   grimoirePress: () => void;
   /** Unlimited Blade Works (Expansão do yvel): janela + arsenal pausado. */
   yvelBladeWorks: UnlimitedBladeWorksApi;
+  /** Elementos em uso pelo mago e o seletor deles. */
+  mageElements: MageElementsApi;
   drikaArm?: string;
   sigiloPhase?: string;
   sigiloOpen?: boolean;
@@ -201,6 +205,8 @@ export type BattleSceneApi = {
   activeAbilityPress: () => void;
   /** Habilidades da Laricell (#517): botões A1–A3 + Mordida e o visual. */
   laricell: LaricellAbilitiesApi;
+  /** Carrinho-bomba do SrGuaxinim. */
+  bombKart: BombKartApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;
   mugetsuSweep: ReturnType<typeof useMugetsuExpansion>["mugetsuSweep"];

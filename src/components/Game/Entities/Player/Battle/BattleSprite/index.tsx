@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 
 import styles from "./styles.module.css";
@@ -16,6 +17,10 @@ interface BattleSpriteProps {
    * no `<img>` brigaria com as animações de blink que já usam `filter`.
    */
   poisonTint?: boolean;
+  /** Camada atrás do corpo, no mesmo espaço da imagem (arma do Yvel). */
+  behind?: ReactNode;
+  /** Camada na frente do corpo. */
+  front?: ReactNode;
 }
 
 export function BattleSprite({
@@ -27,6 +32,8 @@ export function BattleSprite({
   onError,
   isIdle = false,
   poisonTint = false,
+  behind,
+  front,
 }: BattleSpriteProps) {
   return (
     <div
@@ -41,6 +48,7 @@ export function BattleSprite({
         pointerEvents: "none",
       }}
     >
+      {behind}
       <motion.img
         src={src}
         onError={onError}
@@ -89,6 +97,7 @@ export function BattleSprite({
           }}
         />
       )}
+      {front}
     </div>
   );
 }

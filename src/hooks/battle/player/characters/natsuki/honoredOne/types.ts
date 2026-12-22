@@ -1,4 +1,3 @@
-import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 
 import type { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
 import type { RefObject } from "react";
@@ -12,7 +11,6 @@ export type Props = {
   /** O player não é `TimeKind`: o gate de ação dele é este lock. */
   freezeActionsUntilRef: RefObject<number>;
   resetTimeScale: () => void;
-  battleManaRef: RefObject<BattleManaApi | null>;
   honoredRiseStartRef: RefObject<number>;
   honoredRiseStartYRef: RefObject<number>;
   honoredFallRef: RefObject<boolean>;

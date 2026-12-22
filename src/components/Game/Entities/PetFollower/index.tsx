@@ -9,6 +9,7 @@ import { getMountLayerClip } from "@/data/characters/pets/mountLayers";
 
 import { getEntityZIndex } from "@/utils/entityDepth";
 import {
+  petArtMirror,
   petFallbackImagePath,
   petFollowSpritePath,
   petStarStyle,
@@ -78,7 +79,8 @@ export const PetFollower = memo(function PetFollower({
 
   const size = PLAYER_SIZE * PET_FOLLOWER_SIZE_RATIO;
   const starStyle = petStarStyle(stars);
-  const mirror = direction === "left" ? -1 : verticalFlip;
+  const mirror =
+    (direction === "left" ? -1 : verticalFlip) * petArtMirror(npcType, src);
   // Só a camada frontal é recortada (cabeça/plumas por cima do player). A
   // camada traseira renderiza a sprite inteira atrás do player, evitando que o
   // recorte geométrico "corte" o corpo do personagem ao meio.

@@ -45,3 +45,6 @@
 .chat { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow: auto; padding: 8px; border: 1px solid var(--white-10); border-radius: 6px; background: rgba(0,0,0,0.2); }
 .msg { display: flex; gap: 6px; font-size: var(--fs-12); }
 .msgAuthor { color: #93c5fd; flex-shrink: 0; }
+.faceButton { flex-shrink: 0; padding: 0; border: none; border-radius: 50%; background: none; line-height: 0; cursor: pointer; }
+.nameButton { padding: 0; border: none; background: none; color: var(--text-color); font-size: var(--fs-12); text-align: left; cursor: pointer; }
+.faceButton:hover, .nameButton:hover { filter: brightness(1.3); }

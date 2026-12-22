@@ -4,6 +4,7 @@ import { resolveAsset } from "@/utils/paths";
 import { getEntityZIndex } from "@/utils/entityDepth";
 import { MAP_GRID_COLS, MAP_GRID_ROWS } from "@/data/grid";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import styles from "./styles.module.css";
 
 type Props = {
   gridX: number;
@@ -94,7 +95,8 @@ export const NPC = memo(function NPC({
         loading="lazy"
         decoding="async"
         src={resolveAsset(src)}
-        className={className}
+        // Efeito de cena (teleport etc.) traz a própria animação e tem prioridade.
+        className={className ?? styles.breathing}
         style={{
           position: "absolute",
           width: spriteSize,

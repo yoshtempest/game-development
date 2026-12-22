@@ -27,6 +27,7 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useOnline } from "@/contexts/OnlineContext";
 import { useBattleSocket } from "@/hooks/useBattleSocket";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { resolveExplorePet } from "@/utils/character/explorePet";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useHungerTimer } from "@/hooks/hunger/useHungerTimer";
@@ -67,7 +68,7 @@ export function GameApp() {
   } = useBattleSocket(online.roomId, online.playerId);
   const navigate = useNavigate();
 
-  const { getEquippedItem } = useEquipment();
+  const { getEquippedItem, getEquippedInfo } = useEquipment();
   const location = useLocation();
   const { isAuthenticated, user } = useAuth();
 
@@ -92,6 +93,7 @@ export function GameApp() {
     updateState,
     pathname: location.pathname,
     player,
+    pet: resolveExplorePet(getEquippedInfo(player.character, "pet")),
     username: user?.username ?? undefined,
     tag: user?.tag ?? undefined,
   });
@@ -130,6 +132,7 @@ export function GameApp() {
     quests,
     playerClass,
     character: player.character,
+    progress,
     isAuthenticated,
     setItems,
     setQuests,

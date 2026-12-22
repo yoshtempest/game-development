@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
 import { applyHitstop } from "@/gameRules/battle/time";
 
 import {
@@ -26,6 +27,7 @@ type Props = {
  */
 export function useSamuelGrimoire({ character, timeRef }: Props) {
   const [weapon, setWeapon] = useState<SamuelWeapon>(DEFAULT_SAMUEL_WEAPON);
+  const freezeAllowedRef = useWorldFreezeAllowedRef();
   const [summoning, setSummoning] = useState(false);
   const summoningRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -37,7 +39,12 @@ export function useSamuelGrimoire({ character, timeRef }: Props) {
     if (!available || summoningRef.current) return false;
 
     summoningRef.current = true;
-    timeRef.current = applyHitstop(timeRef.current, SAMUEL_GRIMOIRE_SUMMON_MS);
+    if (freezeAllowedRef.current) {
+      timeRef.current = applyHitstop(
+        timeRef.current,
+        SAMUEL_GRIMOIRE_SUMMON_MS,
+      );
+    }
     setSummoning(true);
 
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -48,7 +55,7 @@ export function useSamuelGrimoire({ character, timeRef }: Props) {
       timerRef.current = null;
     }, SAMUEL_GRIMOIRE_SUMMON_MS);
     return true;
-  }, [available, timeRef]);
+  }, [available, freezeAllowedRef, timeRef]);
 
   useEffect(() => {
     if (available) setWeapon(DEFAULT_SAMUEL_WEAPON);

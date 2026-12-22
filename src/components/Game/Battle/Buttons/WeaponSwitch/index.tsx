@@ -1,5 +1,5 @@
 import { YVEL_WEAPON_LABELS } from "@/data/characters/yvel/yvelWeapons";
-import { playerPath } from "@/utils/paths";
+import { YVEL_WEAPON_ART } from "@/data/characters/yvel/yvelWeaponArt";
 
 import styles from "./styles.module.css";
 import { AbilityButton } from "@/components/Game/Battle/Buttons/AbilityButton";
@@ -27,7 +27,7 @@ export function WeaponSwitchButton({
   if (!weapon) return null;
 
   const label = YVEL_WEAPON_LABELS[weapon];
-  const imageUrl = playerPath(`/yvel/${weapon}.webp`);
+  const imageUrl = YVEL_WEAPON_ART[weapon].src;
 
   return (
     <AbilityButton
@@ -39,8 +39,9 @@ export function WeaponSwitchButton({
       title={label}
       style={{
         backgroundImage: `url("${imageUrl}")`,
-        backgroundSize: "cover",
+        backgroundSize: "contain",
         backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
       renderExtra={{
         afterLabel: <span className={styles.weaponName}>{label}</span>,

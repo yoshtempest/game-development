@@ -4,14 +4,15 @@ import { finishHit } from "./finishHit";
 import type { BasicHitParams } from "./types";
 
 export function applyBasicHit(params: BasicHitParams) {
-  playAttackSound(params.player.character);
-  navigator.vibrate?.(20);
-
   const {
     damage: trueDmg,
     isCrit,
     type: dmgType,
   } = calculateBasicHitDamage(params);
+
+  // Depois da conta: o som depende de o golpe ter sido crítico.
+  playAttackSound(params.player.character, isCrit);
+  navigator.vibrate?.(20);
 
   if (isCrit && params.player.character !== "natsuki")
     params.setPlayer((p) => ({ ...p, state: "crit" }));

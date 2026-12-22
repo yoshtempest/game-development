@@ -25,6 +25,8 @@ export interface PlayerBattleProps {
   atomicHalo?: boolean;
   atomicFlash?: boolean;
   mugetsuBlink?: "out" | "in" | null;
+  /** Sobe a cada cura: remonta a animação de cura (0 = nenhuma ainda). */
+  healPulse?: number;
   levelUpParticles?: boolean;
   /** Pose de mão do sprite do ataque básico do babidi. */
   babidiAttackVariant?: BabidiAttackVariant;

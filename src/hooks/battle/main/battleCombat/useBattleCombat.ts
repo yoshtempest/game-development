@@ -13,6 +13,7 @@ import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/
 import { usePhaseTransition } from "@/hooks/battle/death/phaseTransition/usePhaseTransition";
 import { getNpcPhaseCount } from "@/data/npc";
 import { useSigilo } from "@/hooks/battle/player/characters/drika/useSigilo";
+import { useBombKart } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/useBombKart";
 import { useLaricellAbilities } from "@/hooks/battle/player/characters/laricell/useLaricellAbilities";
 import { useBattleSync } from "@/hooks/battle/sync/useSync";
 import { useStatusDots } from "@/hooks/battle/effects/statusDots/useStatusDots";
@@ -28,6 +29,7 @@ import { useNatsukiSpheres } from "@/hooks/battle/player/characters/natsuki/sphe
 import { useMuryokushoExpansion } from "@/hooks/battle/player/characters/natsuki/muryokushoExpansion/useMuryokushoExpansion";
 import { useHakaiExpansion } from "@/hooks/battle/player/characters/ematron/hakaiExpansion/useHakaiExpansion";
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
+import { useMageElements } from "@/hooks/battle/player/characters/mage/useMageElements";
 import { useUnlimitedBladeWorks } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import { useMachineGamaLaser } from "@/hooks/battle/player/characters/babidi/machineGamaLaser/useMachineGamaLaser";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
@@ -894,6 +896,20 @@ export function useBattleCombat({
 
   const cloneDisabledRef = useLatestRef(controlsDisabled);
 
+  const bombKart = useBombKart({
+    player,
+    npc,
+    summons,
+    isPausedRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    playSound,
+    onUsed: onAbilityUsed,
+    freezeActionsUntilRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    areaHit: handleAbilityAreaHit,
+  });
+
   const laricell = useLaricellAbilities({
     player,
     setPlayer,
@@ -1203,6 +1219,8 @@ export function useBattleCombat({
       ),
     playSound,
   });
+
+  const mageElements = useMageElements(battle.isEnding);
 
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
@@ -1702,6 +1720,7 @@ export function useBattleCombat({
     atomicRemaining,
     activeAbilityPress: openActiveAbility,
     laricell,
+    bombKart,
     activeAbilityUsable: activeAbilityRemaining <= 0,
     activeAbilityRemaining,
     specialIntroAbility,
@@ -1723,6 +1742,7 @@ export function useBattleCombat({
     domainExpansionUsable: domainExpansionAbility?.usable ?? domainBurstUsable,
     domainBurstActive: domainBurstActive || yvelBladeWorks.introActive,
     yvelBladeWorks,
+    mageElements,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

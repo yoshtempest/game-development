@@ -28,6 +28,8 @@ type Props = {
   adjustedBgY: number;
   shake: { x: number; y: number };
   tvFlash: boolean;
+  /** Batalha fora do chão: única em que os traços de movimento aparecem. */
+  airborne: boolean;
   domainBackgroundActive: boolean;
   domainExpansionArt: string | undefined;
   domainShattering: boolean;
@@ -71,6 +73,7 @@ export function BattleSceneChrome({
   adjustedBgY,
   shake,
   tvFlash,
+  airborne,
   domainBackgroundActive,
   domainExpansionArt,
   domainShattering,
@@ -112,7 +115,7 @@ export function BattleSceneChrome({
         tvFlash={tvFlash}
       />
       {/* O domínio já traz as próprias linhas de energia. */}
-      {!domainBackgroundActive && (
+      {airborne && !domainBackgroundActive && (
         <MotionLines variant="streaks" paused={battlePaused} />
       )}
       {/* Preenchimento do domínio: PRIMEIRO filho do `.Master`, para pintar

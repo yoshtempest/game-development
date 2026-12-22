@@ -36,6 +36,7 @@ export function BattlePlayerEntities({
   layer = "full",
   playerNameTag,
   divergentFistActive = false,
+  healPulse = 0,
   hidePlayer = false,
 }: Props) {
   return (
@@ -68,6 +69,7 @@ export function BattlePlayerEntities({
         levelUpParticles={layer === "full"}
         nameTag={playerNameTag}
         divergentFistActive={divergentFistActive}
+        healPulse={healPulse}
       />
       {!hidePlayer && (
         <Player
@@ -93,6 +95,7 @@ export function BattlePlayerEntities({
           levelUpParticles={layer === "full"}
           nameTag={playerNameTag}
           divergentFistActive={divergentFistActive}
+          healPulse={healPulse}
         />
       )}
     </>

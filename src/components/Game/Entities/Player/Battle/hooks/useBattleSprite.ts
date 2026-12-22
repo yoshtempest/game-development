@@ -11,6 +11,7 @@ import {
   getBasicComboStep,
   usesBasicCombo,
 } from "@/gameRules/battle/basicCombo";
+import { getEnergyPose } from "@/data/sprites/energyFrames";
 import { getIdleFrames, IDLE_FRAME_MS } from "@/data/sprites/idleFrames";
 
 import { resolvePlayerSprite } from "@/components/Game/Entities/Player/Battle/utils/resolvePlayerSprite";
@@ -81,6 +82,9 @@ export function useBattleSprite({
 
   const useDivergentSprites = divergentFistActive || divergentFistSpriteOn;
 
+  const energyPose =
+    state === "charging" && !outroExpression ? getEnergyPose(character) : null;
+
   const stateSrc = resolvePlayerSprite({
     character,
     state,
@@ -98,7 +102,7 @@ export function useBattleSprite({
   const plainSrc =
     state === "sitting" && !outroExpression
       ? playerPath(`/${character}/movement/sitting.webp`)
-      : stateSrc;
+      : (energyPose ?? stateSrc);
 
   const comboSrc =
     state === "attack" &&

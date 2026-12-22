@@ -15,6 +15,7 @@ type Props = {
   busy: boolean;
   sortedRanked: RankedPlayer[];
   run: (action: () => Promise<void>) => Promise<void>;
+  onOpenProfile: (playerId: number) => void;
 };
 
 /** Aba Ranking do painel Multiplayer. */
@@ -26,6 +27,7 @@ export function RankingPanel({
   busy,
   sortedRanked,
   run,
+  onOpenProfile,
 }: Props) {
   return (
     <div className={styles.list}>
@@ -98,9 +100,13 @@ export function RankingPanel({
       )}
       {sortedRanked.map((p) => (
         <div key={p.id} className={styles.row}>
-          <span className={styles.name}>
+          <button
+            type="button"
+            className={styles.nameButton}
+            onClick={() => onOpenProfile(p.id)}
+          >
             {p.username}#{p.tag}
-          </span>
+          </button>
           <span className={styles.metaRight}>
             Nv. {p.max_level ?? 0} • {p.pdd} PDD
           </span>

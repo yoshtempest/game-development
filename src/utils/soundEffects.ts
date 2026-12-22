@@ -56,6 +56,7 @@ export function createSounds() {
     throwGenkiDama: ematronSoundPath("throwGenkiDama.mp3"),
     ORA: srGuaxinimSoundPath("ORA!.mp3"),
     clap: srGuaxinimSoundPath("clap.mp3"),
+    carExplosion: srGuaxinimSoundPath("carExplosion.mp3"),
     prePalm: srGuaxinimSoundPath("prePalm.mp3"),
     srGuaxinimDefeat: srGuaxinimSoundPath("defeat.mp3"),
     blink: sfx("blink.mp3"),

@@ -3,24 +3,17 @@ import { useCallback, useEffect } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 
-import {
-  getPetSkillDefinition,
-  isMountablePet,
-} from "@/data/characters/pets/petSkills";
+import { isMountablePet } from "@/data/characters/pets/petSkills";
 
-import { petNpcType } from "@/utils/character/petVisuals";
+import {
+  resolveExplorePet,
+  type ExplorePet,
+} from "@/utils/character/explorePet";
 import { KEYBOARD_ACTIONS } from "@/utils/keyboardMapping";
 
 type Props = {
   /** false enquanto há diálogo aberto: montar no meio da fala não faz sentido. */
   enabled: boolean;
-};
-
-export type ExplorePet = {
-  /** Pasta do sprite do pet (`public/assets/npcs/pets/<npcType>/`). */
-  npcType: string;
-  /** Estrelas do pet equipado (1..5), para o mesmo brilho do menu de pets. */
-  stars: number;
 };
 
 export type ExplorePetState = {
@@ -57,15 +50,7 @@ export function useExplorePet({ enabled }: Props): ExplorePetState {
   const mounted = canMount && !player.petDismounted;
   const isExplore = player.mode === "explore";
 
-  const pet: ExplorePet | null =
-    equippedPet == null
-      ? null
-      : {
-          npcType:
-            getPetSkillDefinition(equippedPet.id)?.npcType ??
-            petNpcType({ id: equippedPet.id }),
-          stars: equippedPet.enhance + 1,
-        };
+  const pet = resolveExplorePet(equippedPet);
 
   const toggleMount = useCallback(() => {
     setPlayer((prev) => ({ ...prev, petDismounted: !prev.petDismounted }));

@@ -6,12 +6,14 @@ import { Plate } from "@/components/Game/Map/Plate";
 import { CutsceneVideo } from "@/components/Game/Map/Cutscene";
 import { LootBag } from "@/components/Game/Map/LootBag";
 import {
+  NpcDialogueBadge,
   QuestArrow,
   QuestNPCBadge,
 } from "@/components/Game/Quest/Indicator";
 import { getEntityZIndex } from "@/utils/entityDepth";
 import { chestPath } from "@/utils/paths";
 import { HEIGHT_STEP_OFFSET } from "@/gameRules/movement/levels";
+import type { NpcDialogueHint } from "@/hooks/scene/npcDialogueHints/useNpcDialogueHints";
 import type { SceneNPCData } from "@/utils/types/maps/exploreScene";
 import type { ExploreSceneExtraProps } from "@/components/Game/Scenes/Explore/types";
 
@@ -42,6 +44,7 @@ type Props = {
   cutscene: SceneCutscene | undefined;
   handleCutsceneEnd: () => void;
   TILE_SIZE: number;
+  dialogueHints: readonly NpcDialogueHint[];
   questNpcPositions: ExploreSceneExtraProps["questNpcPositions"];
   questHighlightTiles: ExploreSceneExtraProps["questHighlightTiles"];
   plates: ScenePlateData[];
@@ -66,6 +69,7 @@ export function ExploreWorldEntities({
   cutscene,
   handleCutsceneEnd,
   TILE_SIZE,
+  dialogueHints,
   questNpcPositions,
   questHighlightTiles,
   plates,
@@ -176,6 +180,21 @@ export function ExploreWorldEntities({
             </div>
           );
         })()}
+
+      {dialogueHints.map((hint) =>
+        // O selo de quest já ocupa o lugar e diz mais do que o de conversa.
+        questNpcPositions?.some(
+          (pos) => pos.gridX === hint.gridX && pos.gridY === hint.gridY,
+        ) ? null : (
+          <NpcDialogueBadge
+            key={`dialogue-${hint.key}`}
+            gridX={hint.gridX}
+            gridY={hint.gridY}
+            icon={hint.icon}
+            TILE_SIZE={TILE_SIZE}
+          />
+        ),
+      )}
 
       {questNpcPositions?.map((pos) => (
         <QuestNPCBadge

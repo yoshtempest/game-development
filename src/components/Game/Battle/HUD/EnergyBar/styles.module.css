@@ -2,9 +2,11 @@
   margin-top: var(--size-2);
   width: var(--size-200);
   height: var(--smaller);
-  border: var(--size-1) solid var(--sky-bright);
+  border: var(--size-1) solid var(--nav-panel-line);
   background-color: var(--surface-energy);
   overflow: hidden;
+  /* Ponta chanfrada só do lado de fora, acompanhando a barra de vida. */
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--size-10)) 100%, 0 100%);
   position: relative;
 }
 
