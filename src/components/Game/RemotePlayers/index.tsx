@@ -97,6 +97,7 @@ function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE, isFriend }: RemotePlayer
       mounted={hasPeru}
       petTrail={petTrail}
       moving={moving}
+      emote={player.emote ?? undefined}
       remoteName={player.name}
       remoteFriend={isFriend}
     />
