@@ -47,6 +47,11 @@ export function useAbilityShortcuts({
       const idx = Number(e.key) - 1;
       const slot = abilitySlotsRef.current[idx];
       if (!slot) return;
+      // Tecla já segurando uma habilidade de hold: o keydown repetido do
+      // teclado não é uma tentativa nova. A guarda vem antes do `disabled`
+      // porque a própria habilidade em uso deixa o slot indisponível — sem ela
+      // cada repetição virava som de recusa + toast.
+      if (pressedAbilityKeysRef.current.has(e.key)) return;
       if (slot.disabled) {
         onUnavailable?.(slot);
         return;
@@ -58,7 +63,6 @@ export function useAbilityShortcuts({
         return;
       }
       if (slot.hold) {
-        if (pressedAbilityKeysRef.current.has(e.key)) return;
         pressedAbilityKeysRef.current.add(e.key);
         slot.press?.();
         if (slot.abilityId) {
