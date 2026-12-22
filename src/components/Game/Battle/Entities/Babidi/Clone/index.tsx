@@ -13,13 +13,9 @@ export function BabidiClone({ clone, battleScaleX, battleScaleY }: Props) {
   const [splitting, setSplitting] = useState(true);
 
   useEffect(() => {
-    console.log("BabidiClone mount", clone.id, "splitting=", splitting);
-    const t = setTimeout(() => {
-      console.log("BabidiClone split done", clone.id);
-      setSplitting(false);
-    }, 500);
+    const t = setTimeout(() => setSplitting(false), 500);
     return () => clearTimeout(t);
-  }, [clone.id, clone.x, clone.y]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [clone.id, clone.x, clone.y]);
 
   if (clone.exploded) {
     return (

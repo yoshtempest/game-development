@@ -30,12 +30,5 @@ function normalizeSpriteKey(value: string): string {
 /** Retorna o multiplicador de escala para o sprite (1 quando não há exceção). */
 export function getPlayerSpriteScale(src: string): number {
   const key = normalizeSpriteKey(src);
-  const scale = PLAYER_SPRITE_SCALE[key] ?? 1;
-  console.log({
-    originalSrc: src,
-    normalizedKey: key,
-    scale,
-  });
-
-  return scale;
+  return PLAYER_SPRITE_SCALE[key] ?? 1;
 }

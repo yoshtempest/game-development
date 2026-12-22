@@ -23,7 +23,6 @@ export function useHonoredOne({
   refs,
   freezeActionsUntilRef,
   resetTimeScale,
-  battleManaRef,
   honoredRiseStartRef,
   honoredRiseStartYRef,
   honoredFallRef,
@@ -125,11 +124,6 @@ export function useHonoredOne({
     honoredFleeRef.current = true;
     setHonoredRegenActive(true);
     setHonoredSequence(true);
-    // TEMP-DEBUG honored-regen
-    console.log(
-      "[honored-regen] sequence start: setHonoredRegenActive(true), mana=",
-      battleManaRef.current?.playerMana,
-    );
     setPlayer((p) => ({
       ...p,
       state: "mostHonored",
