@@ -19,6 +19,8 @@ export type MageEffect = {
   /** Negativo = ainda não entrou em cena (disparos em sequência). */
   ageMs: number;
   hitIds: readonly string[];
+  /** Deixou pedras que seguram inimigos enquanto está em cena. */
+  leavesRocks?: boolean;
 };
 
 export type SpellHit = { effect: MageEffect; enemy: MageEnemy };
@@ -91,6 +93,14 @@ function stepMoving(
     effect: gone ? null : next,
     hits: struck.map((enemy) => ({ effect: next, enemy })),
   };
+}
+
+/**
+ * Magia que barra inimigos: a Muralha e as pedras que a Subterra deixa quando
+ * brota do chão.
+ */
+export function isBarrierEffect(effect: MageEffect): boolean {
+  return effect.spell.shape.kind === "wall" || !!effect.leavesRocks;
 }
 
 /** Avança a magia um tick. Pura: quem chama aplica os acertos. */

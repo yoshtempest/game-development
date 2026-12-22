@@ -125,6 +125,7 @@ O escopo atual abrange:
 | RF49 | Ao interagir com outro jogador, o menu inclui "Luta amistosa": mesmo formato do x1, mas os dois lutam com status de personagem NV.100 e todas as habilidades/liberações de nível disponíveis, independentemente do nível salvo | Alta |
 | RF50 | Camy Kaze e Levi escolhem até três elementos num seletor que pausa a batalha e exige confirmação; o primeiro define o kit de magias | Alta |
 | RF51 | Cada elemento oferece um kit próprio de magias pagas em mana; a Necromancia invoca, uma vez por batalha, o último monstro cuja alma foi capturada | Alta |
+| RF52 | Toda magia de dano aplica a propriedade do elemento usado: queimadura, lentidão, paralisia e velocidade, medo/confusão/cegueira, pedras e dano extra, empurrão, congelamento, cura com cegueira ou dreno com raízes | Alta |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais
