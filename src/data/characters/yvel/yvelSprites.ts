@@ -113,8 +113,11 @@ const SPRITE_BY_FILE = new Map<string, YvelSprite>(
  * imagem, e não do estado, mantém arma e corpo juntos quando o sprite é
  * trocado por fora do estado: retrato de vitória/derrota não é do kit e
  * devolve null, e a arma some com ele.
+ *
+ * O `\/+` cobre a barra dupla que o `playerPath` gera com caminho iniciado em
+ * `/`.
  */
 export function getYvelSpriteFromSrc(src: string): YvelSprite | null {
-  const file = /\/player\/yvel\/inFight\/(.+)\.webp$/.exec(src)?.[1];
+  const file = /\/player\/+yvel\/inFight\/(.+)\.webp$/.exec(src)?.[1];
   return (file && SPRITE_BY_FILE.get(file)) || null;
 }
