@@ -6,6 +6,7 @@ import { AdminHeader } from "./components/AdminHeader";
 import { AdminNpcLocations } from "./components/AdminNpcLocations";
 import { AdminQuests } from "./components/AdminQuests";
 import { AdminToolbar } from "./components/AdminToolbar";
+import { AdminYvelWeapons } from "./components/AdminYvelWeapons";
 import { useAdminPanel } from "./useAdminPanel";
 import styles from "./styles.module.css";
 
@@ -44,6 +45,8 @@ export default function Admin() {
 
           {panel.tab === "npcs" ? (
             <AdminNpcLocations entries={panel.filteredNpcLocations} />
+          ) : panel.tab === "yvelWeapons" ? (
+            <AdminYvelWeapons />
           ) : panel.tab === "quests" ? (
             <AdminQuests
               quests={panel.filteredQuests}

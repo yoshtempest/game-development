@@ -1,8 +1,6 @@
 import { YVEL_WEAPON_ART } from "@/data/characters/yvel/yvelWeaponArt";
-import {
-  YVEL_WEAPON_PLACEMENTS,
-  type WeaponPlacement,
-} from "@/data/characters/yvel/weaponPlacements";
+import { getYvelWeaponPlacement } from "@/services/yvel/placementOverrides";
+import type { WeaponPlacement } from "@/data/characters/yvel/weaponPlacements";
 import type { YvelSprite } from "@/data/characters/yvel/yvelSprites";
 import type { YvelWeapon } from "@/data/characters/yvel/yvelWeapons";
 
@@ -26,7 +24,7 @@ type Props = {
  */
 export function YvelWeaponLayer({ weapon, sprite, layer, placements }: Props) {
   const art = YVEL_WEAPON_ART[weapon];
-  const pieces = placements ?? YVEL_WEAPON_PLACEMENTS[weapon][sprite];
+  const pieces = placements ?? getYvelWeaponPlacement(weapon, sprite);
 
   return pieces.map((placement, index) => {
     const piece = art.pieces[index];

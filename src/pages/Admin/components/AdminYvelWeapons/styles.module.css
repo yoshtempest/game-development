@@ -1,0 +1,101 @@
+.section {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--size-20);
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Folga em volta do sprite: a arma longa passa bastante da imagem. */
+.stage {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--white-20);
+  border-radius: var(--radius-3);
+  background: rgba(8, 23, 47, 0.7);
+}
+
+.sprite {
+  position: relative;
+  height: 240px;
+  cursor: crosshair;
+}
+
+.body {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.grip {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #22d3ee;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+  gap: var(--size-12);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  font-size: var(--fs-12);
+  color: var(--white-60);
+}
+
+.field select {
+  height: 32px;
+  border: 1px solid var(--white-20);
+  border-radius: var(--radius-3);
+  background: #08172f;
+  color: var(--text-color);
+}
+
+.range {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+}
+
+.range input {
+  flex: 1;
+}
+
+.range output {
+  width: 3.5em;
+  color: var(--text-color);
+  text-align: right;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  font-size: var(--fs-12);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--white-60);
+}

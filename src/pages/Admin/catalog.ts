@@ -2,12 +2,13 @@ import { PET_DROPS } from "@/data/characters/pets/petDrops";
 import { EQUIPMENT_LIST, type EquipmentId } from "@/data/equipment";
 import { PETS } from "@/data/equipment/pets";
 import { ITEMS } from "@/data/items";
+import { YVEL_WEAPONS } from "@/data/characters/yvel/yvelWeapons";
 import { petFallbackImagePath } from "@/utils/character/petVisuals";
 import { NPC_LOCATIONS } from "./npcLocations";
 import { ALL_ADMIN_QUESTS } from "./questCatalog";
 import { CHARACTERS } from "@/data/options/characters";
 
-export type Tab = "items" | "equipment" | "pets" | "npcs" | "quests" | "characters";
+export type Tab = "items" | "equipment" | "pets" | "npcs" | "quests" | "characters" | "yvelWeapons";
 
 export type AdminItem = {
   id: ItemId;
@@ -111,6 +112,7 @@ export const CATALOG_COUNTS: Record<Tab, number> = {
   npcs: NPC_LOCATIONS.length,
   quests: ALL_ADMIN_QUESTS.length,
   characters: CHARACTERS.length,
+  yvelWeapons: YVEL_WEAPONS.length,
 };
 
 /** Rótulo do contador de resultados, singular e plural por aba. */
@@ -121,6 +123,7 @@ export const RESULT_LABELS: Record<Tab, readonly [string, string]> = {
   npcs: ["NPC", "NPCs"],
   quests: ["missão", "missões"],
   characters: ["personagem", "personagens"],
+  yvelWeapons: ["arma", "armas"],
 };
 
 /** Busca sem acento e sem caixa: "pocao" encontra "Poção". */

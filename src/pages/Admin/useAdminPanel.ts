@@ -97,7 +97,9 @@ export function useAdminPanel() {
             ? filteredNpcLocations.length
             : tab === "quests"
               ? filteredQuests.length
-              : filteredCharacters.length;
+              : tab === "yvelWeapons"
+                ? CATALOG_COUNTS.yvelWeapons
+                : filteredCharacters.length;
 
   const resultLabel = RESULT_LABELS[tab][resultCount === 1 ? 0 : 1];
 
