@@ -1,0 +1,16 @@
+.weapon {
+  position: absolute;
+  pointer-events: none;
+}
+
+.art,
+.flipped {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.flipped {
+  transform: scaleX(-1);
+}
