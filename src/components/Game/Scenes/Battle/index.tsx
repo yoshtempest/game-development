@@ -578,6 +578,7 @@ export function BattleScene(props: Props) {
     extraPunchSprite,
     drikaArm,
     yvelWeapon,
+    samuelWeapon,
     sigiloPhase,
     vastolordActive,
     transformationFrame,
