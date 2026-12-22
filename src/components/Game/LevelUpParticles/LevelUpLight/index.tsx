@@ -78,8 +78,8 @@ export function LevelUpLight() {
               className={styles.label}
               style={{
                 left: anchor.x,
-                top: anchor.y,
-                width: anchor.size * 2.2,
+                top: anchor.y + 50,
+                width: anchor.size * 1.6,
               }}
               src={effectsPath("levelUp/levelUp.webp")}
               alt=""

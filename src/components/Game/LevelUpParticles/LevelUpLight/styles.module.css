@@ -42,7 +42,7 @@
   height: auto;
   max-width: 90vw;
   opacity: 0;
-  transform: translate(-50%, -75%);
+  transform: translate(-50%, -100%);
   animation: levelUpLabel 1550ms ease-out 450ms both;
 }
 
