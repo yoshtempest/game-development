@@ -11,8 +11,10 @@ import { useQuests } from "@/contexts/Navbar/QuestContext";
 
 import { useNavigate, useLocation } from "react-router";
 
+import { sceneBackgrounds } from "@/data/scene/background";
 import { LIBRARY_RETURN_KEY } from "@/data/storageKeys";
 
+import { useLibraryPassageCutscene } from "@/hooks/scene/libraryPassage/useLibraryPassageCutscene";
 import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncounter";
 
 import Talking from "@/components/Game/Interactions/Talking";
@@ -22,7 +24,8 @@ type Props = {
 };
 
 export function LibraryScene({ sceneId }: Props) {
-  const scene = LIBRARY_SCENES[sceneId];
+  const baseScene = LIBRARY_SCENES[sceneId];
+  const cutscene = useLibraryPassageCutscene(sceneId);
   const navigate = useNavigate();
   const location = useLocation();
   const { addItem } = useInventory();
@@ -73,15 +76,23 @@ export function LibraryScene({ sceneId }: Props) {
     locationId: "library",
   });
 
-  if (!scene) {
+  if (!baseScene) {
     return <div>Scene não encontrada</div>;
   }
+
+  // Mesmo `id`: a cena não remonta quando a cutscene começa ou termina.
+  const scene = cutscene ? { ...baseScene, npcs: cutscene.npcs } : baseScene;
 
   return (
     <>
       <SceneBase
         scene={scene}
-        background={scene.background}
+        background={
+          cutscene?.open
+            ? sceneBackgrounds.LibraryPassageOpened
+            : scene.background
+        }
+        cameraTargetOverride={cutscene?.camera}
         interactions={interactions}
         itemPickupTiles={[
           {
@@ -100,6 +111,15 @@ export function LibraryScene({ sceneId }: Props) {
         popup={popup}
         setPopup={setPopup}
       />
+
+      {cutscene?.line && (
+        <Talking
+          name={cutscene.line.name}
+          message={cutscene.line.message}
+          src={cutscene.line.src}
+          onNext={cutscene.next}
+        />
+      )}
 
       {popup && <Talking name="Sistema" message={popup} />}
     </>
