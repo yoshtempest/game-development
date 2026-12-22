@@ -100,7 +100,8 @@ export function useMachineGamaBoarding({
       if (boarding.gamaX < MIN_STOP_X) return;
 
       boarding.phase = "jumping";
-      setMachineGama({ x: boarding.gamaX, y: groundY, state: "idle" });
+      // Ele se abre para receber o jogador durante todo o pulo (issue #708).
+      setMachineGama({ x: boarding.gamaX, y: groundY, state: "entering" });
       const rise = gamaHeight + JUMP_CLEARANCE_PX;
       // Gravidade 1 por tick: v²/2 é a altura do pulo.
       setPlayer((prev) => ({
