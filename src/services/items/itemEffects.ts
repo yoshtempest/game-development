@@ -39,6 +39,7 @@ export const HEALING_POTION_HEAL_RATIO = 0.3;
 /** Poções de cura: fração da vida máxima restaurada (batalha ou exploração). */
 export const HEAL_RESTORE: Record<string, number> = {
   healing_potion: HEALING_POTION_HEAL_RATIO,
+  semente_dos_deuses: 1,
 };
 
 /** Quanto tempo a imunidade de uma poção de resistência dura. */
