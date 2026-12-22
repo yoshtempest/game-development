@@ -6,7 +6,7 @@ import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
  * Dependências comuns das habilidades da Laricell. Vêm prontas do
  * `useBattleCombat`: a guarda de uso (`usableRef`) é calculada uma vez no
  * `useLaricellAbilities` e compartilhada, porque a regra "pode usar
- * habilidade agora" é a mesma para as cinco.
+ * habilidade agora" é a mesma para as quatro.
  */
 export type LaricellAbilityDeps = {
   player: Player;
@@ -19,18 +19,9 @@ export type LaricellAbilityDeps = {
   onUsed: () => void;
 };
 
-/** Brincos em voo/explodindo: o alvo é fixado no arremesso. */
-export type LaricellEarrings = {
-  id: number;
-  x: number;
-  y: number;
-  phase: "fuse" | "explosion";
-};
-
 /** O que a cena precisa para desenhar as habilidades da Laricell. */
 export type LaricellVisual = {
   wall: BattleBarrier | null;
-  earrings: LaricellEarrings | null;
   /** Nuvem de fumaça sobre o NPC enquanto ele está cego. */
   smokeActive: boolean;
   vampireActive: boolean;
@@ -65,7 +56,6 @@ export type LaricellAbilityButton = {
 
 export type LaricellAbilitiesApi = {
   iceWall: LaricellAbilityButton;
-  earrings: LaricellAbilityButton;
   smokeBomb: LaricellAbilityButton;
   vampireForm: LaricellAbilityButton;
   bite: LaricellAbilityButton;

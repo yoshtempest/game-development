@@ -200,7 +200,7 @@ export type BattleSceneApi = {
    * "special" universal, que não existe mais.
    */
   activeAbilityPress: () => void;
-  /** Habilidades da Laricell (#517): botões A1–A4 + Mordida e o visual. */
+  /** Habilidades da Laricell (#517): botões A1–A3 + Mordida e o visual. */
   laricell: LaricellAbilitiesApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;

@@ -1,5 +1,4 @@
 import {
-  EIGHT_HUNDRED_MS,
   FIVE_THOUSAND_MS,
   FOUR_THOUSAND_MS,
   TEN_THOUSAND_MS,
@@ -27,22 +26,7 @@ export const LaricellIceWallConstants = {
   HALF_WIDTH_PX: 24,
 } as const;
 
-// ── A2 — Brincos Explosivos ─────────────────────────────────────────────────
-
-/**
- * Brincos Explosivos: a Laricell arremessa os brincos no inimigo e eles
- * detonam depois de um pavio curto, em área. O pavio é o que diferencia a
- * habilidade de um golpe direto — o inimigo pode sair do raio.
- */
-export const LaricellEarringsConstants = {
-  FUSE_MS: EIGHT_HUNDRED_MS,
-  RADIUS_PX: 170,
-  /** Multiplicador sobre o dano do golpe (mágico, ver `abilities.ts`). */
-  MULTIPLIER: 1.6,
-  COOLDOWN_MS: 12_000,
-} as const;
-
-// ── A3 — Bomba de Fumaça ────────────────────────────────────────────────────
+// ── A2 — Bomba de Fumaça ────────────────────────────────────────────────────
 
 /**
  * Bomba de Fumaça: cega os inimigos — enquanto dura, cada golpe do NPC
@@ -54,12 +38,12 @@ export const LaricellSmokeConstants = {
   COOLDOWN_MS: 18_000,
 } as const;
 
-// ── A4 — Forma Vampira ──────────────────────────────────────────────────────
+// ── A3 — Forma Vampira ──────────────────────────────────────────────────────
 
 /**
  * Forma Vampira: a linhagem desperta. Durante a forma, todo dano causado pela
  * Laricell cura (`UNIVERSAL_VAMPIRISM`%, somado ao do equipamento no mesmo
- * funil da Forma Vastolord) e as habilidades A1–A3 dão lugar à Mordida.
+ * funil da Forma Vastolord) e as habilidades A1–A2 dão lugar à Mordida.
  */
 export const LaricellVampireConstants = {
   DURATION_MS: TEN_THOUSAND_MS + FIVE_THOUSAND_MS,
