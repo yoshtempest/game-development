@@ -10,6 +10,9 @@ export type OnlinePlayer = {
   direction?: string;
   moving?: boolean;
   hasPeru?: boolean;
+  /** Pasta do sprite do pet equipado; `null` = sem pet. */
+  petType?: string | null;
+  petStars?: number;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;
@@ -33,6 +36,9 @@ export type PlayerStatePatch = {
   direction?: string;
   moving?: boolean;
   hasPeru?: boolean;
+  /** Pasta do sprite do pet equipado; `null` = sem pet. */
+  petType?: string | null;
+  petStars?: number;
   guildId?: string | null;
   accountUsername?: string;
   accountTag?: string;

@@ -4,7 +4,7 @@ import { PetFollower } from "@/components/Game/Entities/PetFollower";
 import { QuestDirectionArrow } from "@/components/Game/Quest/Indicator";
 import { isPetHidden, type PetTrail } from "@/gameRules/movement/petFollow";
 import { getEntityZIndex } from "@/utils/entityDepth";
-import type { ExplorePet } from "@/hooks/scene/pet/useExplorePet";
+import type { ExplorePet } from "@/utils/character/explorePet";
 
 type Props = {
   character: PlayerProps["character"];
@@ -20,7 +20,10 @@ type Props = {
   petTrail: PetTrail;
   TILE_SIZE: number;
   PLAYER_SIZE: number;
-  questDirection: Direction | null | undefined;
+  questDirection?: Direction | null;
+  /** Nick de outro jogador online; presente = camada de um avatar remoto. */
+  remoteName?: PlayerProps["remoteName"];
+  remoteFriend?: PlayerProps["remoteFriend"];
 };
 
 /**
@@ -43,6 +46,8 @@ export function ExplorePlayerLayer({
   TILE_SIZE,
   PLAYER_SIZE,
   questDirection,
+  remoteName,
+  remoteFriend,
 }: Props) {
   return (
     <>
@@ -98,6 +103,8 @@ export function ExplorePlayerLayer({
                 hasPeru={hasPeru}
                 moving={moving}
                 emote={emote}
+                remoteName={remoteName}
+                remoteFriend={remoteFriend}
                 zIndex={playerZ}
               />
               <PetFollower
@@ -129,6 +136,8 @@ export function ExplorePlayerLayer({
           hasPeru={hasPeru}
           moving={moving}
           emote={emote}
+          remoteName={remoteName}
+          remoteFriend={remoteFriend}
         />
       )}
 

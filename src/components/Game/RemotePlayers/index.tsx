@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { useOnline } from "@/contexts/OnlineContext";
 import type { OnlinePlayer } from "@/contexts/OnlineContext";
-import { Player } from "@/components/Game/Entities/Player";
+import { ExplorePlayerLayer } from "@/components/Game/Scenes/Explore/components/PlayerLayer";
+import { usePetFollower } from "@/hooks/scene/pet/usePetFollower";
 import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import type { CharacterId } from "@/data/characters/list";
 import { useAuth } from "@/contexts/AuthContext";
@@ -73,15 +74,28 @@ function RemotePlayer({ player, TILE_SIZE, PLAYER_SIZE, isFriend }: RemotePlayer
     };
   }, []);
 
+  const gridX = player.x ?? 0;
+  const gridY = player.y ?? 0;
+  const hasPeru = player.hasPeru ?? false;
+  const pet = player.petType
+    ? { npcType: player.petType, stars: player.petStars ?? 1 }
+    : null;
+  // Mesmo rastro do pet local: um tile atrás do dono, derivado dos passos dele.
+  const petTrail = usePetFollower({ gridX, gridY, direction, height: 0 });
+
   return (
-    <Player
+    <ExplorePlayerLayer
       character={(player.character as CharacterId) ?? "drika"}
       direction={direction}
-      gridX={player.x ?? 0}
-      gridY={player.y ?? 0}
+      gridX={gridX}
+      gridY={gridY}
+      height={0}
       TILE_SIZE={TILE_SIZE}
       PLAYER_SIZE={PLAYER_SIZE}
-      hasPeru={player.hasPeru ?? false}
+      hasPeru={hasPeru}
+      pet={pet}
+      mounted={hasPeru}
+      petTrail={petTrail}
       moving={moving}
       remoteName={player.name}
       remoteFriend={isFriend}
