@@ -17,6 +17,8 @@ export type Props = {
   spawnDamageRef: React.RefObject<SpawnDamageFn>;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
   oneHitShieldRef?: React.RefObject<boolean>;
+  /** Armadura de Berserker (#385): true quando segurou o dano para depois. */
+  absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   lastBlockPressRef: React.RefObject<number>;
   lastAttackPressRef?: React.RefObject<number>;
   onParry?: () => void;

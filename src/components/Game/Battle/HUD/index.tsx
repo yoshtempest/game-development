@@ -23,6 +23,7 @@ export function BattleHUD({
   isAlfa = false,
   npcSpecialGauge,
   playerForm,
+  berserker,
   machineGamaShield,
   machineGamaShieldMax,
   opponent = null,
@@ -52,6 +53,7 @@ export function BattleHUD({
         hp={battle.playerHP}
         maxHp={battle.playerMaxHp}
         shield={battle.playerShield}
+        berserker={berserker}
         machineGamaShield={machineGamaShield}
         machineGamaShieldMax={machineGamaShieldMax}
         delicia={battle.delicia}

@@ -19,6 +19,8 @@ export function useArenaBurnTicks(params: {
   setPlayerHP: React.Dispatch<React.SetStateAction<number>>;
   /** Ver `useStatusDotTicks`: congela o fogo durante a passiva de sobrevivência. */
   lethalProtectionRef?: React.RefObject<boolean>;
+  /** Armadura de Berserker (#385): true quando segurou o dano para depois. */
+  absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   spawnDamageRef: React.RefObject<
     (value: number, x: number, y: number, type: DamageType) => void
   >;
@@ -32,6 +34,7 @@ export function useArenaBurnTicks(params: {
     isPausedRef,
     setPlayerHP,
     lethalProtectionRef,
+    absorbDamageRef,
     spawnDamageRef,
     playerXRef,
     playerYRef,
@@ -43,7 +46,8 @@ export function useArenaBurnTicks(params: {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
       if (lethalProtectionRef?.current) return;
-      setPlayerHP((hp) => Math.max(0, hp - tickDamage));
+      if (!absorbDamageRef?.current(tickDamage))
+        setPlayerHP((hp) => Math.max(0, hp - tickDamage));
       spawnDamageRef.current?.(
         tickDamage,
         playerXRef.current,
@@ -62,5 +66,6 @@ export function useArenaBurnTicks(params: {
     playerXRef,
     playerYRef,
     lethalProtectionRef,
+    absorbDamageRef,
   ]);
 }

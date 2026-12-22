@@ -8,12 +8,14 @@ import { getPlayerTransform } from "./utils/getPlayerTransform";
 import { getBlinkConfig } from "./utils/getBlink";
 import { BattleSprite } from "./BattleSprite";
 import { PlayerShadow } from "./PlayerShadow";
+import { SamuelGrimoire } from "./SamuelGrimoire";
 import { PlayerOverlayEffects } from "./PlayerOverlayEffects";
 import { STATUS_SPRITE_TINTS } from "@/data/battle/statusOverlays";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { ProjectileConstants } from "@/data/projectile";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { computeEntityShadow } from "@/utils/shadow/entityShadow";
+import { isSamuelSummonPose } from "@/data/characters/samurion/battleSprites";
 import { getPlayerSpriteScale } from "@/data/sprites/playerSpriteScale";
 
 import type { BabidiShieldSides } from "@/utils/types/character/babidi";
@@ -191,6 +193,9 @@ export function PlayerBattle(props: PlayerBattleProps) {
           nameTag={nameTag}
           levelUpParticles={levelUpParticles}
         />
+        {character === "samurion" && isSamuelSummonPose(weapon) && (
+          <SamuelGrimoire direction={direction} />
+        )}
       </div>
     </>
   );

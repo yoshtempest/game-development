@@ -82,6 +82,7 @@ export function useBattleCore({
   honoredSequence,
   honoredRegenActive,
   babidiPassiveActive = false,
+  berserkerMultiplierRef,
   vastolordMultiplierRef,
   vastolordActive,
   transformationFrame,
@@ -175,11 +176,14 @@ export function useBattleCore({
     timeRef: refs.timeRef,
   });
 
-  const { weapon: samuelWeapon, cycleWeapon: cycleSamuelWeapon } =
-    useSamuelGrimoire({
-      character: player.character,
-      timeRef: refs.timeRef,
-    });
+  const {
+    weapon: samuelWeapon,
+    summoning: samuelSummoning,
+    cycleWeapon: cycleSamuelWeapon,
+  } = useSamuelGrimoire({
+    character: player.character,
+    timeRef: refs.timeRef,
+  });
 
   const {
     isGrabbedRef,
@@ -728,6 +732,8 @@ export function useBattleCore({
     isPvp: coop?.pvp ?? false,
     pvpFriendly: coop?.pvpFriendly ?? false,
     weapon: yvelWeapon,
+    samuelWeapon,
+    berserkerMultiplierRef,
     surviveLethalHitRef: honoredLethalRef,
     lethalProtectionRef,
   });
@@ -844,6 +850,7 @@ export function useBattleCore({
     surviveLethalHitRef,
     honoredSequence,
     honoredRegenActive,
+    berserkerMultiplierRef,
     vastolordMultiplierRef,
     vastolordActive,
     transformationFrame,
@@ -860,6 +867,7 @@ export function useBattleCore({
     yvelWeapon,
     switchWeapon,
     samuelWeapon,
+    samuelSummoning,
     cycleSamuelWeapon,
     equipYvelWeapon,
     babidiShield,
