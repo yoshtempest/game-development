@@ -55,6 +55,8 @@ export const ACTION_LOCK_STATES = unionOf(
     "gutsPreThrust",
     "gutsThrust",
     "gutsOpeningDomain",
+    "escanorInvokSun",
+    "escanorSentence",
   ),
   SPHERE_STATES,
   NATSUKI_DOMAIN_STATES,

@@ -27,6 +27,7 @@ type LocalSceneKey =
   | "layer"
   | "npcBleeding"
   | "purpleHole"
+  | "npcAshes"
   | "npcOutroResult"
   | "playerNameTag";
 

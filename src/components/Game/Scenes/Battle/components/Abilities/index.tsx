@@ -8,7 +8,7 @@ import {
   getDomainExpansion,
   getDomainExpansionForm,
 } from "@/data/characters/domainExpansions";
-import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
+import { getSamuelDomainArt } from "@/utils/paths/characters/samurion/samuelDomainArt";
 import { playerAbilityBackgroundPath } from "@/utils/paths";
 import { useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
@@ -76,11 +76,10 @@ export function BattleAbilities({
     getDomainExpansionForm(vastolordActive, scene.samuelWeapon),
   );
   const domainBackground =
-    domainConfig.kind === "eclipse"
-      ? gutsSkillPath("domain")
-      : domainConfig.hasBackgroundArt
-        ? playerAbilityBackgroundPath(player.character, "domainExpansion")
-        : undefined;
+    getSamuelDomainArt(domainConfig.kind) ??
+    (domainConfig.hasBackgroundArt
+      ? playerAbilityBackgroundPath(player.character, "domainExpansion")
+      : undefined);
 
   const notifyUnavailable = useAbilityFeedback();
 

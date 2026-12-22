@@ -74,6 +74,8 @@ export type Props = {
   cutInEnemie?: CutInEnemieOverlay | null;
   /** NPC em sangramento: mostra o bloodIcon acima da imagem. */
   npcBleeding?: boolean;
+  /** Reduzido a cinzas: a pilha fica em cena no lugar dele, inclusive no outro. */
+  ashes?: boolean;
   /**
    * Pet em batalha: tenta primeiro a arte de `<pet>/follow/` (mesma do
    * seguidor de exploração) e só cai para a arte de batalha/default quando

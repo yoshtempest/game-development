@@ -20,6 +20,8 @@ import { ONE_THOUSAND_FIVE_HUNDRED_MS } from "@/data/ms";
  * - `eclipse`: o domínio do samurion com a espada do Guts — sangramento e
  *   confusão em todos os inimigos e a Armadura de Berserker fechada na hora —
  *   ver `useGutsDomain`.
+ * - `cruelSun`: o domínio do samurion com o machado do Escanor — um sol que
+ *   executa o inimigo principal — ver `useEscanorDomain`.
  * - `burst`: o efeito base universal — explosão de dano especial em todos os
  *   inimigos da arena, mesmo multiplicador para todos — ver
  *   `useDomainExpansionBurst`.
@@ -37,7 +39,8 @@ export type DomainExpansionDefinition = {
     | "burst"
     | "machineGama"
     | "unlimitedBladeWorks"
-    | "eclipse";
+    | "eclipse"
+    | "cruelSun";
   /**
    * Tem a arte do domínio em `abilities/domainExpansion/`: a intro
    * (`background.webp`) no `SpecialIntro` e o preenchimento (`expansion.webp`)
@@ -57,11 +60,11 @@ export type DomainExpansionDefinition = {
 
 /**
  * Formas que trocam a Expansão de Domínio do personagem enquanto estão ativas.
- * Hoje a Forma Vastolord do marshadow (#498) e a espada do Guts do samurion;
+ * Hoje a Forma Vastolord do marshadow (#498) e as armas do samurion;
  * forma nova entra na union, em `getDomainExpansionForm` e em
  * `DOMAIN_EXPANSION_FORM_VARIANTS`.
  */
-export type DomainExpansionForm = "vastolord" | "guts";
+export type DomainExpansionForm = "vastolord" | "guts" | "escanor";
 
 /** Forma que decide o domínio agora; `null` = o domínio base do personagem. */
 export function getDomainExpansionForm(
@@ -69,7 +72,8 @@ export function getDomainExpansionForm(
   samuelWeapon: string | undefined,
 ): DomainExpansionForm | null {
   if (vastolordActive) return "vastolord";
-  return samuelWeapon === "gutsSword" ? "guts" : null;
+  if (samuelWeapon === "gutsSword") return "guts";
+  return samuelWeapon === "escanorAxe" ? "escanor" : null;
 }
 
 /**
@@ -123,6 +127,13 @@ export const DOMAIN_EXPANSION_FORM_VARIANTS: Partial<
         "Só com a Espada do Guts: abre um domínio em que todos os inimigos sofrem sangramento e confusão, e fecha a Armadura de Berserker na hora.",
       accent: "#b91c1c",
       kind: "eclipse",
+    },
+    escanor: {
+      name: "Sol Cruel",
+      description:
+        "Só com o Machado do Escanor: invoca um sol gigante que voa até o inimigo principal e o reduz a cinzas, causando 100% da vida máxima.",
+      accent: "#f97316",
+      kind: "cruelSun",
     },
   },
   marshadow: {

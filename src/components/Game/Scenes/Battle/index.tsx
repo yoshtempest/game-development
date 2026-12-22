@@ -26,7 +26,7 @@ import {
   getDomainExpansion,
   getDomainExpansionForm,
 } from "@/data/characters/domainExpansions";
-import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
+import { getSamuelDomainArt } from "@/utils/paths/characters/samurion/samuelDomainArt";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import { useBattleVisualsSync } from "@/hooks/battle/visuals/useBattleVisualsSync";
 import {
@@ -201,6 +201,7 @@ export function BattleScene(props: Props) {
     mageSpells,
     yraSeals,
     gutsSkills,
+    escanorDomain,
     drikaArm,
     sigiloPhase,
     sigiloOpen,
@@ -389,15 +390,10 @@ export function BattleScene(props: Props) {
     getDomainExpansionForm(vastolordActive, samuelWeapon),
   );
   const domainExpansionArt =
-    domainConfig.kind === "eclipse"
-      ? gutsSkillPath("domain")
-      : domainConfig.hasBackgroundArt
-        ? playerAbilityPath(
-            player.character,
-            "domainExpansion",
-            "expansion.webp",
-          )
-        : undefined;
+    getSamuelDomainArt(domainConfig.kind) ??
+    (domainConfig.hasBackgroundArt
+      ? playerAbilityPath(player.character, "domainExpansion", "expansion.webp")
+      : undefined);
 
   const domainClash = usePvpDomainClash({
     enabled: isPvp,
@@ -658,6 +654,8 @@ export function BattleScene(props: Props) {
     mageVisual: mageSpells.visual,
     yraVisual: yraSeals.visual,
     gutsSlashes: gutsSkills.slashes,
+    escanorSun: escanorDomain.sun,
+    npcAshes: escanorDomain.ashes,
     petSkillVisual,
     babidiBombDrop,
     babidiAttackVariant,

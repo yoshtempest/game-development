@@ -16,6 +16,8 @@ export type MainNpcProps = {
   isAlfa: boolean;
   cutInEnemie?: CutInEnemieOverlay | null;
   npcBleeding?: boolean;
+  /** Reduzido a cinzas pelo sol do Escanor. */
+  ashes?: boolean;
   purpleHole?: boolean;
   /** Total de knockbacks do NPC (pose `pushed.webp`). */
   pushCount?: number;

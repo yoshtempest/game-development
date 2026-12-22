@@ -19,6 +19,7 @@ import type { useAtomic } from "@/hooks/battle/player/characters/marshadow/atomi
 import type { useMugetsuExpansion } from "@/hooks/battle/player/characters/marshadow/mugetsuExpansion/useMugetsuExpansion";
 import type { useGranReyCero } from "@/hooks/battle/player/characters/marshadow/granReyCero/useGranReyCero";
 import type { MageSpellsApi } from "@/hooks/battle/player/characters/mage/types";
+import type { EscanorDomainApi } from "@/hooks/battle/player/characters/samurion/useEscanorDomain";
 import type { GutsSkillsApi } from "@/hooks/battle/player/characters/samurion/guts/types";
 import type { YraSealsApi } from "@/hooks/battle/player/characters/yra/types";
 import type { MageElementsApi } from "@/hooks/battle/player/characters/mage/useMageElements";
@@ -134,6 +135,8 @@ export type BattleSceneApi = {
   yraSeals: YraSealsApi;
   /** Habilidades e domínio do samurion com a espada do Guts. */
   gutsSkills: GutsSkillsApi;
+  /** Domínio do samurion com o machado do Escanor. */
+  escanorDomain: EscanorDomainApi;
   drikaArm?: string;
   sigiloPhase?: string;
   sigiloOpen?: boolean;

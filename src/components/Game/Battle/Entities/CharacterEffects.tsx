@@ -12,6 +12,7 @@ import { GranReyCero } from "./Marshadow/GranReyCero";
 import { ThrownWeapon } from "./Yvel/ThrownWeapon";
 import { VastolordLaser } from "./Marshadow/VastolordLaser";
 import { GutsSlashes } from "./Samurion";
+import { EscanorSun } from "./Samurion/EscanorSun";
 import { YraEffects } from "./Yra";
 import { BombKart } from "./srGuaxinim/BombKart";
 import type { BattleEntitiesProps } from "./types";
@@ -49,6 +50,7 @@ export function BattleCharacterEffects({
   mageVisual,
   yraVisual,
   gutsSlashes,
+  escanorSun,
   npc,
 }: Props) {
   return (
@@ -175,6 +177,15 @@ export function BattleCharacterEffects({
       {gutsSlashes && (
         <GutsSlashes
           slashes={gutsSlashes}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+
+      {escanorSun && (
+        <EscanorSun
+          sun={escanorSun}
+          PLAYER_SIZE={PLAYER_SIZE}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

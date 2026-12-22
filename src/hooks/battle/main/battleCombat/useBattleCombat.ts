@@ -78,6 +78,7 @@ import type { PetSkillVisual } from "@/hooks/battle/player/pets/petSkill/types";
 import type { PetSkillVisualEvent } from "@/gameRules/battle/petSkill/types";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
 import { useGutsSkills } from "@/hooks/battle/player/characters/samurion/guts/useGutsSkills";
+import { useEscanorDomain } from "@/hooks/battle/player/characters/samurion/useEscanorDomain";
 import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 
@@ -317,12 +318,12 @@ export function useBattleCombat({
   const berserkerActive = battle.berserker.active;
   /** Confusão do domínio do modo Guts sobre os summons inimigos. */
   const summonsConfusedUntilRef = useRef(0);
-  /** Domínio do modo Guts abrindo: a armadura fecha logo em seguida. */
-  const gutsDomainActiveRef = useRef(false);
+  /** Domínio do samurion em cena: trocar de arma o deixaria sem dono. */
+  const samuelDomainActiveRef = useRef(false);
   const handleGrimoire = useCallback(() => {
     // A armadura é da espada: trocar de arma com ela fechada deixaria o
     // dano guardado sem dono.
-    if (berserkerActive || gutsDomainActiveRef.current) return;
+    if (berserkerActive || samuelDomainActiveRef.current) return;
     if (isGutsState(player.state)) return;
     const mana = battleManaRef.current;
     if (mana && mana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST) return;
@@ -1343,7 +1344,36 @@ export function useBattleCombat({
     playSound,
     onUsed: onAbilityUsed,
   });
-  gutsDomainActiveRef.current = gutsSkills.domain.active;
+
+  // Expansão de Domínio do samurion com o machado do Escanor ------------------
+  const escanorDomain = useEscanorDomain({
+    enabled: samuelWeapon === "escanorAxe" && !samuelSummoning,
+    player,
+    setPlayer,
+    npc,
+    npcHP: battle.npcHP,
+    npcMaxHp: battle.npcMaxHp,
+    setNpcHP: battle.setNpcHP,
+    hasNextPhase: battle.npcPhase < getNpcPhaseCount(npcType, npcData.class),
+    onNpcKilled: handleDomainExpansionKill,
+    vampirism: battle.vampirism,
+    playerMaxHp: battle.playerMaxHp,
+    setPlayerHP: battle.setPlayerHP,
+    spawnDamageNumber: battle.spawnDamageNumber,
+    registerHitRef: refs.registerHitRef,
+    freezeActionsUntilRef,
+    timeRef: refs.timeRef,
+    isPausedRef,
+    isMenuOpen,
+    battleEndedRef: battle.isEnding,
+    disabledRef: cloneDisabledRef,
+    charges: battle.delicia,
+    chargesMax: battle.hitsToSpecial,
+    setDelicia: battle.setDelicia,
+    playSound,
+  });
+  samuelDomainActiveRef.current =
+    gutsSkills.domain.active || escanorDomain.active;
 
   // Expansão de Domínio do yvel (Unlimited Blade Works) ----------------------
   const yvelBladeWorks = useUnlimitedBladeWorks({
@@ -1661,12 +1691,14 @@ export function useBattleCombat({
     natsukiDomainActive ||
     ematronHakaiActive ||
     gutsSkills.domain.active ||
+    escanorDomain.active ||
     babidiDomainActive;
   const domainShattering =
     domainExpansionShattering ||
     natsukiDomainShattering ||
     ematronHakaiShattering ||
     gutsSkills.domain.shattering ||
+    escanorDomain.shattering ||
     babidiDomainShattering;
 
   // "Gran Rey Cero" do marshadow ------------------------------------------------
@@ -1801,6 +1833,10 @@ export function useBattleCombat({
       press: gutsSkills.domain.press,
       usable: gutsSkills.domain.usable,
     },
+    cruelSun: {
+      press: escanorDomain.press,
+      usable: escanorDomain.usable,
+    },
   } as const;
 
   const domainExpansionAbility =
@@ -1920,6 +1956,7 @@ export function useBattleCombat({
     mageSpells,
     yraSeals,
     gutsSkills,
+    escanorDomain,
     domainBackgroundActive,
     domainShattering,
     granReyCeroEffect,

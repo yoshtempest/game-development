@@ -11,3 +11,33 @@
   opacity: 0;
   transition: opacity 450ms ease-out;
 }
+
+/* Na frente de todos: ele engole o alvo. */
+.sun {
+  position: absolute;
+  z-index: 17;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Mesma duração de `EscanorDomainConstants.FLASH_MS`. */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999999;
+  background: var(--white);
+  pointer-events: none;
+  animation: sunFlash 500ms ease-out forwards;
+}
+
+@keyframes sunFlash {
+  0%,
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

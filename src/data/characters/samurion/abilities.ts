@@ -49,6 +49,7 @@ function gutsAbility(
 }
 
 const eclipse = getDomainExpansion("samurion", "guts");
+const cruelSun = getDomainExpansion("samurion", "escanor");
 
 export const SAMUEL_ACTIVE_ABILITIES: ActiveAbility[] = [
   grimoireAbility,
@@ -73,5 +74,13 @@ export const SAMUEL_ACTIVE_ABILITIES: ActiveAbility[] = [
     name: eclipse.name,
     description: eclipse.description,
     requires: GUTS_REQUIREMENT,
+  }),
+  createActiveAbility({
+    id: "cruelSun",
+    name: cruelSun.name,
+    description: cruelSun.description,
+    requires: "Machado do Escanor na mão",
+    // Execute, como o Mugetsu: não há conta de dano para a armadura reduzir.
+    damageType: "true",
   }),
 ];

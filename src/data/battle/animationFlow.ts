@@ -79,6 +79,10 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   gutsThrust: null,
   gutsOpeningDomain: null,
 
+  // Modo Escanor do Samuel: a sequência é do tick do `useEscanorDomain`.
+  escanorInvokSun: null,
+  escanorSentence: null,
+
   dash: { next: "idle", duration: THREE_HUNDRED_MS },
 
   // Carregar energia (#737): dura enquanto o botão estiver pressionado — quem

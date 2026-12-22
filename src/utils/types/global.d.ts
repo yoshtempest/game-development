@@ -560,6 +560,12 @@ declare global {
     | "gutsOpeningDomain";
 
   /**
+   * Domínio do Samuel com o machado do Escanor: invoca o sol e dá a sentença.
+   * Quem conduz a sequência é o `useEscanorDomain`.
+   */
+  type PlayerEscanorState = "escanorInvokSun" | "escanorSentence";
+
+  /**
    * Estados que seguram o personagem e travam novas ações: qualquer
    * `PlayerChargeState`, o O Abençoado, as habilidades de cast longas (Genki
    * Dama, o Laser da Forma Vastolord, o Gran Rey Cero, as esferas do natsuki),
@@ -580,7 +586,8 @@ declare global {
     | PlayerYvelWeaponState
     | PlayerMageState
     | PlayerYraSealState
-    | PlayerGutsState;
+    | PlayerGutsState
+    | PlayerEscanorState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */
   type PlayerCantActState =

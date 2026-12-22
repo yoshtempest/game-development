@@ -14,6 +14,7 @@ export function MainNpc({
   isAlfa,
   cutInEnemie = null,
   npcBleeding = false,
+  ashes = false,
   purpleHole = false,
   pushCount,
   outroResult = null,
@@ -35,6 +36,7 @@ export function MainNpc({
       isAlfa={isAlfa}
       cutInEnemie={cutInEnemie}
       npcBleeding={npcBleeding}
+      ashes={ashes}
       purpleHole={purpleHole}
       hp={battle.npcHP}
       pushCount={pushCount}

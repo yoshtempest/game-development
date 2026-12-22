@@ -38,6 +38,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { BombKartVisual } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
+import type { EscanorSun } from "@/gameRules/battle/characters/samurion/escanorDomain";
 import type { GutsSlash } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
 import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
@@ -164,6 +165,10 @@ export type Props = {
   yraVisual?: YraVisual;
   /** Cortes do airSlash do samurion em voo. */
   gutsSlashes?: readonly GutsSlash[];
+  /** Sol do domínio do samurion (machado do Escanor), ou o clarão dele. */
+  escanorSun?: EscanorSun | null;
+  /** O NPC principal virou cinzas (sol do Escanor). */
+  npcAshes?: boolean;
   /** Visual da última habilidade do pet (gato da Rapariga, tornado, tsunami). */
   petSkillVisual?: PetSkillVisual | null;
   babidiClones?: BabidiCloneVisual[];

@@ -13,6 +13,7 @@ import { usePushedPose } from "@/hooks/battle/visuals/usePushedPose";
 import { hasPushedSprite } from "@/data/npc";
 import { getNpcOutroSprite } from "@/data/npc/outroSprites";
 import { isPetFollowSpritePath } from "@/utils/character/petVisuals";
+import { escanorDomainPath } from "@/utils/paths/characters/samurion/escanorDomainPath";
 import { NpcMotion } from "@/components/Game/Entities/Npc/Motion";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
@@ -49,6 +50,7 @@ export function NPCBattle({
   isAlfa = false,
   cutInEnemie = null,
   npcBleeding = false,
+  ashes = false,
   isPet = false,
   purpleHole = false,
   hp,
@@ -160,7 +162,9 @@ export function NPCBattle({
   // `defeat.webp`/`victory.webp` e continua em cena, como o player faz. Sem
   // `outroResult`, o fade-out normal do `isDying`/`isUnderground` segue valendo.
   const showOutroSprite = outroResult != null;
-  const hideForDeath = (isDying || isUnderground) && !showOutroSprite;
+  const hideForDeath =
+    (isDying || isUnderground) && !showOutroSprite && !ashes;
+  const shownSrc = ashes ? escanorDomainPath("ashes") : resolvedSrc;
 
   // ── Furo da esfera purple ─────────────────────────────────────────────────
   // Só aparece se a purple matou o NPC: em vez de sumir no fade, o sprite fica
@@ -174,7 +178,8 @@ export function NPCBattle({
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
   // Parado e vivo: só aí o corpo respira, como o do player.
-  const isIdle = state === "idle" && !hideForDeath && !isExploding;
+  const isIdle =
+    state === "idle" && !hideForDeath && !isExploding && !ashes;
 
   return (
     <>
@@ -187,7 +192,7 @@ export function NPCBattle({
           scaleY={scaleY}
           flipX={flipX}
           shadow={shadow}
-          resolvedSrc={resolvedSrc}
+          resolvedSrc={shownSrc}
         />
       )}
       <div
@@ -207,7 +212,7 @@ export function NPCBattle({
           <img
             loading="lazy"
             decoding="async"
-            src={resolvedSrc}
+            src={shownSrc}
             onError={handleSpriteError}
             className={[
               HIT_FLASH_CLASS[hitFlash.phase],
@@ -259,7 +264,7 @@ export function NPCBattle({
           />
         )}
 
-        {npcBleeding && <NpcBloodIcon TILE_SIZE={TILE_SIZE} />}
+        {npcBleeding && !ashes && <NpcBloodIcon TILE_SIZE={TILE_SIZE} />}
       </div>
     </>
   );

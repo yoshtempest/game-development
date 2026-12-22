@@ -86,6 +86,8 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
   escanorAxe: {
     fallback: "Escanor/idle/idleTransformingEscanor",
     states: {
+      escanorInvokSun: "Escanor/habilities/domainExpansion/invokSunEscanor",
+      escanorSentence: "Escanor/habilities/domainExpansion/sentenceEscanor",
       idleCrounched: "Escanor/idle/idleCrounched",
       walkCrounched: "Escanor/movement/walkCrounched",
       preJump: "Escanor/idle/idleCrounched",

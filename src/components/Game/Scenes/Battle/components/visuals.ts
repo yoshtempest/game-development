@@ -27,6 +27,7 @@ export const LOCAL_SCENE_ENTITY_KEYS = [
   "onBabidiShieldEnd",
   "hideMainNpc",
   "npcBleeding",
+  "npcAshes",
   "purpleHole",
   "npcOutroResult",
 ] as const;

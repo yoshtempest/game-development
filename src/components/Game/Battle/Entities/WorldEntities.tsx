@@ -25,6 +25,7 @@ export function BattleWorldEntities({
   hideMainNpc = false,
   cutInEnemie = null,
   npcBleeding = false,
+  npcAshes = false,
   purpleHole = false,
   npcOutroResult = null,
   activeBombIds,
@@ -48,6 +49,7 @@ export function BattleWorldEntities({
         isAlfa={isAlfa}
         cutInEnemie={cutInEnemie}
         npcBleeding={npcBleeding}
+        ashes={npcAshes}
         purpleHole={purpleHole}
         pushCount={npc.pushCount}
         outroResult={npcOutroResult}
