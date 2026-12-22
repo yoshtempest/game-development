@@ -6,7 +6,11 @@ import type { MageElement } from "@/data/characters/mage/elements";
 import type { MageSpell } from "@/data/characters/mage/spells";
 import type { MageEffect } from "@/gameRules/battle/mage/spellEffect";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
-import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
+import type {
+  BattleBarrier,
+  NpcBlind,
+  NpcMind,
+} from "@/utils/types/battle/npcControl";
 
 export type MageSpellsProps = {
   elements: readonly MageElement[];
@@ -43,6 +47,8 @@ export type MageSpellsProps = {
   battleEndedRef: RefObject<boolean>;
   barrierRef: RefObject<BattleBarrier | null>;
   npcBlindRef: RefObject<NpcBlind | null>;
+  npcMindRef: RefObject<NpcMind | null>;
+  timeRef: RefObject<TimeEffect[]>;
   npcRootedUntilRef: RefObject<number>;
   rootedSummonsUntilRef: RefObject<Record<string, number>>;
   npcStaggerRef: RefObject<number>;

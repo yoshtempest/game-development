@@ -8,7 +8,7 @@ import { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
 import { LaricellVampireConstants } from "@/data/characters/laricell/laricell";
 import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
-import type { BattleBarrier, NpcBlind } from "@/utils/types/battle/npcControl";
+import type { BattleBarrier, NpcBlind, NpcMind } from "@/utils/types/battle/npcControl";
 import { useGrabThrow } from "@/hooks/battle/throw/useGrabThrow";
 import { useBabidiShield } from "@/hooks/battle/player/characters/babidi/useShield";
 import { useYvelWeaponSwitch } from "@/hooks/battle/player/characters/yvel/useYvelWeaponSwitch";
@@ -229,6 +229,7 @@ export function useBattleCore({
   // montado aqui; quem escreve nelas é o `useLaricellAbilities`, no combat.
   const barrierRef = useRef<BattleBarrier | null>(null);
   const npcBlindRef = useRef<NpcBlind | null>(null);
+  const npcMindRef = useRef<NpcMind | null>(null);
   const [laricellVampireActive, setLaricellVampireActive] = useState(false);
   const rootedSummonsUntilRef = useRef<Record<string, number>>({});
 
@@ -466,6 +467,7 @@ export function useBattleCore({
     fishingNetRef: fishingNetRef,
     barrierRef,
     npcBlindRef,
+    npcMindRef,
     honoredFleeRef,
     npcHpRef: targeting.npcAiHpRef,
     npcMaxHpRef: targeting.npcAiMaxHpRef,
@@ -759,6 +761,7 @@ export function useBattleCore({
     npcRootedUntilRef,
     barrierRef,
     npcBlindRef,
+    npcMindRef,
     laricellVampireActive,
     setLaricellVampireActive,
     rootedSummonsUntilRef,

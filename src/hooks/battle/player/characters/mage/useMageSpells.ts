@@ -6,13 +6,23 @@ import { useStableCallback } from "@/hooks/useStableCallback";
 import { clampX } from "@/gameRules/movement/clampX";
 import {
   getNearestEnemy,
+  isBarrierEffect,
   stepSpellEffect,
   type MageEffect,
   type MageEnemy,
   type SpellHit,
 } from "@/gameRules/battle/mage/spellEffect";
 import { MageConstants as C } from "@/data/characters/mage/constants";
-import { isMageCharacter } from "@/data/characters/mage/elements";
+import {
+  DARKUS_MIND_EFFECTS,
+  ELEMENT_PROPERTIES,
+  type ElementTargetEffect,
+} from "@/data/characters/mage/elementProperties";
+import {
+  isMageCharacter,
+  type MageElement,
+} from "@/data/characters/mage/elements";
+import { applyTime } from "@/gameRules/battle/time";
 import { getMageSpells, type MageSpell } from "@/data/characters/mage/spells";
 import type { BattleBarrier } from "@/utils/types/battle/npcControl";
 import { useSoulCapture } from "./useSoulCapture";
@@ -55,6 +65,8 @@ export function useMageSpells({
   battleEndedRef,
   barrierRef,
   npcBlindRef,
+  npcMindRef,
+  timeRef,
   npcRootedUntilRef,
   rootedSummonsUntilRef,
   npcStaggerRef,
@@ -132,8 +144,137 @@ export function useMageSpells({
     };
   }
 
-  function damageEnemies(spell: MageSpell, targets: readonly MageEnemy[]) {
-    if (spell.damage <= 0) return;
+  function blindEnemies(
+    targets: readonly MageEnemy[],
+    durationMs: number,
+    missChance: number,
+  ) {
+    const blind = { until: Date.now() + durationMs, missChance };
+    for (const target of targets) {
+      if (target.id === "main") npcBlindRef.current = blind;
+      else {
+        battle.summonsPetBlindRef.current = {
+          ...battle.summonsPetBlindRef.current,
+          [target.id]: blind,
+        };
+      }
+      battle.spawnDamageNumber(0, target.x, target.y, "blind");
+    }
+  }
+
+  function freezeEnemy(enemy: MageEnemy, durationMs: number) {
+    rootEnemy(enemy, durationMs, true);
+    if (enemy.id === "main") {
+      const { freeze } = npcEnchantUntilRef.current;
+      npcEnchantUntilRef.current.freeze = Math.max(
+        freeze,
+        Date.now() + durationMs,
+      );
+    }
+    battle.spawnDamageNumber(0, enemy.x, enemy.y, "freeze");
+  }
+
+  /**
+   * Propriedade do elemento num inimigo. Queimadura, medo e confusão só
+   * existem no inimigo principal: o jogo não tem esses status em summons, e o
+   * medo e a confusão viram cegueira neles.
+   */
+  function applyProperty(effect: ElementTargetEffect, enemy: MageEnemy) {
+    const main = enemy.id === "main";
+    const until = Date.now() + ("durationMs" in effect ? effect.durationMs : 0);
+    switch (effect.kind) {
+      case "burn":
+        if (!main) return;
+        npcEnchantUntilRef.current.burn = Math.max(
+          npcEnchantUntilRef.current.burn,
+          until,
+        );
+        battle.spawnDamageNumber(0, enemy.x, enemy.y, "burn");
+        return;
+      case "slow":
+        timeRef.current = applyTime(timeRef.current, {
+          id: `mageSlow:${enemy.id}`,
+          kinds: [main ? "npc" : "summon"],
+          exempt: main
+            ? []
+            : summons.filter((s) => s.id !== enemy.id).map((s) => s.id),
+          speed: effect.speed,
+          cooldown: effect.cooldown,
+          durationMs: effect.durationMs,
+        });
+        return;
+      case "paralyze":
+        rootEnemy(enemy, effect.durationMs, true);
+        return;
+      case "push":
+        moveEnemies([
+          {
+            id: enemy.id,
+            x: enemy.x + (enemy.x >= player.x ? 1 : -1) * effect.distance,
+          },
+        ]);
+        return;
+      case "freeze":
+        freezeEnemy(enemy, effect.durationMs);
+        return;
+      case "blind":
+        blindEnemies([enemy], effect.durationMs, effect.missChance);
+        return;
+      case "root":
+        rootEnemy(enemy, effect.durationMs, false);
+        return;
+      case "mind": {
+        const index = Math.floor(Math.random() * DARKUS_MIND_EFFECTS.length);
+        const kind = DARKUS_MIND_EFFECTS[index] ?? "blind";
+        if (kind === "blind" || !main) {
+          blindEnemies([enemy], effect.durationMs, 0.5);
+          return;
+        }
+        npcMindRef.current = { until, kind };
+      }
+    }
+  }
+
+  /** Propriedades de todos os elementos da magia sobre quem ela acertou. */
+  function applyElements(
+    used: readonly MageElement[],
+    targets: readonly MageEnemy[],
+  ) {
+    for (const element of used) {
+      const { target, swiftMs, healRatio } = ELEMENT_PROPERTIES[element];
+      if (target) {
+        for (const enemy of targets) {
+          if (Math.random() < target.chance) applyProperty(target, enemy);
+        }
+      }
+      if (swiftMs) startSwift(swiftMs);
+      if (healRatio) healPlayer(healRatio);
+    }
+  }
+
+  function startSwift(durationMs: number) {
+    // Não encurta uma magia de velocidade mais longa que já esteja correndo.
+    swiftLeftRef.current = Math.max(swiftLeftRef.current, durationMs);
+    setPlayer((p) => (p.swift ? p : { ...p, swift: true }));
+  }
+
+  function healPlayer(ratio: number) {
+    if (battle.playerHP >= battle.playerMaxHp) return;
+    const amount = Math.max(1, Math.round(battle.playerMaxHp * ratio));
+    battle.setPlayerHP((hp) => Math.min(battle.playerMaxHp, hp + amount));
+    battle.spawnDamageNumber(amount, player.x, player.y - 40, "heal");
+  }
+
+  function damageEnemies(
+    spell: MageSpell,
+    used: readonly MageElement[],
+    targets: readonly MageEnemy[],
+  ) {
+    if (spell.damage <= 0 || targets.length === 0) return;
+    const multiplier = used.reduce(
+      (total, e) => total * (ELEMENT_PROPERTIES[e].damageMultiplier ?? 1),
+      spell.damage,
+    );
     const struck: MageEnemy[] = [];
     for (const enemy of targets) {
       // O golpe é de área e já pega quem está colado; repetir dobraria o dano.
@@ -142,16 +283,18 @@ export function useMageSpells({
       );
       if (covered) continue;
       struck.push(enemy);
-      areaHit(spell.id, enemy.x, enemy.y, C.HIT_CLUSTER_PX, spell.damage);
+      areaHit(spell.id, enemy.x, enemy.y, C.HIT_CLUSTER_PX, multiplier);
     }
+    applyElements(used, targets);
   }
 
   function applyHits(hits: readonly SpellHit[]) {
     const first = hits[0];
     if (!first) return;
-    const { spell, dir } = first.effect;
+    const { spell, dir, elements: used } = first.effect;
     damageEnemies(
       spell,
+      used,
       hits.map((hit) => hit.enemy),
     );
     if (spell.shape.kind === "wave") {
@@ -186,9 +329,7 @@ export function useMageSpells({
       healRef.current = null;
       return;
     }
-    const amount = Math.max(1, Math.round(battle.playerMaxHp * C.HEAL_RATIO));
-    battle.setPlayerHP((hp) => Math.min(battle.playerMaxHp, hp + amount));
-    battle.spawnDamageNumber(amount, player.x, player.y - 40, "heal");
+    healPlayer(C.HEAL_RATIO);
     poseCast();
   }
 
@@ -218,7 +359,7 @@ export function useMageSpells({
     update(next);
     hits.forEach(applyHits);
 
-    const wallStanding = next.some((e) => e.spell.shape.kind === "wall");
+    const wallStanding = next.some(isBarrierEffect);
     if (wallRef.current && !wallStanding) {
       if (barrierRef.current === wallRef.current) barrierRef.current = null;
       wallRef.current = null;
@@ -268,6 +409,18 @@ export function useMageSpells({
     };
   }
 
+  function raiseBarrier(x: number) {
+    // Sem prazo de relógio: quem derruba é o fim do efeito, que para com o
+    // menu aberto.
+    const wall: BattleBarrier = {
+      x,
+      halfWidth: C.WALL_HALF_WIDTH_PX,
+      until: Infinity,
+    };
+    wallRef.current = wall;
+    barrierRef.current = wall;
+  }
+
   /** Executa a magia; `null` = não havia alvo, então nada é cobrado. */
   function perform(spell: MageSpell): readonly MageEffect[] | null {
     const { shape } = spell;
@@ -294,16 +447,26 @@ export function useMageSpells({
       case "wave":
         return [spawn(spell, player.x, ground, shape.size, Infinity)];
       case "eruption":
-      case "melee":
-        return [
-          spawn(
-            spell,
-            clampX(player.x + dir * shape.reach),
-            ground,
-            shape.radius * 2,
-            C.WINDUP_MS + C.LINGER_MS,
-          ),
-        ];
+      case "melee": {
+        const x = clampX(player.x + dir * shape.reach);
+        const rocksMs =
+          shape.kind === "eruption"
+            ? Math.max(
+                0,
+                ...elements.map((e) => ELEMENT_PROPERTIES[e].leavesRocksMs ?? 0),
+              )
+            : 0;
+        const effect = spawn(
+          spell,
+          x,
+          ground,
+          shape.radius * 2,
+          C.WINDUP_MS + Math.max(C.LINGER_MS, rocksMs),
+        );
+        if (rocksMs === 0) return [effect];
+        raiseBarrier(x);
+        return [{ ...effect, leavesRocks: true }];
+      }
       case "strike": {
         const target = getNearestEnemy(player.x, targets);
         if (!target) return null;
@@ -321,26 +484,22 @@ export function useMageSpells({
         const target = getNearestEnemy(player.x, targets, C.PRISON_RANGE_PX);
         if (!target) return null;
         rootEnemy(target, shape.durationMs, !!shape.stun);
-        damageEnemies(spell, [target]);
+        damageEnemies(spell, elements, [target]);
         return [
           spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs),
         ];
       }
       case "freezeAll": {
         if (targets.length === 0) return null;
-        for (const target of targets) rootEnemy(target, shape.durationMs, true);
-        npcEnchantUntilRef.current.freeze = Math.max(
-          npcEnchantUntilRef.current.freeze,
-          Date.now() + shape.durationMs,
-        );
-        damageEnemies(spell, targets);
+        for (const target of targets) freezeEnemy(target, shape.durationMs);
+        damageEnemies(spell, elements, targets);
         return targets.map((target) =>
           spawn(spell, target.x, target.y, PRISON_SIZE, shape.durationMs),
         );
       }
       case "shove": {
         if (targets.length === 0) return null;
-        damageEnemies(spell, targets);
+        damageEnemies(spell, elements, targets);
         moveEnemies(
           targets.map((target) => {
             const side = target.x >= player.x ? 1 : -1;
@@ -356,24 +515,11 @@ export function useMageSpells({
         );
         return flash();
       }
-      case "blind": {
-        const blind = {
-          until: Date.now() + shape.durationMs,
-          missChance: shape.missChance,
-        };
-        npcBlindRef.current = blind;
-        battle.summonsPetBlindRef.current = {
-          ...battle.summonsPetBlindRef.current,
-          ...Object.fromEntries(summons.map((s) => [s.id, blind])),
-        };
-        for (const target of targets) {
-          battle.spawnDamageNumber(0, target.x, target.y, "blind");
-        }
+      case "blind":
+        blindEnemies(targets, shape.durationMs, shape.missChance);
         return flash();
-      }
       case "haste":
-        swiftLeftRef.current = shape.durationMs;
-        setPlayer((p) => ({ ...p, swift: true }));
+        startSwift(shape.durationMs);
         return flash();
       case "armor": {
         const amount = Math.round(battle.playerMaxHp * shape.shieldRatio);
@@ -382,15 +528,7 @@ export function useMageSpells({
       }
       case "wall": {
         const x = clampX(player.x + dir * C.WALL_OFFSET_PX);
-        // Sem prazo de relógio: quem derruba é o fim do efeito, que para com
-        // o menu aberto.
-        const wall: BattleBarrier = {
-          x,
-          halfWidth: C.WALL_HALF_WIDTH_PX,
-          until: Infinity,
-        };
-        wallRef.current = wall;
-        barrierRef.current = wall;
+        raiseBarrier(x);
         return [
           spawn(spell, x, ground, C.WALL_HALF_WIDTH_PX * 2, shape.durationMs),
         ];
@@ -427,10 +565,9 @@ export function useMageSpells({
     if (!spawned) return;
     mana?.consumeMana(spell.cost);
     // A muralha nova substitui a antiga: só existe uma barreira por vez.
-    const kept =
-      spell.shape.kind === "wall"
-        ? effectsRef.current.filter((e) => e.spell.shape.kind !== "wall")
-        : effectsRef.current;
+    const kept = spawned.some(isBarrierEffect)
+      ? effectsRef.current.filter((e) => !isBarrierEffect(e))
+      : effectsRef.current;
     update([...kept, ...spawned]);
     cooldowns.arm(spell.id);
     playSound(spell.shape.kind === "wall" ? "shieldStack" : "whooshWind");
