@@ -13,6 +13,8 @@ export type Props = {
   introAudioSrc?: string;
   onVictory?: () => void;
   map?: BattleMapConfig;
+  /** Batalha fora do chão (ver `BattleConfig.airborne`). */
+  airborne?: boolean;
   training?: boolean;
   isAlfa?: boolean;
   npcLevel?: number;
