@@ -108,7 +108,12 @@ export const NEW_PLACES: readonly NewPlace[] = [
     issues: [470],
     parent: "/grovila",
   },
-  { path: "/shibuya", name: "Shibuya", issues: [443, 444] },
+  {
+    path: "/shibuya",
+    name: "Shibuya",
+    issues: [443, 444],
+    parent: BOCAINA_ROUTE,
+  },
   { path: "/casa-do-hawk", name: "Casa na Mãe do Hawk", issues: [452] },
   { path: "/tanque-dos-cravos", name: "Tanque dos Cravos", issues: [758] },
 

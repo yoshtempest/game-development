@@ -16,6 +16,7 @@ const DOOR_SPOTS = [
   { x: 11, y: 7 },
   { x: 14, y: 7 },
   { x: 14, y: 11 },
+  { x: 2, y: 11 },
 ] as const;
 
 export type NewPlaceDoor = { x: number; y: number; place: NewPlace };

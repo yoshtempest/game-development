@@ -42,6 +42,8 @@ export type EquipmentContextType = {
     enhance: number,
   ) => number;
   isOwned: (character: CharacterId, id: EquipmentId) => boolean;
+  /** Como `isOwned`, mas conta o pet equipado, que sai da coleção. */
+  isPetOwned: (character: CharacterId, id: EquipmentId) => boolean;
   equip: (character: CharacterId, id: EquipmentId, enhance?: number) => void;
   unequip: (character: CharacterId, slot: EquipmentSlot) => void;
   unequipAccessoryAtIndex: (character: CharacterId, index: number) => void;

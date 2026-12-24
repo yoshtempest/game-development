@@ -55,7 +55,7 @@ export function useMahoragaEvent(notify = false) {
     localStorage.setItem(MAHORAGA_NOTIFIED_KEY, today);
     void showLocalNotification(
       "O Mahoraga apareceu!",
-      "O General Divino está à solta por 10 minutos. Vá enfrentá-lo antes que ele desapareça.",
+      "O General Divino está à solta em Shibuya por 10 minutos. Vá enfrentá-lo antes que ele desapareça.",
     );
   }, [notify, state.status, now]);
 

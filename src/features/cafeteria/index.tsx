@@ -2,11 +2,9 @@ import { useMemo } from "react";
 
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { CAFETERIA_SCENES } from "@/scenes/cafeteria";
-import { CAFETERIA_RETURN_KEY } from "@/data/storageKeys";
 import { INTERACTION_LABELS } from "@/data/messages";
 
 import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncounter";
-import { useMahoragaEncounter } from "@/hooks/events/useMahoragaEncounter";
 import { useFoodPlateEncounter } from "@/hooks/scene/foodPlateEncounter/useFoodPlateEncounter";
 
 import { CafeteriaOverlays } from "./components/CafeteriaOverlays";
@@ -33,7 +31,6 @@ export function CafeteriaScene({ sceneId }: Props) {
     useCafeteriaInteractions();
 
   useRandomEncounter(CAFETERIA_ENCOUNTER_OPTIONS);
-  useMahoragaEncounter({ storageKey: CAFETERIA_RETURN_KEY });
 
   if (!scene) {
     return <div>Scene não encontrada</div>;
