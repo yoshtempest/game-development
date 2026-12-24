@@ -159,6 +159,7 @@ export const GAME_STATE_KEYS = [
   "rick_prime_podcast",
   "mercantile_state",
   "captured_souls",
+  "almanax_last_read_day",
   "mahoraga_event_last_day",
   "mahoraga_event_last_fought_day",
   "mahoraga_event_notified_today"
