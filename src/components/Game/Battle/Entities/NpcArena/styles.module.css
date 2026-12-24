@@ -141,6 +141,37 @@
   animation: blastFade 600ms ease-out both;
 }
 
+.kamehamehaBeam {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    #1d6dff00,
+    #3aa0ff 18%,
+    #ffffff 50%,
+    #3aa0ff 82%,
+    #1d6dff00
+  );
+  box-shadow: 0 0 26px 6px #4db4ffaa;
+}
+
+.genki,
+.genkiBlast {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.genki {
+  background: radial-gradient(circle at 40% 35%, #fff, #a9e2ff 35%, #2f8bff 80%);
+  box-shadow: 0 0 40px 12px #5cb8ffaa;
+}
+
+.genkiBlast {
+  background: radial-gradient(circle, #fff, #a9e2ff 35%, #2f8bff88 60%, #0000 72%);
+  animation: blastFade 400ms ease-out both;
+}
+
 .toxicBeam {
   width: 100%;
   height: 100%;

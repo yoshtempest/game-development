@@ -28,7 +28,12 @@ export type BehaviorContext = {
    * que só ataca de longe passa a natureza pelo `onProjectileHit`/`Projectile`
    * em vez deste.
    */
-  onMeleeHit: (multiplier?: number, damageKind?: DamageKind) => void;
+  onMeleeHit: (
+    multiplier?: number,
+    damageKind?: DamageKind,
+    /** Sequência com ritmo próprio: não espera a trava entre dois golpes. */
+    bypassCooldown?: boolean,
+  ) => void;
   /** Projétil que acertou: o `Projectile.damageType` diz a natureza do dano. */
   onProjectileHit: () => void;
   setForceIdle: (v: boolean) => void;
@@ -42,6 +47,13 @@ export type BehaviorContext = {
   onGrabPlayer?: (flipped: boolean) => void;
   onThrowStart?: (npcX: number, npcDirection: "left" | "right") => void;
   onThrowPlayer?: (damageMultiplier: number) => void;
+  /** Solta o jogador do agarrão e o joga na vertical (negativo = para cima). */
+  onLaunchPlayer?: (velY: number) => void;
+  /**
+   * Escreve a vida do NPC direto, sem passar pelas regras de dano. Só para
+   * luta em que a barra não é vida (o relógio da fusão das irmãs).
+   */
+  onSetNpcHp?: (hp: number) => void;
   onPushPlayer?: (npcX: number) => void;
   /** Empurra o jogador para `toX` (sem tween) na direção informada. */
   onRamPushPlayer?: (direction: "left" | "right", toX: number) => void;

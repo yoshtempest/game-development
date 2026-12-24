@@ -54,6 +54,7 @@ export function useNpcHitRouting({
     onRamPushPlayerRef,
     onGrabPlayerRef,
     onThrowStartRef,
+    onLaunchPlayerRef,
     onThrowPlayerRef,
     onDragPlayerRef,
     onBurstHitRef,
@@ -197,6 +198,14 @@ export function useNpcHitRouting({
     [routeSingle, onThrowStartRef],
   );
 
+  const handleLaunchPlayer = useCallback(
+    (velY: number) => {
+      if (routeSingle({ source: "launch", velY })) return;
+      onLaunchPlayerRef.current?.(velY);
+    },
+    [routeSingle, onLaunchPlayerRef],
+  );
+
   const handleThrowPlayer = useCallback(
     (multiplier: number) => {
       if (routeSingle({ source: "throw", multiplier })) return;
@@ -312,6 +321,7 @@ export function useNpcHitRouting({
     handleDragPlayer,
     handleGrabPlayer,
     handleThrowStart,
+    handleLaunchPlayer,
     handleThrowPlayer,
     handlePushPlayer,
     handleRamPushPlayer,

@@ -2,6 +2,7 @@ import { useRef, useState, useCallback, useEffect } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 import { clampX } from "@/gameRules/movement/clampX";
+import { launchPlayer } from "@/gameRules/battle/launchPlayer";
 type Props = {
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
   npcThrowAttackRef: React.RefObject<() => void>;
@@ -79,6 +80,15 @@ export function useGrabThrow({
     setIsThrown(false);
   }, []);
 
+  const onLaunchPlayer = useCallback(
+    (velY: number) => {
+      if (displacementLockedRef.current) return;
+      releasePlayer();
+      setPlayer((p) => launchPlayer(p, velY));
+    },
+    [setPlayer, displacementLockedRef, releasePlayer],
+  );
+
   const onThrowPlayer = useCallback(() => {
     setIsGrabbed(false);
     npcThrowAttackRef.current();
@@ -101,6 +111,7 @@ export function useGrabThrow({
     onGrabPlayer,
     onThrowStart,
     onThrowPlayer,
+    onLaunchPlayer,
     releasePlayer,
   };
 }

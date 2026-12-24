@@ -1,10 +1,11 @@
-import { NpcAttack, DefaultNpcAttack } from "@/services/npc/npcAttack";
+import { NpcAttack } from "@/services/npc/npcAttack";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import type {
   BehaviorContext,
   BehaviorResult,
 } from "@/utils/types/npc/npcBehavior";
 
+import { initFusionAi, tickFusion } from "./fusion";
 import { initPlanetarySistersAi } from "./state";
 import {
   chooseSistersAction,
@@ -16,14 +17,6 @@ import {
 } from "./phases";
 
 /**
- * Fase 2 ainda é o ataque padrão: a fusão "Maria Maria" (batalha de
- * sobrevivência de 1 minuto, issue #298) fica para a próxima entrega. Manter
- * o fallback explícito evita que a fase 2 reaproveite os golpes da Marquesa
- * como se fossem da fusão.
- */
-const PHASE_2_PLACEHOLDER = new DefaultNpcAttack("planetarySisters");
-
-/**
  * Marquesa — a irmã planetária que é o NPC principal da fase 1. A Netali
  * entra como companheira (summon com barra de vida própria, ver
  * `BATTLE_COMPANIONS`), então esta IA só cuida dos golpes da Marquesa:
@@ -33,7 +26,8 @@ const PHASE_2_PLACEHOLDER = new DefaultNpcAttack("planetarySisters");
  * Com HP 0 na fase 1 ela fica caída sem agir: o lifecycle segura a troca de
  * fase até a Netali também cair ("fase 2 no momento em que ambas morrem").
  *
- * As fases vivem em `phases.ts`; aqui só fica o despacho por tick.
+ * Na fase 2 as duas viram a Maria Maria (`fusion.ts`). Os golpes da fase 1
+ * vivem em `phases.ts`; aqui só fica o despacho por tick.
  */
 export class PlanetarySistersAttack extends NpcAttack {
   constructor() {
@@ -41,10 +35,14 @@ export class PlanetarySistersAttack extends NpcAttack {
   }
 
   execute(ctx: BehaviorContext): BehaviorResult {
-    if (ctx.npcPhase >= 2) return PHASE_2_PLACEHOLDER.execute(ctx);
-
     const { npc } = ctx;
     if (!npc.ai) npc.ai = {};
+
+    if (ctx.npcPhase >= 2) {
+      npc.ai.sistersFusion ??= initFusionAi(ctx.now);
+      return tickFusion(ctx, npc.ai.sistersFusion);
+    }
+
     if (!npc.ai.planetarySisters) {
       npc.ai.planetarySisters = initPlanetarySistersAi();
     }

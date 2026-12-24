@@ -40,6 +40,8 @@ export function useNpcLiveRefs({
     onGrabPlayer,
     onThrowStart,
     onThrowPlayer,
+    onLaunchPlayer,
+    onSetNpcHp,
     onPushPlayer,
     onRamPushPlayer,
     onGroundPaperHit,
@@ -102,6 +104,8 @@ export function useNpcLiveRefs({
     [attackSoundPlayedRef, playSound],
   );
   const onGrabPlayerRef = useLatestRef(onGrabPlayer);
+  const onLaunchPlayerRef = useLatestRef(onLaunchPlayer);
+  const onSetNpcHpRef = useLatestRef(onSetNpcHp);
   const onThrowStartRef = useLatestRef(onThrowStart);
   const onThrowPlayerRef = useLatestRef(onThrowPlayer);
   const onPushPlayerRef = useLatestRef(onPushPlayer);
@@ -133,6 +137,8 @@ export function useNpcLiveRefs({
     onRamPushPlayerRef,
     onGrabPlayerRef,
     onThrowStartRef,
+    onLaunchPlayerRef,
+    onSetNpcHpRef,
     onThrowPlayerRef,
     onDragPlayerRef,
     onBurstHitRef,

@@ -31,6 +31,8 @@ const SHAPES: Partial<Record<NpcArenaKind, string | undefined>> = {
   meteorBall: styles.meteor,
   meteorWarning: styles.warning,
   meteorBlast: styles.impact,
+  genkiDama: styles.genki,
+  genkiBlast: styles.genkiBlast,
 };
 
 /** Como a imagem se comporta. Ausente = parada, de pé no chão. */
@@ -47,6 +49,7 @@ const COVERS_ARENA: ReadonlySet<NpcArenaKind> = new Set([
 
 const BEAM_TONES: Record<NonNullable<NpcArenaState["beam"]>["tone"], string | undefined> = {
   toxic: styles.toxicBeam,
+  kamehameha: styles.kamehamehaBeam,
 };
 
 /** Tudo que os golpes do NPC puseram na arena (`npc.ai.arena`). */

@@ -153,6 +153,7 @@ export function useNpcAiTick({
     onPaperExplodeRef,
     onArmorBuffRef,
     onSystemMessageRef,
+    onSetNpcHpRef,
     onProjectileDestroyed,
     forceIdleRef,
     stopSound,
@@ -166,6 +167,7 @@ export function useNpcAiTick({
     handleDragPlayer,
     handleGrabPlayer,
     handleThrowStart,
+    handleLaunchPlayer,
     handleThrowPlayer,
     handlePushPlayer,
     handleRamPushPlayer,
@@ -321,12 +323,16 @@ export function useNpcAiTick({
           ? playerDirectionRef.current
           : (selected?.direction ?? playerDirectionRef.current);
 
-      const furious = isNpcFurious(
-        npcTypeRef.current,
-        npcClassRef.current,
-        npcHpRef?.current ?? 0,
-        npcMaxHpRef?.current ?? 1,
-      );
+      // Intocável, a barra não diz o quanto ele apanhou (na fusão das irmãs é
+      // o relógio): pouca vida ali não é motivo de fúria.
+      const furious =
+        n.trait !== "untouchable" &&
+        isNpcFurious(
+          npcTypeRef.current,
+          npcClassRef.current,
+          npcHpRef?.current ?? 0,
+          npcMaxHpRef?.current ?? 1,
+        );
       const furySpeed = getFurySpeed(furious);
       const pressureStep = stepNpcPressure({
         pressure: pressureRef.current,
@@ -401,6 +407,8 @@ export function useNpcAiTick({
         npcMaxHp: npcMaxHpRef?.current ?? 1,
         onGrabPlayer: handleGrabPlayer,
         onThrowStart: handleThrowStart,
+        onLaunchPlayer: handleLaunchPlayer,
+        onSetNpcHp: (hp) => onSetNpcHpRef.current?.(hp),
         onThrowPlayer: handleThrowPlayer,
         onPushPlayer: handlePushPlayer,
         onRamPushPlayer: handleRamPushPlayer,
@@ -559,6 +567,7 @@ export function useNpcAiTick({
     handleRamPushPlayer,
     handleGrabPlayer,
     handleThrowStart,
+    handleLaunchPlayer,
     handleThrowPlayer,
     handleDragPlayer,
     handleBurstHit,
@@ -567,6 +576,7 @@ export function useNpcAiTick({
     handleLaserHit,
     handleApplyDebuff,
     onSystemMessageRef,
+    onSetNpcHpRef,
     handleFixedHit,
     handleHeavyHit,
     npcClassRef,

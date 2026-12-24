@@ -96,6 +96,12 @@ export function getSpritePath(
     return npcPath(`/evilMorty/phase${npcPhase}/${phaseState}.webp`);
   }
 
+  // Maria Maria, a fusão das duas irmãs, é outro corpo.
+  if (npcType === "planetarySisters" && npcPhase === 2) {
+    const phase2State = state === "pitch" ? "idle" : state;
+    return npcPath(`/planetarySisters/phase2/${phase2State}.webp`);
+  }
+
   return npcPath(`/${npcType}/${state}.webp`);
 }
 

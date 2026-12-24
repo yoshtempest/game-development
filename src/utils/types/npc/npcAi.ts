@@ -141,6 +141,7 @@ export type NpcAiState = {
   manim?: import("@/services/npc/attacks/manim/state").ManimAI;
   neimito?: import("@/services/npc/attacks/neimito").NeimitoAI;
   planetarySisters?: import("@/services/npc/attacks/planetarySisters/state").PlanetarySistersAI;
+  sistersFusion?: import("@/services/npc/attacks/planetarySisters/fusion").FusionAI;
   /**
    * Cooldown do cuspe ácido do hungryDog comum. Separado do `lastAttackRef`
    * para o cuspe não atrasar a mordida quando o jogador se aproxima.

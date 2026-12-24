@@ -22,6 +22,7 @@ export type NpcHitSource =
   | "ram"
   | "grab"
   | "throwStart"
+  | "launch"
   | "drag"
   | "execute";
 
@@ -44,6 +45,8 @@ export type NpcHitIntent = {
   toX?: number;
   direction?: "left" | "right";
   flipped?: boolean;
+  /** Velocidade vertical do `launch`. */
+  velY?: number;
   status?: NewPlayerStatus;
 };
 

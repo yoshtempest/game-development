@@ -59,6 +59,8 @@ export type Props = {
   onGrabPlayer?: (flipped: boolean) => void;
   onThrowStart?: (npcX: number, npcDirection: "left" | "right") => void;
   onThrowPlayer?: (damageMultiplier: number) => void;
+  onLaunchPlayer?: (velY: number) => void;
+  onSetNpcHp?: (hp: number) => void;
   onPushPlayer?: (npcX: number) => void;
   onRamPushPlayer?: (direction: "left" | "right", toX: number) => void;
   lastBlockPressRef?: React.RefObject<number>;

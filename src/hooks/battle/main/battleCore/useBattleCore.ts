@@ -210,6 +210,7 @@ export function useBattleCore({
     onGrabPlayer,
     onThrowStart,
     onThrowPlayer,
+    onLaunchPlayer,
     releasePlayer,
   } = useGrabThrow({
     setPlayer,
@@ -516,6 +517,8 @@ export function useBattleCore({
     onGrabPlayer,
     onThrowStart,
     onThrowPlayer,
+    onLaunchPlayer,
+    onSetNpcHp: (hp) => battle.setNpcHP(hp),
   });
 
   // Segue o NPC durante o arrasto (x e y) enquanto o alfa foge.

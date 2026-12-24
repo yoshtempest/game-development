@@ -16,7 +16,9 @@ export type NpcArenaKind =
   | "heavyRock"
   | "meteorBall"
   | "meteorWarning"
-  | "meteorBlast";
+  | "meteorBlast"
+  | "genkiDama"
+  | "genkiBlast";
 
 export type NpcArenaObject = {
   id: number;
@@ -35,7 +37,7 @@ export type NpcArenaObject = {
 
 /** Feixe saindo de uma entidade do NPC (as três regras dos lasers). */
 export type NpcArenaBeam = {
-  tone: "toxic";
+  tone: "toxic" | "kamehameha";
   fromX: number;
   toX: number;
   /** Centro vertical do feixe. */

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { applyPlayerStatus } from "@/gameRules/battle/status/statusEffects";
 import { clampX } from "@/gameRules/movement/clampX";
+import { launchPlayer } from "@/gameRules/battle/launchPlayer";
 import type { BattleNet } from "@/hooks/battle/useBattleNet";
 import type { NpcHitIntent } from "@/hooks/battle/coop/types";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
@@ -128,6 +129,11 @@ export function useOnlineNpcHits({
                 state: "fallen",
               };
             });
+          }
+          break;
+        case "launch":
+          if (hit.velY != null && !displacementLocked) {
+            setPlayerRef.current((p) => launchPlayer(p, hit.velY!));
           }
           break;
         case "drag":
