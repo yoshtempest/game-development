@@ -88,3 +88,21 @@ export function getDomainExpansionAbilityId(
     DOMAIN_EXPANSION_ABILITY_IDS.has(ability.id),
   )?.id;
 }
+
+/**
+ * `true` quando o personagem já pode expandir o domínio. O botão e o
+ * Deliciômetro andam juntos: a carga só serve para a Expansão, então o medidor
+ * (e o som de carga cheia) não aparece antes dela.
+ */
+export function isDomainExpansionUnlocked(
+  characterId: CharacterId,
+  level: number,
+): boolean {
+  const abilityId = getDomainExpansionAbilityId(characterId);
+  return hasRequiredLevel(
+    level,
+    abilityId
+      ? getAbilityUnlockLevel(characterId, abilityId)
+      : DOMAIN_EXPANSION_UNLOCK_LEVEL,
+  );
+}

@@ -22,7 +22,7 @@
   width: 3vw;
   height: 3vw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #a5f3fc, #0ea5e9 55%, #0648b8);
+  background: #d4d3d3;
   box-shadow: 0 var(--size-2) var(--size-6) rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(var(--size-6));
   pointer-events: none;

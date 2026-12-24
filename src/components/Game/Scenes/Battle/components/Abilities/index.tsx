@@ -17,8 +17,8 @@ import { useStableCallback } from "@/hooks/useStableCallback";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import {
   getAbilityUnlockLevel,
-  getDomainExpansionAbilityId,
   isAbilityUnlocked,
+  isDomainExpansionUnlocked,
 } from "@/gameRules/player/abilityUnlock";
 import { PetSkillGroup } from "./groups/petSkill";
 import { YvelGroup } from "./groups/yvel";
@@ -83,8 +83,9 @@ export function BattleAbilities({
     // na luta amistosa o `playerLevel` já é 100, então tudo aparece.
     return !isAbilityUnlocked(player.character, abilityId, playerLevel, false);
   }
-  const domainLocked = isLocked(
-    getDomainExpansionAbilityId(player.character) ?? "domainBurst",
+  const domainLocked = !isDomainExpansionUnlocked(
+    player.character,
+    playerLevel,
   );
 
   const domainConfig = getDomainExpansion(

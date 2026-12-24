@@ -14,6 +14,7 @@ import {
 } from "@/data/characters/samurion/berserker";
 import styles from "@/components/Game/Battle/HUD/styles.module.css";
 import { getEnergyName, hasManaBar } from "@/gameRules/battle/mana";
+import { isDomainExpansionUnlocked } from "@/gameRules/player/abilityUnlock";
 // import { characterFaceStyle } from "@/utils/character/elementFace";
 // import type { CharacterOption } from "@/utils/types/player/character";
 
@@ -148,7 +149,9 @@ export function PlayerHUDPanel({
                 tone="cursed"
               />
             )}
-            <Deliciometro delicia={delicia} hitsToSpecial={hitsToSpecial} />
+            {isDomainExpansionUnlocked(character, playerLevel) && (
+              <Deliciometro delicia={delicia} hitsToSpecial={hitsToSpecial} />
+            )}
           </div>
         </div>
       </div>

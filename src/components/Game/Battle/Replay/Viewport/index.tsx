@@ -6,6 +6,8 @@ import { getReplayLayout } from "@/utils/replay/replayLayout";
 import styles from "@/components/Game/Battle/Replay/styles.module.css";
 import type { ReplayFrame } from "@/utils/types/replay";
 import { ReplayBackground } from "@/components/Game/Battle/Replay/Background";
+import { DOMAIN_EXPANSION_UNLOCK_LEVEL } from "@/data/characters/unlockLevels";
+import { isDomainExpansionUnlocked } from "@/gameRules/player/abilityUnlock";
 
 type Props = {
   replay: ReplayData;
@@ -29,6 +31,11 @@ export function ReplayViewport({ replay, frame, viewport }: Props) {
         pshield={frame.pshield}
         del={frame.del}
         hits={frame.hits}
+        showDelicia={isDomainExpansionUnlocked(
+          replay.playerCharacter,
+          // Replay antigo não guardou o nível: mostra, como sempre mostrou.
+          replay.playerLevel ?? DOMAIN_EXPANSION_UNLOCK_LEVEL,
+        )}
         blockGauge={frame.blockGauge}
         blockLimit={frame.blockLimit}
       />

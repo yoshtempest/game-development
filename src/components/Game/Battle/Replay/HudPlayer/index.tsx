@@ -11,6 +11,7 @@ type Props = {
   pshield: number;
   del: number;
   hits: number;
+  showDelicia: boolean;
   blockGauge: number;
   blockLimit: number;
 };
@@ -22,6 +23,7 @@ export function HudPlayer({
   pshield,
   del,
   hits,
+  showDelicia,
   blockGauge,
   blockLimit,
 }: Props) {
@@ -55,7 +57,7 @@ export function HudPlayer({
             </div>
           )}
         </div>
-        <Deliciometro delicia={del} hitsToSpecial={hits} />
+        {showDelicia && <Deliciometro delicia={del} hitsToSpecial={hits} />}
       </div>
     </div>
   );
