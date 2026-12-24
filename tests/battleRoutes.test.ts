@@ -9,8 +9,8 @@ test("toda luta registrada tem configuração e rota no app", () => {
   const routes = readFileSync("src/pages/AppRoutes.tsx", "utf8").toLowerCase();
   for (const [route, key] of Object.entries(ROUTE_TO_BATTLE_KEY)) {
     assert.ok(BATTLE_CONFIGS[key], `${route} sem configuração`);
-    // Os mundos dos portais dividem uma rota com parâmetro.
-    if (!/^\/battle\/(?!world\/)/.test(route)) continue;
+    // Mundos dos portais e celas da masmorra dividem uma rota com parâmetro.
+    if (!/^\/battle\/(?!(?:world|dungeon)\/)/.test(route)) continue;
     assert.ok(
       routes.includes(`path="${route.slice(1).toLowerCase()}"`),
       `${route} sem rota`,

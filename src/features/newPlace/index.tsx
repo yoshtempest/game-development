@@ -6,6 +6,8 @@ import { GeneralShopPlace } from "./places/GeneralShop";
 import { AlmanaxPlace } from "./places/Almanax";
 import { BaalHousePlace } from "./places/BaalHouse";
 import { BocainaPlace } from "./places/Bocaina";
+import { DojoPlace } from "./places/Dojo";
+import { DungeonPlace } from "./places/Dungeon";
 import type { NewPlace } from "@/data/scene/newPlaces";
 
 type Props = {
@@ -14,6 +16,8 @@ type Props = {
 
 /** Lugares que já têm o que fazer. Fora daqui, só o nome e a saída. */
 const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
+  "/bocaina/masmorra": DungeonPlace,
+  "/bocaina/dojo": DojoPlace,
   "/bocaina": BocainaPlace,
   "/bocaina/casa-do-baal": BaalHousePlace,
   "/bocaina/almanax": AlmanaxPlace,

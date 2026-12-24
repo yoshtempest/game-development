@@ -46,5 +46,10 @@ export const FLAGS = {
   picked_legendary_chest: { id: "picked_legendary_chest" },
   mined_entrance_rock: { id: "mined_entrance_rock" },
   library_passage_seen: { id: "library_passage_seen" },
+  dungeon_cultist: { id: "dungeon_cultist" },
+  dungeon_baiano: { id: "dungeon_baiano" },
+  dungeon_duque: { id: "dungeon_duque" },
+  dungeon_lupita: { id: "dungeon_lupita" },
+  dungeon_muyMacho: { id: "dungeon_muyMacho" },
   chapterOne: { id: "chapterOne" },
 } as const;

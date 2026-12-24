@@ -1,0 +1,33 @@
+.bars {
+  position: absolute;
+  transform: translateX(-50%);
+  border: 3px solid #39424f;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #59636f 0 6%,
+    #2b323c 7% 9%,
+    transparent 10% 20%
+  );
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  z-index: 41;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border: 1px solid var(--nav-panel-line);
+  border-radius: 4px;
+  background: rgba(5, 15, 34, 0.9);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.beaten {
+  border-color: #4ade80;
+  color: #4ade80;
+}

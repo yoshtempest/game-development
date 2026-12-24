@@ -3,6 +3,7 @@ import { battleConfigs1 } from "./config/configs1";
 import { battleConfigs2 } from "./config/configs2";
 import { battleConfigs3 } from "./config/configs3";
 import { battleConfigs4 } from "./config/configs4";
+import { dungeonConfigs, dungeonRoutes } from "./config/dungeon";
 import { portalWorldConfigs, portalWorldRoutes } from "./config/portalWorlds";
 
 export type { BattleConfig, BattleCtx } from "./config/types";
@@ -17,6 +18,7 @@ export const BATTLE_CONFIGS: Record<string, BattleConfig> = {
   ...battleConfigs3,
   ...battleConfigs4,
   ...portalWorldConfigs,
+  ...dungeonConfigs,
 };
 
 
@@ -57,4 +59,5 @@ export const ROUTE_TO_BATTLE_KEY: Record<string, string> = {
   "/battle/hungryfish": "hungryFish",
   "/battle/leviathan": "leviathan",
   ...portalWorldRoutes,
+  ...dungeonRoutes,
 };

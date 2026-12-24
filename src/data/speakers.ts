@@ -105,6 +105,7 @@ export const SPEAKERS = {
 
   lojista: { name: "Lojista", base: "/lojista", pose: "default" },
   baal: { name: "Baal", base: "/baal", pose: "default" },
+  renato: { name: "Renato", base: "/renato", pose: "default" },
   jax: { name: "Jax, o Pescador", base: "/jax", pose: "default" },
 
   surica: { name: "Surica", base: "/surica", pose: "default" },
