@@ -16,17 +16,20 @@ type BaseLevel = {
 };
 
 export type LevelField =
-  "rockLevel" | "fishLevel" | "weightLevel" | "treeLevel";
+  "rockLevel" | "fishLevel" | "weightLevel" | "treeLevel" | "cropLevel";
 
-export function createLevels<K extends LevelField>(
+export function createLevels<
+  K extends LevelField,
+  E extends Omit<BaseLevel, "xp">,
+>(
   levelField: K,
-  entries: ReadonlyArray<Omit<BaseLevel, "xp">>,
-): Array<Record<K, number> & Omit<BaseLevel, "level">> {
+  entries: readonly E[],
+): Array<Record<K, number> & Omit<E, "level"> & Pick<BaseLevel, "xp">> {
   // O computado `[levelField]` perde o literal em runtime, então o cast é
   // necessário e localizado aqui (único ponto da regra).
   return entries.map(({ level, ...rest }) => ({
     [levelField]: level,
     ...rest,
     xp: 10 + level,
-  })) as Array<Record<K, number> & Omit<BaseLevel, "level">>;
+  })) as Array<Record<K, number> & Omit<E, "level"> & Pick<BaseLevel, "xp">>;
 }

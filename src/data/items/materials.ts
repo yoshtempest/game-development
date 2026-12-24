@@ -4,6 +4,7 @@ import { createItems } from "@/utils/items/createItem";
 import { WOODS } from "./profession/woods";
 import { ORES } from "./profession/ores";
 import { FISHES } from "./profession/fishes";
+import { CROPS } from "./profession/crops";
 import { WEIGHTS } from "./profession/weights";
 import { BAITS } from "./profession/baits";
 
@@ -122,5 +123,6 @@ export const MATERIALS = createItems({
   ...ORES,
   ...FISHES,
   ...WEIGHTS,
+  ...CROPS,
   ...BAITS,
 } as const);

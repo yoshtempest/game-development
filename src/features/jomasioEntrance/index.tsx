@@ -19,6 +19,7 @@ import { JOMASIO_ENTRANCE_SCENES } from "@/scenes/jomasioEntrance";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { INTERACTION_LABELS } from "@/data/messages";
 import {
+  CROP_LABELS,
   DOOFUS_RICK_SPOTS,
   ROCK_LABELS,
   ROCK_TILES,
@@ -59,6 +60,7 @@ export function JomasioEntranceScene({ sceneId }: Props) {
 
   const [popup, setPopup] = useState<string | null>(null);
   const lastMineTimeRef = useRef(0);
+  const lastHarvestTimeRef = useRef(0);
 
   const hasQuest = (id: string) => quests.some((q) => q.id === id);
 
@@ -74,7 +76,11 @@ export function JomasioEntranceScene({ sceneId }: Props) {
       showProfessionBadge,
     };
 
-    return buildGatherInteractions(gatherDeps, lastMineTimeRef);
+    return buildGatherInteractions(
+      gatherDeps,
+      lastMineTimeRef,
+      lastHarvestTimeRef,
+    );
   }, [
     setPopup,
     addItem,
@@ -98,6 +104,7 @@ export function JomasioEntranceScene({ sceneId }: Props) {
         interactions={interactions}
         interactionLabels={{
           ...ROCK_LABELS,
+          ...CROP_LABELS,
           "5,7": INTERACTION_LABELS.CHOP,
         }}
         itemPickupTiles={ROCK_TILES}

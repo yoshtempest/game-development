@@ -1,6 +1,7 @@
 import type { ProfessionId } from "@/utils/types/player/profession";
 import { WOOD_LEVELS } from "./woodLevels";
 import { ORE_LEVELS } from "./oreLevels";
+import { CROP_LEVELS } from "./cropLevels";
 import { FISH_LEVELS } from "./fishLevels";
 import { WEIGHT_LEVELS } from "./weightLevels";
 import {
@@ -30,6 +31,10 @@ function weaponIdsFor(professionId: ProfessionId): string[] {
 const RESOURCE_MAP: Partial<Record<ProfessionId, string[]>> = {
   lumberjack: levelsToIds(WOOD_LEVELS),
   miner: levelsToIds(ORE_LEVELS),
+  farmer: [
+    ...levelsToIds(CROP_LEVELS),
+    ...CROP_LEVELS.map((crop) => crop.seedId),
+  ],
   fisher: levelsToIds(FISH_LEVELS),
   bodyBuilder: levelsToIds(WEIGHT_LEVELS),
 };

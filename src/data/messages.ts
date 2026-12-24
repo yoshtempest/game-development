@@ -15,6 +15,7 @@ export const INTERACTION_LABELS = {
   OPEN: "[L] Abrir",
   MINE: "[L] Minerar",
   CHOP: "[L] Lenhar",
+  HARVEST: "[L] Colher",
 } as const;
 
 /** Motivo pelo qual uma passagem não liberou. */
@@ -30,6 +31,7 @@ export const POPUP_MESSAGES = {
   ROCK_ON_COOLDOWN: "A rocha ainda está se recuperando...",
   ROCK_WITHOUT_ORE: "Esta rocha não contém minério conhecido.",
   TREE_WITHOUT_WOOD: "Esta árvore não produz madeira conhecida.",
+  CROP_ON_COOLDOWN: "O canteiro ainda está crescendo...",
   BOOK_SECRET_PASSAGE: "O livro revela uma passagem secreta!",
   BOOK_ORDINARY: "Um livro empoeirado. Nada de especial.",
 } as const;
@@ -38,6 +40,7 @@ export const POPUP_MESSAGES = {
 export const TOOL_REQUIRED_MESSAGES = {
   PICKAXE: "Você precisa equipar uma picareta para minerar.",
   AXE: "Você precisa equipar um machado para lenhar.",
+  HOE: "Você precisa equipar uma enxada para colher.",
 } as const;
 
 /**

@@ -20,6 +20,8 @@ import {
   WOOD_LEVELS,
   getWoodLevelByTreeLevel,
 } from "@/data/professions/woodLevels";
+import { getBestCrop } from "@/data/professions/cropLevels";
+import { rollCropGather } from "@/gameRules/professions/crop";
 import { rollWoodGather } from "@/gameRules/professions/wood";
 import { rollMineGather } from "@/gameRules/professions/mine";
 import { rollProfessionMaterial } from "@/gameRules/professions/weapon";
@@ -51,6 +53,19 @@ export const DOOFUS_RICK_SPOTS: readonly DoofusRickSpot[] = [
 ];
 
 export const ROCK_TILES = toRockTiles(jomasioEntranceRocks);
+
+/**
+ * Canteiros do Agricultor (issue #136), no gramado do outro lado da rua.
+ * Sem sprite: como a árvore, só o rótulo aparece ao chegar perto.
+ */
+const CROP_TILES = [
+  { x: 0, y: 12 },
+  { x: 0, y: 13 },
+] as const;
+
+export const CROP_LABELS = Object.fromEntries(
+  CROP_TILES.map(({ x, y }) => [`${x},${y}`, INTERACTION_LABELS.HARVEST]),
+);
 
 export const ROCK_LABELS = Object.fromEntries(
   jomasioEntranceRocks.map((rock) => [
@@ -188,10 +203,53 @@ function createChopWoodHandler(treeLevel: number) {
   );
 }
 
-/** Mapa de interações de coleta da cena (rochas com cooldown + árvore). */
+/** Tempo até o canteiro dar outra colheita. */
+const HARVEST_COOLDOWN_MS = THREE_THOUSAND_MS;
+
+/** Colhe a melhor planta que o Agricultor do jogador já sabe cuidar. */
+function createHarvestHandler(lastHarvestTimeRef: RefObject<number>) {
+  return createToolInteraction<MineRockDeps>(
+    "weapon_hoe",
+    TOOL_REQUIRED_MESSAGES.HOE,
+    (deps) => {
+      if (Date.now() - lastHarvestTimeRef.current < HARVEST_COOLDOWN_MS) {
+        deps.setPopup(POPUP_MESSAGES.CROP_ON_COOLDOWN);
+        return;
+      }
+      const { level } = deps.getProficiency(deps.character, "farmer");
+      const crop = getBestCrop(level);
+      if (!crop) return;
+      lastHarvestTimeRef.current = Date.now();
+
+      const { items: rolled, xpGained } = rollCropGather(crop, level);
+      deps.showProfessionBadge("farmer");
+
+      const material = deps.equippedWeaponId
+        ? rollProfessionMaterial(deps.equippedWeaponId)
+        : null;
+      if (material) rolled.push(material);
+
+      rolled.forEach(({ itemId, qty }) => deps.addItem({ id: itemId, qty }));
+
+      const summary = rolled
+        .map(({ itemId, qty }) => `${ITEMS[itemId]?.name ?? itemId} x${qty}`)
+        .join(", ");
+      deps.setPopup(
+        gatherResult("Você colheu o canteiro!", summary, xpGained, "Agricultor"),
+      );
+
+      if (xpGained > 0) {
+        deps.addProficiencyXP(deps.character, "farmer", xpGained);
+      }
+    },
+  );
+}
+
+/** Mapa de interações de coleta da cena (rochas, árvore e canteiros). */
 export function buildGatherInteractions(
   gatherDeps: MineRockDeps,
   lastMineTimeRef: RefObject<number>,
+  lastHarvestTimeRef: RefObject<number>,
 ): Record<string, () => void> {
   const rockInteractions = Object.fromEntries(
     jomasioEntranceRocks.map((rock) => [
@@ -205,6 +263,12 @@ export function buildGatherInteractions(
 
   return {
     ...rockInteractions,
+    ...Object.fromEntries(
+      CROP_TILES.map(({ x, y }) => [
+        `${x},${y}`,
+        () => createHarvestHandler(lastHarvestTimeRef)(gatherDeps),
+      ]),
+    ),
     "5,7": () =>
       createChopWoodHandler(WOOD_LEVELS[0]?.treeLevel ?? 0)(gatherDeps),
   };
