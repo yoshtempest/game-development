@@ -3,6 +3,8 @@ import Talking from "@/components/Game/Interactions/Talking";
 import { ImageModal } from "@/components/Game/Interactions/ImageModal";
 import { MessageCard } from "@/components/Game/Interactions/MessageCard";
 
+import { CLASS_DESCRIPTIONS } from "@/gameRules/battle/classes";
+
 import styles from "../styles.module.css";
 
 type Props = {
@@ -56,9 +58,7 @@ export function PcRoomOverlays({
 
                 <h3>{cls}</h3>
 
-                {cls === "fracote" && <p>-1 no deliciômetro</p>}
-                {cls === "idiota" && <p>-8% dano recebido</p>}
-                {cls === "amostradinho" && <p>+1% dano causado</p>}
+                {cls && <p>{CLASS_DESCRIPTIONS[cls]}</p>}
               </div>
             ))}
           </div>

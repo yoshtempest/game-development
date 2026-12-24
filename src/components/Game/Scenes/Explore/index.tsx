@@ -530,6 +530,8 @@ export function ExploreScene({
         interactionHint={interactionHint}
         dialogue={dialogueSystem.dialogue}
         onDialogueSoundEnd={dialogueSystem.next}
+        playerX={player.gridX}
+        playerY={player.gridY}
       />
 
       <ExploreLootBagOverlay

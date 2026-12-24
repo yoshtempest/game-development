@@ -25,6 +25,13 @@
   cursor: pointer;
 }
 
+.continueHint {
+  display: block;
+  margin-top: var(--size-6);
+  font-size: var(--fs-14);
+  text-align: center;
+}
+
 .multiplayerButton {
   display: flex;
   align-items: center;

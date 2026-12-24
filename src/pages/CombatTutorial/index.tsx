@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useCombatTasks } from "@/hooks/tutorial/useCombatTasks";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import { useCutscene } from "@/hooks/interaction/cutscene/useCutscene";
+import { isTouchDevice } from "@/utils/inputDevice";
 import { npcPath } from "@/utils/paths";
 import Talking from "@/components/Game/Interactions/Talking";
 import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
@@ -94,7 +95,9 @@ function CombatTutorialTasks() {
             className={styles.image}
             src={npcPath("/surica/default.webp")}
           />
-          <p className={styles.taskText}>{instruction.text}</p>
+          <p className={styles.taskText}>
+            {(isTouchDevice() && instruction.touchText) || instruction.text}
+          </p>
         </div>
 
         <div className={styles.steps}>

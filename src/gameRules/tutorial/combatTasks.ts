@@ -32,26 +32,34 @@ export const TASK_ORDER: Record<Task, number> = {
 
 export interface TaskInstruction {
   text: string;
+  /** Texto para quem joga no toque; ausente = o mesmo do teclado. */
+  touchText?: string;
 }
 
 export const TASK_INSTRUCTIONS: Record<Task, TaskInstruction> = {
   moveLeft: {
     text: "Pressione A ou ← para se mover para esquerda, vá para a borda do mapa",
+    touchText: "Arraste o direcional para a esquerda, até a borda do mapa",
   },
   moveRight: {
     text: "Pressione D ou → para se mover para direita",
+    touchText: "Arraste o direcional para a direita",
   },
   jump: {
     text: "Pressione W ou ↑ para pular",
+    touchText: "Arraste o direcional para cima para pular",
   },
   attack: {
-    text: "Faça o L para atacar",
+    text: "Faça o L para atacar: aperte a tecla L",
+    touchText: "Faça o L para atacar: toque no botão L",
   },
   crounch: {
     text: "Pressione S ou ↓ para agachar e desviar de projéteis",
+    touchText: "Arraste o direcional para baixo para agachar e desviar de projéteis",
   },
   block: {
     text: "Pressione B para bloquear ataques",
+    touchText: "Toque no botão B para bloquear ataques",
   },
   charge: {
     text: "Segure L para carregar sua energia. Ela é gasta pelas suas habilidades!",

@@ -2,6 +2,7 @@ import {
   ELEMENT_STRONG_AGAINST,
   ELEMENT_WEAK_AGAINST,
 } from "@/data/types/elementChart";
+import { CLASS_DAMAGE_MODIFIER } from "@/gameRules/battle/classes";
 import { getArmorFor, NO_ARMOR } from "@/gameRules/battle/damage/armor";
 import type { ElementType } from "@/utils/types/battle/element";
 import type { DamageArmor, DamageKind } from "@/utils/types/battle/damageKind";
@@ -21,7 +22,7 @@ export function calculatePlayerDamage(
 ): number {
   let dmg = 12 + strength + baseDamageBonus;
   if (playerClass === "amostradinho") {
-    dmg *= 1.1;
+    dmg *= CLASS_DAMAGE_MODIFIER.amostradinho;
   }
   return Math.round(dmg);
 }
@@ -33,7 +34,7 @@ export function calculateSpecialDamage(
 ): number {
   let dmg = 18 + specialStat * 3;
   if (playerClass === "amostradinho") {
-    dmg *= 1.1;
+    dmg *= CLASS_DAMAGE_MODIFIER.amostradinho;
   }
   return Math.round(dmg);
 }
@@ -96,7 +97,7 @@ export function calculateNpcDamage(
 ): number {
   let dmg = applyArmorFn(baseDamage, kind, armor);
   if (playerClass === "idiota") {
-    dmg *= 0.8;
+    dmg *= CLASS_DAMAGE_MODIFIER.idiota;
   }
   return dmg;
 }

@@ -6,6 +6,8 @@ import undertale from "/assets/songs/background/UndertaleGameOver.m4a";
 import { useBackgroundAudio } from "@/hooks/audio/useBackgroundAudio";
 import { rootAssetPath } from "@/utils/paths";
 import { loadGame } from "@/services/save/saveService";
+import { isTouchDevice } from "@/utils/inputDevice";
+import { HOME_CONTINUE_HINT } from "@/data/dialogues/controlsHints";
 import { hasAnySave } from "@/services/save/slotManager";
 import { useFlags } from "@/contexts/FlagContext";
 import {
@@ -94,6 +96,9 @@ export default function Home() {
         tabIndex={0}
       >
         Faça o L para continuar
+        <small className={styles.continueHint}>
+          {HOME_CONTINUE_HINT[isTouchDevice() ? "touch" : "keyboard"]}
+        </small>
       </p>
       <button
         className={styles.multiplayerButton}
