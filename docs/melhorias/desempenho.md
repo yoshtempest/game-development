@@ -13,12 +13,13 @@ Medido no Chromium com CPU reduzida, na batalha do Bode, original → atual.
 - `useEagerState`: estado que muda por tick não renderiza quando nada mudou.
 - Modo desempenho (`utils/battlePerformance.ts`): em aparelho lento desenha a cada 60 ms; a simulação segue a cada 20 ms. Config → Batalha → Modo desempenho.
 - Câmera, fundo e lutadores movidos por `transform`.
+- O tremor da câmera vai direto ao elemento (`style.translate`) em vez de virar estado. Com isso e com o contexto da provocação separado, a cena caiu de 26 para 19 desenhos/s (Marshadow × Bode, CPU 4x mais lenta), e os que não mudavam nada, de 10 para 3. FPS e script quase não mudaram (40% → 39%, dentro do ruído): o ganho é menor que a queda nos desenhos sugere.
 - O líder do co-op não reenvia snapshot idêntico.
 
 ## Falta
 
 - Medir em celular real.
-- Dividir o `BattleScene`: hoje cada desenho refaz a cena inteira.
+- O que custa num desenho da cena não é a tela, é rodar os ganchos: ~15% da thread, dos quais ~10% são `useBattleCombat`, que monta as habilidades de **todos** os personagens. Mundo, HUD e botões somam ~4%, então memorizá-los não compensa.
 - Rollback e previsão no online (#668).
 
 ## Tamanho de `public`

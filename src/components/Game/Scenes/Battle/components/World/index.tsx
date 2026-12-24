@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, RefObject } from "react";
 import { memo } from "react";
 import { GameMap } from "@/components/Game/Map/Game";
 import { BattleMap } from "@/components/Game/Map/Battle";
@@ -46,7 +46,7 @@ type Props = {
   worldOffsetX: number;
   worldOffsetY: number;
   zoom: number;
-  shake: { x: number; y: number };
+  shakeRef: RefObject<HTMLDivElement | null>;
   cameraFocus: { x: number; y: number };
   battleScaleX: number;
   battleScaleY: number;
@@ -100,7 +100,7 @@ export function BattleWorld({
   worldOffsetX,
   worldOffsetY,
   zoom,
-  shake,
+  shakeRef,
   cameraFocus,
   battleScaleX,
   battleScaleY,
@@ -138,12 +138,13 @@ export function BattleWorld({
   return (
     <div className="SceneMap">
       <GameMap
+        ref={shakeRef}
         className="battleMover"
         TILE_SIZE={TILE_SIZE}
         cols={MAP_COLS}
         rows={MAP_ROWS}
-        cameraX={worldOffsetX + shake.x}
-        cameraY={worldOffsetY + shake.y}
+        cameraX={worldOffsetX}
+        cameraY={worldOffsetY}
         zoom={zoom}
         focusX={cameraFocus.x}
         focusY={cameraFocus.y}

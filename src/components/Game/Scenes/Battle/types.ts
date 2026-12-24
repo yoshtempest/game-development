@@ -36,12 +36,3 @@ export type Props = {
   /** Luta amistosa: ambos no nível 100 e com habilidades liberadas. */
   pvpFriendly?: boolean;
 };
-
-export type BattleBackgroundProps = {
-  effectiveBackground?: string;
-  zoom: number;
-  adjustedBgX: number;
-  adjustedBgY: number;
-  shake: { x: number; y: number };
-  tvFlash: boolean;
-};

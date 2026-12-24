@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { DamageNumber } from "@/hooks/battle/damage/numbers/types";
-import { useEagerState } from "@/hooks/useEagerState";
+import { useLatestRef } from "@/hooks/useLatestRef";
 import { hasReducedEffects } from "@/utils/reducedEffects";
 import {
   clearGameInterval,
@@ -20,7 +20,15 @@ const EXTERNAL_SHAKE_INTENSITY = 1;
 /** Tremor leve e contínuo enquanto o Vastolord grita na transformação. */
 const SCREAM_SHAKE_INTENSITY = 4;
 
+type Offset = { x: number; y: number };
+
+/**
+ * Tremor da câmera. Chama `applyOffset` a cada passo em vez de guardar o valor
+ * em estado: como estado, cada passo do tremor refazia a batalha inteira para
+ * mover dois elementos.
+ */
 export function useCameraShake(
+  applyOffset: (offset: Offset) => void,
   damageNumbers: DamageNumber[],
   externalShake = false,
   burstActive = false,
@@ -30,7 +38,7 @@ export function useCameraShake(
   const runningRef = useRef(false);
   const intervalRef = useRef<GameIntervalId | null>(null);
   const seenIdsRef = useRef<Set<number>>(new Set());
-  const [offset, setOffset] = useEagerState({ x: 0, y: 0 });
+  const applyOffsetRef = useLatestRef(applyOffset);
   const externalShakeRef = useRef(externalShake);
   externalShakeRef.current = externalShake;
   const screamShakeRef = useRef(screamShake);
@@ -55,18 +63,18 @@ export function useCameraShake(
         intensityRef.current = 0;
         runningRef.current = false;
         clearGameInterval(intervalRef.current);
-        setOffset({ x: 0, y: 0 });
+        applyOffsetRef.current({ x: 0, y: 0 });
         return;
       }
       intensityRef.current = intensity * SHAKE_DECAY;
-      setOffset({
+      applyOffsetRef.current({
         x: (Math.random() * 2 - 1) * intensity,
         y: (Math.random() * 2 - 1) * intensity,
       });
     };
 
     intervalRef.current = setGameInterval(step, GAME_TICK_MS);
-  }, [setOffset]);
+  }, [applyOffsetRef]);
 
   useEffect(() => {
     if (externalShake && !runningRef.current) {
@@ -113,6 +121,4 @@ export function useCameraShake(
       runningRef.current = false;
     };
   }, []);
-
-  return offset;
 }

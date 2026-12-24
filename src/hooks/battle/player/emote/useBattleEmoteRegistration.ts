@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 
 import {
-  useBattleEmote,
+  useRegisterBattleEmote,
   type BattleEmoteHandler,
 } from "@/contexts/Battle/BattleEmoteContext";
 
@@ -13,7 +13,7 @@ import {
  * cena não provoca re-render do menu a cada frame do player.
  */
 export function useBattleEmoteRegistration(handler: BattleEmoteHandler): void {
-  const { register } = useBattleEmote();
+  const register = useRegisterBattleEmote();
   const registration = useMemo(
     () => ({
       available: handler.available,

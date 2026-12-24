@@ -1,4 +1,5 @@
 type Props = {
+  ref?: React.Ref<HTMLDivElement>;
   children: React.ReactNode;
   TILE_SIZE: number;
   cols: number;
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export function GameMap({
+  ref,
   children,
   TILE_SIZE,
   cols,
@@ -34,6 +36,7 @@ export function GameMap({
 
   return (
     <div
+      ref={ref}
       className={className}
       style={{
         position: "absolute",

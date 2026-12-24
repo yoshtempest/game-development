@@ -264,6 +264,7 @@ Classes com constructor e backend injetado; nada de React.
   render quando nada mudou.
 - Quem anda na arena se move por `transform` com a classe `battleMover`, que o
   modo desempenho (`utils/battlePerformance.ts`) interpola.
+- Efeito de câmera que muda por passo (tremor) escreve no elemento por ref, como em `useBattleCamera`; em estado, refaz a cena inteira.
 - A vida que a IA do NPC lê (`npcAiHpRef`) é escrita só no `useBattleSync`.
 - Clarão de tela cheia leva a classe `screenFlash` e tremor consulta
   `hasReducedEffects()` (`utils/reducedEffects.ts`).

@@ -14,7 +14,7 @@ export function BattleBackground({
   zoom,
   adjustedBgX,
   adjustedBgY,
-  shake,
+  shakeRef,
   tvFlash,
   monochrome,
 }: Props) {
@@ -22,9 +22,10 @@ export function BattleBackground({
     <div className="BackgroundLayer">
       {effectiveBackground && (
         <div
+          ref={shakeRef}
           className={`battleMover ${styles.pan}`}
           style={{
-            transform: `translate(${adjustedBgX}%, ${adjustedBgY}%) translate(${shake.x}px, ${shake.y}px)`,
+            transform: `translate(${adjustedBgX}%, ${adjustedBgY}%)`,
           }}
         >
           <img

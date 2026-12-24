@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, RefObject } from "react";
 import { memo } from "react";
 import { BattleHUD } from "@/components/Game/Battle/HUD";
 import { ComboDisplay } from "@/components/Game/Battle/Effects/ComboDisplay";
@@ -28,7 +28,7 @@ type Props = {
   zoom: number;
   adjustedBgX: number;
   adjustedBgY: number;
-  shake: { x: number; y: number };
+  shakeRef: RefObject<HTMLDivElement | null>;
   tvFlash: boolean;
   /** Batalha fora do chão: única em que os traços de movimento aparecem. */
   airborne: boolean;
@@ -75,7 +75,7 @@ export function BattleSceneChrome({
   zoom,
   adjustedBgX,
   adjustedBgY,
-  shake,
+  shakeRef,
   tvFlash,
   airborne,
   domainBackgroundActive,
@@ -116,7 +116,7 @@ export function BattleSceneChrome({
         zoom={zoom}
         adjustedBgX={adjustedBgX}
         adjustedBgY={adjustedBgY}
-        shake={shake}
+        shakeRef={shakeRef}
         tvFlash={tvFlash}
         monochrome={kartDomainPhase === "monochrome"}
       />

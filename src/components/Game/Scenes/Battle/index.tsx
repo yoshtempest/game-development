@@ -555,8 +555,7 @@ export function BattleScene(props: Props) {
     transformationFrame,
   });
 
-  const { worldOffsetX, worldOffsetY, zoom, shake, adjustedBgX, adjustedBgY } =
-    camera;
+  const { worldOffsetX, worldOffsetY, zoom, adjustedBgX, adjustedBgY } = camera;
 
   const damageTargets = [
     {
@@ -842,7 +841,7 @@ export function BattleScene(props: Props) {
     worldOffsetX,
     worldOffsetY,
     zoom,
-    shake,
+    shakeRef: camera.shakeWorldRef,
     cameraFocus: camera.focus,
     battleScaleX,
     battleScaleY,
@@ -880,7 +879,7 @@ export function BattleScene(props: Props) {
     zoom,
     adjustedBgX,
     adjustedBgY,
-    shake,
+    shakeRef: camera.shakeBackgroundRef,
     tvFlash,
     airborne: props.airborne ?? false,
     domainBackgroundActive,

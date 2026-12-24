@@ -30,16 +30,24 @@ export type BattleEmoteHandler = {
 type BattleEmoteContextType = {
   /** `null` fora de batalha — é o que esconde a opção extra do menu. */
   battleEmote: BattleEmoteHandler | null;
-  /** Devolve o cleanup para a cena desregistrar ao desmontar. */
-  register: (handler: BattleEmoteHandler) => () => void;
 };
+
+/** Devolve o cleanup para a cena desregistrar ao desmontar. */
+type RegisterBattleEmote = (handler: BattleEmoteHandler) => () => void;
 
 const BattleEmoteContext = createContext<BattleEmoteContextType | null>(null);
 
 const DEFAULT_BATTLE_EMOTE: BattleEmoteContextType = {
   battleEmote: null,
-  register: () => () => {},
 };
+
+/**
+ * Contexto à parte porque a cena só registra: lendo o emote junto, cada
+ * registro refazia a batalha inteira que acabou de fazê-lo.
+ */
+const RegisterBattleEmoteContext = createContext<RegisterBattleEmote>(
+  () => () => {},
+);
 
 export function BattleEmoteProvider({ children }: { children: ReactNode }) {
   const [battleEmote, setBattleEmote] = useState<BattleEmoteHandler | null>(
@@ -55,18 +63,25 @@ export function BattleEmoteProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ battleEmote, register }),
-    [battleEmote, register],
+    () => ({ battleEmote }),
+    [battleEmote],
   );
 
   return (
-    <BattleEmoteContext.Provider value={value}>
-      {children}
-    </BattleEmoteContext.Provider>
+    <RegisterBattleEmoteContext.Provider value={register}>
+      <BattleEmoteContext.Provider value={value}>
+        {children}
+      </BattleEmoteContext.Provider>
+    </RegisterBattleEmoteContext.Provider>
   );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function useBattleEmote(): BattleEmoteContextType {
   return useContext(BattleEmoteContext) ?? DEFAULT_BATTLE_EMOTE;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useRegisterBattleEmote(): RegisterBattleEmote {
+  return useContext(RegisterBattleEmoteContext);
 }

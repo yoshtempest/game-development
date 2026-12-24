@@ -122,7 +122,20 @@ export function useBattleCamera(params: BattleCameraParams) {
     transformationFrame != null &&
     transformationFrame < VASTOLORD_ROAR_SCREAM_FRAMES;
 
-  const shake = useCameraShake(
+  // Os dois elementos que tremem. O deslocamento sai em `translate`, que compõe
+  // por fora do `transform` do React; o fundo, já ampliado, acompanha o zoom.
+  const shakeWorldRef = useRef<HTMLDivElement>(null);
+  const shakeBackgroundRef = useRef<HTMLDivElement>(null);
+  const applyShake = ({ x, y }: { x: number; y: number }) => {
+    if (shakeWorldRef.current) {
+      shakeWorldRef.current.style.translate = `${-x}px ${-y}px`;
+    }
+    if (shakeBackgroundRef.current) {
+      shakeBackgroundRef.current.style.translate = `${x * zoom}px ${y * zoom}px`;
+    }
+  };
+  useCameraShake(
+    applyShake,
     damageNumbers as never,
     groundShakeActive,
     castActive,
@@ -131,8 +144,8 @@ export function useBattleCamera(params: BattleCameraParams) {
 
   const bgBaseW = containerWidth * 1.5;
   const bgBaseH = containerHeight * 1.5;
-  const focusScreenX = focus.x - (worldOffsetX + shake.x);
-  const focusScreenY = focus.y - (worldOffsetY + shake.y);
+  const focusScreenX = focus.x - worldOffsetX;
+  const focusScreenY = focus.y - worldOffsetY;
 
   const denomX = containerWidth - zoom * bgBaseW;
   const denomY = containerHeight - zoom * bgBaseH;
@@ -156,7 +169,8 @@ export function useBattleCamera(params: BattleCameraParams) {
     worldOffsetX,
     worldOffsetY,
     zoom,
-    shake,
+    shakeWorldRef,
+    shakeBackgroundRef,
     adjustedBgX,
     adjustedBgY,
     focus,
