@@ -14,5 +14,6 @@
 @import "./hud.css";
 @import "./battlePerformance.css";
 @import "./reducedEffects.css";
+@import "./highContrast.css";
 @import "./responsive.css";
 @import "./viewport.css";

@@ -7,6 +7,7 @@ import { getCardNpcType } from "@/data/npc";
 import { useDropControls } from "@/hooks/menu/useDropControls";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export function DropItem({ isOpen, item, onDrop, onClose }: Props) {
+  const { bracket } = useKeyHints();
   const itemData = ITEMS[item.id];
   const cardNpcType = getCardNpcType(item.id);
   const maxQty = item.qty ?? 1;
@@ -93,7 +95,9 @@ export function DropItem({ isOpen, item, onDrop, onClose }: Props) {
           </button>
         </div>
 
-        <div className="hint">[W/S] Quantidade · [L] Largar · [B] Cancelar</div>
+        <div className="hint">
+          {bracket("[W/S] Quantidade · [L] Largar · [B] Cancelar")}
+        </div>
       </div>
     </div>
   );

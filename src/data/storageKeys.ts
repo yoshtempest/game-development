@@ -43,6 +43,9 @@ export const SHOW_ABILITY_INTRO_KEY = "showAbilityIntro";
 /** Modo desempenho da batalha. É do aparelho, não do slot. */
 export const PERFORMANCE_MODE_KEY = "performance_mode";
 /** Sem tremor, clarões e ambiente animado. É do aparelho, não do slot. */
+export const KEY_BINDINGS_KEY = "key_bindings";
+export const FONT_SCALE_KEY = "font_scale";
+export const HIGH_CONTRAST_KEY = "high_contrast";
 export const REDUCED_EFFECTS_KEY = "reduced_effects";
 /** Dica de controles da primeira exploração já vista. É do aparelho. */
 export const CONTROLS_HINT_KEY = "controls_hint";

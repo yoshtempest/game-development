@@ -8,6 +8,7 @@ import {
 } from "@/hooks/battle/pvp/usePvpMatch";
 import { playerPath } from "@/utils/paths";
 
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 import type {
   ChoiceState,
@@ -44,9 +45,10 @@ export function GuildMateHud({ guildMate, playerName }: GuildHudProps) {
 }
 
 export function RemoteInteractHint({ name }: { name: string }) {
+  const { bracket } = useKeyHints();
   return (
     <div className={`hint ${styles.interactHint}`}>
-      [L] Interagir com {name}
+      {bracket("[L]")} Interagir com {name}
     </div>
   );
 }

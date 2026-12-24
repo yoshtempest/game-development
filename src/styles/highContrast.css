@@ -1,0 +1,24 @@
+/*
+ * "Alto contraste" (utils/readability.ts): fundos opacos, texto claro e bordas
+ * visíveis. Só troca tokens, para valer em todo componente que os usa.
+ */
+:root[data-high-contrast="on"] {
+  --text-secondary: #ffffff;
+  --text-muted: #e6e6e6;
+  --text-hint: #e6e6e6;
+  --border-default: #ffffff;
+  --surface-primary: #000000;
+  --surface-secondary: #000000;
+  --surface-dark: #000000;
+  --surface-card: #000000;
+}
+
+:root[data-high-contrast="on"] :where(.containerOfNavbar, .hint) {
+  background: #000000;
+  color: #ffffff;
+}
+
+:root[data-high-contrast="on"] :where(button, [role="button"]):focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}

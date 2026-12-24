@@ -28,41 +28,41 @@
   --low-medium: 1.5625vw; /* 20px */
   --medium: 1.875vw; /* 24px */
 
-  --fs-8: 0.625vw;
-  --fs-9: 0.703125vw;
-  --fs-10: 0.78125vw;
-  --fs-11: 0.859375vw;
-  --fs-12: 0.9375vw;
-  --fs-13: 1.015625vw;
-  --fs-14: 1.09375vw;
-  --fs-15: 1.171875vw;
-  --fs-16: 1.25vw;
-  --fs-18: 1.40625vw;
-  --fs-20: 1.5625vw;
-  --fs-28: 2.1875vw;
-  --fs-36: 2.8125vw;
-  --fs-42: 3.28125vw;
+  --fs-8: calc(0.625vw * var(--font-scale, 1));
+  --fs-9: calc(0.703125vw * var(--font-scale, 1));
+  --fs-10: calc(0.78125vw * var(--font-scale, 1));
+  --fs-11: calc(0.859375vw * var(--font-scale, 1));
+  --fs-12: calc(0.9375vw * var(--font-scale, 1));
+  --fs-13: calc(1.015625vw * var(--font-scale, 1));
+  --fs-14: calc(1.09375vw * var(--font-scale, 1));
+  --fs-15: calc(1.171875vw * var(--font-scale, 1));
+  --fs-16: calc(1.25vw * var(--font-scale, 1));
+  --fs-18: calc(1.40625vw * var(--font-scale, 1));
+  --fs-20: calc(1.5625vw * var(--font-scale, 1));
+  --fs-28: calc(2.1875vw * var(--font-scale, 1));
+  --fs-36: calc(2.8125vw * var(--font-scale, 1));
+  --fs-42: calc(3.28125vw * var(--font-scale, 1));
 
-  --fs-4: 0.3125vw;
-  --fs-6: 0.46875vw;
-  --fs-075: 0.9375vw;
-  --fs-sm: 0.9375vw;
+  --fs-4: calc(0.3125vw * var(--font-scale, 1));
+  --fs-6: calc(0.46875vw * var(--font-scale, 1));
+  --fs-075: calc(0.9375vw * var(--font-scale, 1));
+  --fs-sm: calc(0.9375vw * var(--font-scale, 1));
 
-  --fs-070: 0.875vw;
-  --fs-080: 1vw;
-  --fs-085: 1.0625vw;
-  --fs-090: 1.125vw;
-  --fs-110: 1.375vw;
-  --fs-115: 1.4375vw;
-  --fs-120: 1.5vw;
-  --fs-130: 1.625vw;
-  --fs-140: 1.75vw;
-  --fs-160: 2vw;
-  --fs-240: 3vw;
-  --fs-500: 6.25vw;
+  --fs-070: calc(0.875vw * var(--font-scale, 1));
+  --fs-080: calc(1vw * var(--font-scale, 1));
+  --fs-085: calc(1.0625vw * var(--font-scale, 1));
+  --fs-090: calc(1.125vw * var(--font-scale, 1));
+  --fs-110: calc(1.375vw * var(--font-scale, 1));
+  --fs-115: calc(1.4375vw * var(--font-scale, 1));
+  --fs-120: calc(1.5vw * var(--font-scale, 1));
+  --fs-130: calc(1.625vw * var(--font-scale, 1));
+  --fs-140: calc(1.75vw * var(--font-scale, 1));
+  --fs-160: calc(2vw * var(--font-scale, 1));
+  --fs-240: calc(3vw * var(--font-scale, 1));
+  --fs-500: calc(6.25vw * var(--font-scale, 1));
 
-  --fs-080vw: 0.8vw;
-  --fs-120vw: 1.2vw;
+  --fs-080vw: calc(0.8vw * var(--font-scale, 1));
+  --fs-120vw: calc(1.2vw * var(--font-scale, 1));
 
   /* Espaçamento e tamanho — fórmula: (px / 1280) * 100 */
   --size-05px: 0.0390625vw;
@@ -414,8 +414,8 @@
    * Mesma regra de cima: N = px na referencia de 1280.
    */
   --size-9: 0.703125vw;
-  --fs-32: 2.5vw;
-  --fs-64: 5vw;
+  --fs-32: calc(2.5vw * var(--font-scale, 1));
+  --fs-64: calc(5vw * var(--font-scale, 1));
   --size-10: 0.78125vw;
   --size-100: 7.8125vw;
   --size-102: 7.96875vw;
@@ -502,41 +502,41 @@
     --low-medium: 1.5625vh;
     --medium: 1.875vh;
 
-    --fs-8: 0.625vh;
-    --fs-9: 0.703125vh;
-    --fs-10: 0.78125vh;
-    --fs-11: 0.859375vh;
-    --fs-12: 0.9375vh;
-    --fs-13: 1.015625vh;
-    --fs-14: 1.09375vh;
-    --fs-15: 1.171875vh;
-    --fs-16: 1.25vh;
-    --fs-18: 1.40625vh;
-    --fs-20: 1.5625vh;
-    --fs-28: 2.1875vh;
-    --fs-36: 2.8125vh;
-    --fs-42: 3.28125vh;
+    --fs-8: calc(0.625vh * var(--font-scale, 1));
+    --fs-9: calc(0.703125vh * var(--font-scale, 1));
+    --fs-10: calc(0.78125vh * var(--font-scale, 1));
+    --fs-11: calc(0.859375vh * var(--font-scale, 1));
+    --fs-12: calc(0.9375vh * var(--font-scale, 1));
+    --fs-13: calc(1.015625vh * var(--font-scale, 1));
+    --fs-14: calc(1.09375vh * var(--font-scale, 1));
+    --fs-15: calc(1.171875vh * var(--font-scale, 1));
+    --fs-16: calc(1.25vh * var(--font-scale, 1));
+    --fs-18: calc(1.40625vh * var(--font-scale, 1));
+    --fs-20: calc(1.5625vh * var(--font-scale, 1));
+    --fs-28: calc(2.1875vh * var(--font-scale, 1));
+    --fs-36: calc(2.8125vh * var(--font-scale, 1));
+    --fs-42: calc(3.28125vh * var(--font-scale, 1));
 
-    --fs-4: 0.3125vh;
-    --fs-6: 0.46875vh;
-    --fs-075: 0.9375vh;
-    --fs-sm: 0.9375vh;
+    --fs-4: calc(0.3125vh * var(--font-scale, 1));
+    --fs-6: calc(0.46875vh * var(--font-scale, 1));
+    --fs-075: calc(0.9375vh * var(--font-scale, 1));
+    --fs-sm: calc(0.9375vh * var(--font-scale, 1));
 
-    --fs-070: 0.875vh;
-    --fs-080: 1vh;
-    --fs-085: 1.0625vh;
-    --fs-090: 1.125vh;
-    --fs-110: 1.375vh;
-    --fs-115: 1.4375vh;
-    --fs-120: 1.5vh;
-    --fs-130: 1.625vh;
-    --fs-140: 1.75vh;
-    --fs-160: 2vh;
-    --fs-240: 3vh;
-    --fs-500: 6.25vh;
+    --fs-070: calc(0.875vh * var(--font-scale, 1));
+    --fs-080: calc(1vh * var(--font-scale, 1));
+    --fs-085: calc(1.0625vh * var(--font-scale, 1));
+    --fs-090: calc(1.125vh * var(--font-scale, 1));
+    --fs-110: calc(1.375vh * var(--font-scale, 1));
+    --fs-115: calc(1.4375vh * var(--font-scale, 1));
+    --fs-120: calc(1.5vh * var(--font-scale, 1));
+    --fs-130: calc(1.625vh * var(--font-scale, 1));
+    --fs-140: calc(1.75vh * var(--font-scale, 1));
+    --fs-160: calc(2vh * var(--font-scale, 1));
+    --fs-240: calc(3vh * var(--font-scale, 1));
+    --fs-500: calc(6.25vh * var(--font-scale, 1));
 
-    --fs-080vw: 0.8vh;
-    --fs-120vw: 1.2vh;
+    --fs-080vw: calc(0.8vh * var(--font-scale, 1));
+    --fs-120vw: calc(1.2vh * var(--font-scale, 1));
 
     /* Espaçamento e tamanho — fórmula: (px / 1280) * 100 */
     --size-05px: 0.0390625vh;
@@ -591,8 +591,8 @@
 
     /* Continuacao da escala — mesmos coeficientes em vh. */
     --size-9: 0.703125vh;
-    --fs-32: 2.5vh;
-    --fs-64: 5vh;
+    --fs-32: calc(2.5vh * var(--font-scale, 1));
+    --fs-64: calc(5vh * var(--font-scale, 1));
     --size-10: 0.78125vh;
     --size-100: 7.8125vh;
     --size-102: 7.96875vh;

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useHomeMenu } from "@/hooks/menu/useHomeMenu";
 import { Credits } from "@/components/Game/Home/Credits";
 import { HomeMenu } from "@/components/Game/Home/Menu";
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 import undertale from "/assets/songs/background/UndertaleGameOver.m4a";
 import { useBackgroundAudio } from "@/hooks/audio/useBackgroundAudio";
@@ -31,6 +32,7 @@ function isJomasioEntranceRoute(route: string): boolean {
 
 export default function Home() {
   const navigate = useNavigate();
+  const { loose } = useKeyHints();
   const { hasFlag } = useFlags();
   const [onlineOpen, setOnlineOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
@@ -96,7 +98,9 @@ export default function Home() {
       />
       <small className={styles.continueHint}>
         Faça o L para continuar:{" "}
-        {HOME_CONTINUE_HINT[isTouchDevice() ? "touch" : "keyboard"]}
+        {isTouchDevice()
+          ? HOME_CONTINUE_HINT.touch
+          : loose(HOME_CONTINUE_HINT.keyboard)}
       </small>
       {creditsOpen && <Credits onClose={closeCredits} />}
       {onlineOpen && (

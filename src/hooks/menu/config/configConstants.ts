@@ -1,3 +1,4 @@
+import { REMAPPABLE_KEYS } from "@/gameRules/controls/keyBindings";
 import { CONTENT_PACKS } from "@/data/content/packs";
 
 export const DIFFICULTY: NpcDifficulty[] = ["easy", "medium", "hard"];
@@ -25,3 +26,6 @@ export const BGM_COLUMN = 4;
 
 /** Passo de volume por toque/seta, igual nas duas telas de configuração. */
 export const VOLUME_STEP = 10;
+
+/** Texto, contraste e efeitos, uma linha por tecla e o restaurar. */
+export const ACCESSIBILITY_COUNT = 3 + REMAPPABLE_KEYS.length + 1;

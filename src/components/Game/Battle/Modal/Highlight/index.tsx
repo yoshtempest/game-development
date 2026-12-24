@@ -5,6 +5,7 @@ import { useReplayPlayback } from "@/hooks/battle/recording/useReplayPlayback";
 import { useReplayViewport } from "@/hooks/battle/recording/useReplayViewport";
 import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";
 import { ReplayViewport } from "@/components/Game/Battle/Replay/Viewport";
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function BattleHighlight({ replay, onClose }: Props) {
+  const { loose } = useKeyHints();
   const playback = useReplayPlayback(replay);
   const viewport = useReplayViewport();
 
@@ -83,7 +85,9 @@ export function BattleHighlight({ replay, onClose }: Props) {
           />
         </div>
 
-        <p className={styles.skipHint}>Pressione L para pular</p>
+        <p className={styles.skipHint}>
+          {loose("Pressione L para pular")}
+        </p>
       </div>
     </div>
   );

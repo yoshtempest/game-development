@@ -9,6 +9,7 @@ import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
 import { BattleScene } from "@/components/Game/Scenes/Battle";
 import { BattleProviders } from "@/components/Game/Battle/BattleProviders";
 import { combatTutorialDialogue } from "@/data/dialogues/combatTutorial/one";
+import { useKeyHints } from "@/utils/keyBindings";
 import { TASKS } from "@/gameRules/tutorial/combatTasks";
 import KickBack from "/assets/songs/background/battle/KickBack.mp3";
 import { sceneBackgrounds } from "@/data/scene/background";
@@ -68,6 +69,7 @@ export default function CombatTutorial() {
 function CombatTutorialTasks() {
   const { instruction, getTaskStatus, currentTask } = useCombatTasks();
   const { setHighlightedControl } = useCombatTutorial();
+  const { loose } = useKeyHints();
 
   useEffect(() => {
     const map: Record<string, string | null> = {
@@ -96,7 +98,8 @@ function CombatTutorialTasks() {
             src={npcPath("/surica/default.webp")}
           />
           <p className={styles.taskText}>
-            {(isTouchDevice() && instruction.touchText) || instruction.text}
+            {(isTouchDevice() && instruction.touchText) ||
+              loose(instruction.text)}
           </p>
         </div>
 

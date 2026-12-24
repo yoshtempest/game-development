@@ -10,6 +10,8 @@ import { applyGameViewportWidth } from "@/data/grid";
 import { LANGUAGE_KEY } from "@/data/storageKeys";
 import { parseGameLanguage } from "@/data/settings/language";
 import { applyDocumentLanguage } from "@/utils/documentLanguage";
+import { installKeyBindings } from "@/utils/keyBindings";
+import { applyReadability } from "@/utils/readability";
 import { installNpcImageFallback } from "@/utils/npc/installNpcImageFallback";
 
 type ContainerWithRoot = HTMLElement & {
@@ -17,6 +19,8 @@ type ContainerWithRoot = HTMLElement & {
 };
 
 installNpcImageFallback();
+installKeyBindings();
+applyReadability();
 applyGameViewportWidth(document.documentElement);
 applyDocumentLanguage(parseGameLanguage(localStorage.getItem(LANGUAGE_KEY)));
 

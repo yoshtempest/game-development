@@ -5,6 +5,7 @@ import { CONFIG_TABS, CONFIG_TAB_COUNT } from "@/data/config/tabs";
 import type { GameControlLayer } from "@/utils/types/player/controls";
 
 import {
+  ACCESSIBILITY_COUNT,
   COLUMN_COUNT,
   BATTLE_COUNT,
   CONTENT_COUNT,
@@ -18,6 +19,7 @@ import {
  */
 export function getListRowCount(tab: ConfigTab): number | null {
   if (tab === "batalha") return BATTLE_COUNT;
+  if (tab === "acessibilidade") return ACCESSIBILITY_COUNT;
   if (tab === "conteudo") return CONTENT_COUNT;
   return null;
 }

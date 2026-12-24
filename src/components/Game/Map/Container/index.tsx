@@ -5,6 +5,7 @@ import { useInventory } from "@/contexts/Navbar/InventoryContext";
 
 import type { ContainerSlot } from "@/utils/types/container";
 
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -49,6 +50,7 @@ export function Container({
   onClose,
 }: Props) {
   const { items } = useInventory();
+  const { bracket } = useKeyHints();
 
   if (!isOpen) return null;
 
@@ -93,7 +95,7 @@ export function Container({
             )}
           </div>
 
-          <div className="hint">[L] Pegar · [B] Fechar</div>
+          <div className="hint">{bracket("[L] Pegar · [B] Fechar")}</div>
           <button type="button" className={styles.closeButton} onClick={onClose}>
             Fechar
           </button>

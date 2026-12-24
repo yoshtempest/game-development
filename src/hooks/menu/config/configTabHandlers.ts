@@ -70,11 +70,12 @@ export function confirmBattleTab(
   if (idx === 5) navigateRef.current("/training");
 }
 
-/** Ações da aba Conteúdo (delegadas ao hook de pacotes). */
+/** Abas que tratam as próprias linhas: Conteúdo e Acessibilidade. */
 export function confirmContentTab(
   { activeTabRef, onContentConfirmRef }: UseConfigActionsParams,
   idx: number,
 ): void {
-  if (activeTabRef.current !== "conteudo") return;
+  const tab = activeTabRef.current;
+  if (tab !== "conteudo" && tab !== "acessibilidade") return;
   onContentConfirmRef.current?.(idx);
 }

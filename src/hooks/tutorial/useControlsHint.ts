@@ -1,3 +1,4 @@
+import { useKeyHints } from "@/utils/keyBindings";
 import { useEffect, useRef, useState } from "react";
 
 import { CONTROLS_HINT_KEY } from "@/data/storageKeys";
@@ -22,6 +23,7 @@ type Params = {
  * quem já sabe jogar não precisa ver de novo num save novo.
  */
 export function useControlsHint({ gridX, gridY }: Params): string | null {
+  const { loose } = useKeyHints();
   const [stage, setStage] = useState<Stage>(() =>
     localStorage.getItem(CONTROLS_HINT_KEY) === "done" ? "done" : "move",
   );
@@ -46,5 +48,7 @@ export function useControlsHint({ gridX, gridY }: Params): string | null {
   }, [stage]);
 
   if (stage === "done") return null;
-  return CONTROLS_HINTS[stage][isTouchDevice() ? "touch" : "keyboard"];
+  return isTouchDevice()
+    ? CONTROLS_HINTS[stage].touch
+    : loose(CONTROLS_HINTS[stage].keyboard);
 }

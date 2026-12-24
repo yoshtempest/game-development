@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 
 import type { UIButtonType } from "@/data/uiButtonKeys";
+import { useKeyHints } from "@/utils/keyBindings";
 import { UI_BUTTON_COOLDOWNS, UI_BUTTON_KEYS } from "@/data/uiButtonKeys";
 import styles from "./styles.module.css";
 import { useGameControls } from "@/contexts/GameControlsContext";
@@ -57,6 +58,7 @@ export function GameButtons() {
     (pos: { x: number; y: number }) => setControlPosition("actions", pos),
     [setControlPosition],
   );
+  const { loose } = useKeyHints();
   const drag = useDraggableControl({ enabled: isEditing, onMove });
 
   useEffect(() => {
@@ -143,7 +145,7 @@ export function GameButtons() {
             onPointerUp={handleCancelUp}
             onPointerLeave={handleCancelUp}
           >
-            B
+            {loose("B")}
           </button>
 
           <button
@@ -157,7 +159,7 @@ export function GameButtons() {
             onPointerUp={handleConfirmUp}
             onPointerLeave={handleConfirmUp}
           >
-            L
+            {loose("L")}
           </button>
         </div>
       </div>

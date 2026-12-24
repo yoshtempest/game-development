@@ -8,6 +8,7 @@ import { useContentPacks } from "@/hooks/menu/config/useContentPacks";
 import { VictorTutorial } from "@/components/Game/Navbar/ExploreNavbar/Config/VictorTutorial";
 import { CONFIG_TABS, CONFIG_TAB_LABELS, TAB_ICONS } from "@/data/config/tabs";
 import { BattleTab } from "./BattleTab";
+import { AccessibilityTab } from "./AccessibilityTab";
 import { ContentTab } from "./ContentTab";
 import { DifficultySection } from "./Difficulty";
 import { DialogueSpeedSection } from "./DialogueSpeed";
@@ -25,6 +26,12 @@ export function Config() {
   const contentConfirmRef = useRef<(index: number) => void>(() => undefined);
   const handleContentConfirm = useCallback(
     (index: number) => contentConfirmRef.current(index),
+    [],
+  );
+  const registerRowConfirm = useCallback(
+    (confirm: (index: number) => void) => {
+      contentConfirmRef.current = confirm;
+    },
     [],
   );
   const handleLayoutEdit = useCallback(() => {
@@ -63,8 +70,9 @@ export function Config() {
   );
 
   useEffect(() => {
+    if (activeTab !== "conteudo") return;
     contentConfirmRef.current = content.confirmRow;
-  }, [content.confirmRow]);
+  }, [activeTab, content.confirmRow]);
   const configRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -152,6 +160,15 @@ export function Config() {
           showAbilityIntro={showAbilityIntro}
           selectedIndex={selectedIndex}
           onActivate={(index) => activateCell(0, index)}
+        />
+      )}
+
+      {activeTab === "acessibilidade" && (
+        <AccessibilityTab
+          selectedIndex={selectedIndex}
+          isOnTab={isOnTab}
+          onSelect={(index) => selectCell(0, index)}
+          registerConfirm={registerRowConfirm}
         />
       )}
 

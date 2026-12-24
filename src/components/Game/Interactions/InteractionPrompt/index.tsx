@@ -1,3 +1,4 @@
+import { useKeyHints } from "@/utils/keyBindings";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -5,9 +6,10 @@ type Props = {
 };
 
 export function InteractionPrompt({ text }: Props) {
+  const { bracket } = useKeyHints();
   return (
     <div className={styles.container}>
-      <span className={styles.hint}>{text}</span>
+      <span className={styles.hint}>{bracket(text)}</span>
     </div>
   );
 }
