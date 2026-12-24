@@ -10,6 +10,7 @@ import { PetAbilities } from "./Abilities";
 import { PetAttributes } from "./Attributes";
 import { PetStarSelector } from "./StarSelector";
 import { PetAffinity } from "./Affinity";
+import { PetFeeding } from "./Feeding";
 
 type Props = {
   entry: PetEntry;
@@ -27,6 +28,9 @@ export function PetDetail({ entry, onClose }: Props) {
     evolutionLocked,
     affinity,
     petCurrentPet,
+    foods,
+    feedPet,
+    hasStar,
     highestEligibleStar,
     ownedQtyByStar,
     getPetStats,
@@ -49,7 +53,7 @@ export function PetDetail({ entry, onClose }: Props) {
   const petNpc = entry.dropNpc ?? entry.id.replace("pet_", "");
   const eligible = highestEligibleStar();
   const stats =
-    ownedQtyByStar(selectedStar) > 0 ? getPetStats(selectedStar) : null;
+    hasStar(selectedStar) ? getPetStats(selectedStar) : null;
 
   return (
     <>
@@ -84,6 +88,14 @@ export function PetDetail({ entry, onClose }: Props) {
                 owned={entry.owned}
                 onPet={petCurrentPet}
               />
+
+              {entry.owned && (
+                <PetFeeding
+                  foods={foods}
+                  star={selectedStar}
+                  onFeed={feedPet}
+                />
+              )}
             </div>
           </section>
 

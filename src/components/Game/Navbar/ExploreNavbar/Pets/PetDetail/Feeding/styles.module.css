@@ -1,0 +1,45 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-6);
+  padding: var(--size-6);
+  border: 1px solid var(--border-default);
+  border-radius: var(--size-6);
+  background: var(--surface-card);
+}
+
+.hint {
+  font-size: var(--fs-10);
+  color: var(--text-secondary);
+}
+
+.list {
+  display: flex;
+  gap: var(--size-6);
+  overflow-x: auto;
+}
+
+.food {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.6rem;
+  padding: var(--size-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--size-6);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-10);
+  cursor: pointer;
+}
+
+.food:active {
+  transform: scale(0.95);
+}
+
+.food img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}

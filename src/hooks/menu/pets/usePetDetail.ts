@@ -1,11 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { usePetProgress } from "@/contexts/Progress/PetProgressContext";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { enhanceFromPetStars } from "@/data/characters/pets/petProgress";
+import {
+  PET_MAX_LEVEL,
+  enhanceFromPetStars,
+  petStarsFromEnhance,
+} from "@/data/characters/pets/petProgress";
+import { listPetFoods, type PetFood } from "@/gameRules/pets/feeding";
+import { ITEMS } from "@/data/items";
 import { canPetEvolve } from "@/gameRules/pets/evolution";
 import type { PetEntry } from "@/hooks/menu/pets/menu/types";
 import type { EquippedItemInfo } from "@/utils/types/player/equipment";
@@ -26,8 +33,14 @@ export function usePetDetail({ entry, onClose }: Props) {
   const { player } = usePlayer();
   const character = player.character;
   const { equip, unequip, fusePets, getEquippedInfo } = useEquipment();
-  const { getPetProgress, resetPetProgress, getPetAffinity, petPet } =
-    usePetProgress();
+  const {
+    getPetProgress,
+    addPetXP,
+    resetPetProgress,
+    getPetAffinity,
+    petPet,
+  } = usePetProgress();
+  const { items, removeItem } = useInventory();
   const { playMove, playSelect, playClose } = useMenuSFX();
   const { pushControls } = useGameControls();
   const pushControlsRef = useLatestRef(pushControls);
@@ -57,6 +70,7 @@ export function usePetDetail({ entry, onClose }: Props) {
 
   const evolutionLocked = !canPetEvolve(entry.rank);
   const affinity = getPetAffinity(entry.id);
+  const foods = useMemo(() => listPetFoods(items), [items]);
 
   function highestEligibleStar(): number {
     return highestEligibleStarFor(entryRef.current);
@@ -86,6 +100,32 @@ export function usePetDetail({ entry, onClose }: Props) {
 
   function ownedQtyByStar(star: number): number {
     return ownedPetQtyByStar(entryRef.current, star);
+  }
+
+  /** O pet equipado sai da coleção, mas continua sendo do jogador. */
+  function hasStar(star: number): boolean {
+    const equippedHere =
+      isEquipped &&
+      equippedInfo !== null &&
+      petStarsFromEnhance(equippedInfo.enhance) === star;
+    return equippedHere || ownedQtyByStar(star) > 0;
+  }
+
+  function feedPet(food: PetFood) {
+    if (!hasStar(selectedStar)) {
+      playClose();
+      setMessage("Sem cópias desta estrela na coleção!");
+      return;
+    }
+    if (getPetProgress(entry.id, selectedStar).level >= PET_MAX_LEVEL) {
+      playClose();
+      setMessage("Seu pet já está no nível máximo!");
+      return;
+    }
+    removeItem(food.id);
+    addPetXP(entry.id, selectedStar, food.xp);
+    playSelect();
+    setMessage(`Comeu ${ITEMS[food.id].name}! +${food.xp} XP`);
   }
 
   function equipPet() {
@@ -179,6 +219,9 @@ export function usePetDetail({ entry, onClose }: Props) {
     evolutionLocked,
     affinity,
     petCurrentPet,
+    foods,
+    feedPet,
+    hasStar,
     highestEligibleStar,
     ownedQtyByStar,
     getPetStats,
