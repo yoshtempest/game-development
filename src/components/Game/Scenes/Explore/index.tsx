@@ -43,6 +43,8 @@ import { useAutoWalk } from "@/hooks/scene/autoWalk/useAutoWalk";
 import { useRickPrimeEncounter } from "@/hooks/scene/rickPrime/useRickPrimeEncounter";
 import type { ExploreSceneComponentProps } from "./types";
 import { ExploreWorldEntities } from "./components/WorldEntities";
+import { DayTint } from "./components/DayTint";
+import { Footsteps } from "./components/Footsteps";
 import { ExplorePlayerLayer } from "./components/PlayerLayer";
 import { ExploreOverlays } from "./components/ExploreOverlays";
 import { ExploreLootBagOverlay } from "./components/LootBagOverlay";
@@ -504,6 +506,12 @@ export function ExploreScene({
 
         {/* <LevelSteps heightMap={heightMap} TILE_SIZE={TILE_SIZE} /> */}
 
+        <Footsteps
+          gridX={player.gridX}
+          gridY={player.gridY}
+          TILE_SIZE={TILE_SIZE}
+        />
+
         <ExplorePlayerLayer
           character={player.character}
           direction={player.direction}
@@ -521,6 +529,8 @@ export function ExploreScene({
           questDirection={questDirection}
         />
       </SmoothCamera>
+
+      <DayTint pathname={location.pathname} />
 
       <ExploreOverlays
         canMount={explorePet.canMount}

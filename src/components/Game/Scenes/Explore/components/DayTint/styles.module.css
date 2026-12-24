@@ -1,0 +1,24 @@
+/*
+ * Acima do mundo e abaixo das dicas e do diálogo. Os cenários abertos foram
+ * pintados à noite: o `color-dodge` acende a arte nas outras horas, em vez de
+ * escurecer o que já é escuro.
+ */
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+.dawn {
+  background: rgb(110 78 84);
+}
+
+.day {
+  background: rgb(128 122 104);
+}
+
+.dusk {
+  background: linear-gradient(rgb(128 78 40), rgb(84 48 62));
+}
