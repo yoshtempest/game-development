@@ -115,8 +115,14 @@ export function useBattleStats({
 
   const char = useMemo(
     () =>
-      buildCharacterStats(baseChar, equipmentBonus, titleBonus, rankMultiplier),
-    [baseChar, equipmentBonus, titleBonus, rankMultiplier],
+      buildCharacterStats(
+        baseChar,
+        equipmentBonus,
+        titleBonus,
+        rankMultiplier,
+        playerClass,
+      ),
+    [baseChar, equipmentBonus, titleBonus, rankMultiplier, playerClass],
   );
 
   const playerMaxHp = useMemo(() => calculatePlayerMaxHp(char.stats.hp), [

@@ -3,13 +3,17 @@ import { getEquipmentStatsBonus } from "@/gameRules/battle/equipment";
 import { getHungerMultiplier } from "@/data/player/hunger";
 import type { CharacterProgress } from "@/data/characters/defaultProgress";
 import type { TitleBonusMap } from "@/utils/types/player/titles";
-import { TECHNIQUE_CDR_PER_POINT } from "@/gameRules/battle/cooldownReduction";
+import {
+  applyClassCooldownBonus,
+  getRawCooldownReduction,
+} from "@/gameRules/battle/cooldownReduction";
 
 export function buildCharacterStats(
   baseChar: CharacterProgress,
   equipment: ReturnType<typeof getEquipmentStatsBonus>,
   title: TitleBonusMap,
   rankMultiplier: number,
+  playerClass: PlayerClass = null,
 ) {
   if (!baseChar) return baseChar;
   const allStatsPct = 1 + title.percentAllStats / 100;
@@ -30,10 +34,14 @@ export function buildCharacterStats(
     resistance: baseChar.stats.resistance * allStatsPct,
     // CDR é cru e fica de fora do rank e da fome: os dois escalam DANO, e uma
     // fome baixa não pode encurtar o cooldown de uma habilidade.
-    cooldownReduction:
-      baseChar.stats.technique * TECHNIQUE_CDR_PER_POINT +
-      equipment.cooldownReduction +
-      title.cooldownReduction,
+    cooldownReduction: applyClassCooldownBonus(
+      getRawCooldownReduction(
+        baseChar.stats.technique,
+        equipment.cooldownReduction,
+        title.cooldownReduction,
+      ),
+      playerClass,
+    ),
     tenacity: baseChar.stats.tenacity + (equipment.tenacity ?? 0),
     luck: baseChar.stats.luck + (equipment.luck ?? 0),
     points: baseChar.stats.points,

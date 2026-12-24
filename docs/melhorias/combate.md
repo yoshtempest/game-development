@@ -7,9 +7,10 @@
 - Aura e fala dos alfas (#41), grito do Edson (#675), Rei Piu (#693).
 - Mecânicas da Obra-prima (#67), do Homem mais forte (#70) e do Devorador (#71).
 - A IA lê a vida real do NPC. Antes o valor voltava ao máximo a cada desenho, o que atrapalhava as fases de Denis e Slimita.
+- Classe fracote: 10% menos recarga em todas as habilidades, em qualquer build (teto de 90% mantido).
 - Vistos em tela: a luta inteira do Rei Piu (trono, chute, voo, penas, ovo e renascimento) e o grito do Edson.
 
 ## Falta
 
-- Bônus da classe fracote: ela não tem nenhum desde que a carga da Expansão ficou fixa em 40.
+- Batalhas fáceis no Médio e desequilibradas no Insano: avaliação e plano em `dificuldade.md`.
 - Encontros dos primordiais no mapa: hoje só pelo `/battle/tester/:npcId`.

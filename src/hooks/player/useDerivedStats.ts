@@ -5,6 +5,7 @@ import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { getTotalArmor, getWeaponCritRate } from "@/gameRules/battle/equipment";
 import {
   TECHNIQUE_CDR_PER_POINT,
+  applyClassCooldownBonus,
   getCooldownReduction,
   getRawCooldownReduction,
 } from "@/gameRules/battle/cooldownReduction";
@@ -35,7 +36,7 @@ const BASE_STATS = {
  * os valores, mas ler 4 contexts é barato e evita guardar estado duplicado.
  */
 export function useDerivedStats() {
-  const { player } = usePlayer();
+  const { player, playerClass } = usePlayer();
   const character = player.character;
   const { progress } = useCharacterProgress();
   const { getTotalBonus } = useEquipment();
@@ -68,7 +69,9 @@ export function useDerivedStats() {
       bonus.cooldownReduction,
       titleBonus.cooldownReduction,
     );
-    const cooldownReduction = getCooldownReduction(rawCooldownReduction);
+    const cooldownReduction = getCooldownReduction(
+      applyClassCooldownBonus(rawCooldownReduction, playerClass),
+    );
 
     // Vida vem da Resistência — o stat `hp` saiu do menu.
     const maxHp = 90 + totalResistance * 10;
@@ -108,8 +111,9 @@ export function useDerivedStats() {
       maxMana: getMaxMana(character, totalSpirit),
       rawCooldownReduction,
       cooldownReduction,
+      playerClass,
     };
-  }, [character, progress, getTotalBonus, getBonus]);
+  }, [character, playerClass, progress, getTotalBonus, getBonus]);
 }
 
 export type DerivedStats = ReturnType<typeof useDerivedStats>;
@@ -159,7 +163,10 @@ export function getStatIncreases(
  */
 function getCdrIncreasePercent(derived: DerivedStats): number {
   const next = getCooldownReduction(
-    derived.rawCooldownReduction + TECHNIQUE_CDR_PER_POINT,
+    applyClassCooldownBonus(
+      derived.rawCooldownReduction + TECHNIQUE_CDR_PER_POINT,
+      derived.playerClass,
+    ),
   );
   return Math.round((next - derived.cooldownReduction) * 1000) / 10;
 }

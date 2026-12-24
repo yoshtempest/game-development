@@ -1,3 +1,5 @@
+import { CLASS_COOLDOWN_MODIFIER } from "@/gameRules/battle/classes";
+
 /**
  * Redução de cooldown (CDR) das habilidades ativas do personagem.
  *
@@ -46,6 +48,26 @@ export function getRawCooldownReduction(
   titleRaw: number,
 ): number {
   return technique * TECHNIQUE_CDR_PER_POINT + equipmentRaw + titleRaw;
+}
+
+/**
+ * Embute o bônus de classe na redução bruta.
+ *
+ * Somar 10 pontos ao bruto não daria 10%: a curva come parte do ganho, e mais
+ * ainda de quem já tem Técnica. Como a recarga final é `K / (K + bruto)`,
+ * dividir `K + bruto` pelo modificador corta exatamente 10% do tempo final em
+ * qualquer build. O teto de 90% continua valendo.
+ */
+export function applyClassCooldownBonus(
+  rawPercent: number,
+  playerClass: PlayerClass,
+): number {
+  if (playerClass !== "fracote") return rawPercent;
+  return (
+    (COOLDOWN_REDUCTION_K + Math.max(0, rawPercent)) /
+      CLASS_COOLDOWN_MODIFIER.fracote -
+    COOLDOWN_REDUCTION_K
+  );
 }
 
 /**

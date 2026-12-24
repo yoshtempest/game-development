@@ -1,0 +1,111 @@
+# Dificuldade das batalhas
+
+Avaliação de 24/12/2026 e plano. **Nada daqui foi aplicado**: os números mudam a sensação do jogo inteiro e precisam do aval do autor.
+
+## Veredito
+
+**Sim, está fácil no Médio**, sobretudo comuns, raros e a maioria dos chefes. O **Insano erra para o outro lado**: o chefe mata em 2 golpes e vira esponja de dano. Falta o meio-termo, a luta longa em que errar custa caro mas não encerra tudo.
+
+## Como foi medido
+
+1. **Contas** com as fórmulas do próprio jogo, com o jogador no nível próximo ao do NPC, sem equipamento, metade dos pontos em Força e metade em Resistência.
+2. **Lutas reais** com um robô que só anda até o inimigo e aperta ataque. Não esquiva, não bloqueia e não usa habilidade.
+
+Limites: uma luta por caso, só com Marshadow (que renasce como Vastolord), sem equipamento. Um jogador de verdade vai melhor que o robô. Em contato, o robô tirou cerca de 30 de vida por segundo.
+
+| Luta (Médio) | Resultado do robô |
+| --- | --- |
+| Morto de Fome, nv. 2 contra 1 | venceu em ~3 s de contato, com 94% da vida |
+| Jhow Simar, nv. 1 contra 1 | venceu em ~3 s de contato, com 97% da vida |
+| Maugrelo, nv. 9 contra 10 | derrubou a 1ª fase em ~4 s; tinha 90% da vida aos 28 s |
+| Slimita, nv. 5 contra 6 | derrubou a 1ª fase em ~7 s; tinha 76% da vida aos 22 s |
+| Neimito, nv. 13 contra 13 | derrubou a 1ª fase em ~10 s; tinha 69% da vida aos 26 s |
+| Denis, nv. 18 contra 18 | derrubou a 1ª fase em ~12 s; tinha 46% da vida aos 27 s |
+| Deise, nv. 7 contra 8 | **perdeu** em 28 s: ela ataca de longe e enche a arena de arroz |
+
+Deise mostra o caminho: ela tem os mesmos números dos outros chefes e é difícil só pelo **comportamento**. No Insano, o Morto de Fome ainda caiu em ~4 s, enquanto Maugrelo matou o robô em ~10 s quase sem perder vida.
+
+## Causas
+
+1. **Vida quase fixa.** `90 + nível × 1,5 a 6` no Médio: um chefe de nível 9 tem 130 de vida, contra 102 de um comum de nível 2.
+2. **Comum e raro não acompanham o jogador.** Cada nível dá pelo menos 10 de vida e 2 de armadura ao jogador, e só 0,4 a 0,9 de dano ao NPC. No mesmo nível, o comum precisa de 21 golpes para matar no nível 1, 35 no 10 e 54 no 20.
+3. **Chefes sem nível.** Sem entrada em `NPC_LEVELS`, a batalha usa nível 1. O Maurão da rota do pandemônio cai em 5 golpes de um jogador de nível 10. `rickPrime`, `rickToxico` e `technoblade` também não têm entrada.
+4. **Apertar ataque compensa.** O medidor de defesa dos NPCs existe, mas só o Piupiu o usa (`useBattleCore.ts`, `npcType !== "piupiu"`); Evil Morty também se esquiva. Os outros recebem os golpes em sequência, então bloqueio, aparo e esquiva ficam opcionais.
+5. **O Insano cresce por armadura e dano.** Denis: 303 golpes para cair, 2 para matar. Verdadeira Vandinha (lendária, nv. 50) mata em 2 golpes já no Médio.
+6. **Perder não custa nada.** A derrota devolve vida e energia cheias, e não tira moeda, XP nem fome. Quem paga 5 de fome é a vitória.
+
+## Metas
+
+| | Médio | Difícil | Insano |
+| --- | --- | --- | --- |
+| Golpes para vencer um comum | 15 a 20 | 20 a 25 | 25 a 30 |
+| Golpes por fase de chefe | 27 a 37 | 35 a 50 | 45 a 70 |
+| Golpes que o jogador aguenta de um chefe | 8 a 10 | 7 a 8 | 5 a 6 |
+| Robô que só ataca contra chefe | perde | perde | perde |
+| Robô que só ataca contra comum | vence com 60 a 80% | vence por pouco | perde |
+
+## Plano
+
+### Etapa 1: números (pequena, maior efeito imediato)
+
+- Vida base **por classe**, dano por nível maior nos fracos e armadura menor. Tabela proposta (vida base / vida por nível / dano por nível / armadura por nível):
+
+| Classe | Médio | Insano |
+| --- | --- | --- |
+| comum | 180 / 6 / 1,0 / 2 | 260 / 10 / 2 / 3 |
+| raro | 260 / 9 / 1,6 / 3 | 380 / 16 / 3 / 4 |
+| épico | 380 / 14 / 2,4 / 4 | 560 / 24 / 4,4 / 6 |
+| chefe | 420 / 20 / 3,4 / 5 | 640 / 34 / 6 / 7 |
+| lendário | 700 / 40 / 6 / 6 | 1100 / 65 / 10 / 8 |
+
+Efeito calculado (golpes para matar o NPC / golpes para o NPC matar):
+
+| NPC | Médio hoje | Médio proposto | Insano hoje | Insano proposto |
+| --- | --- | --- | --- | --- |
+| Morto de Fome | 9 / 17 | 17 / 15 | 11 / 11 | 25 / 12 |
+| Vigia Joaquim | 8 / 18 | 20 / 15 | 15 / 7 | 30 / 11 |
+| Slimita | 11 / 10 | 33 / 9 | 72 / 2 | 55 / 6 |
+| Deise | 10 / 10 | 27 / 9 | 84 / 2 | 46 / 6 |
+| Maugrelo | 11 / 9 | 29 / 8 | 112 / 2 | 50 / 5 |
+| Neimito | 16 / 10 | 34 / 9 | 209 / 2 | 63 / 5 |
+| Denis | 18 / 10 | 37 / 9 | 303 / 2 | 70 / 6 |
+| Verdadeira Vandinha | 143 / 2 | 88 / 10 | 3026 / 1 | 177 / 6 |
+
+- Fácil fica como está. Difícil entra entre Médio e Insano. Supremo e ômega ganham tabela própria depois.
+- Dar nível a `maurao`, `rickPrime`, `rickToxico` e `technoblade`, **junto** com a tabela nova: na atual, um lendário de nível 20 mataria em 1 golpe.
+- Deise já é difícil: reduzir a vida dela em `NPC_STATUS_MULTIPLIERS` se a fase triplicar.
+
+### Etapa 2: Expansão de Domínio (obrigatória junto da 1)
+
+A barra enche com 40 golpes. Hoje a luta acaba antes; com mais vida ela encheria sempre, e a Expansão de Marshadow e a de Escanor zeram a vida do inimigo. Contra chefe ou acima, trocar por **35% da vida máxima**. Contra comum, raro e épico, continua matando.
+
+### Etapa 3: punir quem só aperta ataque (o que mais diverte)
+
+- **Defesa para todos:** liberar o medidor que já existe para raro ou acima, com capacidade própria. A fórmula atual (`20 + 3 × nível + 2 × armadura`) daria a um chefe mais defesa do que vida.
+- **Contragolpe:** após 5 golpes seguidos sem pausa, raro ou acima fecha a guarda e revida, com aviso visual de 400 ms. O aparo do jogador vence o contragolpe.
+- **Golpe pesado avisado:** cada chefe ganha um ataque de ~25% da vida com 600 ms de preparo. Ficar parado deixa de funcionar.
+- **Fúria abaixo de 30% da vida:** chefe ataca 25% mais rápido, sem ganhar dano.
+- **Teto de dano:** nenhum golpe avulso tira mais de 35% da vida máxima.
+
+Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas de preparo, a arte precisa vir do autor.
+
+### Etapa 4: acompanhar o jogador
+
+- Encontro aleatório: nível mínimo de 70% do nível do jogador.
+- Revanche de chefe: 90% do nível do jogador. Na primeira vez da história, o nível fixo continua, para quem treinou sentir a vantagem.
+
+### Etapa 5: custo da derrota
+
+- Perder 5 de fome e 5% das moedas do personagem, com teto. Sem tirar XP nem item.
+- Vitória sem levar dano, ou com aparos, rende bônus de XP. Premiar quem joga bem vem antes de punir quem perde.
+
+## Ordem e verificação
+
+1. Etapas 1 e 2 juntas, depois a 3, depois 4 e 5.
+2. A cada etapa, repetir as mesmas lutas do robô nas 4 dificuldades e comparar com as metas.
+3. Medir também um personagem à distância (Babidi ou Laricell) e um jogador com equipamento, que ficaram fora desta avaliação.
+4. Conferir o co-op, que já triplica vida, dano e armadura, e os alfas, que dobram.
+
+## Achado no caminho
+
+O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu promete menos do que o jogo entrega.

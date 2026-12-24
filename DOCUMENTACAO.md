@@ -97,7 +97,7 @@ O escopo atual abrange:
 | RF20 | O jogador deve poder alternar o indicador de missões nas configurações                                                                          | Baixa      |
 | RF21 | O jogo deve funcionar como PWA (instalável, service worker)                                                                                     | Média      |
 | RF22 | O jogador deve poder selecionar e trocar de personagem                                                                                          | Média      |
-| RF23 | O sistema deve suportar classes de jogador (fracote, idiota, amostradinho) com stats diferentes                                                 | Média      |
+| RF23 | O sistema deve suportar classes de jogador (fracote, idiota, amostradinho): −10% de recarga das habilidades, −20% de dano recebido e +10% de dano causado | Média      |
 | RF24 | O sistema de batalha deve suportar 3 variantes de projéteis NPC: comum, pull (com atração) e rain (chuva de lanças)                             | Alta       |
 | RF25 | O sistema deve suportar um puzzle de Pandemônio (quebra-cabeça) para progressão de história                                                     | Baixa      |
 | RF26 | O sistema deve exibir um overlay de mapa ao pressionar o modo mapa                                                                              | Baixa      |
