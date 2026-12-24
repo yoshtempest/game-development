@@ -17,6 +17,9 @@ export const INTERACTION_LABELS = {
   CHOP: "[L] Lenhar",
   HARVEST: "[L] Colher",
   ENTER_PORTAL: "[L] Entrar",
+  FISH: "[L] Pescar",
+  DIG: "[L] Cavar",
+  CHOOSE_BAIT: "[L] Trocar isca",
 } as const;
 
 /** Motivo pelo qual uma passagem não liberou. */
@@ -42,6 +45,7 @@ export const TOOL_REQUIRED_MESSAGES = {
   PICKAXE: "Você precisa equipar uma picareta para minerar.",
   AXE: "Você precisa equipar um machado para lenhar.",
   HOE: "Você precisa equipar uma enxada para colher.",
+  ROD: "Você precisa equipar uma vara de pesca para pescar.",
 } as const;
 
 /**

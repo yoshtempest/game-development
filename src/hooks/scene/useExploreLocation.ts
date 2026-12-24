@@ -15,6 +15,7 @@ const EXPLORE_ROUTES = new Set([
   "cafeteria",
   "pcroom",
   "brodiclass",
+  "barragem",
 ]);
 
 export function useExploreLocation() {

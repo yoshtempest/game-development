@@ -1,6 +1,8 @@
 import { createDoorTile } from "@/scenes/shared/factories";
-import { LIBRARY_ROUTES } from "@/scenes/shared/routes";
+import { BARRAGEM_TRAIL } from "@/scenes/footballCourt/trail";
+import { BARRAGEM_ROUTES, LIBRARY_ROUTES } from "@/scenes/shared/routes";
 
 export const footballCourtTwoTiles = [
   createDoorTile(8, 11, LIBRARY_ROUTES.THREE),
+  createDoorTile(BARRAGEM_TRAIL.x, BARRAGEM_TRAIL.y, BARRAGEM_ROUTES.ONE),
 ];

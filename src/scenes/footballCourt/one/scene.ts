@@ -4,6 +4,7 @@ import { getFootballCourtOneInitialPosition } from "./position";
 import { getFootballCourtOneDialogue } from "./dialogue";
 import { footballCourtOneNpcs } from "./npcs";
 import { footballCourtOneEvents } from "./events";
+import { footballCourtPlates } from "../trail";
 import { footballCourtOneTiles } from "./tiles";
 import { FOOTBALLCOURT_DOG_LOCATION_ID } from "@/hooks/scene/footballCourtDogs/useFootballCourtDogs";
 
@@ -16,5 +17,6 @@ export const oneScene: SceneConfig = {
   audio: { src: MUSICS.default },
   initialPosition: getFootballCourtOneInitialPosition,
   tiles: footballCourtOneTiles,
+  plates: footballCourtPlates,
   tombstoneLocationId: FOOTBALLCOURT_DOG_LOCATION_ID,
 };

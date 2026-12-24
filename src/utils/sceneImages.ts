@@ -16,6 +16,10 @@ const routeSceneMap: Record<string, SceneInfo> = {
     label: "Entrada do Jomásio",
     image: jomasioPath("/jomasioEntrance.webp"),
   },
+  "/barragem": {
+    label: "Barragem",
+    image: rootAssetPath("mainGame.webp"),
+  },
   "/portalroom": {
     label: "Sala dos Portais",
     image: playerAbilityPath("babidi", "portals", "defaultPortal.webp"),

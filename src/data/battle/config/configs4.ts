@@ -59,6 +59,24 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     background: sceneBackgrounds.PcRoomBattle,
     audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
   },
+  hungryFish: {
+    npcType: "hungryFish",
+    onVictory: ({ navigate }) => {
+      void navigate(-1);
+    },
+    victoryDescription: "O peixe voltou para a água, sem o jantar",
+    background: sceneBackgrounds.FootballCourtBattle,
+    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+  },
+  leviathan: {
+    npcType: "leviathan",
+    onVictory: ({ navigate }) => {
+      void navigate(-1);
+    },
+    victoryDescription: "Você derrotou o Leviathan",
+    background: sceneBackgrounds.FootballCourtBattle,
+    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+  },
   otherSelf: {
     npcType: "otherSelf",
     onVictory: ({ navigate }) => {

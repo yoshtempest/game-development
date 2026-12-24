@@ -25,6 +25,10 @@ export const JOMASIO_ENTRANCE_ROUTES = {
   ONE: "/jomasioentrance/one",
 };
 
+export const BARRAGEM_ROUTES = {
+  ONE: "/barragem/one",
+};
+
 export const PORTAL_ROOM_ROUTES = {
   ONE: "/portalroom/one",
 };

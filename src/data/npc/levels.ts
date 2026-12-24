@@ -23,6 +23,9 @@ export const NPC_LEVELS: Partial<Record<NpcType, number>> = {
   rickPrime: 20,
   rickToxico: 30,
   technoblade: 40,
+  // Sobem no anzol da barragem.
+  hungryFish: 12,
+  leviathan: 25,
   // Chefes da sala dos portais: o nível acompanha a trava de cada mundo.
   ains: 18,
   theStrongestManUnderTheHeavens: 45,

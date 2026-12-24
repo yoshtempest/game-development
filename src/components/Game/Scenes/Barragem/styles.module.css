@@ -1,0 +1,92 @@
+.water,
+.grass,
+.pier,
+.trail,
+.dirt,
+.bucket,
+.bobber {
+  position: absolute;
+  pointer-events: none;
+}
+
+.water {
+  background:
+    repeating-linear-gradient(
+      176deg,
+      transparent 0 3.2%,
+      rgba(190, 230, 255, 0.16) 3.6% 4.2%,
+      transparent 4.6% 7%
+    ),
+    linear-gradient(#0c3a63, #1b6f9c 80%, #58a9bf);
+  background-size:
+    200% 100%,
+    100% 100%;
+  border-bottom: var(--size-6) solid #c9b27a;
+  animation: waterDrift 14s ease-in-out infinite alternate;
+}
+
+.grass {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.06) 0 2%, transparent 3%),
+    radial-gradient(circle at 70% 65%, rgba(0, 0, 0, 0.12) 0 2%, transparent 3%),
+    linear-gradient(#4f8b3d, #33682c);
+  background-size:
+    9% 18%,
+    7% 15%,
+    100% 100%;
+}
+
+.pier {
+  background: repeating-linear-gradient(
+    #8a6238 0 12%,
+    #6d4a28 13% 15%
+  );
+  border-inline: var(--size-4) solid #553819;
+}
+
+.trail {
+  background: linear-gradient(transparent, #b79a62 40%);
+  border-radius: 40% 40% 0 0;
+}
+
+.dirt {
+  background: radial-gradient(ellipse, #6b4526 40%, #4b2f19 70%, transparent 72%);
+}
+
+.bucket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #5c6a77, #93a2b0 45%, #4a5763);
+  border-radius: 8% 8% 24% 24%;
+  border-top: var(--size-4) solid #c4d0da;
+}
+
+.bucket img {
+  width: 70%;
+  height: 70%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.bobber {
+  z-index: 6;
+  border-radius: 50%;
+  background: linear-gradient(#e63946 50%, #ffffff 50%);
+  box-shadow: 0 0 0 var(--size-6) rgba(255, 255, 255, 0.25);
+  animation: bobberFloat 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes waterDrift {
+  to {
+    background-position:
+      40% 0,
+      0 0;
+  }
+}
+
+@keyframes bobberFloat {
+  to {
+    transform: translateY(18%);
+  }
+}

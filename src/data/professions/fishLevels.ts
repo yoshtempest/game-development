@@ -175,3 +175,9 @@ export function getFishesByFishLevel(fishLevel: number): FishLevel[] {
 export function getLowestFishLevel(): number {
   return FISH_LEVELS[0]?.fishLevel ?? 0;
 }
+
+/** Os peixes do nível mais alto que um Pescador deste nível já fisga. */
+export function getBestFishes(fisherLevel: number): FishLevel[] {
+  const best = FISH_LEVELS.filter((f) => f.fishLevel <= fisherLevel).at(-1);
+  return best ? getFishesByFishLevel(best.fishLevel) : [];
+}

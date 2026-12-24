@@ -152,6 +152,7 @@ O escopo atual abrange:
 | RF76 | Config → Batalha → Reduzir efeitos desliga tremor, clarões de tela cheia e ondas dos passos; sem escolha salva, segue a preferência do sistema | Média |
 | RF77 | Convencer o Doofus Rick abre a sala dos portais. Ele aparece na entrada do colégio e também na quadra, porque a entrada sai do mapa depois do capítulo 1. É por ali que se chega aos primordiais, ao Rick Tóxico, ao Evil Morty, ao Technoblade e ao Ains | Média |
 | RF78 | Ao entrar num portal há 15% de chance de sair dele o "Eu", cópia do personagem atual vinda de um universo destruído. Depois da conversa começa a luta (`/battle/eu`), no nível do jogador. Ele usa as habilidades do próprio personagem (`data/npc/mirrorMoves.ts`), anuncia cada uma e dá 0,75 s de aviso vermelho antes | Média |
+| RF79 | A trilha no canto esquerdo da quadra leva à Barragem, onde se pesca de vara equipada, da margem ou do píer. O resultado sai em 2 a 7 s: peixe do nível do Pescador, um monstro (Peixe Faminto ou Leviathan) que começa a luta, ou o pet Crocodilo. Andar recolhe a linha e perde a isca. As iscas saem da terra fofa e são escolhidas no balde | Média |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

@@ -53,5 +53,7 @@ export const ROUTE_TO_BATTLE_KEY: Record<string, string> = {
   "/battle/pvp": "pvp",
   "/battle/rickprime": "rickPrime",
   "/battle/eu": "otherSelf",
+  "/battle/hungryfish": "hungryFish",
+  "/battle/leviathan": "leviathan",
   ...portalWorldRoutes,
 };
