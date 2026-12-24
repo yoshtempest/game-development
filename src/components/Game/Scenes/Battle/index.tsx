@@ -145,7 +145,6 @@ export function BattleScene(props: Props) {
     player,
     npc,
     battle,
-    npcStats,
     npcLevel,
     summons,
     allies,
@@ -706,7 +705,6 @@ export function BattleScene(props: Props) {
     () => ({
       opponent: hudOpponent,
       battle,
-      npcStats,
       npcType,
       npcLevel,
       summons,
@@ -726,7 +724,6 @@ export function BattleScene(props: Props) {
     [
       hudOpponent,
       battle,
-      npcStats,
       npcType,
       npcLevel,
       summons,

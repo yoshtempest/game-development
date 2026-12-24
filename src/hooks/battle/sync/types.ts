@@ -10,6 +10,7 @@ export type SyncProps = {
     npcPhase: number;
   };
   npcAiHpRef: RefObject<number>;
+  npcAiMaxHpRef: RefObject<number>;
   npc: { x: number };
   updateNpcPosition: (x: number) => void;
   npcType: string;

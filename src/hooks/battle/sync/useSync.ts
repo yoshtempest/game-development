@@ -6,6 +6,7 @@ import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 export function useBattleSync({
   battle,
   npcAiHpRef,
+  npcAiMaxHpRef,
   npc,
   updateNpcPosition,
   npcType,
@@ -27,10 +28,12 @@ export function useBattleSync({
   battleNpcBurstHit,
   battleNpcThrowHit,
 }: SyncProps) {
-  // NPC HP sync — lets AI behaviors read current NPC HP
+  // Vida que a IA lê para trocar de fase. Só daqui: reescrevê-la no render
+  // devolvia o máximo a cada desenho e prendia Denis e Slimita na primeira fase.
   useEffect(() => {
     npcAiHpRef.current = battle.npcHP;
-  }, [battle.npcHP, npcAiHpRef]);
+    npcAiMaxHpRef.current = battle.npcMaxHp;
+  }, [battle.npcHP, battle.npcMaxHp, npcAiHpRef, npcAiMaxHpRef]);
 
   // Sync summon position to NPC position
   useEffect(() => {

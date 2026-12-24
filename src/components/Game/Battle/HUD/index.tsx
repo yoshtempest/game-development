@@ -16,7 +16,6 @@ import type { BattleHudProps } from "./types";
 
 export function BattleHUD({
   battle,
-  npcStats,
   npcType,
   npcLevel,
   summons,
@@ -85,7 +84,7 @@ export function BattleHUD({
           npcType={npcType}
           npcLevel={npcLevel}
           npcHP={battle.npcHP}
-          npcMaxHp={npcStats.hp}
+          npcMaxHp={battle.npcMaxHp}
           isAlfa={isAlfa}
           npcElementTypes={getNpcElementTypes(npcType)}
           blockGauge={npcType === "piupiu" ? battle.npcBlockGauge : undefined}

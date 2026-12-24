@@ -301,9 +301,6 @@ export function useBattleCore({
   /** +1 stack de VastolordLaser ao derrotar um inimigo com a forma ativa. */
   const addVastolordLaserChargeRef = useRef<() => void>(() => {});
 
-  targeting.npcAiHpRef.current = npcStats.hp;
-  targeting.npcAiMaxHpRef.current = npcStats.hp;
-
   // ── Alfa intro (hungryDog): jogador travado enquanto o alfa invoca. ──────
   const alfaIntroFiredRef = useRef(false);
 

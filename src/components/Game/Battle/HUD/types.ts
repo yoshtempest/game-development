@@ -4,6 +4,8 @@ type BattleHUDState = {
   playerMaxHp: number;
   playerShield: number;
   npcHP: number;
+  /** Máximo real: já considera a vida fixa de quem não segue a tabela. */
+  npcMaxHp: number;
   delicia: number;
   hitsToSpecial: number;
   blockGauge: number;
@@ -13,11 +15,6 @@ type BattleHUDState = {
   energy?: number;
   mana?: number;
   manaMax?: number;
-};
-
-type NpcStats = {
-  hp: number;
-  damage: number;
 };
 
 /** Oponente do duelo PvP, exibido no painel que normalmente é do NPC. */
@@ -46,7 +43,6 @@ export type BerserkerHud = {
 export type BattleHudProps = {
   berserker?: BerserkerHud;
   battle: BattleHUDState;
-  npcStats: NpcStats;
   npcType?: string;
   npcLevel?: number;
   summons?: SummonedNpc[];

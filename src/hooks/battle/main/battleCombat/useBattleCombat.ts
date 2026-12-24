@@ -729,6 +729,7 @@ export function useBattleCombat({
   useBattleSync({
     battle,
     npcAiHpRef: targeting.npcAiHpRef,
+    npcAiMaxHpRef: targeting.npcAiMaxHpRef,
     npc,
     updateNpcPosition,
     npcType,
