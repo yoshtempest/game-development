@@ -58,14 +58,20 @@ export function useOnlineBattleLifecycle({
   // de `location.reload()` — o reload apagaria sala e guilda da memória.
   const handleRetryRef = useLatestRef(handleRetry);
   const coopDefeatRanRef = useRef(false);
+  // Os dois apertam continuar quase juntos: sem isto o guest saía pelo próprio
+  // botão e de novo pelo `battleLeave`, voltando uma página a mais.
+  const hasLeftRef = useRef(false);
   useEffect(() => {
     if (isHost || isPvp) return;
     const offRetry = subscribe("battleRetry", () => {
       coopDefeatRanRef.current = false;
+      hasLeftRef.current = false;
       clearRemoteResult();
       handleRetryRef.current();
     });
     const offLeave = subscribe("battleLeave", () => {
+      if (hasLeftRef.current) return;
+      hasLeftRef.current = true;
       void navigate(-1);
     });
     return () => {
@@ -85,6 +91,7 @@ export function useOnlineBattleLifecycle({
   }, [isGuest, coopActive, remoteResult, runCoopDefeat]);
 
   const handleRetrySync = () => {
+    hasLeftRef.current = false;
     handleRetry();
     if (isHost && onlineConnected) {
       send({ type: "battleRetry" });
@@ -92,6 +99,8 @@ export function useOnlineBattleLifecycle({
   };
 
   const handleContinueSync = () => {
+    if (isGuest && hasLeftRef.current) return;
+    hasLeftRef.current = true;
     handleContinue();
     if (isHost && onlineConnected) {
       send({ type: "battleLeave" });

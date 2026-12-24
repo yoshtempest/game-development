@@ -9,6 +9,10 @@
   padding: 3%;
 }
 
+.cardRedeemSection h3 {
+  color: var(--text-color);
+}
+
 .cardRedeemSection.selected {
   outline: var(--size-2) solid var(--text-color);
   background-color: var(--primary-color);

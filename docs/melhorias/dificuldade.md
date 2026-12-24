@@ -161,7 +161,28 @@ Robô que só esmaga o ataque, sem equipamento, no nível da luta. "Caiu" é per
 
 São lutas únicas e com sorteio no meio: servem para ver a ordem de grandeza, não a casa decimal.
 
-**Falta sentir jogando:** personagem de ataque à distância, jogador bem equipado, chefes lendários para cima e o co-op com duas pessoas não foram medidos.
+### Longo alcance, equipamento, lendários e co-op
+
+Robô no Médio, lutas únicas de até 28 s. "g7" e "g9" são o conjunto completo do rank.
+
+| Luta | Resultado |
+| --- | --- |
+| Yra nv. 10 à distância, Maugrelo | caiu aos 28 s, com o chefe na 2ª fase |
+| Natsuki nv. 15 à distância, Maurão | com 1 de vida aos 24 s, chefe a 59% |
+| Ematron nv. 18 à distância, Denis | caiu aos 17 s, com o chefe quase inteiro |
+| Drika nv. 15 g7, Maurão | caiu aos 12 s, com o chefe a 55% |
+| Bench nv. 50 sem equipamento, Verdadeira Vandinha | 66% da vida aos 28 s, chefe a 76% |
+| Bench nv. 50 g7, Verdadeira Vandinha | 24% da vida aos 28 s, chefe a 63% |
+| Drika nv. 60 g9, Devorador de Mundos | caiu aos 22 s, com o chefe a 89% |
+| Drika nv. 100 g9, Ouroboros | caiu aos 24 s, com o chefe a 89% |
+
+- Nenhum lendário mata em 1 ou 2 golpes, como antes do plano, e nenhum cai rápido. Os números não foram mexidos: o robô não esquiva bem, então isto não prova que esteja difícil demais para uma pessoa.
+- Atacar de longe não é vantagem que quebre a luta.
+- **Co-op com dois navegadores** numa sala simulada: a vida dos dois e a do chefe batem nas duas telas, também com 300 a 450 ms de atraso.
+
+Corrigido no caminho: o convidado voltava duas páginas ao vencer, e `/battle/technoblade` abria uma tela vazia por falta de rota.
+
+**Falta sentir jogando:** duas pessoas em dois aparelhos, na rede de verdade.
 
 ## Achado no caminho
 
