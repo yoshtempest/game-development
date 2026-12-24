@@ -32,7 +32,11 @@ function handleImageError(event: Event) {
     return;
   }
 
+  // Até decidir, o navegador desenharia o ícone de imagem quebrada em cima do
+  // NPC. Quem troca o `src` por conta própria volta a aparecer.
+  img.style.visibility = "hidden";
   setTimeout(() => {
+    if (img.src !== src) img.style.visibility = "";
     // A tela trocou a imagem, escondeu ou desmontou: ela resolveu sozinha.
     const isStillBroken =
       img.isConnected && img.src === src && img.style.display !== "none";
