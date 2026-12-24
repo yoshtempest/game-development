@@ -112,7 +112,7 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 - Níveis: Maurão 15, Rick Prime 20, Rick Tóxico 30, Technoblade 40.
 - Ajustes por NPC: Deise com 60% da vida e 80% do dano; Hungry King sem o bônus de vida; Mahoraga com o dobro da vida em vez do triplo.
 - Ajudante invocado comum, raro ou épico tem metade da vida.
-- Robô no Médio: Morto de Fome em 9 s, com 76% da vida (era 90%); Maugrelo passou a **vencer** o robô na 2ª fase, aos 29 s.
+- Robô no Médio: Morto de Fome em 9 s, com 76% da vida (era 90%); Maugrelo passou a tirar a primeira barra de vida do robô, na 2ª fase, aos 29 s (o Bench ressuscita uma vez por luta, com a Forma Vastolord).
 - O menu de Status agora lê as fórmulas da batalha.
 
 ### Etapa 2: aplicada
@@ -128,7 +128,7 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 
 | Robô | Resultado |
 | --- | --- |
-| Só esmaga o ataque | caiu na 1ª fase aos 16 s em uma luta; em outra, chegou à 2ª com 18% da vida |
+| Só esmaga o ataque | perdeu a primeira barra de vida aos 16 s em uma luta; em outra, chegou à 2ª fase com 18% |
 | Recua quando vê o aviso | chegou à 2ª fase com 43 a 50% da vida |
 | Parado | cai em 16 s; o golpe pesado tirou exatos 25% |
 
@@ -145,6 +145,23 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 
 - Derrota: 5 de fome e 5% das moedas, com teto de 200 (`gameRules/battle/defeatCost.ts`). Conferido: 1000 moedas viraram 950, e a fome foi de 80 para 75.
 - Vitória: +50% de XP sem levar golpe, +25% com 3 parries (`gameRules/battle/skillBonus.ts`). A tela de vitória passou a mostrar o XP, que antes não aparecia.
+
+### Medição final, com as cinco etapas
+
+Robô que só esmaga o ataque, sem equipamento, no nível da luta. "Caiu" é perder a primeira barra de vida; o Bench ainda ressuscita uma vez.
+
+| Luta | Resultado |
+| --- | --- |
+| Maugrelo, Fácil | passou da 1ª fase com 61% da vida e caiu na 2ª, aos 20 s, parado sobre os papéis explosivos |
+| Maugrelo, Difícil | caiu por volta dos 16 s |
+| Maugrelo, Difícil, recuando no aviso | de pé aos 26 s, com 17% da vida |
+| Maugrelo, Insano | caiu aos 20 s, com o chefe a 40% da vida |
+| Slimita, Médio | caiu entre 12 e 20 s |
+| Deise, Médio | de pé aos 26 s, com 44% da vida |
+
+São lutas únicas e com sorteio no meio: servem para ver a ordem de grandeza, não a casa decimal.
+
+**Falta sentir jogando:** personagem de ataque à distância, jogador bem equipado, chefes lendários para cima e o co-op com duas pessoas não foram medidos.
 
 ## Achado no caminho
 
