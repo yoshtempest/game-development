@@ -1,3 +1,4 @@
+import { createBattleFeats } from "@/gameRules/battle/skillBonus";
 import { useState, useCallback, useRef, useMemo } from "react";
 import { battleBehaviors } from "@/gameRules/battle/behaviors/player";
 import {
@@ -436,7 +437,9 @@ export function useBattleSystem(props: BattleSystemProps) {
    * Declarado uma vez porque o bloqueio do player e o do NPC o consomem.
    */
   const { setDelicia } = playerBattle;
+  const featsRef = useRef(createBattleFeats());
   const onParry = useCallback(() => {
+    featsRef.current.parries += 1;
     setDelicia((d) => gainSpecial(d, HITS_TO_SPECIAL));
   }, [setDelicia, HITS_TO_SPECIAL]);
 
@@ -462,7 +465,10 @@ export function useBattleSystem(props: BattleSystemProps) {
     lastBlockPressRef,
     lastAttackPressRef,
     onParry,
-    onDamageTaken: energy.consumeOnDamage,
+    onDamageTaken: () => {
+      featsRef.current.hitsTaken += 1;
+      energy.consumeOnDamage();
+    },
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
@@ -666,6 +672,7 @@ export function useBattleSystem(props: BattleSystemProps) {
   marshadowCutInTriggerRef.current = marshadowCutIn.trigger;
 
   const resetBattle = () => {
+    featsRef.current = createBattleFeats();
     setPlayerHP(playerMaxHp);
     setPlayerShield(totalShield);
     resetBlockGauge();
@@ -756,6 +763,8 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcFixedHit: npcBattle.npcFixedHit,
     npcUnblockableHit: npcBattle.npcUnblockableHit,
     resetBattle,
+    /** Golpes levados e parries desta luta (bônus de XP). */
+    featsRef,
     damagePlayer,
     damagePlayerHp,
     isNpcDying,

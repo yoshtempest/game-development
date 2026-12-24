@@ -20,6 +20,7 @@ export function VictoryModal({
   enemyType,
   enemyLevel,
   onContinue,
+  xpReward,
   rewards,
   skipDelay = false,
   elapsed,
@@ -71,6 +72,13 @@ export function VictoryModal({
                 <span>{bestTime > 0 ? formatDuration(bestTime) : "0:00"}</span>
               </p>
             </div>
+            <p className={styles.timeRow}>
+              <span className={styles.timeLabel}>XP:</span>
+              <span>
+                {rewards?.xpReward ?? xpReward}
+                {rewards?.xpBonusLabel && ` (bônus: ${rewards.xpBonusLabel})`}
+              </span>
+            </p>
           </div>
         </div>
 

@@ -9,6 +9,9 @@ export type Props = {
   player: Player;
   setBattleHP: (character: CharacterId, hp: number | null) => void;
   setBattleMana: (character: CharacterId, mana: number | null) => void;
+  coins: number;
+  addCoins: (character: CharacterId, amount: number) => void;
+  reduceHunger: (character: CharacterId, amount: number) => void;
   handleDefeat: (reason?: unknown) => void;
   clearPendingTombstoneSpawn: () => void;
   setShowDefeat: React.Dispatch<React.SetStateAction<boolean>>;

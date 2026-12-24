@@ -38,6 +38,7 @@ export function BattleModals(props: Props) {
     navigate,
     defeatProgress,
     defeatElapsed,
+    defeatCoinLoss,
     showRetry,
   } = props;
 
@@ -101,6 +102,7 @@ export function BattleModals(props: Props) {
           onBack={() => navigate(-1)}
           progress={defeatProgress}
           elapsed={defeatElapsed}
+          coinLoss={defeatCoinLoss}
           bestTime={bestTime}
           showRetry={showRetry}
         />

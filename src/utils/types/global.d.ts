@@ -768,6 +768,8 @@ declare global {
   type RewardInfo = {
     coinReward: number;
     xpReward: number;
+    /** Feito que rendeu XP extra, já somado em `xpReward`. */
+    xpBonusLabel?: string;
     equipmentDrops: EquipmentDropInfo[];
     itemDrops: ItemDropInfo[];
     chestDrop: ChestKeyDropInfo | null;

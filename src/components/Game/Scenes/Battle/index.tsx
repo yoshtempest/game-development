@@ -179,6 +179,7 @@ export function BattleScene(props: Props) {
     nextRank,
     charge,
     defeatElapsed,
+    defeatCoinLoss,
     victoryElapsed,
     bestTime,
     defeatProgress,
@@ -947,6 +948,7 @@ export function BattleScene(props: Props) {
     navigate,
     defeatProgress,
     defeatElapsed,
+    defeatCoinLoss,
     showRetry,
   };
 

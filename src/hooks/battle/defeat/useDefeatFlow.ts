@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback, useState } from "react";
 import { computeElapsedBattleTime } from "@/hooks/battle/time/computeElapsedBattleTime";
 import { incrementDeath, recordDefeat } from "@/utils/rewards";
+import { DEFEAT_HUNGER_COST, getDefeatCoinLoss } from "@/gameRules/battle/defeatCost";
 import { getBattleCompanions, COMPANION_SPAWN_GAP } from "@/data/npc";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 
@@ -9,6 +10,9 @@ export function useDefeatFlow({
   player,
   setBattleHP,
   setBattleMana,
+  coins,
+  addCoins,
+  reduceHunger,
   handleDefeat,
   clearPendingTombstoneSpawn,
   setShowDefeat,
@@ -51,6 +55,7 @@ export function useDefeatFlow({
   setIsGrabbed,
 }: Props) {
   const [defeatElapsed, setDefeatElapsed] = useState(0);
+  const [defeatCoinLoss, setDefeatCoinLoss] = useState(0);
 
   const runDefeat = useCallback(() => {
     setBattleHP(player.character, null);
@@ -58,6 +63,10 @@ export function useDefeatFlow({
     incrementDeath(player.character);
     handleDefeat();
     recordDefeat();
+    const coinLoss = getDefeatCoinLoss(coins);
+    if (coinLoss > 0) addCoins(player.character, -coinLoss);
+    setDefeatCoinLoss(coinLoss);
+    reduceHunger(player.character, DEFEAT_HUNGER_COST);
     clearPendingTombstoneSpawn();
     setShowDefeat(true);
     const elapsed = computeElapsedBattleTime(
@@ -72,6 +81,9 @@ export function useDefeatFlow({
     player.character,
     setBattleHP,
     setBattleMana,
+    coins,
+    addCoins,
+    reduceHunger,
     handleDefeat,
     clearPendingTombstoneSpawn,
     setShowDefeat,
@@ -170,5 +182,6 @@ export function useDefeatFlow({
     runDefeat,
     handleRetry,
     defeatElapsed,
+    defeatCoinLoss,
   };
 }

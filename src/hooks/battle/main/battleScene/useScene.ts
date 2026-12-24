@@ -36,6 +36,7 @@ import {
 import { buildBattleSceneApi } from "@/hooks/battle/utilities/buildBattleSceneApi";
 import { useEmote } from "@/hooks/battle/player/emote/useEmote";
 import { getCharacterPassive } from "@/data/characters/passives";
+import { getSkillBonus, type SkillBonus } from "@/gameRules/battle/skillBonus";
 import { aggregateRewards } from "@/gameRules/battle/loot/buildLootBags";
 import { canHaveBattleOutro } from "@/gameRules/battle/outro";
 import { CHARACTERS } from "@/data/characters/list";
@@ -93,6 +94,7 @@ export function useBattleScene({
     freezeActionsUntilRef,
     progress,
     reduceHunger,
+    addCoins,
     setBattleHP,
     setBattleMana,
     playerLevel,
@@ -121,6 +123,7 @@ export function useBattleScene({
     npcStats,
     xpReward,
     grantLootBag,
+    getXpWithBonus,
     prepareBattleLoot,
     summons,
     setSummons,
@@ -275,6 +278,7 @@ export function useBattleScene({
 
   const vastolordEndingRef = useRef<{ current: boolean }>({ current: false });
   const runDefeatRef = useRef<() => void>(() => {});
+  const skillBonusRef = useRef<SkillBonus | null>(null);
 
   const cursedEnergyParams =
     getCharacterPassive(player.character, "cursedEnergy") != null;
@@ -542,7 +546,8 @@ export function useBattleScene({
       isAlfa,
     );
 
-    const lootContents = prepareBattleLoot();
+    skillBonusRef.current = getSkillBonus(battle.featsRef.current);
+    const lootContents = prepareBattleLoot(skillBonusRef.current);
     battleLootContentsRef.current = lootContents;
     lootActiveRef.current = true;
     startBattleLoot(lootContents, npc.x, npc.y);
@@ -779,7 +784,13 @@ export function useBattleScene({
     onNotify: spawnLootNotification,
     onDone: () => {
       lootActiveRef.current = false;
-      setLastRewards(aggregateRewards(battleLootContentsRef.current, xpReward));
+      setLastRewards({
+        ...aggregateRewards(
+          battleLootContentsRef.current,
+          getXpWithBonus(skillBonusRef.current),
+        ),
+        xpBonusLabel: skillBonusRef.current?.label,
+      });
       triggerVictory();
     },
     playSound,
@@ -900,10 +911,13 @@ export function useBattleScene({
     npcData.class,
   ]);
 
-  const { handleRetry: handleRetryBase, defeatElapsed } = useDefeatFlow({
+  const { handleRetry: handleRetryBase, defeatElapsed, defeatCoinLoss } = useDefeatFlow({
     player,
     setBattleHP,
     setBattleMana,
+    coins: progress[player.character]?.coins ?? 0,
+    addCoins,
+    reduceHunger,
     handleDefeat,
     clearPendingTombstoneSpawn,
     setShowDefeat,
@@ -1088,6 +1102,7 @@ export function useBattleScene({
     nextRank,
     charge,
     defeatElapsed,
+    defeatCoinLoss,
     victoryElapsed,
     bestTime,
     defeatProgress,

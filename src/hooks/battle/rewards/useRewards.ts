@@ -18,6 +18,7 @@ import {
   distributeSharedXp,
 } from "@/gameRules/rewards/sharedXp";
 import { buildLootBags } from "@/gameRules/battle/loot/buildLootBags";
+import type { SkillBonus } from "@/gameRules/battle/skillBonus";
 import { getCoinReward } from "@/data/battle/lootbags";
 import type { LootBagContents } from "@/utils/types/battle/loot";
 
@@ -80,6 +81,10 @@ export function useBattleRewards({
     addXP(player.character, amount);
   }
 
+  function getXpWithBonus(bonus: SkillBonus | null): number {
+    return Math.round(xpReward * (1 + (bonus?.ratio ?? 0)));
+  }
+
   /**
    * XP do pet equipado na vitória. Também conta a vitória para a afinidade
    * (#74): só aqui, e não em `giveSummonRewards`, para matar summon não
@@ -98,9 +103,11 @@ export function useBattleRewards({
    * Concede XP/pet XP na hora e rola o loot da batalha em lootbags (sem
    * mutar inventário/coleção ainda). A concessão acontece quando o jogador
    * coleta cada lootbag (ou no fim da janela via `grantLootBag`).
+   *
+   * O bônus de habilidade é só do personagem: o pet recebe o XP normal.
    */
-  function prepareBattleLoot(): LootBagContents[] {
-    giveXp(xpReward);
+  function prepareBattleLoot(bonus: SkillBonus | null): LootBagContents[] {
+    giveXp(getXpWithBonus(bonus));
     givePetXp();
 
     const noopAddItem = () => false;
@@ -175,6 +182,7 @@ export function useBattleRewards({
   return {
     xpReward,
     coinReward,
+    getXpWithBonus,
     prepareBattleLoot,
     grantLootBag,
     giveSummonRewards,

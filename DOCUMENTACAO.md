@@ -225,6 +225,8 @@ O escopo atual abrange:
 | RN49 | Pressão do NPC: de raro para cima, 5 ataques básicos seguidos fazem o NPC erguer a guarda por 0,4 s (segura até 12% da vida dele; um golpe mais forte a quebra) e devolver um golpe de 1,5x; de chefe para cima há também o golpe pesado a cada ~9 s, anunciado por 0,6 s, que tira 25% da vida máxima e aceita bloqueio, parry, dash ou recuo; com menos de 30% da vida o chefe ataca 25% mais rápido. Parry e atordoamento desarmam o que ele preparava |
 | RN50 | Nenhum golpe de NPC tira mais de 35% da vida máxima do jogador de uma vez, em qualquer dificuldade. Ficam de fora a execução roteirizada, o dano acumulado da Armadura de Berserker e o PvP |
 | RN51 | O nível do NPC acompanha o jogador só em dois casos: encontro aleatório nunca vem abaixo de 70% do nível do jogador, e chefe (ou acima) já derrotado volta com o maior entre o nível da história e 90% do nível do jogador. A primeira luta de cada chefe, o co-op, o treino e o PvP usam o nível fixo |
+| RN52 | Perder custa 5 de fome e 5% das moedas do personagem (no máximo 200), mostrados na tela de derrota. PvP e treino não cobram |
+| RN53 | Vencer sem levar golpe rende +50% de XP; com 3 parries ou mais, +25%. Só o maior vale, é do personagem (o pet recebe o XP normal) e tentar de novo zera a contagem |
 
 ### 3.4 Restrições de Hardware
 

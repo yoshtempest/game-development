@@ -8,6 +8,8 @@ export type Props = {
   progress: number;
   elapsed: number;
   bestTime: number;
+  /** Moedas perdidas nesta derrota. */
+  coinLoss: number;
   showRetry?: boolean;
 };
 

@@ -141,6 +141,11 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 - Conferido com um jogador nível 50: Maugrelo no nível 9 na primeira vez e no 45 na revanche; o Morto de Fome, comum da história, continua no 1.
 - No co-op o nível fica fixo: cada aparelho calcula o próprio, e dois níveis diferentes dariam dois chefes diferentes.
 
+### Etapa 5: aplicada
+
+- Derrota: 5 de fome e 5% das moedas, com teto de 200 (`gameRules/battle/defeatCost.ts`). Conferido: 1000 moedas viraram 950, e a fome foi de 80 para 75.
+- Vitória: +50% de XP sem levar golpe, +25% com 3 parries (`gameRules/battle/skillBonus.ts`). A tela de vitória passou a mostrar o XP, que antes não aparecia.
+
 ## Achado no caminho
 
 O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu prometia menos do que o jogo entrega. Corrigido na etapa 1.

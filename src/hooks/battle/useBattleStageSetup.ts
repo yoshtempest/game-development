@@ -87,6 +87,7 @@ export function useBattleStageSetup({
   const {
     progress,
     reduceHunger,
+    addCoins,
     getXPToNextLevel,
     setBattleHP,
     setBattleMana,
@@ -166,7 +167,7 @@ export function useBattleStageSetup({
     progress[player.character].stats.luck + (equipmentBonus.luck ?? 0);
   const luckBonus = combatService.getLuckBonus(totalLuck);
 
-  const { xpReward, prepareBattleLoot, grantLootBag, giveSummonRewards } =
+  const { xpReward, getXpWithBonus, prepareBattleLoot, grantLootBag, giveSummonRewards } =
     useBattleRewards({
       npcClass: npcData.class,
       npcLevel,
@@ -250,6 +251,7 @@ export function useBattleStageSetup({
     genkiDamaRiseStartYRef,
     progress,
     reduceHunger,
+    addCoins,
     setBattleHP,
     setBattleMana,
     playerLevel,
@@ -298,6 +300,7 @@ export function useBattleStageSetup({
     npcStats,
     npcStatMultiplier,
     xpReward,
+    getXpWithBonus,
     prepareBattleLoot,
     grantLootBag,
     giveSummonRewards,

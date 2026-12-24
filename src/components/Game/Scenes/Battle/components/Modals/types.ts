@@ -36,5 +36,6 @@ export type Props = {
   navigate: (n: number) => void;
   defeatProgress: number;
   defeatElapsed: number;
+  defeatCoinLoss: number;
   showRetry: boolean;
 };

@@ -5,6 +5,7 @@ import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
+import { DEFEAT_HUNGER_COST } from "@/gameRules/battle/defeatCost";
 import { formatDuration } from "@/utils/formatDuration";
 import { ActivePotionDisplay } from "@/components/Game/Battle/ActivePotionDisplay";
 import { FleeButton } from "@/components/Game/Battle/Buttons/Run";
@@ -19,6 +20,7 @@ export function DefeatModal({
   progress,
   elapsed,
   bestTime,
+  coinLoss,
   showRetry = true,
 }: Props) {
   const { setMode } = usePlayerActions();
@@ -138,6 +140,13 @@ export function DefeatModal({
           <p className={styles.timeRow}>
             <span className={styles.timeLabel}>Melhor tempo:</span>
             <span>{bestTime > 0 ? formatDuration(bestTime) : "0:00"}</span>
+          </p>
+          <p className={styles.timeRow}>
+            <span className={styles.timeLabel}>Perdeu:</span>
+            <span>
+              {coinLoss > 0 && `${coinLoss} ${coinLoss === 1 ? "moeda" : "moedas"} e `}
+              {DEFEAT_HUNGER_COST} de fome
+            </span>
           </p>
         </div>
         <ActivePotionDisplay />
