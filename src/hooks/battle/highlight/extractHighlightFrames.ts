@@ -4,7 +4,7 @@ import { FIVE_THOUSAND_MS, ONE_HUNDRED_MS } from "@/data/ms";
 
 const HIGHLIGHT_DURATION_MS = FIVE_THOUSAND_MS;
 const FRAME_INTERVAL_MS = ONE_HUNDRED_MS;
-const HIGHLIGHT_FRAMES = HIGHLIGHT_DURATION_MS / FRAME_INTERVAL_MS;
+export const HIGHLIGHT_FRAMES = HIGHLIGHT_DURATION_MS / FRAME_INTERVAL_MS;
 
 export function extractHighlightFrames(
   replayData: ReplayData,

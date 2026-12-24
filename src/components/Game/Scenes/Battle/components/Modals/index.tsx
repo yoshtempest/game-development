@@ -19,6 +19,7 @@ export function BattleModals(props: Props) {
     playerCharacter,
     showHighlight,
     highlightData,
+    getSceneShot,
     handleCloseHighlight,
     showVictory,
     npcType,
@@ -73,6 +74,7 @@ export function BattleModals(props: Props) {
       {!showOutro && !showNpcOutro && showHighlight && highlightData && !isTraining && (
         <BattleHighlight
           replay={highlightData}
+          getSceneShot={getSceneShot}
           onClose={handleCloseHighlight}
         />
       )}

@@ -9,7 +9,6 @@ import {
   Brain,
   Snowflake,
 } from "lucide-react";
-import { usePlayer } from "@/contexts/PlayerContext";
 import {
   getActivePlayerStatuses,
   type PlayerStatus,
@@ -31,8 +30,11 @@ const STATUS_META: Record<PlayerStatus, StatusMeta> = {
   freeze: { Icon: Snowflake, color: "#7dd3fc" },
 };
 
-export function StatusEffects() {
-  const { player } = usePlayer();
+type Props = {
+  player: Player;
+};
+
+export function StatusEffects({ player }: Props) {
   const [, setTick] = useState(0);
 
   const statuses = getActivePlayerStatuses(player);

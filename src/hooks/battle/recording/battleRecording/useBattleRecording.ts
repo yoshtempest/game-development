@@ -20,6 +20,7 @@ export function useBattleRecording({
   comboRef,
   comboActionRef,
   projectileSourcesRef,
+  onFrameRef,
   npcType,
   npcLevel,
   npcClass,
@@ -90,6 +91,7 @@ export function useBattleRecording({
       );
 
       framesRef.current.push(frame);
+      onFrameRef.current?.(frame);
     }, 100);
   }, [
     isRecording,
@@ -110,6 +112,7 @@ export function useBattleRecording({
     comboRef,
     comboActionRef,
     projectileSourcesRef,
+    onFrameRef,
   ]);
 
   const getReplayData = useCallback((): ReplayData | null => {

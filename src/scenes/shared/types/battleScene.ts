@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { useBattleSystem } from "@/hooks/battle/main/battleSystem/useSystem";
 import type { useNpcAI } from "@/hooks/battle/npc/ai/useAi";
@@ -31,7 +33,7 @@ import type { CameraFocus } from "@/hooks/battle/effects/cameraSequence/useCamer
 import type { CharacterId } from "@/data/characters/list";
 
 import type { CharactersProgress } from "@/data/characters/defaultProgress";
-import type { ReplayData } from "@/utils/types/replay";
+import type { ReplayData, ReplayFrame } from "@/utils/types/replay";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 import type { NavigateFunction } from "react-router";
 import type {
@@ -98,6 +100,8 @@ export type BattleSceneApi = {
   grabFlipped: boolean;
   getReplayData: () => ReplayData | null;
   isRecording: boolean;
+  /** Quem desenha a cena recebe aqui cada quadro gravado do replay. */
+  onReplayFrameRef: RefObject<((frame: ReplayFrame) => void) | null>;
   training: boolean | undefined;
   controlsDisabled: boolean;
   /** Menu da batalha aberto: a cena congela as animações de intro/domínio. */

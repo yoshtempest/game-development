@@ -805,6 +805,7 @@ export function useBattleScene(props: BattleSceneProps) {
     startRecording,
     getReplayData,
     isRecording,
+    onReplayFrameRef,
   } = useSceneRecording({ setup, combat, props, showVictory, showDefeat });
 
   const { reset: resetRewind, timePoliceVisible } = useRewind({
@@ -988,6 +989,7 @@ export function useBattleScene(props: BattleSceneProps) {
     grabFlipped,
     getReplayData,
     isRecording,
+    onReplayFrameRef,
     training,
     controlsDisabled,
     battlePaused: isMenuOpen,

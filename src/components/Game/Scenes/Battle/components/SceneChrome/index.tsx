@@ -63,6 +63,8 @@ type Props = {
   specialIntroCharacter: ComponentProps<typeof SpecialIntro>["character"];
   specialIntroForm: ComponentProps<typeof SpecialIntro>["form"];
   alfaDigActive: boolean;
+  /** Jogador local, de onde saem os status em vigor. */
+  player: Player;
 };
 
 /**
@@ -108,6 +110,7 @@ export function BattleSceneChrome({
   specialIntroCharacter,
   specialIntroForm,
   alfaDigActive,
+  player,
 }: Props) {
   return (
     <>
@@ -152,7 +155,7 @@ export function BattleSceneChrome({
         progress={comboProgress}
         nextRank={nextRank}
       />
-      <StatusEffects />
+      <StatusEffects player={player} />
       {showIntro && !isTraining && (
         <BattleIntro
           playerCharacter={playerCharacter}

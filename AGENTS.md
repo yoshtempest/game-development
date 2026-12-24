@@ -380,6 +380,15 @@ sincroniza no snapshot. Peça nova = `NpcArenaKind` + entrada em `SPRITES` ou
 sem passar pelas regras de dano: só para luta em que a barra não é vida, com o
 `trait: "untouchable"`.
 
+## Destaque da batalha (highlight)
+
+O destaque redesenha a cena real: a cada quadro gravado, `useSceneShots` guarda
+os props de `BattleSceneChrome` e `BattleWorld`, e `SceneShot` os desenha de
+novo, reduzidos e sem som. Efeito que entre nesses dois já aparece; efeito em
+`BattleSceneOverlays` não. Os retratos ficam só em memória (`SceneShotStore`
+descarta os que o destaque não usa). O replay salvo é outro caminho
+(`ReplayFrame`, leve, no `localStorage`).
+
 ## Selos da Yra
 
 O combo é dado: `data/characters/yra/seals.ts` (`YRA_SEAL_MENUS` diz o que cada

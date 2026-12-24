@@ -6,6 +6,7 @@ import { useBattleCombat } from "@/hooks/battle/main/battleCombat/useBattleComba
 import { useBattleRecording } from "@/hooks/battle/recording/battleRecording/useBattleRecording";
 import type { ReplayProjectileSources } from "@/hooks/battle/recording/buildReplayProjectiles";
 import { useBattleSnapshots } from "@/hooks/battle/time/battleSnapshots/useBattleSnapshots";
+import type { ReplayFrame } from "@/utils/types/replay";
 import type { BattleSceneProps } from "./types";
 
 type Params = {
@@ -82,6 +83,8 @@ export function useSceneRecording({
     genkiDama: genkiDamaVisual,
   });
 
+  const onReplayFrameRef = useRef<((frame: ReplayFrame) => void) | null>(null);
+
   const { isRecording, startRecording, stopRecording, getReplayData } =
     useBattleRecording({
       playerRef: playerSnapshotRef,
@@ -93,6 +96,7 @@ export function useSceneRecording({
       comboRef: comboSnapshotRef,
       comboActionRef,
       projectileSourcesRef,
+      onFrameRef: onReplayFrameRef,
       npcType: training ? "__training" : npcType,
       npcLevel,
       npcClass: npcData.class,
@@ -131,5 +135,6 @@ export function useSceneRecording({
     startRecording,
     getReplayData,
     isRecording,
+    onReplayFrameRef,
   };
 }

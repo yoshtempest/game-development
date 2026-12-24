@@ -44,6 +44,7 @@ import { BattleSceneOverlays } from "./components/SceneOverlays";
 import { useBattleEntitiesProps } from "./hooks/useBattleEntitiesProps";
 import { reportBattleRenderCost } from "@/utils/battlePerformance";
 import { usePvpDuel } from "./hooks/usePvpDuel";
+import { useSceneShots } from "./hooks/useSceneShots";
 
 export function BattleScene(props: Props) {
   const renderStartedAt = performance.now();
@@ -153,6 +154,7 @@ export function BattleScene(props: Props) {
     showClear,
     showHighlight,
     highlightData,
+    onReplayFrameRef,
     handleCloseHighlight,
     handleCloseOutro,
     handleCloseNpcOutro,
@@ -871,7 +873,15 @@ export function BattleScene(props: Props) {
     specialIntroCharacter,
     specialIntroForm,
     alfaDigActive,
+    player,
   };
+
+  const getSceneShot = useSceneShots({
+    onReplayFrameRef,
+    chromeProps,
+    worldProps,
+    enabled: !isTraining,
+  });
 
   const battleModalsProps = {
     showClear,
@@ -885,6 +895,7 @@ export function BattleScene(props: Props) {
     playerCharacter: player.character,
     showHighlight,
     highlightData,
+    getSceneShot,
     handleCloseHighlight,
     showVictory,
     npcType,

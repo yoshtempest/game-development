@@ -1,5 +1,6 @@
 import type { CharacterId } from "@/data/characters/list";
-import type { ReplayData } from "@/utils/types/replay";
+import type { ReplayData, ReplayFrame } from "@/utils/types/replay";
+import type { SceneShotData } from "../SceneShot/capture";
 import type { TitlesData } from "@/utils/types/player/titles";
 
 export type Props = {
@@ -16,6 +17,8 @@ export type Props = {
   playerCharacter: CharacterId;
   showHighlight: boolean;
   highlightData: ReplayData | null;
+  /** Cena guardada junto de um quadro do destaque. */
+  getSceneShot: (frame: ReplayFrame) => SceneShotData | undefined;
   handleCloseHighlight: () => void;
   showVictory: boolean;
   npcType: string;

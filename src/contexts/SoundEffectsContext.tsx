@@ -44,6 +44,15 @@ const SOUND_VOLUMES: Partial<Record<SoundId, number>> = {
   win: 0.5,
 };
 
+/** Quem está dentro não faz som: a reprodução redesenha golpes já ouvidos. */
+export function MutedSoundEffects({ children }: { children: ReactNode }) {
+  return (
+    <SoundEffectsContext.Provider value={FALLBACK_SOUNDS}>
+      {children}
+    </SoundEffectsContext.Provider>
+  );
+}
+
 export function SoundEffectsProvider({ children }: { children: ReactNode }) {
   const { sfxVolume } = useAudio();
   const sfxVolumeRef = useLatestRef(sfxVolume);

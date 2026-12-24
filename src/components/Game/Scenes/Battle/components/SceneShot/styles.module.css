@@ -1,0 +1,27 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Mesmas medidas do `.Master`: as entidades se posicionam pela tela de jogo. */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--game-viewport-width);
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (orientation: portrait) {
+  .stage {
+    height: 100vw;
+  }
+}
