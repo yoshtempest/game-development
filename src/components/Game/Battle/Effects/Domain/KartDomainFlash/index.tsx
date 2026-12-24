@@ -20,7 +20,7 @@ export function KartDomainFlash({ paused }: Props) {
   return (
     <div
       role="presentation"
-      className={`${styles.flash} ${paused ? styles.paused : ""}`}
+      className={`screenBlink ${styles.flash} ${paused ? styles.paused : ""}`}
       style={{ backgroundImage: `url(${art})` }}
     />
   );

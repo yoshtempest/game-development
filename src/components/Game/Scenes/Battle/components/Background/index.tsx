@@ -38,7 +38,7 @@ export function BattleBackground({
           />
         </div>
       )}
-      {tvFlash && <div className="tvFlash" />}
+      {tvFlash && <div className="tvFlash screenFlash" />}
     </div>
   );
 }

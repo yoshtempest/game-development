@@ -1,4 +1,5 @@
 import { cyclePerformanceMode } from "@/utils/battlePerformance";
+import { toggleReducedEffects } from "@/utils/reducedEffects";
 import type { UseConfigActionsParams } from "./configActionsTypes";
 
 /** Ações da aba Geral: toggles, tutorial, update, instalação, idioma, layout. */
@@ -65,7 +66,8 @@ export function confirmBattleTab(
   if (idx === 1) setShowHighlightRef.current(!showHighlight);
   if (idx === 2) setShowAbilityIntroRef.current(!showAbilityIntro);
   if (idx === 3) cyclePerformanceMode();
-  if (idx === 4) navigateRef.current("/training");
+  if (idx === 4) toggleReducedEffects();
+  if (idx === 5) navigateRef.current("/training");
 }
 
 /** Ações da aba Conteúdo (delegadas ao hook de pacotes). */

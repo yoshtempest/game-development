@@ -41,7 +41,7 @@ export function AbilityOverlay({
       className={`${styles.overlay} ${paused ? styles.paused : ""}`}
       role="presentation"
     >
-      <div className={styles.flash} />
+      <div className={`screenFlash ${styles.flash}`} />
 
       <div className={styles.topMotion}>
         <div className={`${styles.streak} ${styles.streakOne}`} />

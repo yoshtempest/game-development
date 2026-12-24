@@ -1,0 +1,12 @@
+/*
+ * "Reduzir efeitos" (utils/reducedEffects.ts). Clarão de tela cheia marca o
+ * elemento com `screenFlash`; arte que pisca, com `screenBlink`.
+ */
+:root[data-reduced-effects="on"] .screenFlash {
+  animation: none !important;
+  background: rgb(0 0 0 / 30%) !important;
+}
+
+:root[data-reduced-effects="on"] .screenBlink {
+  animation: none !important;
+}

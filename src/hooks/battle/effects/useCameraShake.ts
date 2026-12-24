@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { DamageNumber } from "@/hooks/battle/damage/numbers/types";
 import { useEagerState } from "@/hooks/useEagerState";
+import { hasReducedEffects } from "@/utils/reducedEffects";
 import {
   clearGameInterval,
   GAME_TICK_MS,
@@ -36,7 +37,7 @@ export function useCameraShake(
   screamShakeRef.current = screamShake;
 
   const startLoop = useCallback(() => {
-    if (runningRef.current) return;
+    if (runningRef.current || hasReducedEffects()) return;
     runningRef.current = true;
 
     const step = () => {

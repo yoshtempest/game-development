@@ -122,7 +122,7 @@ export function RewindResurrectionAnimation({
         className={phase === "flash" ? styles.focused : styles.zoom}
         alt=""
       />
-      {phase === "flash" && <div className={styles.flash} />}
+      {phase === "flash" && <div className={`screenFlash ${styles.flash}`} />}
     </div>
   );
 }

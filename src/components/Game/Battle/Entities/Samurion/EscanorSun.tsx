@@ -30,7 +30,7 @@ export function EscanorSun({
   battleScaleY,
 }: Props) {
   if (sun.exploded) {
-    return createPortal(<div className={styles.flash} />, document.body);
+    return createPortal(<div className={`screenFlash ${styles.flash}`} />, document.body);
   }
 
   const playerHeight = getPlayerDimensions(PLAYER_SIZE).height;

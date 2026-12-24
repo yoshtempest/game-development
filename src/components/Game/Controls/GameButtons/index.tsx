@@ -11,6 +11,9 @@ import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
 import { useDraggableControl } from "@/components/Game/Controls/useDraggableControl";
 
+/** Toque curto de vibração ao apertar B/L: o dedo cobre o botão. */
+const TOUCH_FEEDBACK_MS = 10;
+
 function useUiButtonCooldowns() {
   const [cooldowns, setCooldowns] = useState<Record<UIButtonType, boolean>>({
     confirm: false,
@@ -92,6 +95,7 @@ export function GameButtons() {
   }
 
   function handleConfirmDown() {
+    navigator.vibrate?.(TOUCH_FEEDBACK_MS);
     activeControls?.onConfirm?.();
     trigger("confirm");
   }
@@ -101,6 +105,7 @@ export function GameButtons() {
   }
 
   function handleCancelDown() {
+    navigator.vibrate?.(TOUCH_FEEDBACK_MS);
     activeControls?.onCancel?.();
     trigger("cancel");
   }

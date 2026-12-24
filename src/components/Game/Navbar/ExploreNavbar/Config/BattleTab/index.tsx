@@ -8,6 +8,7 @@ import {
   performanceModeStore,
   type PerformanceMode,
 } from "@/utils/battlePerformance";
+import { reducedEffectsStore } from "@/utils/reducedEffects";
 
 const PERFORMANCE_MODE_LABELS: Record<PerformanceMode, string> = {
   auto: "AUTO",
@@ -34,6 +35,7 @@ export function BattleTab({
   const battleInfoCtx = useBattleInfo();
   const { player } = usePlayer();
   const performanceMode = performanceModeStore.useValue();
+  const isReducedEffects = reducedEffectsStore.useValue();
 
   const isInBattle = player.mode === "battle";
   const battleInfo = battleInfoCtx?.battleInfo;
@@ -75,14 +77,21 @@ export function BattleTab({
             </div>
             <div
               className={`${styles.toggleItem} ${selectedIndex === 4 ? styles.selected : ""}`}
+              onClick={() => onActivate?.(4)}
             >
               {selectedIndex === 4 && <span className={styles.cursor}>▼</span>}
+              <h2>Reduzir efeitos: {isReducedEffects ? "ON" : "OFF"}</h2>
+            </div>
+            <div
+              className={`${styles.toggleItem} ${selectedIndex === 5 ? styles.selected : ""}`}
+            >
+              {selectedIndex === 5 && <span className={styles.cursor}>▼</span>}
               <Link className={styles.trainingButton} to={"/training"}>
                 Modo Treino
               </Link>
             </div>
           </div>
-          <CardRedeem isSelected={selectedIndex === 5} />
+          <CardRedeem isSelected={selectedIndex === 6} />
         </>
       )}
 
