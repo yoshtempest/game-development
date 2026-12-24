@@ -15,7 +15,9 @@ import { useSettings } from "@/hooks/settings/useSetting";
 import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useNpcSetup } from "@/hooks/battle/npc/useSetup";
 import { getNpcStatMultiplier } from "@/gameRules/npc/npcStats";
-import { getNpcLevel } from "@/data/npc";
+import { getNpcLevel, isNpcType, NPCS } from "@/data/npc";
+import { getRematchLevel } from "@/gameRules/npc/scaledLevel";
+import { useBestiary } from "@/contexts/Navbar/BestiaryContext";
 import { getBattlePlayerLevel } from "./useBattleStageSetupHelpers";
 import { useStageBattleInfo } from "./useStageBattleInfo";
 import { useStagePauseTracking } from "./useStagePauseTracking";
@@ -39,6 +41,8 @@ type Props = {
   playerCount?: number;
   /** Luta amistosa: nível efetivo fixo em 100 para gates de habilidade. */
   pvpFriendly?: boolean;
+  /** Treino e duelo: o nível do NPC não acompanha o jogador. */
+  fixedNpcLevel?: boolean;
 };
 
 export function useBattleStageSetup({
@@ -47,6 +51,7 @@ export function useBattleStageSetup({
   isAlfa,
   playerCount = 1,
   pvpFriendly = false,
+  fixedNpcLevel = false,
 }: Props) {
   const {
     player,
@@ -132,10 +137,25 @@ export function useBattleStageSetup({
   // combate real (`useBattleCombat` → `useSystem` → `useStats`/`useNpcBattle`).
   const npcStatMultiplier = getNpcStatMultiplier(isAlfa, playerCount);
 
+  const { getKills } = useBestiary();
+  // No co-op cada cliente resolve o próprio nível de NPC; se ele dependesse do
+  // jogador, líder e convidado lutariam contra chefes diferentes.
+  const canScaleLevel = !fixedNpcLevel && playerCount === 1;
+  const storyLevel = getNpcLevel(npcType);
+  const defaultLevel =
+    canScaleLevel && isNpcType(npcType)
+      ? getRematchLevel({
+          storyLevel,
+          npcClass: NPCS[npcType].class,
+          kills: getKills(npcType),
+          playerLevel,
+        })
+      : storyLevel;
+
   const { npcData, npcLevel, npcStats } = useNpcSetup(
     npcType,
     difficulty,
-    npcLevelProp ?? getNpcLevel(npcType),
+    npcLevelProp ?? defaultLevel,
     npcStatMultiplier,
   );
 

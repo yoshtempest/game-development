@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { usePlayer } from "@/contexts/PlayerContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import { useTombstones } from "@/contexts/Item/TombstoneContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
@@ -14,6 +15,8 @@ export function useRandomEncounter(config: RandomEncounterConfig) {
   const configRef = useLatestRef(config);
 
   const { player, setPosition } = usePlayer();
+  const { progress } = useCharacterProgress();
+  const playerLevelRef = useLatestRef(progress[player.character]?.level ?? 1);
   const { getAlfaSpawnBonus } = useTitles();
   const { prepareTombstoneSpawn } = useTombstones();
   const navigate = useNavigate();
@@ -94,7 +97,7 @@ export function useRandomEncounter(config: RandomEncounterConfig) {
         });
       }
       void navigateWithFadeRef.current(route, {
-        state: { alfa: true, npcLevel: rollNpcLevel(cfg.npcLevelRange) },
+        state: { alfa: true, npcLevel: rollNpcLevel(cfg.npcLevelRange, playerLevelRef.current) },
       });
       return;
     }
@@ -111,7 +114,7 @@ export function useRandomEncounter(config: RandomEncounterConfig) {
       }
       const route = pickEncounter(cfg.encounters);
       void navigateWithFadeRef.current(route, {
-        state: { npcLevel: rollNpcLevel(cfg.npcLevelRange) },
+        state: { npcLevel: rollNpcLevel(cfg.npcLevelRange, playerLevelRef.current) },
       });
     }
   }, [
@@ -120,6 +123,7 @@ export function useRandomEncounter(config: RandomEncounterConfig) {
     navigate,
     configRef,
     playerRef,
+    playerLevelRef,
     navigateWithFadeRef,
     getAlfaSpawnBonus,
     prepareTombstoneSpawn,

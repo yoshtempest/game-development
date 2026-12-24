@@ -135,6 +135,12 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 - O ritmo mais rápido da fúria vale para quem usa o relógio comum de ataque. Chefe com cronômetros próprios (Deise, Maurão) só acelera o golpe pesado.
 - No co-op, só os golpes do líder contam para a sequência que ergue a guarda.
 
+### Etapa 4: aplicada
+
+- Encontro aleatório: piso de 70% do nível do jogador. Revanche de chefe: 90% do nível do jogador, se for maior que o da história (`gameRules/npc/scaledLevel.ts`).
+- Conferido com um jogador nível 50: Maugrelo no nível 9 na primeira vez e no 45 na revanche; o Morto de Fome, comum da história, continua no 1.
+- No co-op o nível fica fixo: cada aparelho calcula o próprio, e dois níveis diferentes dariam dois chefes diferentes.
+
 ## Achado no caminho
 
 O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu prometia menos do que o jogo entrega. Corrigido na etapa 1.

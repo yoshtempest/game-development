@@ -76,6 +76,7 @@ export function useBattleScene({
     isAlfa,
     playerCount,
     pvpFriendly,
+    fixedNpcLevel: training || coop?.pvp,
   });
 
   const {
