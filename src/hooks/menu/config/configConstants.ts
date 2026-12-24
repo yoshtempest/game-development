@@ -4,8 +4,8 @@ import { CONTENT_PACKS } from "@/data/content/packs";
 export const DIFFICULTY: NpcDifficulty[] = ["easy", "medium", "hard"];
 export const COLUMN_COUNT = 5;
 export const BOTTOM_COUNT = 7;
-// Aba "batalha": 2 toggles + intro de habilidade + desempenho + efeitos + treino + card.
-export const BATTLE_COUNT = 7;
+// Aba "batalha": 2 toggles + intro de habilidade + desempenho + efeitos + medidor + treino + card.
+export const BATTLE_COUNT = 8;
 /** Linhas da aba "conteúdo": um pacote por linha + "Baixar tudo" no fim. */
 export const CONTENT_COUNT = CONTENT_PACKS.length + 1;
 

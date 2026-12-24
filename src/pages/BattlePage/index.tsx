@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { useNavigate } from "react-router";
 import { BattleScene } from "@/components/Game/Scenes/Battle";
 import { BattleProviders } from "@/components/Game/Battle/BattleProviders";
+import { PerformanceMeter } from "@/components/Game/Battle/PerformanceMeter";
 import { BattleNavbar } from "@/components/Game/Navbar/BattleNavbar";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useFlags } from "@/contexts/FlagContext";
@@ -104,6 +105,7 @@ export default function BattlePage() {
         training={training}
         isAlfa={isAlfa}
       />
+      <PerformanceMeter />
       <BattleNavbarOverlay />
     </BattleProviders>
   );

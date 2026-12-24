@@ -1,4 +1,5 @@
 import { cyclePerformanceMode } from "@/utils/battlePerformance";
+import { togglePerformanceMeter } from "@/utils/performanceMeter";
 import { toggleReducedEffects } from "@/utils/reducedEffects";
 import type { UseConfigActionsParams } from "./configActionsTypes";
 
@@ -67,7 +68,8 @@ export function confirmBattleTab(
   if (idx === 2) setShowAbilityIntroRef.current(!showAbilityIntro);
   if (idx === 3) cyclePerformanceMode();
   if (idx === 4) toggleReducedEffects();
-  if (idx === 5) navigateRef.current("/training");
+  if (idx === 5) togglePerformanceMeter();
+  if (idx === 6) navigateRef.current("/training");
 }
 
 /** Abas que tratam as próprias linhas: Conteúdo e Acessibilidade. */

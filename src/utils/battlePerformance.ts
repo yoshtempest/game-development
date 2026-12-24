@@ -73,12 +73,26 @@ export function getRenderEvery(): number {
   return isLow ? LOW_RENDER_EVERY : 1;
 }
 
+let meterCount = 0;
+let meterTotal = 0;
+
+/** Desenhos da batalha desde a última leitura; ler zera a conta (medidor). */
+export function takeRenderCosts(): { count: number; averageMs: number } {
+  const count = meterCount;
+  const averageMs = count > 0 ? meterTotal / count : 0;
+  meterCount = 0;
+  meterTotal = 0;
+  return { count, averageMs };
+}
+
 /**
  * Registra o custo de um render da batalha. Uma vez lento, o aparelho fica
  * assim até recarregar: medir de novo faria o modo ligar e desligar no meio da
  * luta, já que ele mesmo alivia a carga que o ligou.
  */
 export function reportBattleRenderCost(ms: number) {
+  meterCount += 1;
+  meterTotal += ms;
   if (isSlowDevice) return;
 
   samples += 1;

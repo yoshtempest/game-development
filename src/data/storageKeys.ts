@@ -42,6 +42,8 @@ export const SHOW_HIGHLIGHT_KEY = "showHighlight";
 export const SHOW_ABILITY_INTRO_KEY = "showAbilityIntro";
 /** Modo desempenho da batalha. É do aparelho, não do slot. */
 export const PERFORMANCE_MODE_KEY = "performance_mode";
+/** Medidor de FPS da batalha. É do aparelho, não do slot. */
+export const PERFORMANCE_METER_KEY = "performance_meter";
 /** Sem tremor, clarões e ambiente animado. É do aparelho, não do slot. */
 export const KEY_BINDINGS_KEY = "key_bindings";
 export const FONT_SCALE_KEY = "font_scale";

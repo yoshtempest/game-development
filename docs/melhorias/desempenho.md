@@ -18,9 +18,9 @@ Medido no Chromium com CPU reduzida, na batalha do Bode, original → atual.
 
 ## Falta
 
-- Medir em celular real.
+- Medir em celular real: o medidor já existe, siga `medir-no-celular.md`.
 - O que custa num desenho da cena não é a tela, é rodar os ganchos: ~15% da thread, dos quais ~10% são `useBattleCombat`, que monta as habilidades de **todos** os personagens. Mundo, HUD e botões somam ~4%, então memorizá-los não compensa.
-- Rollback e previsão no online (#668).
+- Rollback no online (#668): ver `online.md`.
 
 ## Tamanho de `public`
 

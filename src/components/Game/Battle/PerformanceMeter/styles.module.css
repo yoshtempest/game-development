@@ -1,0 +1,16 @@
+.panel {
+  position: fixed;
+  /* No alto e ao centro: as laterais são dos controles de toque. */
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Acima da batalha e de todo overlay; não recebe toque. */
+  z-index: 99999999;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 70%);
+  color: #fff;
+  font: 11px/1.4 monospace;
+  white-space: pre;
+  pointer-events: none;
+}
