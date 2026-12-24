@@ -53,6 +53,12 @@ export type EquipmentContextType = {
     petId: EquipmentId,
     stars: number,
   ) => boolean;
+  /** Grava uma carta na peça; não gasta a carta da mochila. */
+  enchantWithCard: (
+    character: CharacterId,
+    id: EquipmentId,
+    cardNpc: string,
+  ) => boolean;
   upgradeProfessionWeapon: (
     character: CharacterId,
     config: ProfessionWeaponConfig,

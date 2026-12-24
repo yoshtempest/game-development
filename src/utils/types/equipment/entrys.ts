@@ -1,3 +1,4 @@
+import type { EquippedItemInfo } from "@/utils/types/player/equipment";
 import { getEffectiveStats } from "@/gameRules/battle/equipment";
 import type {
   Equipment,
@@ -18,14 +19,14 @@ export type EquippedEntry =
       type: "slot";
       slot: EquipmentSlot;
       item: Equipment | null;
-      info: { id: EquipmentId; enhance: number } | null;
+      info: EquippedItemInfo | null;
       stats: EquipmentStats | null;
     }
   | {
       type: "accessory-slot";
       index: number;
       item: Equipment | null;
-      info: { id: EquipmentId; enhance: number } | null;
+      info: EquippedItemInfo | null;
       stats: EquipmentStats | null;
       locked: boolean;
     };

@@ -57,6 +57,7 @@ export function fusePets(
   addToCollection(collection, petId, targetEnhance);
 
   next[character] = {
+    ...data,
     equipped,
     collection,
   };

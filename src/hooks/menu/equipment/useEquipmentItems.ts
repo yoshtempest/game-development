@@ -1,6 +1,7 @@
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { getEquipmentById } from "@/data/equipment";
 import { getEffectiveStats } from "@/gameRules/battle/equipment";
+import { getEquippedItemStats } from "@/gameRules/battle/equipment/enchantments/cardEnchant";
 import {
   EQUIPMENT_SLOTS,
   MAX_ACCESSORIES,
@@ -60,7 +61,7 @@ export function useEquipmentItems(
       slot,
       item,
       info,
-      stats: item && info ? getEffectiveStats(info.id, info.enhance) : null,
+      stats: item && info ? getEquippedItemStats(info) : null,
     };
   });
 
@@ -80,7 +81,7 @@ export function useEquipmentItems(
       index: i,
       item,
       info: info ?? null,
-      stats: item && info ? getEffectiveStats(info.id, info.enhance) : null,
+      stats: item && info ? getEquippedItemStats(info) : null,
       locked: i >= ACCESSORY_UNLOCKED_COUNT,
     });
   }
@@ -91,7 +92,7 @@ export function useEquipmentItems(
     if (info) {
       equippedTotals.set(
         slot,
-        totalStats(getEffectiveStats(info.id, info.enhance)),
+        totalStats(getEquippedItemStats(info)),
       );
     }
   }

@@ -16,6 +16,7 @@ export function unequipItem(
       addToCollection(collection, lastInfo.id, lastInfo.enhance);
 
       next[character] = {
+        ...data,
         equipped: { ...data.equipped, accessories: extras.slice(0, -1) },
         collection,
       };
@@ -29,6 +30,7 @@ export function unequipItem(
   addToCollection(collection, oldInfo.id, oldInfo.enhance);
 
   next[character] = {
+    ...data,
     equipped: { ...data.equipped, [slot]: null },
     collection,
   };

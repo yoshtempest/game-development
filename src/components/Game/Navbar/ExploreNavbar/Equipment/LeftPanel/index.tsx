@@ -3,6 +3,7 @@ import { Lock } from "lucide-react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { playerPath } from "@/utils/paths";
 import { SLOT_LABELS, RANK_COLORS } from "@/data/equipment/definitions";
+import { NPC_CARDS } from "@/data/npc/cards";
 import { FILTER_LABELS } from "@/utils/equipment/equipmentMenu";
 import {
   getItemResistances,
@@ -140,6 +141,8 @@ export function LeftPanel({ isActive, onFocusTabs }: Props) {
                         labels.push(
                           `${ENCHANTMENT_LABELS[enchantment]} ${ENCHANTMENT_PROC_CHANCE * 100}%`,
                         );
+                      const card = info.card ? NPC_CARDS[info.card] : undefined;
+                      if (card) labels.push(card.name);
                       if (labels.length === 0) return null;
                       return (
                         <div className={styles.resistanceBadges}>

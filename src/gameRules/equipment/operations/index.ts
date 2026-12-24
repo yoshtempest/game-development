@@ -1,3 +1,4 @@
+export { enchantWithCard } from "./enchantWithCard";
 export { equipItem } from "./equipItem";
 export { unequipItem } from "./unequipItem";
 export { unequipAccessoryAt } from "./unequipAccessoryAt";

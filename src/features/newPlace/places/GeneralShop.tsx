@@ -6,9 +6,11 @@ import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressConte
 
 import { ShopPanel, type ShopEntry } from "@/components/Game/Shop";
 
+import { CardEnchanter } from "./CardEnchanter";
 import { NewPlaceScene } from "../NewPlaceScene";
 import { createNpc } from "@/scenes/shared/factories";
 import { getSellPrice } from "@/gameRules/shop/sellPrice";
+import { enchanterDialogue } from "@/data/dialogues/bocaina/enchanter";
 import { shopkeeperDialogue } from "@/data/dialogues/bocaina/shopkeeper";
 import { ITEMS } from "@/data/items";
 import type { NewPlace } from "@/data/scene/newPlaces";
@@ -18,9 +20,13 @@ type Props = {
   place: NewPlace;
 };
 
-/** Loja de Bocaina: compra itens do jogador por kwanzas (issue #144). */
+/**
+ * Loja de Bocaina: compra itens do jogador por kwanzas (issue #144) e tem o
+ * encantador, que gasta cartas em equipamento (issue #56).
+ */
 export function GeneralShopPlace({ place }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isEnchanting, setIsEnchanting] = useState(false);
   const { player } = usePlayer();
   const { items, removeItem } = useInventory();
   const { progress, addCoins } = useCharacterProgress();
@@ -32,6 +38,11 @@ export function GeneralShopPlace({ place }: Props) {
         id: "lojista",
         interaction: (dialogueSystem) =>
           dialogueSystem.start(shopkeeperDialogue, () => setIsOpen(true)),
+      }),
+      createNpc(npcPath("/encantador/default.webp"), 11, 7, {
+        id: "encantador",
+        interaction: (dialogueSystem) =>
+          dialogueSystem.start(enchanterDialogue, () => setIsEnchanting(true)),
       }),
     ],
     [],
@@ -59,6 +70,9 @@ export function GeneralShopPlace({ place }: Props) {
 
   return (
     <NewPlaceScene place={place} npcs={npcs}>
+      {isEnchanting && (
+        <CardEnchanter onClose={() => setIsEnchanting(false)} />
+      )}
       {isOpen && (
         <ShopPanel
           title="Loja de Bocaina"

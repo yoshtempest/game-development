@@ -6,12 +6,15 @@ import {
   createEmptyEquipped,
   EQUIPMENT_SLOTS,
 } from "@/data/equipment/definitions";
+import type { EquipmentCards } from "./cards";
 import { isEquipmentId } from "@/data/equipment";
 import { PET_CLASS } from "@/data/characters/pets/petProgress";
 
 export type CharacterEquipmentData = {
   equipped: EquippedItems;
   collection: Record<string, number>;
+  /** Carta gravada em cada peça (issue #56). Save antigo não tem. */
+  cards?: EquipmentCards;
 };
 
 export function colKey(id: string, enhance: number): string {
@@ -36,7 +39,7 @@ export function normalizePets(data: CharacterEquipmentData): CharacterEquipmentD
     equipped.pet = { id: equipped.pet.id, enhance: 0 };
   }
 
-  return { equipped, collection };
+  return { ...data, equipped, collection };
 }
 
 export function migrateEquipped(slot: unknown): EquippedItemInfo | null {

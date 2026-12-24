@@ -2,6 +2,7 @@ import type { EquippedItems } from "@/utils/types/player/equipment";
 import { saveCompressed, loadCompressed } from "@/services/save/storageService";
 import { slotKey } from "@/services/save/slotManager";
 import { createEmptyEquipped } from "@/data/equipment/definitions";
+import { withEquipmentCards } from "./cards";
 import {
   migrateAllData,
   createEmptyAllData,
@@ -92,10 +93,10 @@ export function loadEquipped(character: CharacterId): EquippedItems {
   try {
     const data = loadAllDataCached()[character];
     if (!data) return createEmptyEquipped();
-    return {
-      ...data.equipped,
-      accessories: [...data.equipped.accessories],
-    };
+    return withEquipmentCards(
+      { ...data.equipped, accessories: [...data.equipped.accessories] },
+      data.cards,
+    );
   } catch {
     return createEmptyEquipped();
   }

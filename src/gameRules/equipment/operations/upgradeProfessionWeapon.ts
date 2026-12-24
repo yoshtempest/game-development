@@ -45,6 +45,6 @@ export function upgradeProfessionWeapon(
 
   addToCollection(collection, toId, 0);
 
-  next[character] = { equipped, collection };
+  next[character] = { ...data, equipped, collection };
   return next;
 }

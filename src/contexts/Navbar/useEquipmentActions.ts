@@ -20,9 +20,11 @@ import {
   unequipItem,
   unequipAccessoryAt,
   addDrop as addDropOp,
+  enchantWithCard as enchantWithCardOp,
   fusePets as fusePetsOp,
   upgradeProfessionWeapon as upgradeProfessionWeaponOp,
 } from "@/gameRules/equipment/operations";
+import { withEquipmentCards } from "@/data/equipment/cards";
 import type {
   ProfessionWeaponConfig,
   ProfessionWeaponTierId,
@@ -50,14 +52,16 @@ export function useEquipmentSelectors(allData: AllDataMap) {
 
   const getEquippedInfo = useCallback(
     (character: CharacterId, slot: EquipmentSlot): EquippedItemInfo | null => {
-      return getCharacterData(allData, character).equipped[slot];
+      const { equipped, cards } = getCharacterData(allData, character);
+      return withEquipmentCards(equipped, cards)[slot];
     },
     [allData],
   );
 
   const getEquippedAccessories = useCallback(
     (character: CharacterId): EquippedItemInfo[] => {
-      return getCharacterData(allData, character).equipped.accessories;
+      const { equipped, cards } = getCharacterData(allData, character);
+      return withEquipmentCards(equipped, cards).accessories;
     },
     [allData],
   );
@@ -208,6 +212,16 @@ export function useEquipmentActions({
     [allData, setAllData],
   );
 
+  const enchantWithCard = useCallback(
+    (character: CharacterId, id: EquipmentId, cardNpc: string): boolean => {
+      const next = enchantWithCardOp(allData, character, id, cardNpc);
+      if (!next) return false;
+      setAllData(next);
+      return true;
+    },
+    [allData, setAllData],
+  );
+
   const upgradeProfessionWeapon = useCallback(
     (
       character: CharacterId,
@@ -236,6 +250,7 @@ export function useEquipmentActions({
       unequipAccessoryAtIndex,
       addDrop,
       fusePets,
+      enchantWithCard,
       upgradeProfessionWeapon,
     }),
     [
@@ -244,6 +259,7 @@ export function useEquipmentActions({
       unequipAccessoryAtIndex,
       addDrop,
       fusePets,
+      enchantWithCard,
       upgradeProfessionWeapon,
     ],
   );

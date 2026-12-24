@@ -26,6 +26,7 @@ export function equipItem(
 
     if (!data.equipped.accessory) {
       next[character] = {
+        ...data,
         equipped: { ...data.equipped, accessory: { id, enhance } },
         collection,
       };
@@ -37,6 +38,7 @@ export function equipItem(
     }
 
     next[character] = {
+      ...data,
       equipped: { ...data.equipped, accessories: [...extras, { id, enhance }] },
       collection,
     };
@@ -50,6 +52,6 @@ export function equipItem(
     addToCollection(collection, oldInfo.id, oldInfo.enhance);
   }
 
-  next[character] = { equipped, collection };
+  next[character] = { ...data, equipped, collection };
   return next;
 }

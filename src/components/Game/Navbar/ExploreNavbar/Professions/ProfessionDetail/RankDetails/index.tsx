@@ -6,12 +6,12 @@ import {
   type ProfessionWeaponConfig,
 } from "@/data/professions/weapons";
 import {
-  getStatLabel,
   professionIcon,
 } from "@/components/Game/Navbar/ExploreNavbar/Professions/professionUtils";
 import type { ProfessionInfo } from "@/utils/types/player/profession";
 import type { InventoryItem } from "@/utils/types/player/inventory";
 import { MaterialList } from "@/components/Game/Navbar/ExploreNavbar/Professions/ProfessionDetail/MaterialList";
+import { getStatLabel } from "@/utils/equipment/statLabels";
 import styles from "./styles.module.css";
 
 type Props = {

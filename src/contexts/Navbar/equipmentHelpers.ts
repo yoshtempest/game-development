@@ -1,6 +1,7 @@
 import type { EquipmentBonus } from "@/utils/types/player/equipment";
 import { EQUIPMENT_SLOTS } from "@/data/equipment/definitions";
 import { buildSetItemIds, addItemBonus } from "@/gameRules/battle/equipment";
+import { withEquipmentCards } from "@/data/equipment/cards";
 import type { CharacterEquipmentData } from "@/data/equipment/storage";
 
 /**
@@ -10,7 +11,8 @@ import type { CharacterEquipmentData } from "@/data/equipment/storage";
  * `bonus.technique += n` viraria `undefined + n` em runtime.
  */
 export function computeTotalBonus(data: CharacterEquipmentData): EquipmentBonus {
-  const setItemIds = buildSetItemIds(data.equipped);
+  const equipped = withEquipmentCards(data.equipped, data.cards);
+  const setItemIds = buildSetItemIds(equipped);
   const bonus: EquipmentBonus = {
     hp: 0,
     strength: 0,
@@ -28,11 +30,11 @@ export function computeTotalBonus(data: CharacterEquipmentData): EquipmentBonus 
   };
 
   for (const slot of EQUIPMENT_SLOTS) {
-    const info = data.equipped[slot];
+    const info = equipped[slot];
     if (!info) continue;
     addItemBonus(bonus, info, setItemIds);
   }
-  for (const info of data.equipped.accessories) {
+  for (const info of equipped.accessories) {
     addItemBonus(bonus, info, setItemIds);
   }
 

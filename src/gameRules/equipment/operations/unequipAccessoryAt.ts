@@ -16,6 +16,7 @@ export function unequipAccessoryAt(
   addToCollection(collection, info.id, info.enhance);
 
   next[character] = {
+    ...data,
     equipped: {
       ...data.equipped,
       accessories: extras.filter((_, i) => i !== index),

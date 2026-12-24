@@ -2,7 +2,7 @@ import type {
   EquipmentBonus,
   EquippedItemInfo,
 } from "@/utils/types/player/equipment";
-import { getEffectiveStats } from "@/gameRules/battle/equipment/enhance";
+import { getEquippedItemStats } from "@/gameRules/battle/equipment/enchantments/cardEnchant";
 import { SET_MULTIPLIER } from "@/gameRules/battle/equipment/sets";
 
 export function addItemBonus(
@@ -10,7 +10,7 @@ export function addItemBonus(
   info: EquippedItemInfo,
   setItemIds: Set<string>,
 ) {
-  const stats = getEffectiveStats(info.id, info.enhance);
+  const stats = getEquippedItemStats(info);
   const multiplier = setItemIds.has(info.id) ? SET_MULTIPLIER : 1;
   bonus.hp += Math.round(stats.hp * multiplier);
   bonus.strength += Math.round(stats.strength * multiplier);

@@ -44,6 +44,8 @@ export type Equipment = EquipmentDef & { id: EquipmentId };
 export type EquippedItemInfo = {
   id: EquipmentId;
   enhance: number;
+  /** NPC da carta gravada na peça; preenchido na leitura, não no save. */
+  card?: string;
 };
 
 export type EquippedItems = {

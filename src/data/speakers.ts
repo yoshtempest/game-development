@@ -110,6 +110,7 @@ export const SPEAKERS = {
   megumi: { name: "Megumi", base: "/megumi", pose: "default" },
   rickQualquer: { name: "Um Rick qualquer", base: "/rick", pose: "default" },
   rickToxico: { name: "Rick Tóxico", base: "/rickToxico", pose: "default" },
+  encantador: { name: "Encantador", base: "/encantador", pose: "default" },
   jax: { name: "Jax, o Pescador", base: "/jax", pose: "default" },
 
   surica: { name: "Surica", base: "/surica", pose: "default" },
