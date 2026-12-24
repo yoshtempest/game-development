@@ -30,6 +30,9 @@ export type BattleSnapshot = {
   };
 };
 
+/** Reenvio sem mudança: cobre quem entrou depois e mantém o líder "vivo". */
+const HEARTBEAT_MS = 500;
+
 /**
  * Envio do snapshot do líder. A recepção vive no `useBattleNet` (montado antes
  * da cena), porque o alvo remoto precisa existir já para a IA do NPC.
@@ -51,8 +54,19 @@ export function useBattleSnapshot({
     if (!isHost) return;
     // 20 Hz: projéteis andam rápido. O guest interpola entre snapshots; enviar
     // mais rápido que isso só gasta banda sem ganho visual perceptível.
+    // Sem mudança nenhuma, só o heartbeat sai.
+    let lastSignature = "";
+    let lastSentAt = 0;
     const id = setInterval(() => {
-      send({ type: "battleSnapshot", ...(getStateRef.current() as object) });
+      const snapshot = getStateRef.current();
+      const now = Date.now();
+      const signature = JSON.stringify({ ...snapshot, t: 0 });
+      if (signature === lastSignature && now - lastSentAt < HEARTBEAT_MS) {
+        return;
+      }
+      lastSignature = signature;
+      lastSentAt = now;
+      send({ type: "battleSnapshot", ...snapshot });
     }, 50);
     return () => clearInterval(id);
   }, [isHost, send, getStateRef]);

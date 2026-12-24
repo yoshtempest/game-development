@@ -22,6 +22,8 @@ import type {
   BabidiAttackProjectileSprite,
   BabidiAttackVariant,
 } from "@/utils/types/character/babidi/attack";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Ataque básico do babidi: dispara o projétil de energia a cada golpe,
@@ -40,7 +42,9 @@ export function useBabidiEnergyAttack({
   summons,
   onProjectileHit,
 }: Props) {
-  const [projectiles, setProjectiles] = useState<BabidiEnergyProjectile[]>([]);
+  const [projectiles, setProjectiles, projectilesRef] = useEagerState<
+    BabidiEnergyProjectile[]
+  >([]);
   const [attackVariant, setAttackVariant] =
     useState<BabidiAttackVariant>("right");
 
@@ -97,14 +101,16 @@ export function useBabidiEnergyAttack({
 
       return true;
     },
-    [playerSizeRef],
+    [playerSizeRef, setProjectiles],
   );
+
+  const hasProjectiles = projectiles.length > 0;
 
   useEffect(() => {
     // Menu aberto: os projéteis param no ar.
-    if (projectiles.length === 0 || isMenuOpen) return;
+    if (!hasProjectiles || isMenuOpen) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       // Hitboxes do tick atual: o NPC principal soma a classe (mesma geometria
       // do melee); summons usam a base. Reconstruímos a cada tick porque NPC e
       // summons se movem fora deste effect.
@@ -136,7 +142,7 @@ export function useBabidiEnergyAttack({
 
       const hits: BabidiTarget[] = [];
 
-      const next = projectiles
+      const next = projectilesRef.current
         .map((p) => {
           // Regra de time da batalha: projétil congelado (hitstop, Killer
           // Queen, Expansão de Domínio, O Mais Honrado) não avança nem colide.
@@ -185,9 +191,11 @@ export function useBabidiEnergyAttack({
       setProjectiles(next);
     }, 20);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
-    projectiles,
+    hasProjectiles,
+    projectilesRef,
+    setProjectiles,
     isMenuOpen,
     npcRef,
     npcClassRef,

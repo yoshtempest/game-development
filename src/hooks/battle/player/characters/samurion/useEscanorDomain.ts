@@ -20,6 +20,7 @@ import { DOMAIN_SHATTER_MS } from "@/data/characters/domainExpansions";
 import { EscanorDomainConstants as C } from "@/data/characters/samurion/escanor";
 import type { PlaySound } from "@/utils/types/audio";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   /** Samuel com o machado do Escanor na mão. */
@@ -177,8 +178,8 @@ export function useEscanorDomain({
 
   useEffect(() => {
     if (!active) return;
-    const id = setInterval(tick, C.TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(tick, C.TICK_MS);
+    return () => clearGameInterval(id);
   }, [active, tick]);
 
   useEffect(() => {

@@ -12,6 +12,7 @@ import { PET_ROOT_DURATION_MS } from "@/data/characters/pets/petSkills";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 
 import type { BattleEntitiesProps } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Entidades de batalha (`useBattleEntities`): quem está em cena e o que eles
@@ -157,14 +158,14 @@ export function useBattleEntities({
 
   useEffect(() => {
     if (!fishingNet) return;
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       const spriteHeight = PLAYER_SIZE / PLAYER_SPRITE_DIVISOR;
       fishingNetMissileRef.current.fire({
         x: npc.x,
         y: npc.y + spriteHeight * 1.6,
       });
     }, 100);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [fishingNet, npc.x, npc.y, PLAYER_SIZE]);
 
   const fishingNetPress = useCallback(() => {
@@ -182,7 +183,7 @@ export function useBattleEntities({
       fishingNetTimerRef.current = null;
     }
     if (fishingNetPushTimerRef.current) {
-      clearInterval(fishingNetPushTimerRef.current);
+      clearGameInterval(fishingNetPushTimerRef.current);
       fishingNetPushTimerRef.current = null;
     }
 
@@ -202,13 +203,13 @@ export function useBattleEntities({
       const startY = npc.y;
       const fallMs = BabidiFishingNetConstants.FALL_MS;
       const pushStart = Date.now();
-      fishingNetPushTimerRef.current = setInterval(() => {
+      fishingNetPushTimerRef.current = setGameInterval(() => {
         const t = Math.min(1, (Date.now() - pushStart) / fallMs);
         const y = startY + (groundY - startY) * t;
         npc.updateNpc({ y });
         if (t >= 1) {
           if (fishingNetPushTimerRef.current) {
-            clearInterval(fishingNetPushTimerRef.current);
+            clearGameInterval(fishingNetPushTimerRef.current);
             fishingNetPushTimerRef.current = null;
           }
         }

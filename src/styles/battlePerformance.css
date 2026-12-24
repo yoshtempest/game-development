@@ -1,0 +1,26 @@
+/*
+ * Quem anda na batalha. O movimento sai por `transform` para a GPU compor, sem
+ * layout nem repintura.
+ */
+.battleMover {
+  will-change: transform;
+}
+
+/*
+ * Modo desempenho (utils/battlePerformance.ts): o React desenha a cada 60 ms e
+ * a transição preenche o caminho. A duração é a do intervalo entre desenhos.
+ */
+:root[data-battle-performance="low"] .battleMover {
+  transition: transform 60ms linear;
+}
+
+:root[data-battle-performance="low"] .battleMoverBox {
+  transition:
+    left 60ms linear,
+    top 60ms linear;
+}
+
+/* Desfoque do que está atrás é o efeito mais caro de um celular fraco. */
+:root[data-battle-performance="low"] .Master * {
+  backdrop-filter: none !important;
+}

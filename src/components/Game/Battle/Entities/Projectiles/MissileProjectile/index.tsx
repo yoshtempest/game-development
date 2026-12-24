@@ -55,7 +55,7 @@ export function MissileProjectile({
                 loading="lazy"
                 decoding="async"
                 src={playerProjectilePath("/missile.webp")}
-                className={styles.missile}
+                className={`${styles.missile} battleMoverBox`}
                 style={{
                   left: p.x * battleScaleX,
                   top: p.y * battleScaleY,

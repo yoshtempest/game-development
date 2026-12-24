@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   training: boolean | undefined;
@@ -16,13 +17,13 @@ export function useTrainingEffects({
 }: Props) {
   useEffect(() => {
     if (!training) return;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isPausedRef.current) return;
       setNpcHP((hp) => {
         const next = hp + npcMaxHp * 0.5;
         return next > npcMaxHp ? npcMaxHp : next;
       });
     }, 1000);
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [training, npcMaxHp, setNpcHP, isPausedRef]);
 }

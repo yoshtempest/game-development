@@ -10,6 +10,8 @@ import {
 
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
 import { BabidiToxicFormConstants } from "@/data/characters/babidi";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Modo Tóxico do babidi (issue #438): transformação ativa com custo, duração
@@ -41,7 +43,7 @@ export function useBabidiToxicForm({
   cooldownReduction,
 }: Props): BabidiToxicFormApi {
   const [active, setActive] = useState(false);
-  const [remaining, setRemaining] = useState(0);
+  const [remaining, setRemaining] = useEagerState(0);
   const activeRef = useRef(false);
   const activeUntilRef = useRef(0);
   const readyAtRef = useRef(0);
@@ -99,7 +101,14 @@ export function useBabidiToxicForm({
     setRemaining(cooldownMs / 1000);
     setActiveState(true);
     onUsedRef.current();
-  }, [usableRef, battleManaRef, cooldownReduction, setActiveState, onUsedRef]);
+  }, [
+    usableRef,
+    battleManaRef,
+    cooldownReduction,
+    setRemaining,
+    setActiveState,
+    onUsedRef,
+  ]);
 
   const onMainBasicHit = useCallback(() => {
     if (!activeRef.current || blockedRef.current) return;
@@ -114,7 +123,7 @@ export function useBabidiToxicForm({
   });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       const durationRunning = durationTick();
       if (
         durationRunning &&
@@ -127,8 +136,8 @@ export function useBabidiToxicForm({
       const next = Math.max(0, (readyAtRef.current - Date.now()) / 1000);
       setRemaining((prev) => (prev === next ? prev : next));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick, durationTick, setActiveState]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, durationTick, setActiveState, setRemaining]);
 
   return {
     active: active && !blocked,

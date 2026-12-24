@@ -27,6 +27,7 @@ import {
   missingComboSprites,
   resolveBattleBaseSprite,
 } from "./battleSpriteHelpers";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 interface UseBattleSpriteParams {
   character: CharacterId;
@@ -147,11 +148,11 @@ export function useBattleSprite({
       return;
     }
 
-    const timer = setInterval(() => {
+    const timer = setGameInterval(() => {
       setIdleFrame((current) => (current + 1) % idleFrames.length);
     }, IDLE_FRAME_MS);
 
-    return () => clearInterval(timer);
+    return () => clearGameInterval(timer);
   }, [animateIdle, idleFrames]);
 
   // Erro de sprite cai num estado "seguro" (run/jump) sem interromper o loop:

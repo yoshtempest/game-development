@@ -16,6 +16,8 @@ import {
   BANKAI_RELEASE_LOCK_MS,
   BANKAI_TICK_MS,
 } from "@/data/characters/marshadow/bankai";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Bankai do marshadow (#424): liberação temporária que multiplica todo o dano
@@ -41,8 +43,8 @@ export function useBankai({
   cooldownReduction,
 }: Props): BankaiApi {
   const [active, setActive] = useState(false);
-  const [activeRemainingMs, setActiveRemainingMs] = useState(0);
-  const [remaining, setRemaining] = useState(0);
+  const [activeRemainingMs, setActiveRemainingMs] = useEagerState(0);
+  const [remaining, setRemaining] = useEagerState(0);
   const activeRemainingRef = useRef(0);
   const readyAtRef = useRef(0);
 
@@ -67,7 +69,7 @@ export function useBankai({
     bankaiActiveRef.current = false;
     setActiveRemainingMs(0);
     setActive(false);
-  }, [bankaiActiveRef]);
+  }, [bankaiActiveRef, setActiveRemainingMs]);
 
   const press = useCallback(() => {
     if (!usableRef.current) return;
@@ -93,6 +95,8 @@ export function useBankai({
     cooldownReductionRef,
     freezeActionsUntilRef,
     onUsedRef,
+    setActiveRemainingMs,
+    setRemaining,
     usableRef,
   ]);
 
@@ -102,7 +106,7 @@ export function useBankai({
 
   useEffect(() => {
     if (!active) return;
-    const id = window.setInterval(() => {
+    const id = setGameInterval(() => {
       if (isPausedRef.current) return;
       if (battleEndedRef.current) {
         end();
@@ -113,18 +117,18 @@ export function useBankai({
       setActiveRemainingMs(next);
       if (next <= 0) end();
     }, BANKAI_TICK_MS);
-    return () => window.clearInterval(id);
-  }, [active, battleEndedRef, end, isPausedRef]);
+    return () => clearGameInterval(id);
+  }, [active, battleEndedRef, end, isPausedRef, setActiveRemainingMs]);
 
   const cooldownTick = useCooldownPauseTick({ readyAtRef, isPausedRef });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!cooldownTick()) return;
       setRemaining(Math.max(0, (readyAtRef.current - Date.now()) / 1000));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, setRemaining]);
 
   useEffect(() => {
     return () => {

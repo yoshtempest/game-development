@@ -1,6 +1,8 @@
 import type { EnergyState } from "./types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Personagens com barra de energia (fluxo).
@@ -26,7 +28,7 @@ export function useEnergy(
   setPlayerShield: React.Dispatch<React.SetStateAction<number>>,
 ): EnergyState {
   const isMarshadow = ENERGY_CHARACTERS.has(player.character);
-  const [energy, setEnergy] = useState(ENERGY_MAX);
+  const [energy, setEnergy] = useEagerState(ENERGY_MAX);
   const energyRef = useLatestRef(energy);
   const lastXRef = useRef(player.x);
   const playerXRef = useLatestRef(player.x);
@@ -37,7 +39,7 @@ export function useEnergy(
     if (!isMarshadow) return;
 
     lastXRef.current = playerXRef.current;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       const current = playerXRef.current;
       const distance = Math.abs(current - lastXRef.current);
       if (distance > 0) {
@@ -48,12 +50,12 @@ export function useEnergy(
       lastXRef.current = current;
     }, 16);
 
-    return () => clearInterval(id);
-  }, [isMarshadow, playerXRef]);
+    return () => clearGameInterval(id);
+  }, [isMarshadow, playerXRef, setEnergy]);
 
   const resetEnergy = useCallback(() => {
     setEnergy(ENERGY_MAX);
-  }, []);
+  }, [setEnergy]);
 
   const consumeOnDamage = useCallback(() => {
     if (!isMarshadow) return;
@@ -64,7 +66,7 @@ export function useEnergy(
       setPlayerShieldRef.current((s) => s + shield);
       setEnergy(0);
     }
-  }, [isMarshadow, energyRef, maxHpRef, setPlayerShieldRef]);
+  }, [isMarshadow, energyRef, maxHpRef, setPlayerShieldRef, setEnergy]);
 
   /**
    * Gasto de reiryoku das habilidades do Marshadow. O saldo é lido do ref e
@@ -79,7 +81,7 @@ export function useEnergy(
       setEnergy((e) => Math.max(0, e - cost));
       return true;
     },
-    [isMarshadow, energyRef],
+    [isMarshadow, energyRef, setEnergy],
   );
 
   return {

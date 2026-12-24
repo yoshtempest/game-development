@@ -5,6 +5,12 @@ import { ONE_THOUSAND_MS, FIVE_HUNDRED_MS, ONE_HUNDRED_MS } from "@/data/ms";
 import type { BabidiCloneVisual } from "@/utils/types/character/babidi";
 import { babidiSoundPath } from "@/utils/paths/song/characters/babidiPath";
 import { sfx } from "@/utils/paths/song/sfx";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 const CLONE_COUNT = 8;
 const SPAWN_INTERVAL_MS = FIVE_HUNDRED_MS;
@@ -23,10 +29,10 @@ export function useBabidiPassive({
 }: Props) {
   const usedRef = useRef(false);
   const [active, setActive] = useState(false);
-  const [clones, setClones] = useState<BabidiCloneVisual[]>([]);
+  const [clones, setClones] = useEagerState<BabidiCloneVisual[]>([]);
   const [debuff, setDebuff] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const intervalsRef = useRef<ReturnType<typeof setInterval>[]>([]);
+  const intervalsRef = useRef<GameIntervalId[]>([]);
   const cloneIdsRef = useRef<string[]>([]);
   const clonePositionsRef = useRef<Record<string, { x: number; y: number }>>(
     {},
@@ -34,7 +40,7 @@ export function useBabidiPassive({
 
   const clearAll = useCallback(() => {
     for (const t of timersRef.current) clearTimeout(t);
-    for (const i of intervalsRef.current) clearInterval(i);
+    for (const i of intervalsRef.current) clearGameInterval(i);
     timersRef.current = [];
     intervalsRef.current = [];
     cloneIdsRef.current = [];
@@ -47,7 +53,7 @@ export function useBabidiPassive({
     setClones([]);
     setDebuff(false);
     clearAll();
-  }, [clearAll]);
+  }, [clearAll, setClones]);
 
   const surviveLethalHitRef = useLatestRef(() => {
     if (!enabled || usedRef.current) return false;
@@ -128,7 +134,7 @@ export function useBabidiPassive({
               const stepMs = 16;
               const steps = Math.ceil(RUN_DURATION_MS / stepMs);
               let step = 0;
-              const interval = setInterval(() => {
+              const interval = setGameInterval(() => {
                 step++;
                 const t = Math.min(1, step / steps);
                 const x = startX + (targetX - startX) * t;
@@ -143,7 +149,7 @@ export function useBabidiPassive({
                   return next;
                 });
                 if (t >= 1) {
-                  clearInterval(interval);
+                  clearGameInterval(interval);
                   intervalsRef.current = intervalsRef.current.filter(
                     (iv) => iv !== interval,
                   );

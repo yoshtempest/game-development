@@ -1,7 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef } from "react";
 
 import { NPCS, isNpcType } from "@/data/npc";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
+import { hasListPoseChange } from "@/gameRules/battle/motionOnly";
+import { useEagerState } from "@/hooks/useEagerState";
 
 type Props = {
   npcLevel: number;
@@ -21,7 +23,10 @@ export function useSummons({
   playerX,
   playerGroundY,
 }: Props) {
-  const [summons, setSummons] = useState<SummonedNpc[]>([]);
+  const [summons, setSummons] = useEagerState<SummonedNpc[]>(
+    [],
+    hasListPoseChange,
+  );
 
   const npcXRef = useRef(900);
   const nextSpawnIndex = useRef(0);
@@ -81,13 +86,13 @@ export function useSummons({
         },
       ]);
     },
-    [npcLevel, difficulty, playerGroundY, playerX],
+    [npcLevel, difficulty, playerGroundY, playerX, setSummons],
   );
 
   const clearSummons = useCallback(() => {
     setSummons([]);
     nextSpawnIndex.current = 0;
-  }, []);
+  }, [setSummons]);
 
   return {
     summons,

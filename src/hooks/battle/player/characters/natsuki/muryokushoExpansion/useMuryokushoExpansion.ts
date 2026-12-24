@@ -14,6 +14,11 @@ import {
   NATSUKI_DOMAIN_MS,
   NATSUKI_DOMAIN_TIME_ID,
 } from "@/data/characters/natsuki/natsuki";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 /**
  * Expansão de Domínio do natsuki (Muryōkūsho): o personagem trava na pose
@@ -66,7 +71,7 @@ export function useMuryokushoExpansion({
   const [shattering, setShattering] = useState(false);
 
   const activeRef = useRef(false);
-  const drainTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const drainTimerRef = useRef<GameIntervalId | null>(null);
 
   const timers = usePausableTimers(isMenuOpen);
 
@@ -101,7 +106,7 @@ export function useMuryokushoExpansion({
 
   const clearDrain = useCallback(() => {
     if (drainTimerRef.current != null) {
-      clearInterval(drainTimerRef.current);
+      clearGameInterval(drainTimerRef.current);
       drainTimerRef.current = null;
     }
   }, []);
@@ -262,7 +267,7 @@ export function useMuryokushoExpansion({
 
     timers.clear();
     drainTickRef.current();
-    drainTimerRef.current = setInterval(
+    drainTimerRef.current = setGameInterval(
       () => drainTickRef.current(),
       NATSUKI_DOMAIN_DRAIN_INTERVAL_MS,
     );

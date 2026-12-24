@@ -1,0 +1,19 @@
+.pan {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Fundo 50% mais largo que a tela: é a sobra que a câmera percorre. */
+  width: 150%;
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+}
+
+.monochrome {
+  filter: grayscale(1);
+}

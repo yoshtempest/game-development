@@ -4,6 +4,16 @@ import { Link } from "react-router";
 import { useBattleInfo } from "@/contexts/Battle/BattleInfoContext";
 import { CardRedeem } from "./CardRedeem";
 import { ElementChart } from "@/components/Game/Navbar/shared/ElementChart";
+import {
+  performanceModeStore,
+  type PerformanceMode,
+} from "@/utils/battlePerformance";
+
+const PERFORMANCE_MODE_LABELS: Record<PerformanceMode, string> = {
+  auto: "AUTO",
+  on: "ON",
+  off: "OFF",
+};
 
 type Props = {
   showComboAction: boolean;
@@ -23,6 +33,7 @@ export function BattleTab({
 }: Props) {
   const battleInfoCtx = useBattleInfo();
   const { player } = usePlayer();
+  const performanceMode = performanceModeStore.useValue();
 
   const isInBattle = player.mode === "battle";
   const battleInfo = battleInfoCtx?.battleInfo;
@@ -55,14 +66,23 @@ export function BattleTab({
             </div>
             <div
               className={`${styles.toggleItem} ${selectedIndex === 3 ? styles.selected : ""}`}
+              onClick={() => onActivate?.(3)}
             >
               {selectedIndex === 3 && <span className={styles.cursor}>▼</span>}
+              <h2>
+                Modo desempenho: {PERFORMANCE_MODE_LABELS[performanceMode]}
+              </h2>
+            </div>
+            <div
+              className={`${styles.toggleItem} ${selectedIndex === 4 ? styles.selected : ""}`}
+            >
+              {selectedIndex === 4 && <span className={styles.cursor}>▼</span>}
               <Link className={styles.trainingButton} to={"/training"}>
                 Modo Treino
               </Link>
             </div>
           </div>
-          <CardRedeem isSelected={selectedIndex === 4} />
+          <CardRedeem isSelected={selectedIndex === 5} />
         </>
       )}
 

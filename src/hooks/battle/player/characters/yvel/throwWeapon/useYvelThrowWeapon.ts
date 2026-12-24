@@ -6,6 +6,7 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { YvelThrowConstants } from "@/data/characters/yvel/throwWeapon";
 import type { Props, YvelThrowApi, YvelThrownWeapon } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Arremesso de arma do Yvel (issue #730): a arma sai girando da mão, acerta o
@@ -101,7 +102,7 @@ export function useYvelThrowWeapon({
       setThrown(next);
     };
 
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       const current = thrownRef.current;
       if (!current || isPausedRef.current) return;
       if (battleEndedRef.current) {
@@ -138,7 +139,7 @@ export function useYvelThrowWeapon({
       );
     }, YvelThrowConstants.TICK_MS);
 
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [active, areaHitRef, battleEndedRef, findHitRef, isPausedRef]);
 
   return {

@@ -20,6 +20,8 @@ import { rollBlindMiss } from "@/gameRules/battle/laricell/npcControl";
 import { rollConfusedMiss } from "@/gameRules/battle/npcMind";
 import type { NpcMind } from "@/utils/types/battle/npcControl";
 import { getPetBlindMissChance } from "@/gameRules/battle/petSkill/blind";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { keepIfUnchanged, mergeSummonTick } from "@/gameRules/battle/mergeTick";
 /** Velocidade acima da qual o hungryDog é considerado correndo (usa run.webp). */
 const HUNGRY_DOG_RUN_SPEED = 1.5;
 
@@ -76,15 +78,10 @@ export function useSummonAI({
   useEffect(() => {
     // `[].map()` devolve array novo — sem o compare o React re-renderizaria a
     // batalha 50×/s mesmo sem nenhum summon em campo.
-    const apply = (
-      prev: SummonedNpc[],
-      map: (s: SummonedNpc) => SummonedNpc,
-    ) => {
-      const next = prev.map(map);
-      return next.every((s, i) => s === prev[i]) ? prev : next;
-    };
+    const apply = (prev: SummonedNpc[], map: (s: SummonedNpc) => SummonedNpc) =>
+      keepIfUnchanged(prev, prev.map(map));
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       const px = playerXRef.current;
 
       // Passiva "O Abençoado": summons inimigos recuam do jogador (roda mesmo
@@ -132,7 +129,8 @@ export function useSummonAI({
       };
       const confused = mind.until > Date.now();
 
-      const next = apply(summonsRef.current, (s) => {
+      const base = summonsRef.current;
+      const next = apply(base, (s) => {
         if (s.isDying || s.hp <= 0) {
           return s;
         }
@@ -232,12 +230,13 @@ export function useSummonAI({
           }
         }
 
-        return {
-          ...s,
-          x: newX,
-          direction,
-          state: Math.abs(dx) > 80 ? (running ? "run" : "walk") : "idle",
-        };
+        const state = Math.abs(dx) > 80 ? (running ? "run" : "walk") : "idle";
+        // Parado batendo: nada mudou, então nada re-renderiza.
+        if (newX === s.x && direction === s.direction && state === s.state) {
+          return s;
+        }
+
+        return { ...s, x: newX, direction, state };
       });
 
       for (let i = 0; i < missEvents; i++) {
@@ -263,10 +262,12 @@ export function useSummonAI({
         timeRef.current = applyHitstop(timeRef.current, 40);
       }
 
-      setSummonsRef.current(next);
+      if (next !== base) {
+        setSummonsRef.current((prev) => mergeSummonTick(prev, base, next));
+      }
     }, 20);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     timeRef,
     spawnDamageRef,

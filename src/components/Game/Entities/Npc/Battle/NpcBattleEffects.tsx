@@ -38,13 +38,14 @@ export function NpcShadowSprite({
   return (
     <div
       aria-hidden
+      className="battleMover"
       style={{
         position: "absolute",
         width: TILE_SIZE * sizeMultiplier,
         height: TILE_SIZE * sizeMultiplier,
-        left: x * scaleX,
-        top: groundY * scaleY,
-        transform: "translate(-50%, -100%)",
+        left: 0,
+        top: 0,
+        transform: `translate(${x * scaleX}px, ${groundY * scaleY}px) translate(-50%, -100%)`,
         zIndex: 8,
         pointerEvents: "none",
       }}

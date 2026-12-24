@@ -15,6 +15,7 @@ import { usePurpleSphere } from "@/hooks/battle/player/characters/natsuki/sphere
 import { useRedSphere } from "@/hooks/battle/player/characters/natsuki/spheres/redSphere/useRedSphere";
 import { useSphereCore } from "@/hooks/battle/player/characters/natsuki/spheres/sphereCore/useSphereCore";
 import type { SphereBattle } from "@/hooks/battle/player/characters/natsuki/spheres/types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Esferas do natsuki (habilidades "blue"/"red"/"purple").
@@ -155,8 +156,8 @@ export function useNatsukiSpheres({
   const drainRef = useLatestRef(blue.drain);
 
   useEffect(() => {
-    const id = setInterval(() => tickRef.current(), SPHERE_TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(() => tickRef.current(), SPHERE_TICK_MS);
+    return () => clearGameInterval(id);
   }, [tickRef]);
 
   /**
@@ -166,11 +167,11 @@ export function useNatsukiSpheres({
    * fica parada, então não pode continuar consumindo energia amaldiçoada.
    */
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isPausedRef.current || isMenuOpenRef.current) return;
       drainRef.current();
     }, BLUE_SPHERE_DRAIN_INTERVAL_MS);
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [drainRef, isPausedRef, isMenuOpenRef]);
 
   const sphere = core.sphere;

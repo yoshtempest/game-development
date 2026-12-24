@@ -1,6 +1,7 @@
 import type { SyncProps } from "./types";
 import { useEffect } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export function useBattleSync({
   battle,
@@ -48,7 +49,7 @@ export function useBattleSync({
     if (npcType !== "hungryKing") return;
     if (battle.npcPhase !== 2) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEndingRef.current.current) return;
       if (isPausedRef.current) return;
       const halfHealActive = halfHealUntilRef.current > Date.now();
@@ -61,7 +62,7 @@ export function useBattleSync({
       );
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     npcType,
     battle.npcPhase,

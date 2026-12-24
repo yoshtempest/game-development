@@ -8,6 +8,7 @@ import {
   VASTOLORD_ROAR_SCREAM_FRAMES,
   VASTOLORD_ROAR_TICK_MS,
 } from "@/data/characters/marshadow/vastolordForm";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /** Distância horizontal até a origem e direção para longe dela. */
 function awayFrom(
@@ -78,7 +79,7 @@ export function useVastolordRoar({
       });
     };
 
-    const interval = window.setInterval(tick, VASTOLORD_ROAR_TICK_MS);
-    return () => window.clearInterval(interval);
+    const interval = setGameInterval(tick, VASTOLORD_ROAR_TICK_MS);
+    return () => clearGameInterval(interval);
   }, [screaming, npcRef, playerXRef, setSummons]);
 }

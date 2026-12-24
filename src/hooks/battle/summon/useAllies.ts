@@ -1,7 +1,9 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef } from "react";
 
 import { NPCS, isNpcType } from "@/data/npc";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
+import { hasListPoseChange } from "@/gameRules/battle/motionOnly";
+import { useEagerState } from "@/hooks/useEagerState";
 
 type Props = {
   npcLevel: number;
@@ -18,7 +20,10 @@ export function useAllies({
   playerX,
   playerGroundY,
 }: Props) {
-  const [allies, setAllies] = useState<SummonedNpc[]>([]);
+  const [allies, setAllies] = useEagerState<SummonedNpc[]>(
+    [],
+    hasListPoseChange,
+  );
   const idRef = useRef(0);
 
   const summonAlly = useCallback(
@@ -64,13 +69,13 @@ export function useAllies({
         },
       ]);
     },
-    [npcLevel, difficulty, playerGroundY, playerX],
+    [npcLevel, difficulty, playerGroundY, playerX, setAllies],
   );
 
   const clearAllies = useCallback(() => {
     setAllies([]);
     idRef.current = 0;
-  }, []);
+  }, [setAllies]);
 
   return { allies, setAllies, summonAlly, clearAllies };
 }

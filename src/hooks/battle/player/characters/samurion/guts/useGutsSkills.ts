@@ -36,6 +36,7 @@ import {
 } from "@/data/characters/samurion/guts";
 import { useGutsDomain } from "./useGutsDomain";
 import type { GutsSkillsApi, GutsSkillsProps } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Pose = { state: PlayerGutsState; leftMs: number };
 type Cooldowns = Partial<Record<GutsSkillId, number>>;
@@ -290,8 +291,8 @@ export function useGutsSkills({
 
   useEffect(() => {
     if (!isSamurion) return;
-    const id = setInterval(tick, C.TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(tick, C.TICK_MS);
+    return () => clearGameInterval(id);
   }, [isSamurion, tick]);
 
   // ── Botões ────────────────────────────────────────────────────────────────

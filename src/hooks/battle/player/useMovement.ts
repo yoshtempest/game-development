@@ -33,6 +33,11 @@ import { usesBasicCombo } from "@/gameRules/battle/basicCombo";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 const PLAYER_COLLISION_W = 30;
 const PLAYER_COLLISION_H = 50;
@@ -73,9 +78,9 @@ export function useBattleMovement(
   basicCombo?: BasicComboApi,
 ) {
   const isPvp = useIsPvpBattle();
-  const leftIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const rightIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const dashIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const leftIntervalRef = useRef<GameIntervalId | null>(null);
+  const rightIntervalRef = useRef<GameIntervalId | null>(null);
+  const dashIntervalRef = useRef<GameIntervalId | null>(null);
   const idleTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const downLockRef = useRef(false);
@@ -123,9 +128,9 @@ export function useBattleMovement(
     const dash = dashIntervalRef.current;
     const timeout = idleTimeout;
     return () => {
-      if (left) clearInterval(left);
-      if (right) clearInterval(right);
-      if (dash) clearInterval(dash);
+      if (left) clearGameInterval(left);
+      if (right) clearGameInterval(right);
+      if (dash) clearGameInterval(dash);
       if (timeout) clearTimeout(timeout);
     };
   }, [idleTimeout]);
@@ -151,12 +156,12 @@ export function useBattleMovement(
   }
 
   function startMoveInterval(
-    intervalRef: React.RefObject<NodeJS.Timeout | null>,
+    intervalRef: React.RefObject<GameIntervalId | null>,
     stepFn: (p: Player) => Player,
   ) {
     if (intervalRef.current) return;
 
-    intervalRef.current = setInterval(() => {
+    intervalRef.current = setGameInterval(() => {
       if (isActionFrozen()) return;
       setPlayer((p) => {
         if (isPlayerAttackHolding(p)) return p;
@@ -168,10 +173,10 @@ export function useBattleMovement(
   }
 
   function stopMoveInterval(
-    intervalRef: React.RefObject<NodeJS.Timeout | null>,
+    intervalRef: React.RefObject<GameIntervalId | null>,
   ) {
     if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+      clearGameInterval(intervalRef.current);
       intervalRef.current = null;
     }
     setIdleIfNotMoving();
@@ -473,11 +478,11 @@ export function useBattleMovement(
     if (dashIntervalRef.current) return;
 
     if (leftIntervalRef.current) {
-      clearInterval(leftIntervalRef.current);
+      clearGameInterval(leftIntervalRef.current);
       leftIntervalRef.current = null;
     }
     if (rightIntervalRef.current) {
-      clearInterval(rightIntervalRef.current);
+      clearGameInterval(rightIntervalRef.current);
       rightIntervalRef.current = null;
     }
 
@@ -486,26 +491,26 @@ export function useBattleMovement(
 
     const dashFn = direction === "left" ? dashLeftBattle : dashRightBattle;
 
-    dashIntervalRef.current = setInterval(() => {
+    dashIntervalRef.current = setGameInterval(() => {
       stepCount++;
       setPlayer((p) => {
         if (ALL_PREDICATES.isInvulnerable(p.state)) {
           if (dashIntervalRef.current) {
-            clearInterval(dashIntervalRef.current);
+            clearGameInterval(dashIntervalRef.current);
             dashIntervalRef.current = null;
           }
           return p;
         }
         if (isPlayerAttackHolding(p)) {
           if (dashIntervalRef.current) {
-            clearInterval(dashIntervalRef.current);
+            clearGameInterval(dashIntervalRef.current);
             dashIntervalRef.current = null;
           }
           return p;
         }
         if (stepCount >= steps) {
           if (dashIntervalRef.current) {
-            clearInterval(dashIntervalRef.current);
+            clearGameInterval(dashIntervalRef.current);
             dashIntervalRef.current = null;
           }
           return { ...p, state: "idle" };
@@ -513,7 +518,7 @@ export function useBattleMovement(
         const moved = dashFn(p);
         if (checkHorizontalBlock(moved)) {
           if (dashIntervalRef.current) {
-            clearInterval(dashIntervalRef.current);
+            clearGameInterval(dashIntervalRef.current);
             dashIntervalRef.current = null;
           }
           return { ...p, state: "idle" };

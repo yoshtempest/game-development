@@ -1,7 +1,13 @@
 import type { Props, VastolordFormApi } from "./types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { FOUR_THOUSAND_MS, ONE_THOUSAND_MS } from "@/data/ms";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 export const VASTOLORD_MULTIPLIER = 4;
 export const VASTOLORD_DURATION_MS = 10_000;
@@ -38,15 +44,13 @@ export function useVastolordForm({
   onExpire,
   onSkip,
 }: Props): VastolordFormApi {
-  const [vastolordActive, setVastolordActive] = useState(false);
-  const [vastolordRemainingMs, setVastolordRemainingMs] = useState(0);
-  const [transformationFrame, setTransformationFrame] = useState<number | null>(
-    null,
-  );
+  const [vastolordActive, setVastolordActive] = useEagerState(false);
+  const [vastolordRemainingMs, setVastolordRemainingMs] = useEagerState(0);
+  const [transformationFrame, setTransformationFrame] = useEagerState<
+    number | null
+  >(null);
   const remainingRef = useRef(0);
-  const transformFrameTimerRef = useRef<ReturnType<typeof setInterval> | null>(
-    null,
-  );
+  const transformFrameTimerRef = useRef<GameIntervalId | null>(null);
   const onExpireRef = useLatestRef(onExpire);
   const onSkipRef = useLatestRef(onSkip);
 
@@ -60,16 +64,16 @@ export function useVastolordForm({
     // transformated, 1s por quadro; ao fim (`VASTOLORD_TRANSFORM_MS`) o
     // sprite volta ao idle da forma.
     if (transformFrameTimerRef.current) {
-      clearInterval(transformFrameTimerRef.current);
+      clearGameInterval(transformFrameTimerRef.current);
       transformFrameTimerRef.current = null;
     }
     let frame = 0;
     setTransformationFrame(0);
-    transformFrameTimerRef.current = setInterval(() => {
+    transformFrameTimerRef.current = setGameInterval(() => {
       frame += 1;
       if (frame >= VASTOLORD_TRANSFORM_FRAME_COUNT) {
         if (transformFrameTimerRef.current) {
-          clearInterval(transformFrameTimerRef.current);
+          clearGameInterval(transformFrameTimerRef.current);
           transformFrameTimerRef.current = null;
         }
         setTransformationFrame(null);
@@ -77,29 +81,35 @@ export function useVastolordForm({
       }
       setTransformationFrame(frame);
     }, VASTOLORD_TRANSFORM_FRAME_MS);
-  }, [enabled, durationMs]);
+  }, [
+    enabled,
+    durationMs,
+    setVastolordRemainingMs,
+    setVastolordActive,
+    setTransformationFrame,
+  ]);
 
   const resetVastolord = useCallback(() => {
     remainingRef.current = 0;
     setVastolordRemainingMs(0);
     setVastolordActive(false);
     if (transformFrameTimerRef.current) {
-      clearInterval(transformFrameTimerRef.current);
+      clearGameInterval(transformFrameTimerRef.current);
       transformFrameTimerRef.current = null;
     }
     setTransformationFrame(null);
-  }, []);
+  }, [setTransformationFrame, setVastolordActive, setVastolordRemainingMs]);
 
   /** Pula a animação de transformação Vastolord: vai direto ao último quadro. */
   const skipVastolordTransform = useCallback(() => {
     if (transformationFrame === null) return;
     if (transformFrameTimerRef.current) {
-      clearInterval(transformFrameTimerRef.current);
+      clearGameInterval(transformFrameTimerRef.current);
       transformFrameTimerRef.current = null;
     }
     setTransformationFrame(null);
     onSkipRef.current?.();
-  }, [transformationFrame, onSkipRef]);
+  }, [transformationFrame, setTransformationFrame, onSkipRef]);
 
   const extendVastolord = useCallback(
     (ms: number) => {
@@ -107,13 +117,13 @@ export function useVastolordForm({
       remainingRef.current = Math.max(0, remainingRef.current) + ms;
       setVastolordRemainingMs(remainingRef.current);
     },
-    [vastolordActive],
+    [setVastolordRemainingMs, vastolordActive],
   );
 
   useEffect(() => {
     return () => {
       if (transformFrameTimerRef.current) {
-        clearInterval(transformFrameTimerRef.current);
+        clearGameInterval(transformFrameTimerRef.current);
       }
     };
   }, []);
@@ -121,7 +131,7 @@ export function useVastolordForm({
   useEffect(() => {
     if (!vastolordActive) return;
 
-    const interval = window.setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isPausedRef?.current || isEndingRef?.current.current) return;
       if (remainingRef.current <= 0) return;
       const next = Math.max(0, remainingRef.current - VASTOLORD_TICK_MS);
@@ -134,8 +144,15 @@ export function useVastolordForm({
       }
     }, VASTOLORD_TICK_MS);
 
-    return () => window.clearInterval(interval);
-  }, [vastolordActive, isPausedRef, isEndingRef, onExpireRef]);
+    return () => clearGameInterval(interval);
+  }, [
+    vastolordActive,
+    isPausedRef,
+    isEndingRef,
+    onExpireRef,
+    setVastolordRemainingMs,
+    setVastolordActive,
+  ]);
 
   return {
     vastolordActive,

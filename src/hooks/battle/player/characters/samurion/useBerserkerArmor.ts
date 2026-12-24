@@ -12,6 +12,8 @@ import {
   BERSERKER_TICK_MS,
   getFuryMultiplier,
 } from "@/data/characters/samurion/berserker";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 type Props = {
   /** Samuel com a espada do Guts na mão. */
@@ -49,7 +51,7 @@ export function useBerserkerArmor({
 }: Props) {
   const [fury, setFury] = useState(0);
   const [active, setActive] = useState(false);
-  const [remainingMs, setRemainingMs] = useState(0);
+  const [remainingMs, setRemainingMs] = useEagerState(0);
   const furyRef = useRef(0);
   const activeRef = useRef(false);
   const remainingRef = useRef(0);
@@ -65,7 +67,7 @@ export function useBerserkerArmor({
     setFury(0);
     setActive(false);
     setRemainingMs(0);
-  }, []);
+  }, [setRemainingMs]);
 
   /**
    * Fecha a armadura com a fúria em qualquer ponto. Já fechada, só renova o
@@ -80,7 +82,7 @@ export function useBerserkerArmor({
     setFury(BERSERKER_FURY_MAX);
     setRemainingMs(BERSERKER_ARMOR_DURATION_MS);
     setActive(true);
-  }, [enabledRef, isEndingRef]);
+  }, [enabledRef, isEndingRef, setRemainingMs]);
 
   const gainFury = useCallback(
     (amount: number) => {
@@ -120,7 +122,7 @@ export function useBerserkerArmor({
   useEffect(() => {
     if (!active) return;
     setPlayer((p) => ({ ...p, movementSpeed: BERSERKER_ARMOR_MULTIPLIER }));
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isEndingRef.current || isMenuRef?.current || isPausedRef?.current)
         return;
       remainingRef.current = Math.max(
@@ -137,7 +139,7 @@ export function useBerserkerArmor({
       if (stored > 0) onReleaseRef.current(stored);
     }, BERSERKER_TICK_MS);
     return () => {
-      clearInterval(id);
+      clearGameInterval(id);
       setPlayer((p) => ({ ...p, movementSpeed: 1 }));
     };
   }, [
@@ -148,6 +150,7 @@ export function useBerserkerArmor({
     isPausedRef,
     onReleaseRef,
     setPlayer,
+    setRemainingMs,
   ]);
 
   const multiplier = !enabled

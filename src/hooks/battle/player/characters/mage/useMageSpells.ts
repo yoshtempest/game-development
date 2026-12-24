@@ -37,6 +37,7 @@ import type {
   MageSpellsApi,
   MageSpellsProps,
 } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /** Efeitos que aparecem no próprio mago só para mostrar que a magia saiu. */
 const SELF_FLASH_SIZE = 220;
@@ -382,8 +383,8 @@ export function useMageSpells({
 
   useEffect(() => {
     if (!isMage) return;
-    const id = setInterval(tick, C.TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(tick, C.TICK_MS);
+    return () => clearGameInterval(id);
   }, [isMage, tick]);
 
   // Muralha e cegueira vivem em refs que a IA lê: sem isto passariam para a

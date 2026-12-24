@@ -48,6 +48,9 @@ import {
   isInsideBarrier,
   rollBlindMiss,
 } from "@/gameRules/battle/laricell/npcControl";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { hasPoseChange } from "@/gameRules/battle/motionOnly";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Mesmo alvo = mesmo id e mesmas propriedades visíveis. Usado para não
@@ -127,23 +130,28 @@ export function useNpcAI({
   npcAuthority = true,
   onRemoteHit,
 }: Props) {
-  const [npc, setNpc] = useState<NPCBattleState>({
-    x: BATTLE_SPAWN.npc.x,
-    y: BATTLE_SPAWN.npc.y,
-    state: "walk",
-    direction: "left",
-  });
+  const [npc, setNpc, npcRef] = useEagerState<NPCBattleState>(
+    {
+      x: BATTLE_SPAWN.npc.x,
+      y: BATTLE_SPAWN.npc.y,
+      state: "walk",
+      direction: "left",
+    },
+    hasPoseChange,
+  );
 
-  const npcRef = useLatestRef(npc);
-
-  const [projectiles, setProjectiles] = useState<Projectile[]>([]);
+  const [projectiles, setProjectiles, projectilesRef] = useEagerState<
+    Projectile[]
+  >([]);
   const [forceIdle, setForceIdle] = useState(false);
 
   // ── Alvo do co-op ────────────────────────────────────────────────────────
   // `targets` muda a 10–20 Hz; o alvo escolhido é guardado em state para o
   // `useProjectile` (que precisa da posição do alvo) e em ref para os
   // callbacks de golpe decidirem se o hit é local ou remoto.
-  const [activeTarget, setActiveTarget] = useState<NpcTarget | null>(null);
+  const [activeTarget, setActiveTarget] = useEagerState<NpcTarget | null>(
+    null,
+  );
   const targetsRef = useLatestRef(targets ?? []);
   const currentTargetRef = useRef<NpcTarget | null>(null);
   const onRemoteHitRef = useLatestRef(onRemoteHit);
@@ -162,7 +170,6 @@ export function useNpcAI({
     );
   }, [localAliveRef, targetsRef]);
 
-  const projectilesRef = useLatestRef(projectiles);
   const activeProjectile = projectiles[0] ?? null;
   const projectileRef = useLatestRef(activeProjectile);
   const projectileSpawnedRef = useRef(false);
@@ -186,7 +193,7 @@ export function useNpcAI({
         ProjectileHpConstants.DEFAULT_HP;
       setProjectiles((prev) => [...prev, { ...p, hp, maxHp: hp }]);
     },
-    [projectileHpRef],
+    [projectileHpRef, setProjectiles],
   );
   const playerXRef = useLatestRef(playerX);
   const playerYRef = useLatestRef(playerY);
@@ -449,6 +456,7 @@ export function useNpcAI({
   const projectileTarget = activeTarget;
   const { strikeProjectiles } = useProjectile(
     projectiles,
+    projectilesRef,
     setProjectiles,
     projectileTarget?.x ?? playerX,
     projectileTarget?.y ?? playerY,
@@ -556,7 +564,7 @@ export function useNpcAI({
       setNpc(next);
     };
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       const n = npcRef.current;
 
       // ── Se não há autoridade (guest do co-op), NPC não toma decisões.
@@ -800,67 +808,11 @@ export function useNpcAI({
     }, 20);
 
     return () => {
-      clearInterval(interval);
+      clearGameInterval(interval);
       stopSound("jhowsimarVemCa");
       logStop("jhowsimarVemCa");
     };
-  }, [
-    timeRef,
-    npcStaggerRef,
-    rootedUntilRef,
-    fishingNetRef,
-    honoredFleeRef,
-    barrierRef,
-    npcMindRef,
-    projectilesRef,
-    onProjectileDestroyed,
-    npcPhaseRef,
-    npcBlockedRef,
-    npcHpRef,
-    npcMaxHpRef,
-    playSound,
-    loggedPlaySound,
-    stopSound,
-    updateProximitySound,
-    forceIdleRef,
-    isPausedRef,
-    npcTypeRef,
-    npcRef,
-    obstaclesRef,
-    onSummonRef,
-    isAlfaRef,
-    onSummonFromRightRef,
-    lastBlockPressRef,
-    lastAttackPressRef,
-    onPaperExplodeRef,
-    onArmorBuffRef,
-    playerXRef,
-    playerYRef,
-    playerStateRef,
-    playerDirectionRef,
-    projectileRef,
-    setProjectile,
-    npcAuthorityRef,
-    currentTargetRef,
-    getEffectiveTargets,
-    handleProjectileHit,
-    handleMeleeHit,
-    handlePullPlayer,
-    handlePushPlayer,
-    handleRamPushPlayer,
-    handleGrabPlayer,
-    handleThrowStart,
-    handleThrowPlayer,
-    handleDragPlayer,
-    handleBurstHit,
-    handleGroundPaperHit,
-    handleStuckPaperExplode,
-    handleLaserHit,
-    handleApplyDebuff,
-    onSystemMessageRef,
-    handleFixedHit,
-    handleExecutePlayer,
-  ]);
+  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
 
   const updateNpc = (partial: Partial<NPCBattleState>) => {
     setNpc((n) => ({

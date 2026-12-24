@@ -85,6 +85,8 @@ import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGr
 import { useEscanorDomain } from "@/hooks/battle/player/characters/samurion/useEscanorDomain";
 import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 export function useBattleCombat({
   setup,
@@ -797,7 +799,7 @@ export function useBattleCombat({
     handleSpecialHit();
   }, [startAbility, handleSpecialHit]);
 
-  const [activeAbilityRemaining, setActiveAbilityRemaining] = useState(0);
+  const [activeAbilityRemaining, setActiveAbilityRemaining] = useEagerState(0);
   const activeAbilityReadyAtRef = useRef(0);
 
   const openActiveAbility = useCallback(() => {
@@ -836,16 +838,7 @@ export function useBattleCombat({
     setActiveAbilityRemaining(cooldownMs / 1000);
     // Habilidade ativa usada: a barra da Expansão de Domínio rende +5.
     battle.setDelicia((d) => gainAbilityCharge(d, battle.hitsToSpecial));
-  }, [
-    freezeActionsUntilRef,
-    isGrabbedRef,
-    grabFlippedRef,
-    startSpecialIntro,
-    player.character,
-    activateSrGuaxinimKillerQueen,
-    activateLaricellExplosion,
-    battle,
-  ]);
+  }, [freezeActionsUntilRef, isGrabbedRef, grabFlippedRef, player.character, activateSrGuaxinimKillerQueen, activateLaricellExplosion, startSpecialIntro, battle, setActiveAbilityRemaining]);
 
   // Tick do cooldown restante do botão de habilidade ativa (mesmo intervalo
   // dos cooldowns do marshadow). Com o menu de batalha aberto o cooldown
@@ -856,14 +849,14 @@ export function useBattleCombat({
   });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!activeAbilityCooldownTick()) return;
       setActiveAbilityRemaining(
         Math.max(0, (activeAbilityReadyAtRef.current - Date.now()) / 1000),
       );
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [activeAbilityCooldownTick]);
+    return () => clearGameInterval(id);
+  }, [activeAbilityCooldownTick, setActiveAbilityRemaining]);
 
   // Ataque do Machine Gama: rajada que sai da cabeça dele, sem portal (#705).
   const machineGamaAttackReadyAtRef = useRef(0);
@@ -1677,7 +1670,7 @@ export function useBattleCombat({
   const thrustersOn = !!player.machineGamaControl && !!player.machineGamaThrusters;
   useEffect(() => {
     if (!thrustersOn) return;
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isPausedRef.current) return;
       const mana = battleManaRef.current;
       if (!mana || mana.consumeMana(BabidiDomainConstants.THRUSTERS_COST)) {
@@ -1689,7 +1682,7 @@ export function useBattleCombat({
           : p,
       );
     }, BabidiDomainConstants.THRUSTERS_COST_EVERY_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [thrustersOn, battleManaRef, isPausedRef, setPlayer]);
 
   // Domínio Machine Gama: mísseis automáticos que saem da cabeça dele, esteja
@@ -1701,7 +1694,7 @@ export function useBattleCombat({
   useEffect(() => {
     if (!babidiDomainActive) return;
     let count = 0;
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isPausedRef.current) return;
       const origin = machineGamaOriginRef.current;
       if (!origin) return;
@@ -1712,10 +1705,10 @@ export function useBattleCombat({
         0,
       );
       if (count >= BabidiDomainConstants.DOMAIN_MISSILES) {
-        clearInterval(interval);
+        clearGameInterval(interval);
       }
     }, BabidiDomainConstants.DOMAIN_MISSILE_EVERY_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [babidiDomainActive, isPausedRef, machineGamaOriginRef, PLAYER_SIZE]);
 
   // Preenchimento (`expansion.webp`) e quebra do vidro são um só para toda

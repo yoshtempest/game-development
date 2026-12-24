@@ -8,13 +8,16 @@ import { useBattleScene } from "@/hooks/battle/main/battleScene/useScene";
 import { useBattleCamera } from "@/hooks/battle/camera/useBattleCamera";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleAudio } from "@/hooks/battle/useBattleAudio";
-import {
-  useBattleViewport,
-  getBattleBackgroundStyle,
-} from "@/hooks/battle/useBattleViewport";
+import { useBattleViewport } from "@/hooks/battle/useBattleViewport";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import {
   BERSERKER_SPRITE_SET,
@@ -48,8 +51,14 @@ import { BattleWorld } from "./components/World";
 import { BattleSceneChrome } from "./components/SceneChrome";
 import { BattleSceneOverlays } from "./components/SceneOverlays";
 import { useBattleEntitiesProps } from "./hooks/useBattleEntitiesProps";
+import { reportBattleRenderCost } from "@/utils/battlePerformance";
 
 export function BattleScene(props: Props) {
+  const renderStartedAt = performance.now();
+  useLayoutEffect(() => {
+    reportBattleRenderCost(performance.now() - renderStartedAt);
+  });
+
   const {
     npcType,
     className,
@@ -1093,16 +1102,7 @@ export function BattleScene(props: Props) {
   };
 
   return (
-    <div
-      className={`Master ${className ?? ""}`}
-      style={getBattleBackgroundStyle({
-        effectiveBackground,
-        zoom,
-        adjustedBgX,
-        adjustedBgY,
-        shake,
-      })}
-    >
+    <div className={`Master ${className ?? ""}`}>
       <BattleSceneChrome {...chromeProps} />
 
       <BattleWorld {...worldProps} />

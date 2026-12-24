@@ -138,6 +138,7 @@ export function BattleWorld({
   return (
     <div className="SceneMap">
       <GameMap
+        className="battleMover"
         TILE_SIZE={TILE_SIZE}
         cols={MAP_COLS}
         rows={MAP_ROWS}

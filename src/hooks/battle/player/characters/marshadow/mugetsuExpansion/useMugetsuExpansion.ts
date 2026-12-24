@@ -29,6 +29,11 @@ import type {
   MugetsuDisintegrationTarget,
   MugetsuSweep,
 } from "@/utils/types/battle/mugetsu";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 /**
  * Expansão de Domínio do marshadow: o jogador troca para preMugetsu.webp, dá um
@@ -93,7 +98,7 @@ export function useMugetsuExpansion({
   const completeFiredRef = useRef(false);
   /** True quando o fim da varredura já foi resolvido (dreno/teardown/quebra). */
   const endFiredRef = useRef(false);
-  const tickTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const tickTimerRef = useRef<GameIntervalId | null>(null);
   /** Watchdog `DOMAIN_EXPANSION_TOTAL_MS` — handle do timer pausável. */
   const capHandleRef = useRef<PausableTimerHandle | null>(null);
 
@@ -135,7 +140,7 @@ export function useMugetsuExpansion({
 
   const clearTimer = useCallback(() => {
     if (tickTimerRef.current != null) {
-      clearInterval(tickTimerRef.current);
+      clearGameInterval(tickTimerRef.current);
       tickTimerRef.current = null;
     }
   }, []);
@@ -561,7 +566,7 @@ export function useMugetsuExpansion({
       sweepStartRef.current = Date.now();
       playSoundRef.current("chargeAttack");
       clearTimer();
-      tickTimerRef.current = setInterval(tickRef.current, 16);
+      tickTimerRef.current = setGameInterval(tickRef.current, 16);
     }, sweepAt);
 
     // O watchdog também fica com handle próprio: a quebra do vidro precisa

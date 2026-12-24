@@ -32,6 +32,7 @@ export function EnergyProjectile({
             decoding="async"
             key={p.id}
             src={spriteMap[p.sprite]}
+            className="battleMoverBox"
             style={{
               position: "absolute",
               left: p.x * battleScaleX,

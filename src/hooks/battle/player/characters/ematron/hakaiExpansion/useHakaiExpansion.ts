@@ -7,6 +7,14 @@ import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSk
 import { usePausableTimers } from "@/hooks/battle/utilities/pausableTimers/usePausableTimers";
 import type { EmatronCloneVisual } from "@/utils/types/character/ematron";
 import type { HakaiApi, HakaiProps } from "./types";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+
+/** Pontos de dano somados em cada número mostrado pelo Hakai. */
+const HAKAI_DAMAGE_NUMBER_STEP = 10;
 
 /**
  * Expansão de Domínio do ematron (Hakai): teleporte para trás do inimigo e
@@ -41,7 +49,7 @@ export function useHakaiExpansion({
     null,
   );
   const activeRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timerRef = useRef<GameIntervalId | null>(null);
   const timers = usePausableTimers(isMenuOpen);
 
   const npcRef = useLatestRef(npc);
@@ -67,7 +75,7 @@ export function useHakaiExpansion({
 
   const clear = useCallback(() => {
     if (timerRef.current) {
-      clearInterval(timerRef.current);
+      clearGameInterval(timerRef.current);
       timerRef.current = null;
     }
 
@@ -125,14 +133,16 @@ export function useHakaiExpansion({
           };
         });
 
-        timerRef.current = setInterval(() => {
+        let shown = 0;
+        timerRef.current = setGameInterval(() => {
           if (isPausedRef.current) return;
 
-          setNpcHPRef.current((hp) => {
-            const next = Math.max(0, hp - 1);
-            spawnDamageRef.current(1, n.x, n.y, "true" as DamageType);
-            return next;
-          });
+          setNpcHPRef.current((hp) => Math.max(0, hp - 1));
+          // Um número por ponto de dano criava 100 nós por segundo na tela.
+          shown += 1;
+          if (shown < HAKAI_DAMAGE_NUMBER_STEP) return;
+          spawnDamageRef.current(shown, n.x, n.y, "true" as DamageType);
+          shown = 0;
         }, 10);
       }, 500);
       timers.schedule(() => {

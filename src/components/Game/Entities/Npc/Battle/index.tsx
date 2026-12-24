@@ -31,6 +31,7 @@ import {
   resolveNpcFallbackSprite,
 } from "./spriteHelpers";
 import { useEffect, useRef, useState } from "react";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 const HIT_FLASH_CLASS = ["", styles.hitFlashA, styles.hitFlashB] as const;
 
@@ -78,10 +79,10 @@ export function NPCBattle({
       setRunFrame(0);
       return;
     }
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       setRunFrame((f) => (f + 1) % 3);
     }, 100);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [isHungryDeathRunning]);
 
   useEffect(() => {
@@ -196,13 +197,14 @@ export function NPCBattle({
         />
       )}
       <div
+        className="battleMover"
         style={{
           position: "absolute",
           width: TILE_SIZE * sizeMultiplier,
           height: TILE_SIZE * sizeMultiplier,
-          left: x * scaleX,
-          top: y * scaleY,
-          transform: `translate(-50%, calc(-100% + ${yOffset * 100}%))`,
+          left: 0,
+          top: 0,
+          transform: `translate(${x * scaleX}px, ${y * scaleY}px) translate(-50%, ${(yOffset - 1) * 100}%)`,
           zIndex: 9,
         }}
       >

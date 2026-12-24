@@ -11,6 +11,7 @@ import {
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import type { CollisionParams } from "@/utils/types/battle/collision";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export type { CollisionParams };
 
@@ -65,7 +66,7 @@ export function useBattleGravity(
         ? base
         : next;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (playerModeInternalRef.current === "menu") return;
 
       setPlayer((p) => {
@@ -208,7 +209,7 @@ export function useBattleGravity(
       });
     }, 16);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     setPlayer,
     collisionRef,

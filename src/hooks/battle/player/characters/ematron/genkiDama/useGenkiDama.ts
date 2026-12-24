@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import {
@@ -22,6 +22,12 @@ import {
   stepGenkiDamaFlight,
 } from "@/gameRules/battle/characters/ematron/genkiDamaFlight";
 import type { GenkiDamaProps } from "./types";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Genki Dama do Ematron: segurar o botão faz o personagem flutuar 300px em y
@@ -50,7 +56,7 @@ export function useEmatronGenkiDama({
   battleEndedRef,
 }: GenkiDamaProps) {
   const [genkiDamaVisual, setGenkiDamaVisual] =
-    useState<GenkiDamaVisual | null>(null);
+    useEagerState<GenkiDamaVisual | null>(null);
 
   const activeRef = useRef(false);
   const phaseRef = useRef<"rising" | "preparing" | "throwing">("rising");
@@ -59,10 +65,10 @@ export function useEmatronGenkiDama({
   /** true enquanto o jogador ainda não pousou depois do release/cancel. */
   const landPendingRef = useRef(false);
 
-  const holdTickerRef = useRef<NodeJS.Timeout | null>(null);
-  const drainIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const growTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const throwIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const holdTickerRef = useRef<GameIntervalId | null>(null);
+  const drainIntervalRef = useRef<GameIntervalId | null>(null);
+  const growTimerRef = useRef<GameIntervalId | null>(null);
+  const throwIntervalRef = useRef<GameIntervalId | null>(null);
 
   const setPlayerRef = useLatestRef(setPlayer);
   const playerRef = useLatestRef(player);
@@ -85,19 +91,19 @@ export function useEmatronGenkiDama({
 
   const clearTimers = useCallback(() => {
     if (holdTickerRef.current) {
-      clearInterval(holdTickerRef.current);
+      clearGameInterval(holdTickerRef.current);
       holdTickerRef.current = null;
     }
     if (drainIntervalRef.current) {
-      clearInterval(drainIntervalRef.current);
+      clearGameInterval(drainIntervalRef.current);
       drainIntervalRef.current = null;
     }
     if (growTimerRef.current) {
-      clearInterval(growTimerRef.current);
+      clearGameInterval(growTimerRef.current);
       growTimerRef.current = null;
     }
     if (throwIntervalRef.current) {
-      clearInterval(throwIntervalRef.current);
+      clearGameInterval(throwIntervalRef.current);
       throwIntervalRef.current = null;
     }
   }, []);
@@ -120,6 +126,7 @@ export function useEmatronGenkiDama({
     freezeActionsUntilRef,
     genkiDamaRiseStartRef,
     honoredFallRef,
+    setGenkiDamaVisual,
     setPlayerRef,
   ]);
 
@@ -137,7 +144,7 @@ export function useEmatronGenkiDama({
       let elapsed = 0;
       let lastTick = Date.now();
 
-      throwIntervalRef.current = setInterval(() => {
+      throwIntervalRef.current = setGameInterval(() => {
         const now = Date.now();
         const delta = now - lastTick;
         lastTick = now;
@@ -152,7 +159,7 @@ export function useEmatronGenkiDama({
 
         const interval = throwIntervalRef.current;
         throwIntervalRef.current = null;
-        if (interval) clearInterval(interval);
+        if (interval) clearGameInterval(interval);
 
         const scale = scaleRef.current;
         onExplodeRef.current(
@@ -171,7 +178,14 @@ export function useEmatronGenkiDama({
         );
       }, 16);
     },
-    [isMenuOpenRef, npcRef, onExplodeRef, playSoundRef, setPlayerRef],
+    [
+      isMenuOpenRef,
+      npcRef,
+      onExplodeRef,
+      playSoundRef,
+      setGenkiDamaVisual,
+      setPlayerRef,
+    ],
   );
 
   const release = useCallback(() => {
@@ -217,6 +231,7 @@ export function useEmatronGenkiDama({
     genkiDamaVisual,
     honoredFallRef,
     playerRef,
+    setGenkiDamaVisual,
     setPlayerRef,
     startThrow,
   ]);
@@ -241,8 +256,8 @@ export function useEmatronGenkiDama({
 
     const now = Date.now();
     nextDrainAtRef.current = now + GENKI_DAMA_DRAIN_START_INTERVAL_MS;
-    if (drainIntervalRef.current) clearInterval(drainIntervalRef.current);
-    drainIntervalRef.current = setInterval(() => {
+    if (drainIntervalRef.current) clearGameInterval(drainIntervalRef.current);
+    drainIntervalRef.current = setGameInterval(() => {
       if (shouldCancelRef.current()) {
         cancelRef.current();
         return;
@@ -267,8 +282,8 @@ export function useEmatronGenkiDama({
       nextDrainAtRef.current = at + interval;
     }, 20);
 
-    if (growTimerRef.current) clearInterval(growTimerRef.current);
-    growTimerRef.current = setInterval(() => {
+    if (growTimerRef.current) clearGameInterval(growTimerRef.current);
+    growTimerRef.current = setGameInterval(() => {
       if (phaseRef.current !== "preparing") return;
       scaleRef.current *= GENKI_DAMA_GROW_MULTIPLIER;
       setGenkiDamaVisual((v) =>
@@ -281,6 +296,7 @@ export function useEmatronGenkiDama({
     genkiDamaRiseStartRef,
     playerRef,
     releaseRef,
+    setGenkiDamaVisual,
     setPlayerRef,
     shouldCancelRef,
   ]);
@@ -307,8 +323,8 @@ export function useEmatronGenkiDama({
       p.mode !== "battle" ? p : { ...p, state: "genkiDamaRising" },
     );
 
-    if (holdTickerRef.current) clearInterval(holdTickerRef.current);
-    holdTickerRef.current = setInterval(() => {
+    if (holdTickerRef.current) clearGameInterval(holdTickerRef.current);
+    holdTickerRef.current = setGameInterval(() => {
       if (shouldCancelRef.current()) {
         cancelRef.current();
         return;
@@ -339,6 +355,7 @@ export function useEmatronGenkiDama({
     genkiDamaRiseStartYRef,
     onUsedRef,
     playerRef,
+    setGenkiDamaVisual,
     setPlayerRef,
     shouldCancelRef,
   ]);

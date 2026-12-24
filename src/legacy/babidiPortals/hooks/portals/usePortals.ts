@@ -21,6 +21,7 @@ import type {
   BabidiPortal,
   BabidiPortalFocus,
 } from "@/legacy/babidiPortals/types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * "Energia Dimensional" — portais do babidi.
@@ -240,11 +241,11 @@ export function useBabidiPortals({
   const tickRef = useLatestRef(tick);
 
   useEffect(() => {
-    const id = setInterval(
+    const id = setGameInterval(
       () => tickRef.current(),
       BabidiPortalConstants.TICK_MS,
     );
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [tickRef]);
 
   // Publica o warp de projéteis para os loops de projétil (NPC e energia). O

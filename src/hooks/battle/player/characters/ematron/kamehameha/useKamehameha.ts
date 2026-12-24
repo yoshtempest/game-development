@@ -33,6 +33,12 @@ import {
   KAMEHAMEHA_DAMAGE_KIND,
   MAIN_TARGET_KEY,
 } from "./constants";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+import { mergeSummonHits } from "@/gameRules/battle/mergeTick";
 
 /**
  * Kamehameha do Ematron: press dispara a carga — o personagem troca para o
@@ -75,7 +81,7 @@ export function useKamehameha({
   const activeRef = useRef(false);
   const { isMenuOpen } = useMenuPause();
   const timers = usePausableTimers(isMenuOpen);
-  const tickTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const tickTimerRef = useRef<GameIntervalId | null>(null);
   const shotStartRef = useRef(0);
   const rawAccRef = useRef(0);
   const shownAccRef = useRef(new Map<string, number>());
@@ -118,7 +124,7 @@ export function useKamehameha({
   const clearTimers = useCallback(() => {
     timers.clear();
     if (tickTimerRef.current != null) {
-      clearInterval(tickTimerRef.current);
+      clearGameInterval(tickTimerRef.current);
       tickTimerRef.current = null;
     }
   }, [timers]);
@@ -227,16 +233,18 @@ export function useKamehameha({
           setNpcHP((hp) => Math.max(0, hp - dmg));
           healFromHit(dmg);
           reportTick(MAIN_TARGET_KEY, dmg, mainNpc.x, mainNpc.y, "npc");
-          mainNpc.updateNpc({
-            x: clampX(mainNpc.x + dir * EMATRON_KAMEHAMEHA_PUSH_PX),
-          });
+          mainNpc.setNpc((n) => ({
+            ...n,
+            x: clampX(n.x + dir * EMATRON_KAMEHAMEHA_PUSH_PX),
+          }));
         }
       }
 
       // Summons inimigos: mesmo dano/empurrão; kill vira recompensa rare.
       let changed = false;
       let killed = false;
-      const nextSummons = summonsRef.current.map((s) => {
+      const base = summonsRef.current;
+      const nextSummons = base.map((s) => {
         if (
           s.isDying ||
           s.y < top ||
@@ -276,7 +284,10 @@ export function useKamehameha({
             shownAccRef.current.delete(key);
           }
         }
-        setSummons(alive);
+        // O feixe bate mais de uma vez por passo do relógio: a ref precisa já
+        // sair daqui atualizada, senão o mesmo summon morreria de novo.
+        summonsRef.current = alive;
+        setSummons((prev) => mergeSummonHits(prev, base, alive));
       }
       if (killed) {
         giveSummonRewards("rare");
@@ -336,7 +347,7 @@ export function useKamehameha({
       setEffect((prev) => (prev ? { ...prev, phase: "active" } : null));
     }, EMATRON_KAMEHAMEHA_STARTUP_MS);
 
-    tickTimerRef.current = setInterval(
+    tickTimerRef.current = setGameInterval(
       tickRef.current,
       EMATRON_KAMEHAMEHA_TICK_MS,
     );

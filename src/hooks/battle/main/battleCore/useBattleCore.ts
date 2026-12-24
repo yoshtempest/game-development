@@ -44,6 +44,8 @@ import type { NewPlayerStatus } from "@/gameRules/battle/status/statusEffects";
 import { VASTOLORD_KILL_EXTEND_MS } from "@/hooks/battle/player/characters/marshadow/vastolordForm/useVastolordForm";
 import { npcPath } from "@/utils/paths";
 import type { BattleCombatProps } from "./types";
+import { clearGameInterval, setGameInterval, type GameIntervalId } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Rosto do Sistema nas falas que interrompem a batalha. É o mesmo sprite que
@@ -255,10 +257,10 @@ export function useBattleCore({
     y: number;
   } | null>(null);
   const fishingNetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const fishingNetPushTimerRef = useRef<ReturnType<typeof setInterval> | null>(
+  const fishingNetPushTimerRef = useRef<GameIntervalId | null>(
     null,
   );
-  const [fishingNetRemaining, setFishingNetRemaining] = useState(0);
+  const [fishingNetRemaining, setFishingNetRemaining] = useEagerState(0);
   const fishingNetReadyAtRef = useRef(0);
   const machineGamaShieldRef = useRef(0);
   const machineGamaBreakRef = useRef<() => void>(() => {});
@@ -271,7 +273,7 @@ export function useBattleCore({
         fishingNetTimerRef.current = null;
       }
       if (fishingNetPushTimerRef.current) {
-        clearInterval(fishingNetPushTimerRef.current);
+        clearGameInterval(fishingNetPushTimerRef.current);
         fishingNetPushTimerRef.current = null;
       }
     };
@@ -288,13 +290,13 @@ export function useBattleCore({
   // Sem este countdown o restante ficava parado no valor inicial e a rede só
   // podia ser usada uma vez por batalha.
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!fishingNetCooldownTick()) return;
       const left = (fishingNetReadyAtRef.current - Date.now()) / 1000;
       setFishingNetRemaining(Math.max(0, left));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [fishingNetCooldownTick]);
+    return () => clearGameInterval(id);
+  }, [fishingNetCooldownTick, setFishingNetRemaining]);
 
   /** +1 stack de VastolordLaser ao derrotar um inimigo com a forma ativa. */
   const addVastolordLaserChargeRef = useRef<() => void>(() => {});
@@ -307,7 +309,7 @@ export function useBattleCore({
 
   // ── Special dig do alfa: o jogador é arrastado em x e y junto ao pulo. ──
   const ALFA_DRAG_MS = 500;
-  const [isDragging, setIsDragging] = useState(false);
+  const [isDragging, setIsDragging] = useEagerState(false);
   const dragEndAtRef = useRef(0);
   const dragHitDoneRef = useRef(false);
   const onDragPlayer = useCallback(() => {
@@ -315,7 +317,7 @@ export function useBattleCore({
     dragEndAtRef.current = Date.now() + ALFA_DRAG_MS;
     dragHitDoneRef.current = false;
     setIsDragging(true);
-  }, [honoredFleeRef]);
+  }, [honoredFleeRef, setIsDragging]);
   const dragBattleRef = useRef<ReturnType<typeof useBattleSystem> | null>(null);
 
   // Esfera do Natsuki em voo — consumida pelo useProjectile para colisões.
@@ -526,7 +528,7 @@ export function useBattleCore({
   useEffect(() => {
     if (!isDragging) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isMenuOpenRef.current) return;
 
       if (Date.now() >= dragEndAtRef.current) {
@@ -557,8 +559,8 @@ export function useBattleCore({
       }));
     }, 16);
 
-    return () => clearInterval(interval);
-  }, [isDragging, isMenuOpenRef, setPlayer, npcRef, honoredFleeRef]);
+    return () => clearGameInterval(interval);
+  }, [isDragging, isMenuOpenRef, setPlayer, npcRef, honoredFleeRef, setIsDragging]);
 
   const onCriticalPushRef = useLatestRef(() => {
     const dir = player.battleDirection === "right" ? 1 : -1;

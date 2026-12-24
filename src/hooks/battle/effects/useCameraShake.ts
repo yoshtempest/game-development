@@ -1,10 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { DamageNumber } from "@/hooks/battle/damage/numbers/types";
+import { useEagerState } from "@/hooks/useEagerState";
+import {
+  clearGameInterval,
+  GAME_TICK_MS,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 const MAX_INTENSITY = 50;
 const MAX_DAMAGE_FOR_INTENSITY = 200;
 const INTENSITY_PER_DAMAGE = 0.25;
-const SHAKE_DECAY = 0.88;
+/** Por tick de 20 ms (equivale a 0.88 a 60 quadros/s). */
+const SHAKE_DECAY = 0.858;
 const MIN_INTENSITY = 0.1;
 /** Intensidade do tremor enquanto um projétil terrestre detona atravessa a arena. */
 const EXTERNAL_SHAKE_INTENSITY = 1;
@@ -19,9 +27,9 @@ export function useCameraShake(
 ) {
   const intensityRef = useRef(0);
   const runningRef = useRef(false);
-  const rafRef = useRef(0);
+  const intervalRef = useRef<GameIntervalId | null>(null);
   const seenIdsRef = useRef<Set<number>>(new Set());
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [offset, setOffset] = useEagerState({ x: 0, y: 0 });
   const externalShakeRef = useRef(externalShake);
   externalShakeRef.current = externalShake;
   const screamShakeRef = useRef(screamShake);
@@ -45,6 +53,7 @@ export function useCameraShake(
       if (intensity <= MIN_INTENSITY && !live) {
         intensityRef.current = 0;
         runningRef.current = false;
+        clearGameInterval(intervalRef.current);
         setOffset({ x: 0, y: 0 });
         return;
       }
@@ -53,11 +62,10 @@ export function useCameraShake(
         x: (Math.random() * 2 - 1) * intensity,
         y: (Math.random() * 2 - 1) * intensity,
       });
-      rafRef.current = requestAnimationFrame(step);
     };
 
-    rafRef.current = requestAnimationFrame(step);
-  }, []);
+    intervalRef.current = setGameInterval(step, GAME_TICK_MS);
+  }, [setOffset]);
 
   useEffect(() => {
     if (externalShake && !runningRef.current) {
@@ -99,7 +107,10 @@ export function useCameraShake(
   }, [damageNumbers, startLoop]);
 
   useEffect(() => {
-    return () => cancelAnimationFrame(rafRef.current);
+    return () => {
+      clearGameInterval(intervalRef.current);
+      runningRef.current = false;
+    };
   }, []);
 
   return offset;

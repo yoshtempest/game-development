@@ -13,6 +13,7 @@ import {
 import { KartDomainConstants as C } from "@/data/characters/srGuaxinim/kartDomain";
 import type { BasicHitOptions } from "@/utils/types/battle/basicHitOptions";
 import type { PlaySound } from "@/utils/types/audio";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   player: Player;
@@ -120,8 +121,8 @@ export function useKartDomain({
 
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(tick, C.TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(tick, C.TICK_MS);
+    return () => clearGameInterval(id);
   }, [running, tick]);
 
   const press = useStableCallback(() => {

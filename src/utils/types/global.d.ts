@@ -20,6 +20,7 @@ import type { Character as CharacterDef } from "@/utils/types/player/player";
 import type { DamageKind as DamageKindDef } from "@/utils/types/battle/damageKind";
 import type { PlayerStatus as PlayerStatusDef } from "@/utils/types/battle/status";
 import type { NewPlayerStatus as NewPlayerStatusDef } from "@/utils/types/battle/status";
+import type { NPCDirection } from "@/utils/types/npc/npc";
 import type { YvelWeapon as YvelWeaponDef } from "@/data/characters/yvel/yvelWeapons";
 
 export {};

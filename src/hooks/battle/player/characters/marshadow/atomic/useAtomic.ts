@@ -22,6 +22,8 @@ import {
 } from "@/hooks/battle/utilities/useCooldowns";
 import { getProjectileCenter } from "@/gameRules/npc/projectile/projectileDamage";
 import type { AtomicCut, AtomicExplosion } from "@/utils/types/battle/atomic";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /** Raio da explosão (px lógicos) a partir do inimigo com maior vida máxima. */
 export const ATOMIC_RADIUS = 300;
@@ -79,7 +81,7 @@ export function useAtomic({
   const [explosion, setExplosion] = useState<AtomicExplosion | null>(null);
   const [cuts, setCuts] = useState<AtomicCut[]>([]);
   const [flash, setFlash] = useState(false);
-  const [remaining, setRemaining] = useState(0);
+  const [remaining, setRemaining] = useEagerState(0);
 
   const activeRef = useRef(false);
   const readyAtRef = useRef(0);
@@ -313,25 +315,26 @@ export function useAtomic({
 
     timers.schedule(() => cleanupRef.current(), ATOMIC_TOTAL_DURATION_MS);
   }, [
-    cleanupRef,
-    clearTimers,
-    cooldownReductionRef,
-    findTarget,
-    freezeActionsUntilRef,
-    npcHpRef,
-    npcRef,
-    onNpcCutInRef,
-    onBoomRef,
-    onUsedRef,
-    playSound,
-    projectilesRef,
-    setPlayer,
-    shouldCancelRef,
-    startSpecialIntro,
-    summonsRef,
-    timers,
     usableRef,
     spendEnergyRef,
+    onUsedRef,
+    cooldownReductionRef,
+    setRemaining,
+    freezeActionsUntilRef,
+    clearTimers,
+    startSpecialIntro,
+    timers,
+    shouldCancelRef,
+    setPlayer,
+    playSound,
+    cleanupRef,
+    findTarget,
+    npcRef,
+    projectilesRef,
+    npcHpRef,
+    onBoomRef,
+    summonsRef,
+    onNpcCutInRef,
   ]);
 
   // Tick do cooldown restante do botão (20s). Com o menu de batalha aberto o
@@ -339,12 +342,12 @@ export function useAtomic({
   const cooldownTick = useCooldownPauseTick({ readyAtRef, isPausedRef });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!cooldownTick()) return;
       setRemaining(Math.max(0, (readyAtRef.current - Date.now()) / 1000));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, setRemaining]);
 
   useEffect(() => {
     return () => {

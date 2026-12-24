@@ -10,6 +10,7 @@ import {
 } from "@/data/equipment/enchantments";
 import { DOT_TICK_INTERVAL_MS } from "@/gameRules/battle/status/statusEffects";
 import { HONORED_ONE_REGEN_PER_SECOND } from "@/gameRules/battle/cursedEnergy";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /** Dano por tick do sangramento quando quem aplicou não definiu outro valor. */
 const BASE_BLEED_TICK = 2;
@@ -37,18 +38,18 @@ export function useStatusDots({
     if (!honoredRegenActive) return;
     const mana = battleManaRef.current;
     if (!mana) return;
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEndingRef.current.current || isPausedRef.current) {
         return;
       }
       battleManaRef.current?.restoreMana(HONORED_ONE_REGEN_PER_SECOND);
     }, FIFTY_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [honoredRegenActive, battleManaRef, isEndingRef, isPausedRef]);
 
   /** Dano contínuo de bleed nos summons (status aplicado por pet skill). */
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEndingRef.current.current || isPausedRef.current) return;
       const bleedMap = summonsBleedUntilRef.current;
       if (!summonsRef.current.some((s) => (bleedMap[s.id] ?? 0) > Date.now())) {
@@ -83,7 +84,7 @@ export function useStatusDots({
         if (until !== undefined && until <= now) delete bleedMap[id];
       }
     }, DOT_TICK_INTERVAL_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     setSummons,
     isEndingRef,
@@ -100,7 +101,7 @@ export function useStatusDots({
    * já acontece via `npcStaggerRef`.
    */
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEndingRef.current.current || isPausedRef.current) return;
 
       const now = Date.now();
@@ -122,7 +123,7 @@ export function useStatusDots({
       spawnDamageRef.current?.(total, snapshot.x, snapshot.y, lastType);
     }, ENCHANTMENT_TICK_INTERVAL_MS);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     isEndingRef,
     isPausedRef,

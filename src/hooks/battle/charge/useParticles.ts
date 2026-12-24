@@ -1,6 +1,11 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { CHARGE_TIME } from "@/data/battle/charge";
 import type { ChargeParticle } from "@/data/battle/charge";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 export function useChargeParticles() {
   const [isCharging, setIsCharging] = useState(false);
@@ -8,9 +13,7 @@ export function useChargeParticles() {
   const [particles, setParticles] = useState<ChargeParticle[]>([]);
 
   const chargeReadyRef = useRef(false);
-  const particleIntervalRef = useRef<ReturnType<typeof setInterval> | null>(
-    null,
-  );
+  const particleIntervalRef = useRef<GameIntervalId | null>(null);
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const particleIdRef = useRef(0);
 
@@ -20,7 +23,7 @@ export function useChargeParticles() {
       chargeTimerRef.current = null;
     }
     if (particleIntervalRef.current) {
-      clearInterval(particleIntervalRef.current);
+      clearGameInterval(particleIntervalRef.current);
       particleIntervalRef.current = null;
     }
   }, []);
@@ -66,7 +69,7 @@ export function useChargeParticles() {
     setParticles([]);
     particleIdRef.current = 0;
 
-    particleIntervalRef.current = setInterval(updateParticles, 100);
+    particleIntervalRef.current = setGameInterval(updateParticles, 100);
 
     chargeTimerRef.current = setTimeout(() => {
       setChargeReady(true);

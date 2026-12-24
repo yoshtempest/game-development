@@ -12,6 +12,7 @@ type Props = {
   /** Ponto do mundo (em px) que deve permanecer fixo durante o zoom. */
   focusX?: number;
   focusY?: number;
+  className?: string;
 };
 
 export function GameMap({
@@ -26,12 +27,14 @@ export function GameMap({
   zoom = 1,
   focusX,
   focusY,
+  className,
 }: Props) {
   const anchorX = focusX != null ? focusX - cameraX : 0;
   const anchorY = focusY != null ? focusY - cameraY : 0;
 
   return (
     <div
+      className={className}
       style={{
         position: "absolute",
         left: 0,

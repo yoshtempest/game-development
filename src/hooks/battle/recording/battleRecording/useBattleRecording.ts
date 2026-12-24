@@ -4,6 +4,11 @@ import type { ReplayFrame, ReplayData } from "@/utils/types/replay";
 import { initAudioLog, getAudioEvents } from "@/utils/replay/audioEventLog";
 import { buildFrame } from "@/hooks/battle/recording/buildFrame";
 import { buildReplayProjectiles } from "@/hooks/battle/recording/buildReplayProjectiles";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
 
 export function useBattleRecording({
   playerRef,
@@ -26,7 +31,7 @@ export function useBattleRecording({
 }: Props) {
   const [isRecording, setIsRecording] = useState(false);
   const framesRef = useRef<ReplayFrame[]>([]);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const intervalRef = useRef<GameIntervalId | null>(null);
   const startTimestampRef = useRef(0);
   const metadataRef = useRef<Omit<
     ReplayData,
@@ -35,7 +40,7 @@ export function useBattleRecording({
 
   const stopRecording = useCallback(() => {
     if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+      clearGameInterval(intervalRef.current);
       intervalRef.current = null;
     }
     setIsRecording(false);
@@ -60,7 +65,7 @@ export function useBattleRecording({
     initAudioLog(startTimestampRef.current);
     setIsRecording(true);
 
-    intervalRef.current = setInterval(() => {
+    intervalRef.current = setGameInterval(() => {
       const p = playerRef.current;
       const n = npcRef.current;
       const b = battleRef.current;
@@ -138,7 +143,7 @@ export function useBattleRecording({
   useEffect(() => {
     return () => {
       if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+        clearGameInterval(intervalRef.current);
       }
     };
   }, []);

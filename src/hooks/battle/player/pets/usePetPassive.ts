@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from "react";
 import type { PetPassiveEffect } from "@/data/characters/pets/petSkills";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   passiveEffect: PetPassiveEffect | null;
@@ -17,12 +18,12 @@ export function usePetPassive({ passiveEffect, enabled, isPaused }: Props) {
     }
     if (isPaused) return;
 
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       oneHitShieldRef.current = true;
     }, passiveEffect.cooldownMs);
 
     return () => {
-      clearInterval(id);
+      clearGameInterval(id);
       oneHitShieldRef.current = false;
     };
   }, [enabled, passiveEffect, isPaused]);

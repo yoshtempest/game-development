@@ -127,6 +127,7 @@ export function ProjectileSprite({ projectile, groundY = 600 }: Props) {
         loading="lazy"
         decoding="async"
         src={src}
+        className="battleMoverBox"
         style={{
           position: "absolute",
           left: projectile.x * scaleX,

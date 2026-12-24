@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { DOT_TICK_INTERVAL_MS } from "@/gameRules/battle/status/statusEffects";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export function useNpcBleedTicks(params: {
   isEnding: React.RefObject<boolean>;
@@ -28,7 +29,7 @@ export function useNpcBleedTicks(params: {
   } = params;
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
       if (npcBleedUntilRef.current > Date.now()) {
@@ -42,7 +43,7 @@ export function useNpcBleedTicks(params: {
         );
       }
     }, DOT_TICK_INTERVAL_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     setNpcHP,
     isEnding,

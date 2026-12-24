@@ -1,7 +1,9 @@
 import type { Props, PetState } from "./types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { FOUR_HUNDRED_MS, FIVE_HUNDRED_MS, ONE_THOUSAND_MS } from "@/data/ms";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 export type PetJumpAttack = {
   npcX: number;
@@ -28,7 +30,7 @@ export function usePetBattle({
   isPaused,
   spriteNpcType = "goat",
 }: Props) {
-  const [pet, setPet] = useState<PetState>(null);
+  const [pet, setPet] = useEagerState<PetState>(null);
 
   const playerXRef = useLatestRef(playerX);
   const playerYRef = useLatestRef(playerY);
@@ -70,12 +72,12 @@ export function usePetBattle({
         npcType: spriteNpcType,
       };
     });
-  }, [enabled, playerX, playerY, spriteNpcType]);
+  }, [enabled, playerX, playerY, setPet, spriteNpcType]);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isPausedRef.current) return;
 
       const now = Date.now();
@@ -302,8 +304,8 @@ export function usePetBattle({
       });
     }, 20);
 
-    return () => clearInterval(interval);
-  }, [enabled, isPausedRef, npcXRef, playerXRef, playerYRef]);
+    return () => clearGameInterval(interval);
+  }, [enabled, isPausedRef, npcXRef, playerXRef, playerYRef, setPet]);
 
   const triggerJumpAttack = useCallback(
     (npcY: number, callback: (damage: number) => void) => {
@@ -318,7 +320,7 @@ export function usePetBattle({
         return prev;
       });
     },
-    [npcXRef],
+    [npcXRef, setPet],
   );
 
   const triggerTeleportBite = useCallback(
@@ -336,7 +338,7 @@ export function usePetBattle({
         return { ...prev, direction: dir, state: "run" };
       });
     },
-    [],
+    [setPet],
   );
 
   /**
@@ -345,10 +347,13 @@ export function usePetBattle({
    * loop, então a invocação não interrompe um ataque já em curso; quando o
    * prazo vence, o loop de seguir o player devolve o estado para idle/walk.
    */
-  const triggerInvoke = useCallback((durationMs: number) => {
-    invokeUntilRef.current = Date.now() + durationMs;
-    setPet((prev) => (prev ? { ...prev, state: "invoking" } : prev));
-  }, []);
+  const triggerInvoke = useCallback(
+    (durationMs: number) => {
+      invokeUntilRef.current = Date.now() + durationMs;
+      setPet((prev) => (prev ? { ...prev, state: "invoking" } : prev));
+    },
+    [setPet],
+  );
 
   function resetPet() {
     if (!enabled) return;

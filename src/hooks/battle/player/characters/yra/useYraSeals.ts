@@ -43,6 +43,7 @@ import type {
   YraSealsApi,
   YraSealsProps,
 } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /** Pose em curso. Com `option`, ela canaliza e o selo sai quando terminar. */
 type Pose = { leftMs: number; option: YraSealOption | null };
@@ -451,8 +452,8 @@ export function useYraSeals({
 
   useEffect(() => {
     if (!isYra) return;
-    const id = setInterval(tick, C.TICK_MS);
-    return () => clearInterval(id);
+    const id = setGameInterval(tick, C.TICK_MS);
+    return () => clearGameInterval(id);
   }, [isYra, tick]);
 
   // ── Botões ────────────────────────────────────────────────────────────────

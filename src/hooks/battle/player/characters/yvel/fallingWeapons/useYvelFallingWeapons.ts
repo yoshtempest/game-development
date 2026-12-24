@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
@@ -6,6 +6,8 @@ import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { YvelFallingWeaponsConstants as C } from "@/data/characters/yvel/fallingWeapons";
 import { YVEL_WEAPONS } from "@/data/characters/yvel/yvelWeapons";
 import type { Props, YvelFallingWeapon, YvelFallingWeaponsApi } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 const GROUND_Y = BATTLE_SPAWN.player.y - C.GROUND_OFFSET_PX;
 
@@ -48,14 +50,14 @@ export function useYvelFallingWeapons({
   battleEndedRef,
   playSound,
 }: Props): YvelFallingWeaponsApi {
-  const [weapons, setWeapons] = useState<readonly YvelFallingWeapon[]>([]);
+  const [weapons, setWeapons] = useEagerState<readonly YvelFallingWeapon[]>([]);
   const nextIdRef = useRef(0);
 
   useEffect(() => {
     if (!active) return;
     let sinceSpawn: number = C.SPAWN_EVERY_MS;
 
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isPausedRef.current || battleEndedRef.current) return;
       sinceSpawn += C.TICK_MS;
       const spawned =
@@ -71,10 +73,10 @@ export function useYvelFallingWeapons({
     }, C.TICK_MS);
 
     return () => {
-      clearInterval(id);
+      clearGameInterval(id);
       setWeapons([]);
     };
-  }, [active, battleEndedRef, isPausedRef]);
+  }, [active, battleEndedRef, isPausedRef, setWeapons]);
 
   const reachable =
     weapons.find(
@@ -110,7 +112,7 @@ export function useYvelFallingWeapons({
       return dropped ? [...rest, dropped] : rest;
     });
     playSound("whooshWind");
-  }, [equipWeapon, isPausedRef, latestRef, playSound]);
+  }, [equipWeapon, isPausedRef, latestRef, playSound, setWeapons]);
 
   return { weapons, reachable, grab };
 }

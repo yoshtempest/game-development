@@ -13,6 +13,7 @@ import {
 } from "@/data/battle/charge";
 import { logPlay, logStop } from "@/utils/replay/audioEventLog";
 import type { Props } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Carregar energia (issue #737): segurar o botão de ataque prende o personagem
@@ -69,7 +70,7 @@ export function useChargeEnergy({
 
   useEffect(() => {
     if (!isCharging) return;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isPausedRef.current) return;
       // O "soltar" pode se perder num lock de ação: fora do estado `charging`
       // a carga termina, senão a energia subiria sozinha.
@@ -79,7 +80,7 @@ export function useChargeEnergy({
       }
       battleManaRef.current?.restoreMana(CHARGE_ENERGY_PER_TICK);
     }, CHARGE_ENERGY_TICK_MS);
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [battleManaRef, cancelChargeRef, isCharging, isPausedRef, playerStateRef]);
 
   return {

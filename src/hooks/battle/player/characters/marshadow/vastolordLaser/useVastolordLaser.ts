@@ -31,6 +31,12 @@ import {
   vastolordLaserTop,
   type VastolordLaserBeam,
 } from "@/gameRules/battle/characters/marshadow/vastolordLaser";
+import {
+  clearGameInterval,
+  setGameInterval,
+  type GameIntervalId,
+} from "@/utils/gameTicker";
+import { mergeSummonHits } from "@/gameRules/battle/mergeTick";
 
 /** Natureza do feixe pelo registro de habilidades (o GameData e o hook concordam). */
 const LASER_DAMAGE_KIND = getAbilityDamageType("vastolordLaser");
@@ -109,7 +115,7 @@ export function useVastolordLaser({
    * pouco demais para curar sozinho (issue #398). Ver `accumulateVampirism`.
    */
   const vampDamageAccRef = useRef(0);
-  const tickTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const tickTimerRef = useRef<GameIntervalId | null>(null);
 
   const { isMenuOpen } = useMenuPause();
   const timers = usePausableTimers(isMenuOpen);
@@ -144,7 +150,7 @@ export function useVastolordLaser({
 
   const clearTimer = useCallback(() => {
     if (tickTimerRef.current != null) {
-      clearInterval(tickTimerRef.current);
+      clearGameInterval(tickTimerRef.current);
       tickTimerRef.current = null;
     }
   }, []);
@@ -281,15 +287,17 @@ export function useVastolordLaser({
         healFromBeam(dmg);
         reportTick(MAIN_TARGET_KEY, dmg, mainNpc.x, mainNpc.y, "npc");
         const dir = mainNpc.x >= playerRef.current.x ? 1 : -1;
-        mainNpc.updateNpc({
-          x: clampX(mainNpc.x + dir * VASTOLORD_LASER_PUSH_PX),
-        });
+        mainNpc.setNpc((n) => ({
+          ...n,
+          x: clampX(n.x + dir * VASTOLORD_LASER_PUSH_PX),
+        }));
       }
 
       // Summons inimigos: mesmo dano/empurrão; kill vira recompensa rare.
       let changed = false;
       let killed = false;
-      const nextSummons = summonsRef.current.map((s) => {
+      const base = summonsRef.current;
+      const nextSummons = base.map((s) => {
         if (
           s.isDying ||
           s.y < top ||
@@ -331,7 +339,10 @@ export function useVastolordLaser({
             shownAccRef.current.delete(key);
           }
         }
-        setSummons(alive);
+        // O feixe bate mais de uma vez por passo do relógio: a ref precisa já
+        // sair daqui atualizada, senão o mesmo summon morreria de novo.
+        summonsRef.current = alive;
+        setSummons((prev) => mergeSummonHits(prev, base, alive));
       }
       if (killed) {
         giveSummonRewards("rare");
@@ -401,7 +412,7 @@ export function useVastolordLaser({
     }, VASTOLORD_LASER_STARTUP_MS);
 
     clearTimer();
-    tickTimerRef.current = setInterval(
+    tickTimerRef.current = setGameInterval(
       tickRef.current,
       VASTOLORD_LASER_TICK_MS,
     );

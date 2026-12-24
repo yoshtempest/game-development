@@ -19,6 +19,7 @@ export type KamehamehaProps = {
     x: number;
     y: number;
     updateNpc: (partial: Partial<NPCBattleState>) => void;
+    setNpc: Dispatch<SetStateAction<NPCBattleState>>;
   };
   /** Summons inimigos (também sofrem dano e empurrão do Kamehameha). */
   summons: SummonedNpc[];

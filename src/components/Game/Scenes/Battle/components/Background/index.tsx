@@ -1,6 +1,14 @@
-import type { CSSProperties } from "react";
 import type { Props } from "./types";
+import styles from "./styles.module.css";
 
+/**
+ * Fundo da arena. Pan, zoom e tremor saem por `transform`, que a GPU compõe:
+ * mover `background-position` repintava a tela inteira a cada quadro.
+ *
+ * O deslocamento é o mesmo do `background-position: P%`: P% do contêiner menos
+ * P% da imagem. Cada `%` de `transform` é relativo ao próprio elemento, daí a
+ * camada de fora (do tamanho do contêiner) e a imagem de dentro.
+ */
 export function BattleBackground({
   effectiveBackground,
   zoom,
@@ -10,20 +18,25 @@ export function BattleBackground({
   tvFlash,
   monochrome,
 }: Props) {
-  const bgStyle: CSSProperties = effectiveBackground
-    ? {
-        backgroundImage: `url(${effectiveBackground})`,
-        backgroundSize: `calc(150% * ${zoom})`,
-        backgroundPosition: `calc(${adjustedBgX}% + ${shake.x}px) calc(${adjustedBgY}% + ${shake.y}px)`,
-        filter: monochrome ? "grayscale(1)" : "none",
-        transition: "filter 400ms linear",
-      }
-    : {};
-
   return (
     <div className="BackgroundLayer">
       {effectiveBackground && (
-        <div className="BackgroundImage" style={bgStyle} />
+        <div
+          className={`battleMover ${styles.pan}`}
+          style={{
+            transform: `translate(${adjustedBgX}%, ${adjustedBgY}%) translate(${shake.x}px, ${shake.y}px)`,
+          }}
+        >
+          <img
+            src={effectiveBackground}
+            alt=""
+            draggable={false}
+            className={`battleMover ${styles.image} ${monochrome ? styles.monochrome : ""}`}
+            style={{
+              transform: `translate(${-adjustedBgX * zoom}%, ${-adjustedBgY * zoom}%) scale(${zoom})`,
+            }}
+          />
+        </div>
       )}
       {tvFlash && <div className="tvFlash" />}
     </div>

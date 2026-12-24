@@ -17,6 +17,7 @@ import {
   isWithinPickupRadius,
 } from "./helpers";
 import { runPetFetchStep, type PetFetchPhase } from "./petFetch";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export function useBattleLoot({
   playerX,
@@ -84,7 +85,7 @@ export function useBattleLoot({
   );
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (!isActiveRef.current || doneRef.current) return;
       if (isPausedRef.current) {
         lastTickRef.current = Date.now();
@@ -152,7 +153,7 @@ export function useBattleLoot({
       }
     }, TICK_MS);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     isPausedRef,
     playerXRef,

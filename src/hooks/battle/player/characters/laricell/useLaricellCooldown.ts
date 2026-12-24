@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { RefObject } from "react";
 
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
@@ -7,6 +7,8 @@ import {
   useCooldownPauseTick,
 } from "@/hooks/battle/utilities/useCooldowns";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 type Options = {
   isPausedRef: RefObject<boolean>;
@@ -35,7 +37,7 @@ export function useLaricellCooldown({
   cooldownReduction,
 }: Options): LaricellCooldown {
   const readyAtRef = useRef(0);
-  const [remaining, setRemaining] = useState(0);
+  const [remaining, setRemaining] = useEagerState(0);
   const cooldownReductionRef = useLatestRef(cooldownReduction);
   const cooldownTick = useCooldownPauseTick({ readyAtRef, isPausedRef });
 
@@ -45,19 +47,19 @@ export function useLaricellCooldown({
       readyAtRef.current = Date.now() + ms;
       setRemaining(ms / 1000);
     },
-    [cooldownReductionRef],
+    [cooldownReductionRef, setRemaining],
   );
 
   const isReady = useCallback(() => readyAtRef.current <= Date.now(), []);
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!cooldownTick()) return;
       const next = Math.max(0, (readyAtRef.current - Date.now()) / 1000);
       setRemaining((prev) => (prev === next ? prev : next));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, setRemaining]);
 
   return { readyAtRef, remaining, arm, isReady };
 }

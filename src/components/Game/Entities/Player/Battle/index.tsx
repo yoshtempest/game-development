@@ -201,13 +201,14 @@ export function PlayerBattle(props: PlayerBattleProps) {
         shadow={shadow}
       />
       <div
+        className="battleMover"
         style={{
           position: "absolute",
           width: scaledDimensions.width,
           height: scaledDimensions.height,
-          left: x * dimensions.scaleX,
-          top: y * dimensions.scaleY,
-          transform: "translate(-50%, -100%)",
+          left: 0,
+          top: 0,
+          transform: `translate(${x * dimensions.scaleX}px, ${y * dimensions.scaleY}px) translate(-50%, -100%)`,
           zIndex: 10,
           overflow: "visible",
         }}

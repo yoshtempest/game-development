@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 import { DOT_TICK_INTERVAL_MS } from "@/gameRules/battle/status/statusEffects";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Fogo da arena: a cada segundo tira `tickDamage` do jogador enquanto a
@@ -42,7 +43,7 @@ export function useArenaBurnTicks(params: {
 
   useEffect(() => {
     if (tickDamage <= 0) return;
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
       if (lethalProtectionRef?.current) return;
@@ -55,7 +56,7 @@ export function useArenaBurnTicks(params: {
         "burn",
       );
     }, DOT_TICK_INTERVAL_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     tickDamage,
     isEnding,

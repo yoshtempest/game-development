@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useLaricellCooldown } from "@/hooks/battle/player/characters/laricell/useLaricellCooldown";
@@ -16,6 +16,8 @@ import { getAbilityDamageType } from "@/data/characters/abilities";
 import { BabidiMachineGamaLaserConstants } from "@/data/characters/babidi";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { MachineGamaLaserApi, Props } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 const LASER_DAMAGE_KIND = getAbilityDamageType("machineGamaLaser");
 
@@ -52,7 +54,7 @@ export function useMachineGamaLaser({
   playSound,
 }: Props): MachineGamaLaserApi {
   const { stopSound } = useSoundEffects();
-  const [phase, setPhase] = useState<MachineGamaLaserBeam["phase"] | null>(
+  const [phase, setPhase] = useEagerState<MachineGamaLaserBeam["phase"] | null>(
     null,
   );
   const firing = phase !== null;
@@ -74,15 +76,7 @@ export function useMachineGamaLaser({
     arm(BabidiMachineGamaLaserConstants.COOLDOWN_MS);
     setPhase("starting");
     playSound("laser", true);
-  }, [
-    arm,
-    battleEndedRef,
-    freezeActionsUntilRef,
-    inControl,
-    isPausedRef,
-    isReady,
-    playSound,
-  ]);
+  }, [arm, battleEndedRef, freezeActionsUntilRef, inControl, isPausedRef, isReady, playSound, setPhase]);
 
   const aimLine = () =>
     getMachineGamaLaserLine(player, PLAYER_SIZE, [
@@ -167,7 +161,7 @@ export function useMachineGamaLaser({
     const { TICK_MS, DURATION_MS, TRANSITION_MS } =
       BabidiMachineGamaLaserConstants;
     let elapsed = 0;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (battleEndedRef.current) {
         stop();
         return;
@@ -189,10 +183,10 @@ export function useMachineGamaLaser({
     }, TICK_MS);
 
     return () => {
-      clearInterval(id);
+      clearGameInterval(id);
       stopSound("laser");
     };
-  }, [battleEndedRef, firing, inControl, isPausedRef, stopSound, strikeRef]);
+  }, [battleEndedRef, firing, inControl, isPausedRef, setPhase, stopSound, strikeRef]);
 
   return {
     beam:

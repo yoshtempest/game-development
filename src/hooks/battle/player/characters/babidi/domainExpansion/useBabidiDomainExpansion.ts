@@ -9,6 +9,7 @@ import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { usePausableTimers } from "@/hooks/battle/utilities/pausableTimers/usePausableTimers";
 
 import { useMachineGamaBoarding } from "./useMachineGamaBoarding";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export type MachineGamaState = {
   x: number;
@@ -180,12 +181,12 @@ export function useBabidiDomainExpansion({
     machineGama?.state === "exploding" || machineGama?.state === "shattered";
   useEffect(() => {
     if (!exploding || !airborne) return;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (isMenuOpenRef.current) return;
       const step = dismountRef.current * BabidiDomainConstants.DISMOUNT_STEP_PX;
       setPlayer((p) => ({ ...p, x: clampX(p.x + step) }));
     }, 30);
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [exploding, airborne, isMenuOpenRef, setPlayer]);
 
   const press = useCallback(() => {

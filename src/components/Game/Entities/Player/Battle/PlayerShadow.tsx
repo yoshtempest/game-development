@@ -25,13 +25,14 @@ export function PlayerShadow({
   return (
     <div
       aria-hidden
+      className="battleMover"
       style={{
         position: "absolute",
         width: scaledDimensions.width,
         height: scaledDimensions.height,
-        left: x * dimensions.scaleX,
-        top: groundY * dimensions.scaleY,
-        transform: "translate(-50%, -100%)",
+        left: 0,
+        top: 0,
+        transform: `translate(${x * dimensions.scaleX}px, ${groundY * dimensions.scaleY}px) translate(-50%, -100%)`,
         zIndex: 9,
         pointerEvents: "none",
       }}

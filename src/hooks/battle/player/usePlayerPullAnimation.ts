@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { THREE_HUNDRED_MS } from "@/data/ms";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 export function usePlayerPullAnimation(
   setPlayer: React.Dispatch<React.SetStateAction<Player>>,
   isMenuRef?: React.RefObject<boolean>,
 ) {
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isMenuRef?.current) return;
       setPlayer((p) => {
         if (p.pullStartTime === 0) return p;
@@ -22,6 +23,6 @@ export function usePlayerPullAnimation(
         return { ...p, x: currentX };
       });
     }, 16);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [setPlayer, isMenuRef]);
 }

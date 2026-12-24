@@ -7,6 +7,7 @@ import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import type { MachineGamaState } from "./useBabidiDomainExpansion";
+import { clearGameInterval, setGameInterval, type GameIntervalId } from "@/utils/gameTicker";
 
 const TICK_MS = 30;
 /** O Machine Gama entra por fora da tela, pela esquerda. */
@@ -56,11 +57,11 @@ export function useMachineGamaBoarding({
   playerSize,
 }: Props) {
   const boardingRef = useRef<Boarding | null>(null);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timerRef = useRef<GameIntervalId | null>(null);
   const playerRef = useLatestRef(player);
 
   const cancelBoarding = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
+    if (timerRef.current) clearGameInterval(timerRef.current);
     timerRef.current = null;
     boardingRef.current = null;
   }, []);
@@ -130,7 +131,7 @@ export function useMachineGamaBoarding({
   const startBoarding = useCallback(() => {
     cancelBoarding();
     boardingRef.current = { phase: "walking", gamaX: START_X, ms: 0 };
-    timerRef.current = setInterval(tick, TICK_MS);
+    timerRef.current = setGameInterval(tick, TICK_MS);
   }, [cancelBoarding, tick]);
 
   useEffect(() => cancelBoarding, [cancelBoarding]);

@@ -7,7 +7,6 @@ import {
 } from "react";
 import { usePlayerMovement } from "@/hooks/player/usePlayerMovement";
 import { useBattleMovement } from "@/hooks/battle/player/useMovement";
-import { useLatestRef } from "@/hooks/useLatestRef";
 import { EXPLORE_MOVE_INTERVAL } from "@/gameRules/movement/explore";
 import type { BlockedTile } from "@/gameRules/movement/explore";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
@@ -32,6 +31,8 @@ import {
 } from "./helpers";
 import { usePlayerMovementActions } from "./usePlayerMovementActions";
 import { usePlayerOperations } from "./usePlayerOperations";
+import { hasPoseChange } from "@/gameRules/battle/motionOnly";
+import { useEagerState } from "@/hooks/useEagerState";
 
 export {
   // eslint-disable-next-line react-refresh/only-export-components
@@ -46,7 +47,8 @@ export {
 export function PlayerProvider({ children }: { children: ReactNode }) {
   const { difficulty, setDifficulty } = useSettings();
 
-  const [player, setPlayer] = useState<Player>(createInitialPlayer);
+  const [player, setPlayer, playerRef] =
+    useEagerState<Player>(createInitialPlayer, hasPoseChange);
 
   const previousModeRef = useRef<PlayerMode>("explore");
   const battleTenacityRef = useRef(0);
@@ -57,7 +59,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   // `preAttack` (mesmo mecanismo do combo do ematron). O press marca aqui qual
   // desfecho este windup apresenta; o `usePlayerAnimation` lê e limpa.
   const natsukiPunchRef = useRef(false);
-  const playerRef = useLatestRef(player);
   const ematronComboMultiplierRef = ematronCombo.multiplierRef;
   const ematronComboActiveRef = ematronCombo.activeRef;
   const ematronComboAirActiveRef = ematronCombo.airActiveRef;

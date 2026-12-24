@@ -40,6 +40,8 @@ export const HEARD_DIALOGUES_KEY = "heard_npc_dialogues";
 export const SHOW_COMBO_ACTION_KEY = "showComboAction";
 export const SHOW_HIGHLIGHT_KEY = "showHighlight";
 export const SHOW_ABILITY_INTRO_KEY = "showAbilityIntro";
+/** Modo desempenho da batalha. É do aparelho, não do slot. */
+export const PERFORMANCE_MODE_KEY = "performance_mode";
 export const SHARED_XP_KEY = "sharedXp";
 /** Idioma escolhido no menu de config. Global ao aparelho, não por slot. */
 export const LANGUAGE_KEY = "game_language";

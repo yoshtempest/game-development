@@ -11,6 +11,8 @@ import {
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
 import { BabidiBombDropConstants } from "@/data/characters/babidi";
 import type { BabidiBombDropVisual } from "@/utils/types/character/babidi";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * "Energia Dimensional" do babidi: pose `upAttack`, portal aéreo sobre o
@@ -33,7 +35,7 @@ export function useBabidiBombDrop({
   cooldownReduction,
 }: Props): BabidiBombDropApi {
   const [visual, setVisual] = useState<BabidiBombDropVisual | null>(null);
-  const [remaining, setRemaining] = useState(0);
+  const [remaining, setRemaining] = useEagerState(0);
   const visualRef = useRef<BabidiBombDropVisual | null>(null);
   const readyAtRef = useRef(0);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -175,13 +177,14 @@ export function useBabidiBombDrop({
     usableRef,
     battleManaRef,
     cooldownReduction,
+    setRemaining,
     onUsedRef,
     clearTimers,
-    schedule,
     freezeActionsUntilRef,
     npc.x,
     npc.y,
     setPlayer,
+    schedule,
     commitVisual,
     shouldCancelRef,
     playSoundRef,
@@ -194,13 +197,13 @@ export function useBabidiBombDrop({
   });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!cooldownTick()) return;
       const next = Math.max(0, (readyAtRef.current - Date.now()) / 1000);
       setRemaining((prev) => (prev === next ? prev : next));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, setRemaining]);
 
   useEffect(() => {
     return () => clearTimers();

@@ -27,9 +27,13 @@ import { getTime } from "@/gameRules/battle/time";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
 import { atLeastMinDamage } from "@/gameRules/battle/damage/minDamage";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { keepIfUnchanged } from "@/gameRules/battle/mergeTick";
 
 export function useProjectile(
   projectiles: Projectile[],
+  /** Valor mais novo da lista, já com o que outros ticks do passo gravaram. */
+  projectilesRef: React.RefObject<Projectile[]>,
   setProjectiles: Dispatch<SetStateAction<Projectile[]>>,
   playerX: number,
   playerY: number,
@@ -186,12 +190,15 @@ export function useProjectile(
     [destroy, playerStateRef, resolveHit, setProjectiles, spawnDamage],
   );
 
+  // Só a presença entra nas deps: depender da lista recriaria o tick a cada
+  // passo de projétil.
+  const hasProjectiles = projectiles.length > 0;
+
   useEffect(() => {
     if (!enabled || isMenuOpen) return;
-    const count = projectiles.length;
-    if (count === 0) return;
+    if (!hasProjectiles) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       const misses: number[] = [];
       let stick = false;
 
@@ -201,7 +208,8 @@ export function useProjectile(
           ? playerProjectileRef.current
           : undefined;
 
-      const next = projectiles
+      const current = projectilesRef.current;
+      const next = current
         .map((p) => {
           // Regra de time da batalha: projétil congelado (hitstop, Killer
           // Queen, Expansão de Domínio, O Mais Honrado) não se move, não
@@ -287,12 +295,13 @@ export function useProjectile(
       if (stick) onStickRef.current?.();
       for (const x of misses) onMissRef.current?.(x);
 
-      setProjectiles(next);
+      setProjectiles(keepIfUnchanged(current, next));
     }, 20);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
-    projectiles,
+    hasProjectiles,
+    projectilesRef,
     setProjectiles,
     timeRef,
     onHitRef,

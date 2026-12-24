@@ -1,5 +1,4 @@
 import { useRef } from "react";
-import type { CSSProperties } from "react";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import { GAME_VIEWPORT_WIDTH_RATIO } from "@/data/grid";
 import { ProjectileConstants } from "@/data/projectile";
@@ -42,30 +41,5 @@ export function useBattleViewport({ background, cutsceneBackground }: Params) {
     battleScaleX,
     battleScaleY,
     effectiveBackground,
-  };
-}
-
-type BackgroundStyleParams = {
-  effectiveBackground?: string;
-  zoom: number;
-  adjustedBgX: number;
-  adjustedBgY: number;
-  shake: { x: number; y: number };
-};
-
-/** Estilo do fundo da cena combinando zoom, parallax e shake da câmera. */
-export function getBattleBackgroundStyle({
-  effectiveBackground,
-  zoom,
-  adjustedBgX,
-  adjustedBgY,
-  shake,
-}: BackgroundStyleParams): CSSProperties | undefined {
-  if (!effectiveBackground) return undefined;
-
-  return {
-    backgroundImage: `url(${effectiveBackground})`,
-    backgroundSize: `calc(150% * ${zoom})`,
-    backgroundPosition: `calc(${adjustedBgX}% + ${shake.x}px) calc(${adjustedBgY}% + ${shake.y}px)`,
   };
 }

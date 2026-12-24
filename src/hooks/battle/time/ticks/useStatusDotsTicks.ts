@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { DOT_TICK_INTERVAL_MS } from "@/gameRules/battle/status/statusEffects";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Ticks de DoT no player (sangramento, queimadura, veneno). O dano de cada
@@ -50,7 +51,7 @@ export function useStatusDotTicks(params: {
   } = params;
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isEnding.current || isMenuRef?.current || isPausedRef?.current)
         return;
       if (lethalProtectionRef?.current) return;
@@ -85,7 +86,7 @@ export function useStatusDotTicks(params: {
         );
       }
     }, DOT_TICK_INTERVAL_MS);
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     setPlayerHP,
     isEnding,

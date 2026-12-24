@@ -37,6 +37,8 @@ import {
   granReyCeroHits,
   type GranReyCeroEffect,
 } from "@/gameRules/battle/characters/marshadow/granReyCero";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /** Natureza do corte pelo registro de habilidades (o GameData e o hook concordam). */
 const GRAN_REY_CERO_DAMAGE_KIND = getAbilityDamageType("granReyCero");
@@ -95,7 +97,7 @@ export function useGranReyCero({
   const fadeTimers = usePausableTimers(isMenuOpen);
   const { showAbilityIntro } = useSettings();
   const [effect, setEffect] = useState<GranReyCeroEffect | null>(null);
-  const [remaining, setRemaining] = useState(0);
+  const [remaining, setRemaining] = useEagerState(0);
 
   const activeRef = useRef(false);
   const readyAtRef = useRef(0);
@@ -473,15 +475,16 @@ export function useGranReyCero({
       fireRef.current();
     }
   }, [
-    fireRef,
-    cooldownReductionRef,
-    freezeActionsUntilRef,
+    usableRef,
+    spendEnergyRef,
     onUsedRef,
+    cooldownReductionRef,
+    setRemaining,
     playSound,
     showAbilityIntro,
-    spendEnergyRef,
     startSpecialIntro,
-    usableRef,
+    freezeActionsUntilRef,
+    fireRef,
   ]);
 
   // Tick do cooldown restante do botão (20s). Com o menu de batalha aberto o
@@ -489,12 +492,12 @@ export function useGranReyCero({
   const cooldownTick = useCooldownPauseTick({ readyAtRef, isPausedRef });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!cooldownTick()) return;
       setRemaining(Math.max(0, (readyAtRef.current - Date.now()) / 1000));
     }, ABILITY_COOLDOWN_TICK_MS);
-    return () => clearInterval(id);
-  }, [cooldownTick]);
+    return () => clearGameInterval(id);
+  }, [cooldownTick, setRemaining]);
 
   useEffect(() => {
     return () => {

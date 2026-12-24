@@ -1,5 +1,5 @@
 import type { Props } from "./types";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
@@ -11,6 +11,8 @@ import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
 
 import type { BabidiMissileProjectile } from "@/utils/types/character/babidi";
 import type { BabidiTarget } from "@/utils/types/character/babidi";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 const SPEED_PER_TICK = 12;
 const HIT_RADIUS = 10;
@@ -33,7 +35,7 @@ export function useBabidiMissile({
   const { isMenuOpen } = useMenuPause();
   const playSoundRef = useLatestRef(playSound);
   const stopSoundRef = useLatestRef(stopSound);
-  const [missiles, setMissiles] = useState<BabidiMissileProjectile[]>([]);
+  const [missiles, setMissiles] = useEagerState<BabidiMissileProjectile[]>([]);
 
   const onProjectileHitRef = useLatestRef(onProjectileHit);
   const npcRef = useLatestRef(npc);
@@ -183,7 +185,7 @@ export function useBabidiMissile({
       setMissiles((prev) => [...prev, missile]);
       return true;
     },
-    [playerSizeRef, findNearestTarget, MAX_MISSILES, randomSpawn],
+    [playerSizeRef, setMissiles, findNearestTarget, MAX_MISSILES, randomSpawn],
   );
 
   /** Mísseis que saem direto da origem, sem portal (cabeça do Machine Gama). */
@@ -215,14 +217,14 @@ export function useBabidiMissile({
       }
       setMissiles((prev) => [...prev, ...newMissiles]);
     },
-    [findNearestTarget],
+    [findNearestTarget, setMissiles],
   );
 
   useEffect(() => {
     // Menu aberto: mísseis e explosões param onde estão.
     if (missiles.length === 0 || isMenuOpen) return;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       setMissiles((prev) => {
         const aliveSummons = summonsRef.current.filter(
           (s) => s.hp > 0 && !s.isDying,
@@ -347,7 +349,7 @@ export function useBabidiMissile({
       });
     }, TICK_MS);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     missiles.length,
     isMenuOpen,
@@ -361,6 +363,7 @@ export function useBabidiMissile({
     playSoundRef,
     stopSoundRef,
     playerSizeRef,
+    setMissiles,
   ]);
 
   return { missiles, fire, fireBurst };

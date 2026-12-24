@@ -15,6 +15,7 @@ import {
 } from "@/gameRules/battle/rewind";
 import { rollTimePolice } from "@/gameRules/battle/timePolice";
 import type { RewindSnapshot } from "@/utils/types/battle/rewind";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Passiva "Retrocesso Temporal": guarda snapshots da batalha e, na morte, volta
@@ -140,7 +141,7 @@ export function useRewind({
     rewindSnapshotsRef.current = [];
     rewindUsedRef.current = false;
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       const p = playerSnapshotRef.current;
       const n = npcSnapshotRef.current;
       const b = battleSnapshotRef.current;
@@ -171,7 +172,7 @@ export function useRewind({
       );
     }, REWIND_INTERVAL_MS);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     playerSnapshotRef,
     npcSnapshotRef,

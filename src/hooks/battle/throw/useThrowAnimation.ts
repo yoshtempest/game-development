@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { TWO_THOUSAND_MS } from "@/data/ms";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
@@ -18,7 +19,7 @@ export function useThrowAnimation({
 
   useEffect(() => {
     const timeouts: ReturnType<typeof setTimeout>[] = [];
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isMenuInternalRef.current) return;
       setPlayer((p) => {
         if (p.throwStartTime === 0) return p;
@@ -80,7 +81,7 @@ export function useThrowAnimation({
     }, 16);
 
     return () => {
-      clearInterval(interval);
+      clearGameInterval(interval);
       timeouts.forEach(clearTimeout);
     };
   }, [setPlayer, setIsThrown, isMenuRef]);

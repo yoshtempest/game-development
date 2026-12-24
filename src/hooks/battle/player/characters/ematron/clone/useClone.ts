@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
@@ -19,6 +19,8 @@ import {
 } from "@/data/characters/ematron";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import type { CloneProps } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 /**
  * Instância do Ematron: segurar o botão cria uma segunda cópia em silhueta que
@@ -44,9 +46,8 @@ export function useEmatronClone({
 }: CloneProps) {
   const { pushControls } = useGameControls();
 
-  const [cloneVisual, setCloneVisual] = useState<EmatronCloneVisual | null>(
-    null,
-  );
+  const [cloneVisual, setCloneVisual] =
+    useEagerState<EmatronCloneVisual | null>(null);
 
   const activeRef = useRef(false);
   const startXRef = useRef(player.x);
@@ -92,7 +93,7 @@ export function useEmatronClone({
     freezeActionsUntilRef.current = Date.now();
     resetTimeScaleRef.current();
     setCloneVisual(null);
-  }, [freezeActionsUntilRef, resetTimeScaleRef]);
+  }, [freezeActionsUntilRef, resetTimeScaleRef, setCloneVisual]);
 
   const cancelRef = useLatestRef(cancel);
 
@@ -146,6 +147,7 @@ export function useEmatronClone({
     obstaclesRef,
     playSoundRef,
     resetTimeScaleRef,
+    setCloneVisual,
     setPlayerRef,
   ]);
 
@@ -220,11 +222,12 @@ export function useEmatronClone({
     playSoundRef,
     playerRef,
     pushControlsRef,
+    setCloneVisual,
     setTimeScaleRef,
   ]);
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       if (!activeRef.current) return;
 
       if (shouldCancelRef.current()) {
@@ -263,7 +266,7 @@ export function useEmatronClone({
       setCloneVisual({ x: nx, y: ny, direction: dirRef.current });
     }, EMATRON_CLONE_MOVE_TICK_MS);
 
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [cancelRef, obstaclesRef, setCloneVisual, shouldCancelRef]);
 
   useEffect(() => {

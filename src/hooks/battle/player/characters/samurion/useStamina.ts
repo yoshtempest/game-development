@@ -13,6 +13,7 @@ import {
   SAMUEL_STAMINA_REGEN_PER_TICK,
   SAMUEL_STAMINA_TICK_MS,
 } from "@/data/characters/samurion/stamina";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   player: Player;
@@ -88,7 +89,7 @@ export function useSamuelStamina({
   useEffect(() => {
     if (!enabled) return;
     lastXRef.current = playerXRef.current;
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       const x = playerXRef.current;
       const distance = Math.abs(x - lastXRef.current);
       lastXRef.current = x;
@@ -108,7 +109,7 @@ export function useSamuelStamina({
       if (isStaminaStrike(playerStateRef.current)) return;
       mana?.restoreMana(SAMUEL_STAMINA_REGEN_PER_TICK);
     }, SAMUEL_STAMINA_TICK_MS);
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [
     enabled,
     battleManaRef,

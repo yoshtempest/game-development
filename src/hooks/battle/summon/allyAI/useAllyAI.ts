@@ -9,6 +9,8 @@ import { combatService } from "@/services/combat";
 import { atLeastMinDamage } from "@/gameRules/battle/damage/minDamage";
 
 import { applyHitstop, getTime, scaleCooldown } from "@/gameRules/battle/time";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { keepIfUnchanged, mergeSummonTick } from "@/gameRules/battle/mergeTick";
 
 type EnemyTarget = {
   id: string;
@@ -66,15 +68,10 @@ export function useAllyAI({
   useEffect(() => {
     // Sem allies em campo nem vale a pena montar a lista de alvos — e o
     // `compare` no fim evita que `[].map()` re-renderize a batalha 50×/s.
-    const apply = (
-      prev: SummonedNpc[],
-      map: (a: SummonedNpc) => SummonedNpc,
-    ) => {
-      const next = prev.map(map);
-      return next.every((a, i) => a === prev[i]) ? prev : next;
-    };
+    const apply = (prev: SummonedNpc[], map: (a: SummonedNpc) => SummonedNpc) =>
+      keepIfUnchanged(prev, prev.map(map));
 
-    const interval = setInterval(() => {
+    const interval = setGameInterval(() => {
       if (isPausedRef.current) return;
       if (isEndingRef.current) return;
       if (alliesRef.current.length === 0) return;
@@ -136,7 +133,8 @@ export function useAllyAI({
       // golpes na passada pura e aplica depois do commit.
       const attackEvents: { target: EnemyTarget; damage: number }[] = [];
 
-      const next = apply(alliesRef.current, (ally) => {
+      const base = alliesRef.current;
+      const next = apply(base, (ally) => {
         if (ally.isDying || ally.hp <= 0) return ally;
 
         // Regra de time: a classe decide, o ally é isento só se o efeito
@@ -177,12 +175,16 @@ export function useAllyAI({
           }
         }
 
-        return {
-          ...ally,
-          x: newX,
-          direction,
-          state: dist > 80 ? "walk" : "idle",
-        };
+        const state = dist > 80 ? "walk" : "idle";
+        if (
+          newX === ally.x &&
+          direction === ally.direction &&
+          state === ally.state
+        ) {
+          return ally;
+        }
+
+        return { ...ally, x: newX, direction, state };
       });
 
       for (const { target, damage } of attackEvents) {
@@ -204,10 +206,12 @@ export function useAllyAI({
         );
       }
 
-      setAlliesRef.current(next);
+      if (next !== base) {
+        setAlliesRef.current((prev) => mergeSummonTick(prev, base, next));
+      }
     }, 20);
 
-    return () => clearInterval(interval);
+    return () => clearGameInterval(interval);
   }, [
     isPausedRef,
     isEndingRef,

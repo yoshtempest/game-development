@@ -1,5 +1,5 @@
 import type { Props } from "./types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useMenuPauseShift } from "@/hooks/battle/utilities/useMenuPauseShift";
@@ -15,6 +15,8 @@ import {
   PUNCH_TARGET_JITTER,
 } from "@/data/characters/srGuaxinim/srGuaxinim";
 import type { OraPunch } from "@/utils/types/character/srGuaxinim";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
+import { useEagerState } from "@/hooks/useEagerState";
 
 export function useSrGuaxinimOraPunch({
   player,
@@ -25,7 +27,7 @@ export function useSrGuaxinimOraPunch({
   const { playSound } = useSoundEffects();
   const { isMenuOpen } = useMenuPause();
 
-  const [punches, setPunches] = useState<OraPunch[]>([]);
+  const [punches, setPunches] = useEagerState<OraPunch[]>([]);
   const punchesRef = useRef(punches);
   punchesRef.current = punches;
 
@@ -135,12 +137,13 @@ export function useSrGuaxinimOraPunch({
     if (!target.isMain) playSound("ORA");
     armFinalize();
   }, [
-    armFinalize,
-    getMultiplier,
     onPunchHitRef,
+    getMultiplier,
     player.x,
     player.y,
+    setPunches,
     playSound,
+    armFinalize,
   ]);
 
   const oraPress = useCallback(() => {
@@ -161,7 +164,7 @@ export function useSrGuaxinimOraPunch({
   // Movimento em direção ao alvo + vida de 1s + separação mínima de 50px.
   useEffect(() => {
     if (isMenuOpen) return;
-    const id = window.setInterval(() => {
+    const id = setGameInterval(() => {
       const now = Date.now();
       setPunches((prev) => {
         let changed = false;
@@ -213,8 +216,8 @@ export function useSrGuaxinimOraPunch({
       });
     }, PUNCH_MOVE_TICK_MS);
 
-    return () => clearInterval(id);
-  }, [isMenuOpen]);
+    return () => clearGameInterval(id);
+  }, [isMenuOpen, setPunches]);
 
   const punchesVisual = punches.map((p) => ({ id: p.id, x: p.x, y: p.y }));
 

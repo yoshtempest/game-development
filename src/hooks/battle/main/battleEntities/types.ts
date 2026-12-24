@@ -1,3 +1,4 @@
+import type { GameIntervalId } from "@/utils/gameTicker";
 import type { RefObject } from "react";
 import type { useBattleRefs } from "@/hooks/battle/utilities/useRefs";
 import type { useBattleStageSetup } from "@/hooks/battle/useBattleStageSetup";
@@ -59,7 +60,7 @@ export type BattleEntitiesProps = {
   fishingNet: { x: number; y: number } | null;
   fishingNetRef: RefObject<{ x: number; y: number } | null>;
   fishingNetTimerRef: RefObject<ReturnType<typeof setTimeout> | null>;
-  fishingNetPushTimerRef: RefObject<ReturnType<typeof setInterval> | null>;
+  fishingNetPushTimerRef: RefObject<GameIntervalId | null>;
   fishingNetReadyAtRef: RefObject<number>;
   setFishingNet: (net: { x: number; y: number } | null) => void;
   setFishingNetRemaining: (seconds: number) => void;

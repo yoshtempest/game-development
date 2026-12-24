@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ENERGY_FRAME_MS } from "@/data/sprites/energyFrames";
 
 import styles from "./styles.module.css";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 type Props = {
   /** Quadros da pasta `energy/` do personagem, na ordem da animação. */
@@ -18,11 +19,11 @@ export function EnergyFlow({ frames }: Props) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(
+    const timer = setGameInterval(
       () => setCurrent((frame) => (frame + 1) % frames.length),
       ENERGY_FRAME_MS,
     );
-    return () => clearInterval(timer);
+    return () => clearGameInterval(timer);
   }, [frames.length]);
 
   return (

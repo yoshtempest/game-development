@@ -7,6 +7,7 @@ import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { BombKartConstants } from "@/data/characters/srGuaxinim/bombKart";
 import type { BombKartVisual } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import type { BombKartApi, Props } from "./types";
+import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 /**
  * Carrinho-bomba do SrGuaxinim (#722): sai da frente dele, corre pelo chão na
@@ -95,7 +96,7 @@ export function useBombKart({
       setKart(next);
     };
 
-    const id = setInterval(() => {
+    const id = setGameInterval(() => {
       const current = kartRef.current;
       if (!current || isPausedRef.current) return;
 
@@ -126,7 +127,7 @@ export function useBombKart({
       update(outside ? null : { ...current, x });
     }, TICK_MS);
 
-    return () => clearInterval(id);
+    return () => clearGameInterval(id);
   }, [
     active,
     areaHitRef,
