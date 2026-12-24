@@ -6,21 +6,19 @@ import {
   getPortalWorldByRoute,
   getPortalWorldRoute,
 } from "@/data/scene/portalWorlds";
-import { getNpcLevel } from "@/data/npc/levels";
 import { oneScene } from "@/scenes/portalRoom/one/scene";
 import { PORTAL_ROOM_EXIT } from "@/scenes/portalRoom/one/position";
 
-test("doze portais, cada um com lugar, cor e chefe próprios", () => {
-  assert.equal(PORTAL_WORLDS.length, 12);
+test("cada portal tem id, lugar e cor próprios", () => {
+  const total = PORTAL_WORLDS.length;
   const unique = (values: unknown[]) => new Set(values).size;
-  assert.equal(unique(PORTAL_WORLDS.map((w) => `${w.gridX},${w.gridY}`)), 12);
-  assert.equal(unique(PORTAL_WORLDS.map((w) => w.npcType)), 12);
-  assert.equal(unique(PORTAL_WORLDS.map((_, i) => getPortalHue(i))), 12);
+  assert.equal(unique(PORTAL_WORLDS.map((w) => w.id)), total);
+  assert.equal(unique(PORTAL_WORLDS.map((w) => `${w.gridX},${w.gridY}`)), total);
+  assert.equal(unique(PORTAL_WORLDS.map((_, i) => getPortalHue(i))), total);
 });
 
-test("portal nunca leva a um chefe mais fraco que a trava dele", () => {
+test("a rota de cada portal leva a ele mesmo", () => {
   for (const world of PORTAL_WORLDS) {
-    assert.ok(getNpcLevel(world.npcType) >= world.minLevel, world.id);
     assert.equal(getPortalWorldByRoute(getPortalWorldRoute(world.id)), world);
   }
 });

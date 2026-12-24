@@ -11,7 +11,7 @@ type Props = {
 };
 
 /**
- * Tudo o que se vê na sala branca: a saída azul e os doze portais. É o portal
+ * Tudo o que se vê na sala branca: a saída azul e os portais. É o portal
  * do Babidi com a matiz girada, então não precisa de arte nova por mundo.
  */
 export function PortalRoomWorld({ playerLevel, tileSize }: Props) {
