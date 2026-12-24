@@ -1,23 +1,11 @@
 .button {
-  left: var(--size-26);
-  bottom: var(--vh-2);
-
+  composes: techButton from global;
   padding: var(--small) var(--medium);
-  height: 100%;
-
-  border: none;
-  border-radius: var(--smaller);
-
-  background: var(--white-15);
-  color: var(--text-color);
-
   font-size: var(--small);
-  cursor: pointer;
-
-  backdrop-filter: blur(var(--size-5));
 }
 
 .active {
-  outline: var(--size-2) solid var(--text-color);
-  outline-offset: var(--size-2);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8) !important;
+  border-color: var(--nav-panel-line) !important;
+  box-shadow: 0 0 var(--size-12) rgba(34, 211, 238, 0.6);
 }

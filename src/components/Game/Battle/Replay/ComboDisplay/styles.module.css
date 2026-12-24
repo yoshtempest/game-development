@@ -1,50 +1,7 @@
 .comboBox {
   position: absolute;
-  bottom: 0;
+  bottom: var(--vh-20);
   right: 0;
-  margin: 0 var(--size-128) var(--vh-20) 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   z-index: 50;
   pointer-events: none;
-}
-
-.comboHeader {
-  display: flex;
-  align-items: center;
-  gap: var(--fs-8);
-}
-
-.comboRank {
-  font-size: var(--fs-36);
-  font-weight: 900;
-  line-height: 1;
-}
-
-.comboCount {
-  font-size: var(--low-medium);
-  font-weight: bold;
-  color: var(--white);
-  margin-top: var(--size-2);
-}
-
-.comboProgOuter {
-  display: flex;
-  align-items: center;
-  gap: var(--size-4);
-  width: 100%;
-  margin-top: var(--size-4);
-}
-
-.comboProgFill {
-  flex: 1;
-  height: var(--size-5);
-  background: var(--orange-strong);
-}
-
-.comboNextLabel {
-  font-size: var(--fs-11);
-  font-weight: bold;
-  color: var(--white-60);
 }

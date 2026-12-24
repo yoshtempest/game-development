@@ -7,9 +7,11 @@
   width: var(--size-384);
   height: var(--vh-100);
   max-height: var(--vh-100);
-  opacity: 0.9;
-  border-left: var(--size-2) solid var(--text-color);
-  border-right: var(--size-2) solid var(--text-color);
+  opacity: 0.96;
+  border-left: var(--size-2) solid var(--nav-panel-line);
+  border-right: var(--size-2) solid var(--nav-panel-line);
+  border-radius: 0;
+  box-shadow: 0 0 var(--size-30) var(--nav-panel-glow);
   animation: modalScaleIn 0.5s ease-out;
 }
 
@@ -76,8 +78,6 @@
   padding: var(--fs-10) var(--size-32);
   font-size: var(--small);
   font-weight: 700;
-  border: none;
-  border-radius: var(--fs-8);
   color: var(--text-color);
   cursor: pointer;
   transition: opacity 0.2s;

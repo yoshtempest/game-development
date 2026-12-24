@@ -2,9 +2,14 @@
   position: relative;
   width: 8vw;
   height: 8vw;
-  border: 2px solid rgb(126, 126, 126);
+  border: 2px solid rgba(34, 211, 238, 0.55);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.12) 0%,
+    rgba(5, 15, 34, 0.7) 70%
+  );
+  box-shadow: 0 0 var(--size-12) var(--nav-panel-glow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +22,8 @@
   width: 3vw;
   height: 3vw;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
+  background: radial-gradient(circle at 35% 30%, #a5f3fc, #0ea5e9 55%, #0648b8);
+  box-shadow: 0 var(--size-2) var(--size-6) rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(var(--size-6));
   pointer-events: none;
   transition: transform 0.05s linear;
@@ -29,7 +35,7 @@
   height: 0;
   border: 0.8vw solid transparent;
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.35;
   transition: opacity 0.1s;
 }
 

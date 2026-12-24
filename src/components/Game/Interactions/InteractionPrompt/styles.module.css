@@ -10,17 +10,17 @@
 }
 
 .hint {
-  background: var(--overlay-75);
+  background: rgba(5, 15, 34, 0.9);
   color: var(--text-color);
   padding: var(--size-6) var(--small);
   border-radius: var(--size-4);
   font-size: var(--fs-14);
   white-space: nowrap;
-  border: var(--size-1) solid var(--white-20);
+  border: var(--size-1) solid var(--nav-panel-line);
 }
 
 @keyframes hintPulse {
   50% {
-    filter: brightness(3);
+    filter: brightness(1.5);
   }
 }

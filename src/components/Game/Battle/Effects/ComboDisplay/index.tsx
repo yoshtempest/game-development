@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import type { AnimationEvent } from "react";
+import { ComboCard } from "./ComboCard";
 import styles from "./styles.module.css";
 import type { ComboRank } from "@/utils/types/battle/combo";
 import { ONE_THOUSAND_MS } from "@/data/ms";
@@ -8,18 +10,6 @@ type Props = {
   rank: ComboRank;
   progress: number;
   nextRank: ComboRank | null;
-};
-
-const RANK_CLASS: Record<ComboRank, string> = {
-  F: styles.rankF!,
-  E: styles.rankE!,
-  D: styles.rankD!,
-  C: styles.rankC!,
-  B: styles.rankB!,
-  A: styles.rankA!,
-  S: styles.rankS!,
-  "S+": styles.rankSplus!,
-  SS: styles.rankSS!,
 };
 
 type Phase = "visible" | "exiting" | "hidden";
@@ -59,8 +49,9 @@ export function ComboDisplay({ count, rank, progress, nextRank }: Props) {
 
   const exiting = phase === "exiting";
 
-  function handleAnimationEnd() {
-    if (exiting) {
+  function handleAnimationEnd(event: AnimationEvent) {
+    // O impacto do número também borbulha até aqui.
+    if (exiting && event.target === event.currentTarget) {
       setPhase((prev) => (prev === "exiting" ? "hidden" : prev));
     }
   }
@@ -71,21 +62,12 @@ export function ComboDisplay({ count, rank, progress, nextRank }: Props) {
         className={`${styles.container} ${exiting ? styles.exiting : ""}`}
         onAnimationEnd={handleAnimationEnd}
       >
-        <div className={styles.header}>
-          <div className={`${styles.rank} ${RANK_CLASS[rank]}`}>{rank}</div>
-          <div className={styles.count}>{count}</div>
-        </div>
-        {nextRank && (
-          <div className={styles.progressBar}>
-            <div className={styles.progressTrack}>
-              <div
-                className={styles.progressFill}
-                style={{ width: `${progress * 100}%` }}
-              />
-            </div>
-            <span className={styles.nextLabel}>{nextRank}</span>
-          </div>
-        )}
+        <ComboCard
+          count={count}
+          rank={rank}
+          progress={progress}
+          nextRank={nextRank}
+        />
       </div>
     </div>
   );

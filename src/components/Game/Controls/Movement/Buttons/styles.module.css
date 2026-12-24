@@ -39,11 +39,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--overlay-45);
+  background: linear-gradient(180deg, #12305cd9, #071429d9);
   border-radius: var(--vw-1-2);
   padding: 0;
   cursor: pointer;
-  border: 1px solid white;
+  border: var(--size-1) solid rgba(34, 211, 238, 0.6);
+  color: var(--text-color);
 }
 
 @media (orientation: portrait) {
@@ -59,6 +60,6 @@
 
 .movement button:active,
 .movement button.pressed {
-  background: var(--white-35);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
   transform: scale(0.9);
 }

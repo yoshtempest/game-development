@@ -262,20 +262,19 @@ export function BattleWorld({
         />
 
         {vastolordActive && (
-          <>
-            <VastolordTimer remainingMs={vastolordRemainingMs} />
-            {transformationFrame != null && (
-              <SkipAnimationButton
-                onSkip={skipVastolordTransform}
-                label="transformação Vastolord"
-              />
-            )}
-          </>
-        )}
-        {honoredSequence && (
-          <SkipAnimationButton onSkip={skipHonoredOne} label="O mais honrado" />
+          <VastolordTimer remainingMs={vastolordRemainingMs} />
         )}
       </GameMap>
+      {/* Fora do mapa: dentro dele a câmera empurrava o botão para fora da tela. */}
+      {vastolordActive && transformationFrame != null && (
+        <SkipAnimationButton
+          onSkip={skipVastolordTransform}
+          label="transformação"
+        />
+      )}
+      {honoredSequence && (
+        <SkipAnimationButton onSkip={skipHonoredOne} label="O mais honrado" />
+      )}
     </div>
   );
 }

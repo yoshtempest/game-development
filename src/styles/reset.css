@@ -35,10 +35,16 @@ body {
 }
 
 button {
-  background-color: var(--primary-color);
-  border: var(--size-1) solid var(--surface-dark);
+  background-color: #0d2143;
+  border: var(--size-1) solid var(--nav-panel-line-soft);
   color: var(--text-color);
   cursor: pointer;
+}
+
+/* Sem especificidade (`:where`): qualquer componente com foco próprio ganha. */
+:where(button:focus-visible) {
+  outline: var(--size-2) solid var(--nav-panel-line);
+  outline-offset: var(--size-2);
 }
 
 h1 {

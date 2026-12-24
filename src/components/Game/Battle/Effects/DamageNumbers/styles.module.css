@@ -1,7 +1,9 @@
 .number {
   position: absolute;
   translate: 0%;
-  font-weight: bold;
+  font-weight: 900;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
   font-size: var(--low-medium);
   pointer-events: none;
   text-shadow:

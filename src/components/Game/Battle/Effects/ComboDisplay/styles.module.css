@@ -1,6 +1,6 @@
 @keyframes comboSlideFromRight {
   from {
-    transform: translateX(100%);
+    transform: translateX(110%);
   }
   to {
     transform: translateX(0);
@@ -12,113 +12,176 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(100%);
+    transform: translateX(110%);
+  }
+}
+
+@keyframes comboHit {
+  0% {
+    transform: scale(1.55);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes comboRankUp {
+  0% {
+    transform: scale(2.2) rotate(-12deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
 .container {
   position: absolute;
   bottom: var(--vh-38);
-  right: var(--size-26);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  right: 0;
   z-index: 50;
   pointer-events: none;
   user-select: none;
-  animation: comboSlideFromRight 0.3s ease-out;
+  animation: comboSlideFromRight 0.2s ease-out;
 }
 
 .container.exiting {
   animation: comboSlideToRight 0.3s ease-in forwards;
 }
 
+/* A faixa some para a esquerda: dá leitura ao texto sem tapar a luta. */
+.card {
+  --rank-color: var(--white);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4);
+  min-width: var(--size-166);
+  padding: var(--size-8) var(--size-16) var(--size-8) var(--size-40);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(5, 15, 34, 0.78) 45%,
+    rgba(5, 15, 34, 0.92) 100%
+  );
+  border-right: var(--size-4) solid var(--rank-color);
+}
+
 .header {
   display: flex;
   align-items: center;
-  gap: var(--fs-8);
+  justify-content: flex-end;
+  gap: var(--size-12);
 }
 
 .rank {
   font-size: var(--fs-42);
   font-weight: 900;
+  font-style: italic;
   line-height: 1;
-  transition: color 0.3s;
+  letter-spacing: -0.04em;
+  color: var(--rank-color);
+  text-shadow:
+    0 var(--size-2) 0 rgba(0, 0, 0, 0.85),
+    0 0 var(--size-16) color-mix(in srgb, var(--rank-color) 70%, transparent);
+  animation: comboRankUp 0.3s ease-out;
+}
+
+.hits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .count {
-  font-size: var(--low-medium);
-  font-weight: bold;
-  color: var(--text-color);
-  margin-top: var(--size-2);
+  font-size: var(--fs-28);
+  font-weight: 900;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--white);
+  text-shadow: 0 var(--size-2) 0 rgba(0, 0, 0, 0.85);
+  transform-origin: right center;
+  animation: comboHit 0.18s ease-out;
+}
+
+.label {
+  font-size: var(--fs-11);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #a5e8f5;
 }
 
 .progressBar {
   display: flex;
   align-items: center;
   gap: var(--size-6);
-  margin-top: var(--size-4);
-  width: 100%;
 }
 
 .progressTrack {
   flex: 1;
   height: var(--size-6);
-  background: var(--white-20);
   overflow: hidden;
+  transform: skewX(-24deg);
+  background: rgba(255, 255, 255, 0.16);
+  border: var(--size-1) solid rgba(0, 0, 0, 0.6);
 }
 
 .progressFill {
   height: 100%;
-  background: var(--orange-strong);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--white), var(--rank-color) 60%);
+  transition: width 0.2s ease;
 }
 
 .nextLabel {
-  font-size: var(--fs-11);
-  font-weight: bold;
-  color: var(--white-60);
+  font-size: var(--fs-13);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--white);
 }
 
 .rankF {
-  color: var(--text-muted);
+  --rank-color: #a3aebf;
 }
 
 .rankE {
-  color: var(--olive);
+  --rank-color: #a3c93a;
 }
 
 .rankD {
-  color: var(--bronze);
+  --rank-color: #e09a55;
 }
 
 .rankC {
-  color: var(--c-c0c0c0);
+  --rank-color: #dfe7f2;
 }
 
 .rankB {
-  color: var(--gold);
+  --rank-color: var(--gold);
 }
 
 .rankA {
-  color: var(--orange-strong);
+  --rank-color: #ff8a3d;
 }
 
 .rankS {
-  color: var(--number-crit);
+  --rank-color: #ff3b62;
 }
 
 .rankSplus {
-  color: var(--combo-magenta);
+  --rank-color: #ff5cf4;
 }
 
 .rankSS {
-  color: var(--cyan-bright);
+  --rank-color: var(--cyan-bright);
 }
 
 @media (orientation: portrait) {
   .container {
     bottom: 38vw;
-    right: 2vh;
   }
 }

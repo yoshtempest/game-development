@@ -128,7 +128,7 @@ export default function Tutorial() {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={nameInput.submit}
               >
-                <SendHorizontal color="black" />
+                <SendHorizontal color="var(--nav-panel-line)" />
               </button>
             </div>
           </div>

@@ -14,14 +14,13 @@
 }
 
 .button {
+  composes: techButton from global;
   display: flex;
   width: var(--size-46);
   height: var(--size-46);
   font-size: var(--fs-120vw);
-  border-radius: 5px;
-  font-weight: bold;
+  border-radius: var(--size-10);
   align-items: center;
-  border: 1px solid rgb(126, 126, 126);
   justify-content: center;
   touch-action: manipulation;
   user-select: none;
@@ -32,7 +31,7 @@
 }
 
 .button:active {
-  background: var(--white-35);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
   transform: scale(0.9);
 }
 
@@ -42,6 +41,7 @@
 }
 
 .open {
+  composes: techButton from global;
   display: flex;
   width: var(--size-46);
   height: var(--vw-1-2);
@@ -49,11 +49,10 @@
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  border: 1px solid rgb(126, 126, 126);
 }
 
 .open:active {
-  background: var(--white-35);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
   transform: scale(0.9);
 }
 

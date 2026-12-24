@@ -1,0 +1,47 @@
+/*
+ * Botão tech: o mesmo painel azul com moldura ciano da navbar e da HUD.
+ * Componente reaproveita com `composes: techButton from global` no CSS module
+ * e só declara o que muda. A cor de destaque vem de `--btn-accent`.
+ */
+.techButton {
+  --btn-accent: var(--nav-panel-line);
+
+  background: linear-gradient(180deg, #12305c 0%, #0a1c3a 55%, #071429 100%);
+  border: var(--size-1) solid color-mix(in srgb, var(--btn-accent) 60%, transparent);
+  border-radius: var(--size-6);
+  box-shadow:
+    inset 0 var(--size-1) 0 rgba(255, 255, 255, 0.14),
+    0 var(--size-2) var(--size-6) rgba(0, 0, 0, 0.45);
+  color: var(--text-color);
+  font-weight: 700;
+  text-shadow: 0 var(--size-1) var(--size-2) rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.techButton:hover:not(:disabled) {
+  border-color: var(--btn-accent);
+  filter: brightness(1.2);
+}
+
+.techButton:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.techButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Opção escolhida pelo teclado: acesa como a aba ativa do menu. */
+.techButtonSelected {
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
+  border-color: var(--btn-accent);
+  box-shadow:
+    inset 0 var(--size-1) 0 rgba(255, 255, 255, 0.35),
+    0 0 var(--size-12) rgba(34, 211, 238, 0.6);
+}

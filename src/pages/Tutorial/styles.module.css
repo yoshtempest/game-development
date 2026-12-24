@@ -10,13 +10,13 @@
 }
 
 .relative input {
-  background-color: var(--text-color);
+  background-color: #030c1c;
   width: var(--size-384);
   height: var(--vh-6);
   padding: var(--fs-8);
   border-radius: var(--size-6);
-  border: none;
-  color: var(--surface-dark);
+  border: var(--size-2) solid var(--nav-panel-line);
+  color: var(--text-color);
   font-weight: bold;
   font-size: var(--small);
 }

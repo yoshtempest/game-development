@@ -2,6 +2,11 @@
    de `--ability-accent` (inline); sem ele, cai no accent do tema. */
 .button {
   border: var(--size-2) solid var(--ability-accent, var(--accent-60));
+  background-color: color-mix(
+    in srgb,
+    var(--ability-accent, var(--accent-60)) 25%,
+    #0a1424
+  );
   animation: abilityGlow 1.5s ease-in-out infinite;
 }
 

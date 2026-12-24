@@ -5,8 +5,13 @@
 }
 
 .box {
-  background: var(--primary-color);
-  border: var(--size-2) solid var(--background-color);
+  background: linear-gradient(
+    155deg,
+    var(--nav-panel-top) 0%,
+    var(--nav-panel-deep) 100%
+  );
+  border: var(--size-2) solid var(--nav-panel-line);
+  box-shadow: 0 0 var(--size-20) var(--nav-panel-glow);
   border-radius: var(--size-4);
   padding: var(--medium);
   min-width: var(--size-260);
@@ -31,16 +36,20 @@
   margin: var(--size-025r) 0;
   cursor: pointer;
   font-size: var(--small);
-  border-radius: var(--size-2);
+  border: var(--size-1) solid rgba(34, 211, 238, 0.2);
+  border-radius: var(--size-4);
+  background: rgba(13, 30, 58, 0.85);
   transition: background 0.15s;
 }
 
 /* Feedback de ponteiro: o botão físico não tem hover, o mouse precisa. */
 .option:hover {
-  background: color-mix(in srgb, var(--accent-color, var(--border-medium)) 45%, transparent);
+  background: rgba(18, 52, 96, 0.95);
 }
 
 .optionSelected {
-  background: var(--accent-color, var(--border-medium));
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
+  border-color: var(--nav-panel-line);
   color: var(--text-color);
+  font-weight: 700;
 }

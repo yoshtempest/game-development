@@ -1,28 +1,14 @@
 .skipButton {
+  composes: techButton from global;
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
-  gap: var(--size-4);
-  padding: var(--size-6) var(--size-12);
+  gap: var(--size-8);
+  padding: var(--size-8) var(--size-16);
   font-size: var(--fs-16);
-  position: fixed;
-  width: 10%;
-  left: 30%;
-  top: 10%;
-  align-self: center;
-  font-weight: bold;
-  color: var(--black);
-  background: var(--accent-color);
-  border: var(--size-2) solid var(--background-color);
-  border-radius: var(--size-6);
-  cursor: pointer;
-  animation: pulse 1.5s ease-in-out infinite;
-  z-index: 1000;
-}
-
-.skipButton:hover {
-  transform: scale(1.05);
-}
-
-.skipButton:active {
-  transform: scale(0.98);
+  white-space: nowrap;
 }

@@ -15,7 +15,12 @@
 }
 
 .talking {
-  background-color: var(--primary-color);
+  background: linear-gradient(
+    155deg,
+    var(--nav-panel-top) 0%,
+    #08172f 45%,
+    var(--nav-panel-deep) 100%
+  );
   width: 100%;
   min-width: 0;
   padding: 0% 1%;
@@ -26,10 +31,10 @@
   bottom: 0;
   z-index: 999;
   border: var(--size-1) solid var(--background-color);
-  opacity: 0.9;
-  border-top: var(--size-2) solid var(--text-color);
-  border-bottom: var(--size-2) solid var(--text-color);
-  border-radius: var(--size-2);
+  opacity: 0.95;
+  border-top: var(--size-2) solid var(--nav-panel-line);
+  border-bottom: var(--size-2) solid var(--nav-panel-line);
+  border-radius: var(--size-4);
   overflow-wrap: break-word;
   position: relative;
   cursor: pointer;
@@ -38,6 +43,7 @@
 .talking h1 {
   margin: 0.5vw;
   font-size: var(--low-medium);
+  color: #67e8f9;
 }
 
 .talking h2 {
@@ -53,8 +59,8 @@
   right: 12px;
   width: 16px;
   height: 16px;
-  background-color: #ffffff;
-  border-radius: 2px;
+  background-color: var(--nav-panel-line);
+  clip-path: polygon(0 20%, 100% 20%, 50% 90%);
   animation: talkingNextHint 300ms infinite;
 }
 

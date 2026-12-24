@@ -110,3 +110,16 @@
 
   pointer-events: none;
 }
+
+/* Nome no lugar da arte que ainda não existe. */
+.artFallback {
+  /* Invade o respiro do botão: o nome precisa da largura toda do círculo. */
+  margin: 0 calc(-1 * var(--size-10));
+  font-family: var(--font-primary);
+  font-size: var(--fs-10);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+  text-shadow: 0 var(--size-1) var(--size-2) var(--black);
+  pointer-events: none;
+}

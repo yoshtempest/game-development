@@ -151,8 +151,9 @@
   font-size: var(--fs-120);
   font-weight: 700;
   color: var(--text-color);
-  background: linear-gradient(135deg, #121b31, #1e2d4f);
-  border: var(--size-2) solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
+  border: var(--size-2) solid var(--nav-panel-line);
+  box-shadow: 0 0 var(--size-20) var(--nav-panel-glow);
   border-radius: var(--smaller);
   cursor: pointer;
   transition: all 0.25s;
@@ -161,8 +162,8 @@
 }
 
 .ctaButton:hover {
-  background: linear-gradient(135deg, #1e2d4f, #2a3d6b);
-  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, #38bdf8, #0b5ed7);
+  border-color: var(--white);
   transform: translateY(calc(-1 * var(--size-2)));
   box-shadow: 0 var(--fs-8) var(--size-30) rgba(18, 27, 49, 0.6);
 }
@@ -241,6 +242,12 @@
   background-repeat: no-repeat;
 
   backdrop-filter: blur(var(--size-5));
+  /* Brilho em cima e sombra embaixo: o círculo lê como botão, não como adesivo. */
+  box-shadow:
+    inset 0 var(--size-2) var(--size-3) rgba(255, 255, 255, 0.35),
+    inset 0 calc(-1 * var(--size-6)) var(--size-10) rgba(0, 0, 0, 0.55),
+    0 var(--size-2) var(--size-8) rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s ease;
   z-index: 19;
   width: 6vw;
   height: 6vw;
@@ -249,6 +256,18 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   counter-increment: ability-slot;
+}
+
+@media (orientation: portrait) {
+  /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
+  .abilityButton {
+    width: 6vh;
+    height: 6vh;
+  }
+}
+
+.abilityButton:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .abilityButton:disabled {

@@ -4,7 +4,8 @@
   flex-direction: row;
   align-items: center;
   gap: var(--size-6);
-  bottom: var(--vh-3);
+  /* Acima da barra de habilidades: embaixo ele tapava os botões. */
+  bottom: var(--vh-20);
   right: var(--size-192);
   background: var(--overlay-60);
   padding: var(--size-6) var(--smaller);
@@ -27,7 +28,7 @@
 
 @media (orientation: portrait) {
   .container {
-    bottom: 3vw;
+    bottom: 20vw;
     right: 15vh;
   }
 }

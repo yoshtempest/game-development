@@ -29,9 +29,9 @@
   min-width: var(--size-320);
   max-width: var(--size-560);
   padding: var(--size-10) var(--size-60);
-  background: var(--overlay-85);
-  border: var(--size-2) solid var(--white-15);
-  border-radius: var(--fs-16);
+  background: linear-gradient(155deg, var(--nav-panel-top), var(--nav-panel-deep));
+  border: var(--size-2) solid var(--nav-panel-line-soft);
+  border-radius: var(--size-8);
   box-shadow: 0 var(--size-4) var(--size-16) var(--overlay-50);
   cursor: pointer;
   pointer-events: auto;

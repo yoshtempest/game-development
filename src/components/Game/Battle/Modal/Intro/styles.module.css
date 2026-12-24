@@ -136,22 +136,14 @@
 }
 
 .skip {
+  composes: techButton from global;
   position: fixed;
   right: var(--size-26);
   bottom: var(--vh-2);
 
   padding: var(--small) var(--medium);
 
-  border: none;
-  border-radius: var(--smaller);
-
-  background: var(--white-15);
-  color: var(--text-color);
-
   font-size: var(--small);
-  cursor: pointer;
-
-  backdrop-filter: blur(var(--size-5));
 }
 
 .fleeContainer {

@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100dvh;
-  background: #0a0a0a;
+  background: radial-gradient(ellipse at 50% 30%, #0c2a52 0%, #050f22 55%, #03070f 100%);
 }
 
 .authForm {
@@ -13,8 +13,9 @@
   width: 100%;
   max-width: var(--size-360);
   padding: var(--size-32);
-  background: var(--surface-primary);
-  border: var(--size-1) solid var(--border-default);
+  background: linear-gradient(155deg, var(--nav-panel-top), var(--nav-panel-deep));
+  border: var(--size-2) solid var(--nav-panel-line);
+  box-shadow: 0 0 var(--size-30) var(--nav-panel-glow);
   border-radius: var(--fs-8);
 }
 
@@ -37,15 +38,15 @@
   padding: var(--fs-10) var(--smaller);
   font-size: var(--small);
   color: #e0e0e0;
-  background: #0f0f23;
-  border: var(--size-1) solid var(--border-default);
+  background: #030c1c;
+  border: var(--size-1) solid var(--nav-panel-line-soft);
   border-radius: var(--size-4);
   outline: none;
   transition: border-color 0.2s;
 }
 
 .authInput:focus {
-  border-color: var(--text-hint);
+  border-color: var(--nav-panel-line);
 }
 
 .authButton {
@@ -53,15 +54,15 @@
   font-size: var(--small);
   font-weight: 600;
   color: var(--text-color);
-  background: #3a3a5c;
-  border: none;
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
+  border: var(--size-1) solid var(--nav-panel-line);
   border-radius: var(--size-4);
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .authButton:hover:not(:disabled) {
-  background: #4a4a7c;
+  background: linear-gradient(180deg, #38bdf8, #0b5ed7);
 }
 
 .authButton:disabled {
@@ -87,7 +88,7 @@
 }
 
 .authLink a {
-  color: #7b9fff;
+  color: #67e8f9;
   text-decoration: none;
 }
 

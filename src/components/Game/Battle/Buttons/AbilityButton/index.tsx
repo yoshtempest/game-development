@@ -2,10 +2,12 @@ import type { Props } from "./types";
 import { CooldownOverlay } from "@/components/Game/Battle/Overlay/Cooldown";
 import { ReadyBurst } from "./ReadyBurst";
 import { useCooldownReturn } from "./useCooldownReturn";
+import { useMissingArt } from "./useMissingArt";
 import { getBaseClasses, getButtonStyle } from "./helpers";
 import { AbilityButtonCombo } from "./AbilityButtonCombo";
 import { AbilityButtonHold } from "./AbilityButtonHold";
 import { CooldownBadge, CostBadge, CountBadges } from "./parts";
+import styles from "./styles.module.css";
 
 /**
  * Botão base unificado para todas as habilidades de batalha.
@@ -78,6 +80,13 @@ export function AbilityButton({
     accent,
     background,
   });
+  const missingArt = useMissingArt(inlineStyle.backgroundImage);
+  // O nome abre a descrição ("Avalanche: arremessa…"); quem já escreve algo
+  // por `renderExtra` não precisa dele.
+  const artFallback =
+    missingArt && !renderExtra && !cooldown.cooling
+      ? (label ?? name ?? title?.split(/[:(]/)[0]?.trim())
+      : undefined;
   const charges = extraProps?.charges as number | undefined;
 
   if (type === "hold") {
@@ -123,6 +132,7 @@ export function AbilityButton({
     >
       {cooldown.cooling && <CooldownOverlay progress={cooldown.progress} />}
       {cooldown.flash && <ReadyBurst />}
+      {artFallback && <span className={styles.artFallback}>{artFallback}</span>}
       {renderExtra?.beforeLabel}
       <CountBadges
         showCount={type === "count"}

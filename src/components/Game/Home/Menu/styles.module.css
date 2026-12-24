@@ -9,13 +9,9 @@
 }
 
 .option {
+  composes: techButton from global;
   padding: var(--size-6) var(--size-12);
-  border: 1px solid transparent;
-  border-radius: var(--size-6);
-  background: rgba(0, 0, 0, 0.55);
-  color: var(--text-color);
   font-size: var(--fs-20);
-  cursor: pointer;
 }
 
 .option small {
@@ -25,8 +21,7 @@
 }
 
 .selected {
-  border-color: var(--secondary-color);
-  color: var(--secondary-color);
+  composes: techButtonSelected from global;
 }
 
 /* A seta existe para a seleção não depender só da cor. */

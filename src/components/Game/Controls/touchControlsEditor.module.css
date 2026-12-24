@@ -10,8 +10,8 @@
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(155deg, var(--nav-panel-top), var(--nav-panel-deep));
+  border: 1px solid var(--nav-panel-line);
   color: white;
   border-radius: 10px;
   padding: 10px 14px;
@@ -42,15 +42,11 @@
 }
 
 .button {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
-  border-radius: 8px;
+  composes: techButton from global;
   padding: 6px 10px;
   font: inherit;
-  cursor: pointer;
 }
 
 .primary {
-  background: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #0ea5e9, #0648b8);
 }

@@ -8,9 +8,11 @@
   width: var(--size-384);
   height: var(--vh-100);
   max-height: var(--vh-100);
-  opacity: 0.9;
-  border-left: var(--size-2) solid var(--text-color);
-  border-right: var(--size-2) solid var(--text-color);
+  opacity: 0.96;
+  border-left: var(--size-2) solid var(--nav-panel-line);
+  border-right: var(--size-2) solid var(--nav-panel-line);
+  border-radius: 0;
+  box-shadow: 0 0 var(--size-30) var(--nav-panel-glow);
   animation: modalScaleIn 0.5s ease-out;
 }
 
@@ -78,6 +80,8 @@
 }
 
 .active {
-  outline: var(--size-2) solid var(--text-color);
-  outline-offset: var(--size-2);
+  /* `.modal button` é mais específico que a classe do módulo. */
+  background: linear-gradient(180deg, #0ea5e9, #0648b8) !important;
+  border-color: var(--nav-panel-line) !important;
+  box-shadow: 0 0 var(--size-12) rgba(34, 211, 238, 0.6);
 }
