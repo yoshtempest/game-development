@@ -625,6 +625,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     atomicRemaining,
     laricell,
     bombKart,
+    airBubble,
     bankai,
   } = useCombatAbilities({
     core,
@@ -886,6 +887,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     activeAbilityPress: openActiveAbility,
     laricell,
     bombKart,
+    airBubble,
     kartDomain,
     activeAbilityUsable: activeAbilityRemaining <= 0,
     activeAbilityRemaining,

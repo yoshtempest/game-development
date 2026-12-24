@@ -64,6 +64,7 @@ type Deps = {
   fishingNet: EntitiesProps["fishingNet"];
   laricellVisual: EntitiesProps["laricellVisual"];
   bombKartVisual: EntitiesProps["bombKartVisual"];
+  airBubbleVisual: EntitiesProps["airBubbleVisual"];
   domainKarts: EntitiesProps["domainKarts"];
   mageVisual: EntitiesProps["mageVisual"];
   yraVisual: EntitiesProps["yraVisual"];
@@ -147,6 +148,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     fishingNet,
     laricellVisual,
     bombKartVisual,
+    airBubbleVisual,
     domainKarts,
     mageVisual,
     yraVisual,
@@ -227,6 +229,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       fishingNet,
       laricellVisual: laricellVisual,
       bombKartVisual,
+      airBubbleVisual,
       domainKarts,
       mageVisual,
       yraVisual,
@@ -304,6 +307,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       fishingNet,
       laricellVisual,
       bombKartVisual,
+      airBubbleVisual,
       domainKarts,
       mageVisual,
       yraVisual,

@@ -2,6 +2,7 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIntro";
 import { useBattleDamage } from "@/hooks/battle/main/battleDamage/useBattleDamage";
 import { useKartDomain } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
+import { useAirBubble } from "@/hooks/battle/player/characters/srGuaxinim/airBubble/useAirBubble";
 import { useBombKart } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/useBombKart";
 import { useLaricellAbilities } from "@/hooks/battle/player/characters/laricell/useLaricellAbilities";
 import { useEmatronClone } from "@/hooks/battle/player/characters/ematron/clone/useClone";
@@ -78,7 +79,7 @@ export function useCombatAbilities({
     bankaiActiveRef,
   } = props;
 
-  const bombKart = useBombKart({
+  const srGuaxinimBombProps = {
     player,
     npc,
     summons,
@@ -90,7 +91,9 @@ export function useCombatAbilities({
     disabledRef: cloneDisabledRef,
     battleEndedRef: battle.isEnding,
     areaHit: handleAbilityAreaHit,
-  });
+  };
+  const bombKart = useBombKart(srGuaxinimBombProps);
+  const airBubble = useAirBubble(srGuaxinimBombProps);
 
   // Expansão de Domínio do srGuaxinim: carrinhos-bomba dos dois lados.
   const kartDomain = useKartDomain({
@@ -327,6 +330,7 @@ export function useCombatAbilities({
     atomicRemaining,
     laricell,
     bombKart,
+    airBubble,
     bankai,
   };
 }

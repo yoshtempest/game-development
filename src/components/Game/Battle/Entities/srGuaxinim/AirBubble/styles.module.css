@@ -1,0 +1,47 @@
+.bubble,
+.explosion {
+  position: absolute;
+  z-index: 16;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.bubble {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #ffffffb0;
+  background:
+    radial-gradient(circle at 32% 28%, #ffffffe6 0 7%, #0000 9%),
+    radial-gradient(circle at 50% 50%, #0000 45%, #ff9ee066 75%, #8fe9ffaa);
+  box-shadow:
+    0 0 16px #ff9ee0aa,
+    inset 0 0 14px #ffffff80;
+  animation: bubbleWobble 700ms ease-in-out infinite alternate;
+}
+
+.explosion {
+  animation: bubbleBurst ease-out both;
+}
+
+@keyframes bubbleWobble {
+  from {
+    scale: 1.06 0.94;
+  }
+
+  to {
+    scale: 0.94 1.06;
+  }
+}
+
+@keyframes bubbleBurst {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.1;
+  }
+}
