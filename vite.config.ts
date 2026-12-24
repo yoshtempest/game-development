@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { tempestPwaDevSw, tempestPwaManifest } from "tempest-react-sdk/vite";
 import { contentManifest } from "./vite/contentManifest";
+import { dropUnusedSongs } from "./vite/unusedSongs";
 
 /**
  * Vite configuration.
@@ -27,12 +28,16 @@ import { contentManifest } from "./vite/contentManifest";
 // const BASE = "/react-jomasio-adventures/";
 const BASE = "/game-development/";
 
+const SRC_DIR = path.resolve(__dirname, "./src");
+
 export default defineConfig({
   base: BASE,
   plugins: [
     react(),
 
-    contentManifest(),
+    contentManifest(SRC_DIR),
+
+    dropUnusedSongs(SRC_DIR),
 
     tempestPwaManifest({
       appShell: `${BASE}index.html`,
@@ -53,7 +58,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": SRC_DIR,
     },
   },
   build: {

@@ -20,3 +20,9 @@ Medido no Chromium com CPU reduzida, na batalha do Bode, original → atual.
 - Medir em celular real.
 - Dividir o `BattleScene`: hoje cada desenho refaz a cena inteira.
 - Rollback e previsão no online (#668).
+
+## Tamanho de `public`
+
+- 15 músicas de fundo (58 MB) não são citadas em `src/`. Elas continuam em `public/`, mas `vite/unusedSongs.ts` as deixa fora do `dist/` e do pacote offline. Basta uma cena citar a música para ela voltar.
+- Os cenários são o maior peso que resta: 97 MB de `.svg` que só embrulham um PNG em base64. Em WebP pesariam uma fração disso. **Precisa do autor**: o `migrate_svg_to_webp.py` da raiz já faz a conversão, e o agente não edita imagem.
+- Arquivos idênticos somam só 5 MB, e juntá-los obrigaria a mexer em caminhos montados pelo nome do personagem: não compensa.

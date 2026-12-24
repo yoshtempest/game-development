@@ -1,6 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import type { Plugin } from "vite";
+import { listUnusedSongs } from "./unusedSongs";
 
 /**
  * Nome do arquivo emitido na raiz do `dist/` (e servido no dev). O cliente lê
@@ -48,17 +49,23 @@ function listAssets(root: string, dir: string = root): ManifestFile[] {
  * mantém o manifesto válido em qualquer subpath do GitHub Pages. No dev a
  * mesma lista é servida por middleware, sem gravar nada em disco.
  */
-export function contentManifest(): Plugin {
+export function contentManifest(srcDir: string): Plugin {
   let assetsDir = "";
   let base = "/";
+  let publicDir = "";
 
   function build(): string {
-    return JSON.stringify({ files: listAssets(assetsDir) });
+    // Música que não vai para o site não pode estar na lista: o download do
+    // pacote inteiro pararia num 404.
+    const unused = new Set(listUnusedSongs(publicDir, srcDir));
+    const files = listAssets(assetsDir).filter(({ path }) => !unused.has(path));
+    return JSON.stringify({ files });
   }
 
   return {
     name: "jomasio-content-manifest",
     configResolved(config) {
+      publicDir = config.publicDir;
       assetsDir = join(config.publicDir, "assets");
       base = config.base;
     },
