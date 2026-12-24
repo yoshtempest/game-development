@@ -1,4 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  isPredicting,
+  measureVelocity,
+  predictPosition,
+  type NetPoint,
+  type NetSample,
+} from "@/gameRules/battle/net/prediction";
 
 /** Frame do jogador remoto como chega pelo socket (~10 Hz). */
 export type RemotePlayerFrame = {
@@ -10,14 +17,6 @@ export type RemotePlayerFrame = {
   character?: string;
 };
 
-/**
- * Predição (dead reckoning) do movimento remoto. Os pacotes chegam a ~10 Hz,
- * então extrapolamos a posição pela velocidade medida entre os dois últimos
- * pacotes por até `MAX_PREDICTION_MS`. O pacote seguinte corrige o desvio — é a
- * parte de "client-side prediction" do avatar do outro jogador.
- */
-const MAX_PREDICTION_MS = 100;
-
 /** Erro acima disto não é suavizado: é correção de previsão (teleporte). */
 const SNAP_DISTANCE = 96;
 
@@ -27,14 +26,10 @@ const SETTLE_DISTANCE = 0.5;
 /** Constante de suavização (ms). Frame-rate independente, ao contrário do lerp por frame. */
 const SMOOTH_MS = 40;
 
-/** Velocidade acima disto é salto de correção, não movimento: não extrapola. */
-const MAX_SPEED = 4;
-
 /** Nada é atualizado no React abaixo disto (evita render por subpixel). */
 const RENDER_EPSILON = 0.05;
 
-type Point = { x: number; y: number };
-type Sample = Point & { at: number };
+type Point = NetPoint;
 
 function distance(a: Point, b: Point) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -57,7 +52,7 @@ export function useInterpolatedRemotePlayer(
   );
 
   const currentRef = useRef<Point | null>(position);
-  const sampleRef = useRef<Sample | null>(
+  const sampleRef = useRef<NetSample | null>(
     target ? { x: target.x, y: target.y, at: performance.now() } : null,
   );
   const velocityRef = useRef<Point>({ x: 0, y: 0 });
@@ -78,11 +73,7 @@ export function useInterpolatedRemotePlayer(
     const dt = Math.min(now - previousTick, 64);
     lastTickRef.current = now;
 
-    const predictMs = Math.min(now - sample.at, MAX_PREDICTION_MS);
-    const predicted: Point = {
-      x: sample.x + velocityRef.current.x * predictMs,
-      y: sample.y + velocityRef.current.y * predictMs,
-    };
+    const predicted = predictPosition(sample, velocityRef.current, now);
 
     const current = currentRef.current ?? { ...predicted };
     const error = distance(current, predicted);
@@ -104,11 +95,7 @@ export function useInterpolatedRemotePlayer(
     if (moved) setPosition(next);
 
     const converged = distance(next, predicted) <= SETTLE_DISTANCE;
-    const noVelocity =
-      velocityRef.current.x === 0 && velocityRef.current.y === 0;
-    const extrapolationDone =
-      noVelocity || now - sample.at >= MAX_PREDICTION_MS;
-    if (converged && extrapolationDone) {
+    if (converged && !isPredicting(sample, velocityRef.current, now)) {
       rafRef.current = 0;
       return;
     }
@@ -118,22 +105,9 @@ export function useInterpolatedRemotePlayer(
   useEffect(() => {
     if (!target) return;
     const now = performance.now();
-    const previous = sampleRef.current;
-
-    if (previous) {
-      const dt = now - previous.at;
-      if (dt > 0) {
-        const vx = (target.x - previous.x) / dt;
-        const vy = (target.y - previous.y) / dt;
-        // Salto de correção gera velocidade absurda; zero evita extrapolar lixo.
-        velocityRef.current = {
-          x: Math.abs(vx) <= MAX_SPEED ? vx : 0,
-          y: Math.abs(vy) <= MAX_SPEED ? vy : 0,
-        };
-      }
-    }
-
-    sampleRef.current = { x: target.x, y: target.y, at: now };
+    const sample = { x: target.x, y: target.y, at: now };
+    velocityRef.current = measureVelocity(sampleRef.current, sample);
+    sampleRef.current = sample;
 
     if (!currentRef.current) {
       const next = { x: target.x, y: target.y };

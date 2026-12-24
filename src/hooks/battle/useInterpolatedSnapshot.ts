@@ -1,4 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  isPredicting,
+  measureVelocity,
+  predictPosition,
+  type NetPoint,
+  type NetSample,
+} from "@/gameRules/battle/net/prediction";
 import type { BattleSnapshot } from "@/hooks/battle/useBattleSnapshot";
 
 /** Erro acima disto é correção de estado, não movimento: teleporta o alvo. */
@@ -13,7 +20,32 @@ const SMOOTH_MS = 45;
 /** Abaixo disto não vale re-renderizar (evita render por subpixel). */
 const RENDER_EPSILON = 0.05;
 
-type Point = { x: number; y: number };
+type Point = NetPoint;
+
+/** Último pacote de uma entidade e a velocidade medida contra o anterior. */
+type Track = { sample: NetSample; velocity: NetPoint };
+
+/** Pacote novo de posição. Sem entidade no pacote, o rastro se perde. */
+function trackPoint(
+  previous: Track | null,
+  point: Point | undefined,
+  at: number,
+): Track | null {
+  if (!point) return null;
+  const sample = { x: point.x, y: point.y, at };
+  return {
+    sample,
+    velocity: measureVelocity(previous?.sample ?? null, sample),
+  };
+}
+
+function predictTrack(track: Track | null, point: Point, now: number): Point {
+  return track ? predictPosition(track.sample, track.velocity, now) : point;
+}
+
+function isTrackMoving(track: Track | null, now: number): boolean {
+  return track != null && isPredicting(track.sample, track.velocity, now);
+}
 
 function distance(a: Point, b: Point) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -71,7 +103,9 @@ function sameSnapshot(a: BattleSnapshot | null, b: BattleSnapshot): boolean {
  *
  * As posições (jogador e NPC) são suavizadas a cada frame com passo dependente
  * do tempo; os demais campos (HP, estado, fase, projéteis) vêm direto do
- * último pacote. O RAF para assim que o alvo é alcançado — antes ele re-renderizava
+ * último pacote. Entre pacotes o alvo segue a velocidade medida por um instante
+ * (`gameRules/battle/net/prediction`), senão o NPC anda aos soluços com rede
+ * lenta. O RAF para assim que o alvo é alcançado — antes ele re-renderizava
  * a batalha inteira a 60 fps mesmo com todo mundo parado.
  */
 export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
@@ -80,6 +114,8 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
   const currentRef = useRef<BattleSnapshot | null>(snapshot);
   const rafRef = useRef(0);
   const lastTickRef = useRef(0);
+  const playerTrackRef = useRef<Track | null>(null);
+  const npcTrackRef = useRef<Track | null>(null);
 
   const tick = useCallback(function frame() {
     const target = targetRef.current;
@@ -95,10 +131,16 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
     const t = 1 - Math.exp(-dt / SMOOTH_MS);
     lastTickRef.current = now;
 
-    const playerNext = target.player
-      ? step(current.player, target.player, t)
+    const playerTarget = target.player
+      ? predictTrack(playerTrackRef.current, target.player, now)
       : null;
-    const npcNext = target.npc ? step(current.npc, target.npc, t) : null;
+    const npcTarget = target.npc
+      ? predictTrack(npcTrackRef.current, target.npc, now)
+      : null;
+    const playerNext = playerTarget
+      ? step(current.player, playerTarget, t)
+      : null;
+    const npcNext = npcTarget ? step(current.npc, npcTarget, t) : null;
 
     const next: BattleSnapshot = {
       t: Date.now(),
@@ -142,13 +184,16 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
 
     const converged =
       (playerNext == null ||
-        target.player == null ||
-        distance(playerNext, target.player) <= SETTLE_DISTANCE) &&
+        playerTarget == null ||
+        distance(playerNext, playerTarget) <= SETTLE_DISTANCE) &&
       (npcNext == null ||
-        target.npc == null ||
-        distance(npcNext, target.npc) <= SETTLE_DISTANCE);
+        npcTarget == null ||
+        distance(npcNext, npcTarget) <= SETTLE_DISTANCE);
 
-    if (converged) {
+    const predicting =
+      isTrackMoving(playerTrackRef.current, now) ||
+      isTrackMoving(npcTrackRef.current, now);
+    if (converged && !predicting) {
       rafRef.current = 0;
       return;
     }
@@ -158,6 +203,13 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
   useEffect(() => {
     targetRef.current = snapshot;
     if (!snapshot) return;
+    const now = performance.now();
+    playerTrackRef.current = trackPoint(
+      playerTrackRef.current,
+      snapshot.player,
+      now,
+    );
+    npcTrackRef.current = trackPoint(npcTrackRef.current, snapshot.npc, now);
 
     // Aplica já os campos não-posicionais (HP/estado/projéteis) do pacote novo;
     // a posição continua de onde estava e o RAF persegue o alvo.
@@ -202,8 +254,12 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
       merged.npc != null &&
       distance(merged.npc, snapshot.npc) > SETTLE_DISTANCE;
 
-    if ((playerMotion || npcMotion) && !rafRef.current) {
-      lastTickRef.current = performance.now();
+    const predicting =
+      isTrackMoving(playerTrackRef.current, now) ||
+      isTrackMoving(npcTrackRef.current, now);
+
+    if ((playerMotion || npcMotion || predicting) && !rafRef.current) {
+      lastTickRef.current = now;
       rafRef.current = requestAnimationFrame(tick);
     }
   }, [snapshot, tick]);
