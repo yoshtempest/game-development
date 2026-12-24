@@ -10,38 +10,17 @@
 
 .logo {
   position: relative;
-  width: var(--size-256);
+  width: min(var(--size-256), 34vh);
   z-index: 1;
-}
-
-.continue {
-  color: var(--text-color);
-  font-size: var(--low-medium);
-  margin-top: var(--size-32);
-  text-shadow: 0 0 var(--smaller) var(--white-40);
-  animation: pulse 2s ease-in-out infinite;
-  position: relative;
-  z-index: 1;
-  cursor: pointer;
 }
 
 .continueHint {
-  display: block;
+  position: relative;
+  z-index: 1;
   margin-top: var(--size-6);
+  color: var(--text-color);
   font-size: var(--fs-14);
   text-align: center;
-}
-
-.multiplayerButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 8px;
-  background: #187fc4;
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s;
+  text-shadow: 0 0 var(--smaller) var(--white-40);
+  animation: pulse 2s ease-in-out infinite;
 }

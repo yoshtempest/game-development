@@ -14,7 +14,11 @@ import {
 } from "@/services/save/slotManager";
 import type { SaveItem, ConfirmScreen } from "@/services/save/saveItem";
 import type { SaveTab } from "@/data/saves/tabs";
-import { resumeRouteForSlot, buildSaveItems } from "./useSaveHelpers";
+import {
+  resumeRouteForSlot,
+  buildSaveItems,
+  startNewGame,
+} from "./useSaveHelpers";
 import { useSaveControls } from "./useSaveControls";
 
 /**
@@ -153,10 +157,7 @@ export function useSaveMenu(listRef?: React.RefObject<HTMLDivElement | null>) {
   const requestNewGame = useCallback((slot: SlotIndex) => {
     if (isSlotUsed(slot)) return;
     playSelectRef.current();
-    setActiveSlot(slot);
-    clearSlot(slot);
-    sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
-    window.location.replace(import.meta.env.BASE_URL);
+    startNewGame(slot);
   }, [playSelectRef]);
 
   /** Clique/toque numa aba do topo. */

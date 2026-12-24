@@ -14,6 +14,6 @@ export const CONTROLS_HINTS = {
 
 /** "Faça o L" sozinho não diz a ninguém o que apertar. */
 export const HOME_CONTINUE_HINT: DeviceText = {
-  keyboard: "Aperte a tecla L ou Enter",
-  touch: "Toque aqui ou no botão L",
+  keyboard: "W e S escolhem, L ou Enter confirma",
+  touch: "toque na opção ou use o botão L",
 };

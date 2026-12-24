@@ -1,0 +1,38 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.95);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.panel {
+  max-height: 92%;
+  overflow-y: auto;
+  padding: var(--size-16);
+}
+
+.panel section {
+  margin-bottom: var(--size-12);
+}
+
+.panel h2 {
+  color: var(--secondary-color);
+  font-size: var(--fs-16);
+}
+
+.panel p {
+  font-size: var(--fs-16);
+}
+
+.panel button {
+  padding: var(--size-6) var(--size-16);
+  border: 1px solid var(--border-default);
+  border-radius: var(--size-6);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}

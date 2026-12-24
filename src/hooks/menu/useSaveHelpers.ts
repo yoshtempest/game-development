@@ -1,7 +1,18 @@
 import type { SlotIndex } from "@/services/save/slotManager";
-import { isSlotUsed, ALL_SAVE_SLOTS, getActiveSlot } from "@/services/save/slotManager";
-import { loadGameForSlot } from "@/services/save/saveService";
+import {
+  isSlotUsed,
+  ALL_SAVE_SLOTS,
+  clearSlot,
+  getActiveSlot,
+  setActiveSlot,
+  slotKeyFor,
+} from "@/services/save/slotManager";
+import { getPlayTimeForSlot, loadGameForSlot } from "@/services/save/saveService";
+import type { CharactersProgress } from "@/data/characters/defaultProgress";
+import { CHARACTER_PROGRESS_KEY } from "@/data/storageKeys";
+import { storage } from "@/services/save/storageService";
 import type { SaveItem } from "@/services/save/saveItem";
+import { formatTime } from "@/utils/formatDuration";
 import { getSceneLabel } from "@/utils/sceneImages";
 
 /**
@@ -21,6 +32,36 @@ export function resumeRouteForSlot(slot: SlotIndex): string | null {
     return null;
   }
   return lastRoute;
+}
+
+/**
+ * Começa um jogo num slot vazio. O reload é obrigatório: o app aberto ainda
+ * tem o estado do slot antigo na memória e o gravaria no novo.
+ */
+export function startNewGame(slot: SlotIndex) {
+  if (isSlotUsed(slot)) return;
+  setActiveSlot(slot);
+  clearSlot(slot);
+  sessionStorage.setItem("saveSwitchTarget", "/firstCutscene");
+  window.location.replace(import.meta.env.BASE_URL);
+}
+
+/** "Save 1 · Hall · Nv. 12 · 3h 20m", para o menu inicial. */
+export function getSlotSummary(slot: SlotIndex): string {
+  const save = loadGameForSlot(slot);
+  const progress = storage.loadCompressed<CharactersProgress>(
+    slotKeyFor(slot, CHARACTER_PROGRESS_KEY),
+  );
+  const level = save && progress?.[save.character as CharacterId]?.level;
+  const playTime = getPlayTimeForSlot(slot);
+  return [
+    `Save ${slot + 1}`,
+    save?.lastRoute ? getSceneLabel(save.lastRoute) : "Sem progresso",
+    level ? `Nv. ${level}` : null,
+    playTime > 0 ? formatTime(playTime) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 /** Monta a lista de slots exibida na aba "saves". */

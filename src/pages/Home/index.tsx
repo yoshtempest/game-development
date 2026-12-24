@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { useGameControls } from "@/contexts/GameControlsContext";
+import { useHomeMenu } from "@/hooks/menu/useHomeMenu";
+import { Credits } from "@/components/Game/Home/Credits";
+import { HomeMenu } from "@/components/Game/Home/Menu";
 import styles from "./styles.module.css";
 import undertale from "/assets/songs/background/UndertaleGameOver.m4a";
 import { useBackgroundAudio } from "@/hooks/audio/useBackgroundAudio";
@@ -22,7 +24,6 @@ import {
   getHomeBackgroundForChapter,
 } from "@/gameRules/home/background";
 import Online from "@/components/Game/Battle/Overlay/Online";
-import { Users } from "lucide-react";
 
 function isJomasioEntranceRoute(route: string): boolean {
   return route.toLowerCase().startsWith("/jomasioentrance");
@@ -30,9 +31,9 @@ function isJomasioEntranceRoute(route: string): boolean {
 
 export default function Home() {
   const navigate = useNavigate();
-  const { pushControls } = useGameControls();
   const { hasFlag } = useFlags();
   const [onlineOpen, setOnlineOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
 
   useBackgroundAudio(undertale);
 
@@ -69,13 +70,12 @@ export default function Home() {
     }
   }, [navigate, hasFlag]);
 
-  useEffect(() => {
-    const remove = pushControls({
-      onConfirm: handleConfirm,
-    });
-
-    return remove;
-  }, [pushControls, handleConfirm]);
+  const { options, selectedIndex, setSelectedIndex } = useHomeMenu({
+    onContinue: handleConfirm,
+    onMultiplayer: () => setOnlineOpen(true),
+    onCredits: () => setCreditsOpen(true),
+  });
+  const closeCredits = useCallback(() => setCreditsOpen(false), []);
 
   return (
     <div
@@ -89,23 +89,16 @@ export default function Home() {
         alt="logo"
         className={styles.logo}
       />
-      <p
-        className={styles.continue}
-        onClick={handleConfirm}
-        role="button"
-        tabIndex={0}
-      >
-        Faça o L para continuar
-        <small className={styles.continueHint}>
-          {HOME_CONTINUE_HINT[isTouchDevice() ? "touch" : "keyboard"]}
-        </small>
-      </p>
-      <button
-        className={styles.multiplayerButton}
-        onClick={() => setOnlineOpen(true)}
-      >
-        <Users />Multiplayer
-      </button>
+      <HomeMenu
+        options={options}
+        selectedIndex={selectedIndex}
+        onHover={setSelectedIndex}
+      />
+      <small className={styles.continueHint}>
+        Faça o L para continuar:{" "}
+        {HOME_CONTINUE_HINT[isTouchDevice() ? "touch" : "keyboard"]}
+      </small>
+      {creditsOpen && <Credits onClose={closeCredits} />}
       {onlineOpen && (
         <Online onClose={() => setOnlineOpen(false)} />
       )}
