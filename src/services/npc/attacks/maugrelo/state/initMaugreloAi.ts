@@ -16,6 +16,7 @@ export function initMaugreloAi(npcPhase: number = 1): MaugreloAI {
     stuckPapers: [],
     paperIdCounter: 0,
     lastPaperHitId: 0,
+    lastPaperDamageAt: 0,
     meditationArmorBonus: 0,
     lastArmorBuff: 0,
     walkingStartTime: 0,

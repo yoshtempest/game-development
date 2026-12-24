@@ -54,6 +54,8 @@ export type MaugreloAI = {
   stuckPapers: StuckPaper[];
   paperIdCounter: number;
   lastPaperHitId: number;
+  /** Última explosão de papel no chão que feriu o jogador. */
+  lastPaperDamageAt: number;
   meditationArmorBonus: number;
   lastArmorBuff: number;
   walkingStartTime: number;

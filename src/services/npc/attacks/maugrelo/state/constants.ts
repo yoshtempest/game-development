@@ -116,3 +116,9 @@ export const PHASE2_PUSH_ACTIVE_DURATION = THREE_HUNDRED_MS;
 export const LASER_DAMAGE_INTERVAL = FIFTY_MS;
 
 export const LASER_BODY_OFFSET = 120;
+
+/**
+ * Papéis juntos explodem quase no mesmo instante. Sem este intervalo a soma
+ * passava de 70% da vida, embora cada golpe respeitasse o teto.
+ */
+export const PAPER_DAMAGE_INTERVAL_MS = 700;
