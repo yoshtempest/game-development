@@ -6,6 +6,7 @@ import {
   getGroundAtX,
   isHorizontallyBlocked,
 } from "@/gameRules/battle/obstacles";
+import { teleportToClone } from "@/gameRules/battle/characters/ematron/teleport";
 import type { EmatronCloneVisual } from "@/utils/types/character/ematron";
 import {
   EMATRON_CLONE_COLLISION_H,
@@ -28,7 +29,7 @@ import { useEagerState } from "@/hooks/useEagerState";
  * terreno (NPCs/entidades ignoram a cópia). O tempo da batalha cai para 0.5x e
  * o jogador fica congelado (nenhuma outra ação é possível). Ao soltar, o
  * jogador teleporta para a posição da instância, que desaparece, pagando até
- * 50 de Ki proporcional à distância.
+ * 50 de Ki proporcional à distância. Solta no ar, ele cai dali até o chão.
  */
 export function useEmatronClone({
   player,
@@ -126,18 +127,8 @@ export function useEmatronClone({
     const obstacles = obstaclesRef.current;
     const ground = getGroundAtX(cloneY + 2, cloneX, obstacles);
 
-    setPlayerRef.current((p) => {
-      if (p.mode !== "battle") return p;
-      return {
-        ...p,
-        x: cloneX,
-        y: ground,
-        groundY: ground,
-        velY: 0,
-        state: "idle",
-        battleDirection: dirRef.current,
-      };
-    });
+    const clone = { x: cloneX, y: cloneY, direction: dirRef.current };
+    setPlayerRef.current((p) => teleportToClone(p, clone, ground));
 
     playSoundRef.current("ematronTeleport");
     setCloneVisual(null);

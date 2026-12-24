@@ -237,6 +237,7 @@ O escopo atual abrange:
 | RN60 | Cada equipamento aceita uma carta de NPC, gasta ao encantar. Ela dá 1/10 dos próprios pontos (resistência vira armadura), e a mesma carta não entra em duas peças |
 | RN61 | Conversar com o pet vale até 3 vezes por dia, e a escolha sobe ou desce a afinidade |
 | RN62 | A loja da Bocaina paga metade do valor do Mercantil pelos itens vendidos |
+| RN63 | A Instância do Ematron teleporta para onde a sombra estiver, inclusive no ar; de lá ele cai até o chão ou a plataforma embaixo |
 
 ### 3.4 Restrições de Hardware
 
