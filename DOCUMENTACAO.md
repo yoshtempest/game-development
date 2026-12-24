@@ -223,6 +223,7 @@ O escopo atual abrange:
 | RN51 | O nível do NPC acompanha o jogador só em dois casos: encontro aleatório nunca vem abaixo de 70% do nível do jogador, e chefe (ou acima) já derrotado volta com o maior entre o nível da história e 90% do nível do jogador. A primeira luta de cada chefe, o co-op, o treino e o PvP usam o nível fixo |
 | RN52 | Perder custa 5 de fome e 5% das moedas do personagem (no máximo 200), mostrados na tela de derrota. PvP e treino não cobram |
 | RN53 | Vencer sem levar golpe rende +50% de XP; com 3 parries ou mais, +25%. Só o maior vale, é do personagem (o pet recebe o XP normal) e tentar de novo zera a contagem |
+| RN55 | Na primeira vez que cada aviso do NPC aparece (golpe pesado, guarda, fúria), um toast de 7 s explica a cor e o que fazer (`data/battle/npcMoveHints.ts`). É do aparelho, não do slot |
 
 ### 3.4 Restrições de Hardware
 

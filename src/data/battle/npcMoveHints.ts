@@ -1,0 +1,13 @@
+import type { NpcTrait } from "@/utils/types/npc/npc";
+
+/**
+ * Explicação dos avisos do NPC, mostrada uma vez cada. Fala do que o jogador vê
+ * (a cor em volta do inimigo) e do que fazer: a regra em si fica nos números.
+ */
+export const NPC_MOVE_HINTS: Partial<Record<NpcTrait, string>> = {
+  windup:
+    "Brilho vermelho crescendo: vem golpe pesado. Afaste-se, bloqueie ou dê um dash!",
+  guard:
+    "Anel azul: ele se protegeu e vai revidar. Pare de bater ou quebre a guarda com um golpe forte!",
+  fury: "Brilho laranja: com pouca vida, o chefe ataca mais rápido!",
+};

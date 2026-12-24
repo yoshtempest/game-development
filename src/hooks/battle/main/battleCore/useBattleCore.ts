@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useNpcMoveHints } from "@/hooks/tutorial/useNpcMoveHints";
 import { useToast } from "@/contexts/ToastContext";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useBattleKillCounter } from "@/hooks/battle/death/useKillCounter";
@@ -704,6 +705,8 @@ export function useBattleCore({
     }
     return survived;
   });
+
+  useNpcMoveHints(npc.trait, SYSTEM_TOAST_ICON);
 
   const battle = useBattleSystem({
     playerX: player.x,

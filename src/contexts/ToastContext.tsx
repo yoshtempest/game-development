@@ -22,7 +22,7 @@ export type ToastRequest = {
   duration?: number;
 };
 
-export type Toast = ToastRequest & { id: number };
+export type Toast = ToastRequest & { id: number; duration: number };
 
 /**
  * 4000ms — dentro da janela de 3–5s pedida para as notificações de recompensa,
@@ -80,13 +80,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const showToast = useCallback(
     (request: ToastRequest) => {
       const id = ++nextIdRef.current;
-      const timeout = setTimeout(
-        () => dismissToast(id),
-        request.duration ?? DEFAULT_TOAST_DURATION,
-      );
+      const duration = request.duration ?? DEFAULT_TOAST_DURATION;
+      const timeout = setTimeout(() => dismissToast(id), duration);
       timersRef.current.set(id, timeout);
       setToasts((prev) =>
-        [...prev, { ...request, id }].slice(-MAX_VISIBLE_TOASTS),
+        [...prev, { ...request, id, duration }].slice(-MAX_VISIBLE_TOASTS),
       );
     },
     [dismissToast],

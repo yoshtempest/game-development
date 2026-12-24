@@ -3,6 +3,9 @@ import { useToastQueue, type Toast } from "@/contexts/ToastContext";
 
 import styles from "./styles.module.css";
 
+/** O fechamento (0,6 s) começa um pouco antes de o toast sair da lista. */
+const HIDE_LEAD_MS = 800;
+
 type ToastEntryProps = {
   toast: Toast;
   onDismiss: (id: number) => void;
@@ -30,7 +33,11 @@ function ToastEntry({ toast, onDismiss }: ToastEntryProps) {
   }
 
   return (
-    <div className={styles.toast} onClick={() => onDismiss(toast.id)}>
+    <div
+      className={styles.toast}
+      style={{ animationDelay: `0s, ${toast.duration - HIDE_LEAD_MS}ms` }}
+      onClick={() => onDismiss(toast.id)}
+    >
       {!broken && (
         <img
           loading="lazy"

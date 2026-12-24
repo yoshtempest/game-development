@@ -46,6 +46,8 @@ export const PERFORMANCE_MODE_KEY = "performance_mode";
 export const REDUCED_EFFECTS_KEY = "reduced_effects";
 /** Dica de controles da primeira exploração já vista. É do aparelho. */
 export const CONTROLS_HINT_KEY = "controls_hint";
+/** Avisos do NPC já explicados na batalha, separados por vírgula. É do aparelho. */
+export const NPC_MOVE_HINTS_KEY = "npc_move_hints";
 export const SHARED_XP_KEY = "sharedXp";
 /** Idioma escolhido no menu de config. Global ao aparelho, não por slot. */
 export const LANGUAGE_KEY = "game_language";
