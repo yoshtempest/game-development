@@ -1,0 +1,34 @@
+.capsule {
+  position: absolute;
+  border-radius: 45% 45% 12% 12% / 22% 22% 6% 6%;
+  background: linear-gradient(90deg, #6f7f90, #d7e0e8 45%, #5f6e7e);
+  box-shadow: 0 4px 10px rgba(12, 30, 61, 0.35);
+  pointer-events: none;
+}
+
+.glass {
+  position: absolute;
+  inset: 9% 14% 14%;
+  border-radius: 45% 45% 8% 8% / 20% 20% 4% 4%;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.55) 0 14%, transparent 15%),
+    linear-gradient(#bfe6f7, #6db4d6);
+}
+
+.clogged {
+  box-shadow: 0 0 22px 8px rgba(80, 230, 60, 0.7);
+}
+
+.clogged .glass {
+  background:
+    radial-gradient(circle at 30% 70%, #d8ff9a 0 8%, transparent 9%),
+    radial-gradient(circle at 65% 45%, #d8ff9a 0 6%, transparent 7%),
+    linear-gradient(#8bf04a, #2f8f1d);
+  animation: bubble 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes bubble {
+  to {
+    filter: brightness(1.35);
+  }
+}

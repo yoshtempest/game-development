@@ -558,3 +558,4 @@ Já estão no jogo com o boneco padrão. Sprite de corpo inteiro, de frente, com
 - [ ] `/assets/npcs/ally/renato/default.webp` (Renato, #83)
 - [ ] `/assets/npcs/ally/izelandia/default.webp` (Izelândia, #417)
 - [ ] `/assets/npcs/ally/megumi/default.webp` (Megumi, #444)
+- [ ] `/assets/npcs/ally/rick/default.webp` (Rick qualquer que passa a missão da cápsula, #457)

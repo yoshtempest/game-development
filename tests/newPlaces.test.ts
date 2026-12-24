@@ -25,7 +25,7 @@ test("cada lugar novo tem URL própria e cita a issue que o pediu", () => {
 
 test("todo lugar interno tem uma passagem no lugar de fora", () => {
   for (const place of NEW_PLACES) {
-    if (!place.parent) continue;
+    if (!place.parent || place.hasNoDoor) continue;
     assert.ok(getNewPlace(place.parent), `${place.path}: pai não existe`);
     const doors = getNewPlaceDoors(place.parent);
     assert.ok(

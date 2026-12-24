@@ -24,7 +24,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
   },
   rickToxico: {
     npcType: "rickToxico",
-    onVictory: ({ navigate }) => {
+    onVictory: ({ navigate, setFlag }) => {
+      setFlag("rickToxico");
       void navigate(-1);
     },
     victoryDescription: "Você derrotou o Rick Tóxico",

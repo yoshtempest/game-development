@@ -25,7 +25,9 @@ import {
   OTHER_SELF_LINES,
 } from "@/data/dialogues/otherSelf";
 import { INTERACTION_LABELS } from "@/data/messages";
+import { getNewPlace } from "@/data/scene/newPlaces";
 import { PORTAL_WORLDS, getPortalWorldRoute } from "@/data/scene/portalWorlds";
+import { CAPSULE_CHARACTER, RICK_WORLD_ROUTE } from "@/data/scene/toxicWorld";
 import { getMirrorPortrait } from "@/utils/npc/mirrorSprite";
 import { playerPath } from "@/utils/paths";
 
@@ -49,16 +51,19 @@ export function PortalRoomScene({ sceneId }: Props) {
   const [twin, setTwin] = useState<Twin | null>(null);
 
   const playerName = localStorage.getItem("playerName") || "Protagonista";
+  const isBabidi = player.character === CAPSULE_CHARACTER;
   const playerLevel = progress[player.character]?.level ?? 1;
 
   // Save carregado dentro da sala não diz de onde o jogador veio. A entrada
-  // sai do mapa depois do capítulo 1, então a volta precisa olhar a flag.
+  // sai do mapa depois do capítulo 1, então a volta precisa olhar a flag. Quem
+  // volta de um mundo sairia de novo para ele: essa origem também não serve.
   const from = (location.state as { from?: string } | null)?.from;
   const exitRoute =
-    from ??
-    (hasFlag("chapterOne")
-      ? FOOTBALLCOURT_ROUTES.ONE
-      : JOMASIO_ENTRANCE_ROUTES.ONE);
+    from && !getNewPlace(from)
+      ? from
+      : hasFlag("chapterOne")
+        ? FOOTBALLCOURT_ROUTES.ONE
+        : JOMASIO_ENTRANCE_ROUTES.ONE;
 
   const twinX = twin?.gridX;
   const twinY = twin?.gridY;
@@ -117,11 +122,17 @@ export function PortalRoomScene({ sceneId }: Props) {
               setTwin({ gridX: world.gridX, gridY: world.gridY, line: 0 });
               return;
             }
-            navigateWithFade(getPortalWorldRoute(world.id));
+            // O Babidi entra pela história do Rick Tóxico (issue #457); os
+            // outros continuam caindo direto na luta.
+            navigateWithFade(
+              world.id === "toxic" && isBabidi
+                ? RICK_WORLD_ROUTE
+                : getPortalWorldRoute(world.id),
+            );
           },
         ]),
       ),
-    [playerLevel, playSound, navigateWithFade],
+    [playerLevel, isBabidi, playSound, navigateWithFade],
   );
 
   const interactionLabels = useMemo(

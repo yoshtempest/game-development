@@ -2,6 +2,7 @@ import { sceneBackgrounds } from "@/data/scene/background";
 import {
   BARRAGEM_ROUTES,
   BOCAINA_ROUTE,
+  PORTAL_ROOM_ROUTES,
   PROFESSOR_ROOM_ROUTES,
 } from "@/scenes/shared/routes";
 
@@ -22,6 +23,8 @@ export type NewPlace = {
   parent?: string;
   /** Cena pronta de onde se chega aqui; é para lá que a saída volta. */
   entrance?: string;
+  /** Não se entra andando: outra coisa no lugar de fora leva até aqui. */
+  hasNoDoor?: boolean;
   background?: string;
 };
 
@@ -127,7 +130,12 @@ export const NEW_PLACES: readonly NewPlace[] = [
   { path: "/mundo/dragon", name: "Dragon", issues: [221, 260] },
   { path: "/mundo/sobrenatural", name: "Sobrenatural", issues: [221] },
   { path: "/mundo/jibaro", name: "Jibaro", issues: [221, 327] },
-  { path: "/mundo/rick-and-morty", name: "Rick and Morty", issues: [221, 222] },
+  {
+    path: "/mundo/rick-and-morty",
+    name: "Rick and Morty",
+    issues: [221, 222, 457],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
   {
     path: "/mundo/capsulas",
     name: "Corredor das Cápsulas",
@@ -139,6 +147,7 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Pântano Tóxico",
     issues: [457],
     parent: "/mundo/capsulas",
+    hasNoDoor: true,
   },
 ];
 

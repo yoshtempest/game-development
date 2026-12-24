@@ -1,0 +1,11 @@
+/* Pântano provisório em CSS, até a arte do mundo tóxico chegar. */
+.swamp :global(.SceneMap) {
+  --place-title: #d8ff9a;
+
+  background:
+    radial-gradient(ellipse 9% 5% at 16% 26%, #9cf04a 0 60%, transparent 62%),
+    radial-gradient(ellipse 14% 7% at 82% 22%, #7ddc3a 0 60%, transparent 62%),
+    radial-gradient(ellipse 12% 6% at 24% 76%, #7ddc3a 0 60%, transparent 62%),
+    radial-gradient(ellipse 10% 5% at 78% 70%, #9cf04a 0 60%, transparent 62%),
+    linear-gradient(#24451c, #16300f 60%, #0d1f09);
+}

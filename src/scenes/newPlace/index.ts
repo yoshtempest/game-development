@@ -22,7 +22,7 @@ const DOOR_SPOTS = [
 export type NewPlaceDoor = { x: number; y: number; place: NewPlace };
 
 export function getNewPlaceDoors(path: string): NewPlaceDoor[] {
-  return NEW_PLACES.filter(({ parent }) => parent === path).flatMap(
+  return NEW_PLACES.filter(({ parent, hasNoDoor }) => parent === path && !hasNoDoor).flatMap(
     (place, index) => {
       const spot = DOOR_SPOTS[index];
       return spot ? [{ ...spot, place }] : [];

@@ -147,6 +147,12 @@ export const HISTORY_QUESTS = createQuests({
     "Pare a ressurreição do dragão fundador",
     1000,
   ),
+  unclog_capsule: historyQuest(
+    "Encanador interdimensional",
+    npcPath("/rick/default.webp"),
+    "Com o Babidi, desentupa a cápsula verde no corredor das cápsulas",
+    1500,
+  ),
   cancel_baal_invocation: historyQuest(
     "Impeça a invocação de Baal",
     npcPath("/brothers/default.webp"),

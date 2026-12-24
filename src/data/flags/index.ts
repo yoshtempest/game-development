@@ -20,6 +20,7 @@ export const FLAGS = {
   planetarySisters: { id: "planetarySisters" },
   trueVandinha: { id: "trueVandinha" },
   goat: { id: "goat" },
+  rickToxico: { id: "rickToxico" },
   neimito: { id: "neimito" },
   spiritMotocycler: { id: "spiritMotocycler" },
   srGuaxinim: { id: "srGuaxinim" },
