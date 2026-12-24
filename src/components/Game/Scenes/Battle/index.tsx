@@ -12,37 +12,28 @@ import { useBattleViewport } from "@/hooks/battle/useBattleViewport";
 import { usePlayerActions } from "@/contexts/PlayerContext";
 import { useTitles } from "@/contexts/Navbar/TitleContext";
 import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
+useCallback,
+useEffect,
+useLayoutEffect,
+useMemo,
+useRef,
 } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import {
-  BERSERKER_SPRITE_SET,
-  toSamuelSummonPose,
+BERSERKER_SPRITE_SET,
+toSamuelSummonPose,
 } from "@/data/characters/samurion/battleSprites";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
 import { PLAYER_SPRITE_DIVISOR } from "@/data/grid";
-import {
-  getDomainExpansion,
-  getDomainExpansionForm,
-} from "@/data/characters/domainExpansions";
-import { getSamuelDomainArt } from "@/utils/paths/characters/samurion/samuelDomainArt";
 import type { RemoteBattleVisuals } from "@/components/Game/Battle/RemoteVisuals/types";
 import { useBattleVisualsSync } from "@/hooks/battle/visuals/useBattleVisualsSync";
 import {
-  usePvpOpponentStats,
-  usePvpProxy,
+usePvpOpponentStats
 } from "@/hooks/battle/pvp/usePvpProxy";
-import { usePvpMatch } from "@/hooks/battle/pvp/usePvpMatch";
 import { useHealPulse } from "@/hooks/battle/player/useHealPulse";
-import { usePvpDomainClash } from "@/hooks/battle/pvp/usePvpDomainClash";
 import { CHARACTERS } from "@/data/characters/list";
 import { getBossSizeMultiplier } from "@/utils/npc/getSpritePath";
 import { getOpponentOutroResult } from "@/gameRules/battle/outro";
-import { playerAbilityPath } from "@/utils/paths";
 
 import type { Props } from "./types";
 import type { BattleCoop, NpcHitIntent } from "@/hooks/battle/coop/types";
@@ -52,6 +43,7 @@ import { BattleSceneChrome } from "./components/SceneChrome";
 import { BattleSceneOverlays } from "./components/SceneOverlays";
 import { useBattleEntitiesProps } from "./hooks/useBattleEntitiesProps";
 import { reportBattleRenderCost } from "@/utils/battlePerformance";
+import { usePvpDuel } from "./hooks/usePvpDuel";
 
 export function BattleScene(props: Props) {
   const renderStartedAt = performance.now();
@@ -69,7 +61,6 @@ export function BattleScene(props: Props) {
     isPvp = false,
     pvpOpponentId,
     pvpSide = "left",
-    pvpBestOf = 1,
     pvpFriendly = false,
   } = props;
 
@@ -376,71 +367,28 @@ export function BattleScene(props: Props) {
     interpolatedRemoteSnapshot,
   } = onlineBattle;
 
-  // ── Duelo PvP ──────────────────────────────────────────────────────────
-  // Cada jogador controla o próprio avatar; o NPC local é o proxy do oponente.
-  const pvpOpponentLabel =
-    battleNet.remotePlayer?.name ??
-    online.room?.players.find((p) => p.id === pvpOpponentId)?.name ??
-    "Oponente";
-  const pvpMatch = usePvpMatch({
-    enabled: isPvp,
-    bestOf: pvpBestOf,
-    playerId: online.playerId,
-    opponentId: pvpOpponentId ?? null,
-    opponentSeen: battleNet.remotePlayer != null,
-    opponentFresh: battleNet.remoteFresh,
-    resetRound: handleRetry,
-    onLeave: () => void navigate(-1),
-    send: battleSocketSend,
-    subscribe: battleNet.subscribe,
-  });
-  pvpDownRef.current = pvpMatch.reportLocalDown;
-
-  // Domínio atual (também usado pelo clash PvP).
-  const domainConfig = getDomainExpansion(
-    player.character,
-    getDomainExpansionForm(vastolordActive, samuelWeapon),
-  );
-  const domainExpansionArt =
-    getSamuelDomainArt(domainConfig.kind) ??
-    (domainConfig.hasBackgroundArt
-      ? playerAbilityPath(player.character, "domainExpansion", "expansion.webp")
-      : undefined);
-
-  const domainClash = usePvpDomainClash({
-    enabled: isPvp,
-    playerId: online.playerId,
-    opponentId: pvpOpponentId ?? null,
-    round: pvpMatch.round,
-    matchPhase: pvpMatch.phase,
-    send: battleSocketSend,
-    subscribe: battleNet.subscribe,
-    charges: battle.delicia,
-    maxCharges: battle.hitsToSpecial,
-    setCharges: battle.setDelicia,
-    rawPress: domainExpansionPress,
-    rawUsable: domainExpansionUsable,
-    local: {
-      character: player.character,
-      art: domainExpansionArt ?? null,
-      name: domainConfig.name,
-      accent: domainConfig.accent,
-    },
-    paused: battlePaused,
-  });
-
-  usePvpProxy({
-    enabled: isPvp,
-    playerId: online.playerId,
-    opponentId: pvpOpponentId ?? null,
-    remote: battleNet.remotePlayer,
-    interp: battleNet.interpRemotePlayer,
-    npc,
+  const {
+    pvpMatch,
+    domainClash,
+    pvpOpponentLabel,
+    domainExpansionArt,
+    domainConfig,
+  } = usePvpDuel({
+    props,
+    battleNet,
+    online,
+    handleRetry,
+    navigate,
+    battleSocketSend,
+    pvpDownRef,
+    player,
+    vastolordActive,
+    samuelWeapon,
     battle,
-    playerX: player.x,
-    acceptingDamage: pvpMatch.phase === "fighting" && !domainClash.clashActive,
-    send: battleSocketSend,
-    subscribe: battleNet.subscribe,
+    domainExpansionPress,
+    domainExpansionUsable,
+    battlePaused,
+    npc,
   });
 
   // PvP: a intro "jogador × NPC" mostraria o dummy que ocupa o slot do

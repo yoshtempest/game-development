@@ -1,12 +1,11 @@
-import { useBattleAttempt } from "@/contexts/Battle/BattleAttemptContext";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNavigate, useLocation } from "react-router";
 import { useBattleMana } from "@/contexts/Battle/BattleManaContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import {
-  pauseAttackSounds,
-  resumeAttackSounds,
+pauseAttackSounds,
+resumeAttackSounds,
 } from "@/utils/audio/playAttackSound";
 import { logPlay } from "@/utils/replay/audioEventLog";
 import { useBattleLoot } from "@/hooks/battle/loot/battleLoot/useBattleLoot";
@@ -20,18 +19,15 @@ import { useBattlePresentation } from "@/hooks/battle/utilities/battlePresentati
 import { useMenuPause } from "@/hooks/battle/utilities/useMenuPause";
 import { useBattlePauseShift } from "@/hooks/battle/utilities/useBattlePauseShift";
 import { VASTOLORD_TRANSFORM_MS } from "@/hooks/battle/player/characters/marshadow/vastolordForm/useVastolordForm";
-import { useBattleRecording } from "@/hooks/battle/recording/battleRecording/useBattleRecording";
-import type { ReplayProjectileSources } from "@/hooks/battle/recording/buildReplayProjectiles";
 import { useRewind } from "@/hooks/battle/rewind/useRewind";
-import { useBattleSnapshots } from "@/hooks/battle/time/battleSnapshots/useBattleSnapshots";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import { useHonoredOne } from "@/hooks/battle/player/characters/natsuki/honoredOne/useHonoredOne";
 import { useBabidiPassive } from "@/hooks/battle/player/characters/babidi/passive/usePassive";
 import { useDefeatFlow } from "@/hooks/battle/defeat/useDefeatFlow";
 import {
-  useCameraSequence,
-  CAMERA_FOCUS_MS,
-  type CameraFocus,
+useCameraSequence,
+CAMERA_FOCUS_MS,
+type CameraFocus,
 } from "@/hooks/battle/effects/cameraSequence/useCameraSequence";
 import { buildBattleSceneApi } from "@/hooks/battle/utilities/buildBattleSceneApi";
 import { useEmote } from "@/hooks/battle/player/emote/useEmote";
@@ -48,17 +44,18 @@ import { loadBestTime, saveBestTime } from "@/utils/bestTime";
 import { recordWin } from "@/utils/rewards";
 import { computeElapsedBattleTime } from "@/hooks/battle/time/computeElapsedBattleTime";
 import { INVOCATION_MS } from "@/services/npc/attacks/hungryKing/state";
-import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 import type { LootBagContents } from "@/utils/types/battle/loot";
 import type { BattleSceneProps } from "./types";
+import { useSceneRecording } from "./useSceneRecording";
+import { useSceneCoop } from "./useSceneCoop";
 
-export function useBattleScene({
+export function useBattleScene(props: BattleSceneProps) {
+  const {
   npcType,
   redirectTo,
   audioSrc,
   onVictory,
   map,
-  background,
   training,
   isAlfa = false,
   npcLevel: npcLevelProp,
@@ -67,7 +64,7 @@ export function useBattleScene({
   dialogueOpen = false,
   coop,
   pvpFriendly = false,
-}: BattleSceneProps) {
+} = props;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -97,7 +94,6 @@ export function useBattleScene({
     addCoins,
     setBattleHP,
     setBattleMana,
-    playerLevel,
     showHighlightEnabled,
     handleDefeat,
     addBattleTime,
@@ -800,77 +796,12 @@ export function useBattleScene({
     playerSnapshotRef,
     npcSnapshotRef,
     battleSnapshotRef,
-    petSnapshotRef,
-    comboSnapshotRef,
-    comboActionRef,
-    damageNumbersSnapshotRef,
-    summonsSnapshotRef,
     npcProjectilesSnapshotRef,
-  } = useBattleSnapshots({
-    player,
-    npc,
-    battle,
-    comboCount,
-    comboRank,
-    comboProgress,
-    nextRank,
-    summons,
-    controlsDisabled,
-  });
-
-  const projectileSourcesRef = useLatestRef<ReplayProjectileSources>({
-    npcProjectiles: npc.projectiles,
-    playerProjectile,
-    energyProjectiles: babidiEnergyProjectiles,
-    missileProjectiles: babidiMissileProjectiles,
-    bombDrop: babidiBombDrop,
-    sphere,
-    genkiDama: genkiDamaVisual,
-  });
-
-  const {
-    isRecording,
+    summonsSnapshotRef,
     startRecording,
-    stopRecording,
     getReplayData,
-  } = useBattleRecording({
-    playerRef: playerSnapshotRef,
-    npcRef: npcSnapshotRef,
-    battleRef: battleSnapshotRef,
-    damageNumbersRef: damageNumbersSnapshotRef,
-    summonsRef: summonsSnapshotRef,
-    petRef: petSnapshotRef,
-    comboRef: comboSnapshotRef,
-    comboActionRef,
-    projectileSourcesRef,
-    npcType: training ? "__training" : npcType,
-    npcLevel,
-    npcClass: npcData.class,
-    isAlfa,
-    playerCharacter: player.character,
-    playerLevel,
-    background: background ?? "",
-    audioSrc,
-  });
-
-  const wasIntroActiveRef = useRef(showIntro);
-
-  useEffect(() => {
-    getReplayDataRef.current = getReplayData;
-  }, [getReplayData, getReplayDataRef]);
-
-  useEffect(() => {
-    if (wasIntroActiveRef.current && !showIntro) {
-      startRecording();
-    }
-    wasIntroActiveRef.current = showIntro;
-  }, [showIntro, startRecording]);
-
-  useEffect(() => {
-    if ((showVictory || showDefeat) && isRecording) {
-      stopRecording();
-    }
-  }, [showVictory, showDefeat, isRecording, stopRecording]);
+    isRecording,
+  } = useSceneRecording({ setup, combat, props, showVictory, showDefeat });
 
   const { reset: resetRewind, timePoliceVisible } = useRewind({
     character: player.character,
@@ -960,70 +891,14 @@ export function useBattleScene({
     resetPortals: babidiResetPortals,
   });
 
-  const coopActive = coop?.active ?? false;
-  const coopAuthoritative = coop?.authoritative ?? true;
-  const coopRemoteAlive = coop?.remoteAlive ?? true;
-  const isCoopGuest = coopActive && !coopAuthoritative;
-  const isPvpRight = (coop?.pvp ?? false) && coop?.pvpSide === "right";
-  const needsCustomSpawn = isCoopGuest || isPvpRight;
-
-  /**
-   * Põe o jogador local no próprio spawn. `BATTLE_DEFAULT_STATE` manda todo
-   * mundo para `BATTLE_SPAWN.player`; o guest do co-op e o lado direito do
-   * duelo precisam de outro ponto, senão nascem sobre o parceiro/oponente.
-   */
-  const applyLocalSpawn = useCallback(() => {
-    if (isPvpRight) {
-      setPlayer((p) => ({
-        ...p,
-        x: BATTLE_SPAWN.pvpRight.x,
-        battleDirection: "left",
-      }));
-      return;
-    }
-    if (isCoopGuest) {
-      setPlayer((p) => ({ ...p, x: BATTLE_SPAWN.coopPlayer.x }));
-    }
-  }, [isPvpRight, isCoopGuest, setPlayer]);
-
-  // O guest nasce no spawn do parceiro: `BATTLE_DEFAULT_STATE` (aplicado pelo
-  // `setMode("battle")` no mount e pelo `resetBattleState` do retry) põe todo
-  // mundo em `BATTLE_SPAWN.player`, e os dois avatares ficavam sobrepostos.
-  const coopSpawnedRef = useRef(false);
-  useEffect(() => {
-    if (!needsCustomSpawn || player.mode !== "battle") return;
-    if (coopSpawnedRef.current) return;
-    coopSpawnedRef.current = true;
-    applyLocalSpawn();
-  }, [needsCustomSpawn, player.mode, applyLocalSpawn]);
-
-  // Líder caído + parceiro caído = derrota da dupla. O `runDefeat` liga o
-  // `showDefeat`, que o `useOnlineBattle` transforma no `battleEnd` do guest.
-  const coopDefeatRanRef = useRef(false);
-  useEffect(() => {
-    if (!coopSpectator || !coopActive || !coopAuthoritative) return;
-    if (coopRemoteAlive || coopDefeatRanRef.current) return;
-    coopDefeatRanRef.current = true;
-    runDefeatRef.current();
-  }, [coopSpectator, coopActive, coopAuthoritative, coopRemoteAlive]);
-
-  const { startNewAttempt } = useBattleAttempt();
-  const handleRetry = useCallback(() => {
-    setCoopSpectator(false);
-    coopDefeatRanRef.current = false;
-    startNewAttempt();
-    handleRetryBase();
-    applyLocalSpawn();
-  }, [startNewAttempt, handleRetryBase, applyLocalSpawn]);
-
-  /**
-   * Derrota local disparada de fora (guest recebendo o `battleEnd` do líder):
-   * registra morte/tempo do próprio personagem, que o guest não fez ao cair
-   * porque virou espectador.
-   */
-  const runCoopDefeat = useCallback(() => {
-    runDefeatRef.current();
-  }, []);
+  const { handleRetry, runCoopDefeat } = useSceneCoop({
+    props,
+    setup,
+    coopSpectator,
+    runDefeatRef,
+    setCoopSpectator,
+    handleRetryBase,
+  });
 
   // Intro do alfa hungryDog: câmera foca no alfa enquanto ele invoca (2s),
   // sem congelar a batalha (a animação é dirigida pela IA do NPC).

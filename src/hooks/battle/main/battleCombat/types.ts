@@ -11,7 +11,9 @@ export type { BattleCombatProps };
 export type BattleCoreResult = ReturnType<typeof useBattleCore>;
 export type BattleDamageResult = ReturnType<typeof useBattleDamage>;
 export type BattleEntitiesResult = ReturnType<typeof useBattleEntities>;
-export type BattleCombatActionsResult = ReturnType<typeof useBattleCombatActions>;
+export type BattleCombatActionsResult = ReturnType<
+  typeof useBattleCombatActions
+>;
 export type SpecialIntroResult = ReturnType<typeof useSpecialIntro>;
 
 export type MutableRef<T> = RefObject<T> & { current: T };

@@ -5,7 +5,11 @@ import type { ProjectileHitDamageFn } from "@/utils/types/battle/projectileHit";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
 import type { NpcTarget } from "@/gameRules/battle/npc/targeting";
 import type { NpcHitIntent } from "@/hooks/battle/coop/types";
-import type { BattleBarrier, NpcBlind, NpcMind } from "@/utils/types/battle/npcControl";
+import type {
+  BattleBarrier,
+  NpcBlind,
+  NpcMind,
+} from "@/utils/types/battle/npcControl";
 
 export type Props = {
   playerX: number;
