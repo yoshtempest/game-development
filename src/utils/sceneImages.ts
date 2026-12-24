@@ -5,6 +5,7 @@ import {
   resolveAsset,
   rootAssetPath,
 } from "@/utils/paths";
+import { getNewPlace } from "@/data/scene/newPlaces";
 
 type SceneInfo = {
   label: string;
@@ -92,6 +93,14 @@ export function getSceneInfo(route: string): SceneInfo {
   const base = "/" + (route.split("/")[1] ?? "");
   const match = routeSceneMap[route] ?? routeSceneMap[base];
   if (match) return match;
+
+  const place = getNewPlace(route);
+  if (place) {
+    return {
+      label: place.name,
+      image: place.background ?? rootAssetPath("logo.webp"),
+    };
+  }
 
   return { label: route, image: rootAssetPath("logo.webp") };
 }

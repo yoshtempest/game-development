@@ -510,3 +510,41 @@ O código pede `.svg` nos três de batalha; onde as seções acima dizem `.webp`
 - [ ] `/assets/items/crops/grambo_root_seed.webp`
 - [ ] `/assets/items/crops/grambo_root.webp`
 - [ ] `/assets/items/crops/bitter_root.webp`
+
+## 7. Cenários dos lugares novos
+
+31 lugares pedidos em issues que já têm página e URL, com fundo branco e sem paredes. Formato dos cenários atuais: 1536 × 1024. Quando a imagem existir, registre o caminho em `src/data/scene/background.ts` e preencha `background` do lugar em `src/data/scene/newPlaces.ts`.
+
+| Lugar | URL | Issue |
+|---|---|---|
+| Bocaina | `/#/bocaina` | #445, #55, #760 |
+| Loja | `/#/bocaina/loja` | #144 |
+| Loja de Skins | `/#/bocaina/skins` | #82 |
+| Loja do Jax | `/#/bocaina/pescador` | #138 |
+| Dojô | `/#/bocaina/dojo` | #83 |
+| Masmorra | `/#/bocaina/masmorra` | #83 |
+| Almanax | `/#/bocaina/almanax` | #79 |
+| Casa do Baal | `/#/bocaina/casa-do-baal` | #73, #68 |
+| Sua Casa | `/#/bocaina/casa` | #90 |
+| Casa do Denis | `/#/bocaina/casa-do-denis` | #300 |
+| Prefeitura | `/#/bocaina/prefeitura` | #309 |
+| Porão da Prefeitura | `/#/bocaina/porao` | #309 |
+| Reator | `/#/bocaina/reator` | #168 |
+| Lagoa do Canto | `/#/lagoa-do-canto` | #502 |
+| Grovila | `/#/grovila` | #470 |
+| Bunker do Kim-Jon-Panda | `/#/grovila/bunker` | #470 |
+| Shibuya | `/#/shibuya` | #443, #444 |
+| Casa na Mãe do Hawk | `/#/casa-do-hawk` | #452 |
+| Tanque dos Cravos | `/#/tanque-dos-cravos` | #758 |
+| Fate | `/#/mundo/fate` | #221, #226 |
+| Nanatsu | `/#/mundo/nanatsu` | #221 |
+| Jujutsu | `/#/mundo/jujutsu` | #221 |
+| Dragon Ball | `/#/mundo/dragon-ball` | #221 |
+| Jojo | `/#/mundo/jojo` | #221 |
+| Bleach | `/#/mundo/bleach` | #221, #224 |
+| Dragon | `/#/mundo/dragon` | #221, #260 |
+| Sobrenatural | `/#/mundo/sobrenatural` | #221 |
+| Jibaro | `/#/mundo/jibaro` | #221, #327 |
+| Rick and Morty | `/#/mundo/rick-and-morty` | #221, #222 |
+| Corredor das Cápsulas | `/#/mundo/capsulas` | #457 |
+| Pântano Tóxico | `/#/mundo/toxico` | #457 |

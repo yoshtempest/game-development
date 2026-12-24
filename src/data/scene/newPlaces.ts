@@ -1,0 +1,131 @@
+import { sceneBackgrounds } from "@/data/scene/background";
+import { PROFESSOR_ROOM_ROUTES } from "@/scenes/shared/routes";
+
+/**
+ * Lugar pedido numa issue que ainda não tem mapa próprio. Vira uma página
+ * branca e sem paredes, só para a URL existir até a arte chegar.
+ *
+ * Quando o cenário ficar pronto basta preencher `background`; quando ganhar
+ * paredes, NPCs ou missões, o lugar sai daqui e vira uma cena completa em
+ * `scenes/<local>/`.
+ */
+export type NewPlace = {
+  path: string;
+  name: string;
+  /** Issues que pedem o lugar. */
+  issues: readonly number[];
+  /** Lugar de onde se chega aqui. Sem ele, a saída volta para a história. */
+  parent?: string;
+  background?: string;
+};
+
+export const NEW_PLACES: readonly NewPlace[] = [
+  // ── Escola ──
+  {
+    path: PROFESSOR_ROOM_ROUTES.ONE,
+    name: "Sala dos Professores",
+    issues: [417],
+    background: sceneBackgrounds.ProfessorsRoom,
+  },
+
+  // ── Bocaina ──
+  { path: "/bocaina", name: "Bocaina", issues: [445, 55, 760] },
+  { path: "/bocaina/loja", name: "Loja", issues: [144], parent: "/bocaina" },
+  {
+    path: "/bocaina/skins",
+    name: "Loja de Skins",
+    issues: [82],
+    parent: "/bocaina",
+  },
+  {
+    path: "/bocaina/pescador",
+    name: "Loja do Jax",
+    issues: [138],
+    parent: "/bocaina",
+  },
+  { path: "/bocaina/dojo", name: "Dojô", issues: [83], parent: "/bocaina" },
+  {
+    path: "/bocaina/masmorra",
+    name: "Masmorra",
+    issues: [83],
+    parent: "/bocaina/dojo",
+  },
+  {
+    path: "/bocaina/almanax",
+    name: "Almanax",
+    issues: [79],
+    parent: "/bocaina",
+  },
+  {
+    path: "/bocaina/casa-do-baal",
+    name: "Casa do Baal",
+    issues: [73, 68],
+    parent: "/bocaina",
+  },
+  { path: "/bocaina/casa", name: "Sua Casa", issues: [90], parent: "/bocaina" },
+  {
+    path: "/bocaina/casa-do-denis",
+    name: "Casa do Denis",
+    issues: [300],
+    parent: "/bocaina",
+  },
+  {
+    path: "/bocaina/prefeitura",
+    name: "Prefeitura",
+    issues: [309],
+    parent: "/bocaina",
+  },
+  {
+    path: "/bocaina/porao",
+    name: "Porão da Prefeitura",
+    issues: [309],
+    parent: "/bocaina/prefeitura",
+  },
+  {
+    path: "/bocaina/reator",
+    name: "Reator",
+    issues: [168],
+    parent: "/bocaina",
+  },
+
+  // ── Outras regiões ──
+  { path: "/lagoa-do-canto", name: "Lagoa do Canto", issues: [502] },
+  { path: "/grovila", name: "Grovila", issues: [470] },
+  {
+    path: "/grovila/bunker",
+    name: "Bunker do Kim-Jon-Panda",
+    issues: [470],
+    parent: "/grovila",
+  },
+  { path: "/shibuya", name: "Shibuya", issues: [443, 444] },
+  { path: "/casa-do-hawk", name: "Casa na Mãe do Hawk", issues: [452] },
+  { path: "/tanque-dos-cravos", name: "Tanque dos Cravos", issues: [758] },
+
+  // ── Mundos ──
+  { path: "/mundo/fate", name: "Fate", issues: [221, 226] },
+  { path: "/mundo/nanatsu", name: "Nanatsu", issues: [221] },
+  { path: "/mundo/jujutsu", name: "Jujutsu", issues: [221] },
+  { path: "/mundo/dragon-ball", name: "Dragon Ball", issues: [221] },
+  { path: "/mundo/jojo", name: "Jojo", issues: [221] },
+  { path: "/mundo/bleach", name: "Bleach", issues: [221, 224] },
+  { path: "/mundo/dragon", name: "Dragon", issues: [221, 260] },
+  { path: "/mundo/sobrenatural", name: "Sobrenatural", issues: [221] },
+  { path: "/mundo/jibaro", name: "Jibaro", issues: [221, 327] },
+  { path: "/mundo/rick-and-morty", name: "Rick and Morty", issues: [221, 222] },
+  {
+    path: "/mundo/capsulas",
+    name: "Corredor das Cápsulas",
+    issues: [457],
+    parent: "/mundo/rick-and-morty",
+  },
+  {
+    path: "/mundo/toxico",
+    name: "Pântano Tóxico",
+    issues: [457],
+    parent: "/mundo/capsulas",
+  },
+];
+
+export function getNewPlace(path: string): NewPlace | undefined {
+  return NEW_PLACES.find((place) => place.path === path);
+}

@@ -1,0 +1,14 @@
+/* Fundo provisório de quem ainda não tem cenário. */
+.blank :global(.SceneMap) {
+  background: var(--white);
+}
+
+.title {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: var(--fs-28);
+  font-weight: 900;
+  white-space: nowrap;
+  color: #0c1e3d;
+  pointer-events: none;
+}

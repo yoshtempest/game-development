@@ -10,6 +10,7 @@ export const sceneBackgrounds = {
   CafeteriaBattle: jomasioPath("/battle/cafeteria.svg"),
   CombatTutorial: jomasioPath("/battle/tutorial.svg"),
   ToxicSwampBattle: cenariosPath("/toxicWorld/battle.svg"),
+  ProfessorsRoom: jomasioPath("/professorsRoom.svg"),
   Director: jomasioPath("/director.svg"),
   DirectorBattle: jomasioPath("/battle/directorOnFire.svg"),
   JomasioEntrance: jomasioPath("/jomasioEntrance.svg"),

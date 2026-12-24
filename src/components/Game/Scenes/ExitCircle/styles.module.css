@@ -1,0 +1,75 @@
+.exit {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%) scaleY(0.5);
+  pointer-events: none;
+}
+
+.core,
+.wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.core {
+  inset: 18%;
+  background: radial-gradient(circle, #9fd0ff 0%, #2f7bff 55%, #1546c8 100%);
+  box-shadow: 0 0 var(--size-20) var(--blue-strong);
+  animation: exitShake 0.24s linear infinite;
+}
+
+.wave {
+  border: var(--size-3) solid var(--blue-strong);
+  opacity: 0;
+  animation: exitWave 1.8s ease-out infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes exitShake {
+  25% {
+    transform: translate(3%, -2%);
+  }
+
+  50% {
+    transform: translate(-3%, 2%) scale(1.04);
+  }
+
+  75% {
+    transform: translate(2%, 3%);
+  }
+}
+
+@keyframes exitWave {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.label {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, -60%);
+  white-space: nowrap;
+  padding: var(--size-2) var(--size-8);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--white);
+  background: rgba(5, 15, 34, 0.9);
+  border: var(--size-1) solid var(--nav-panel-line);
+  border-radius: var(--size-4);
+  pointer-events: none;
+}

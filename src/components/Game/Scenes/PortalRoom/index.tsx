@@ -1,3 +1,4 @@
+import { ExitCircle } from "@/components/Game/Scenes/ExitCircle";
 import { babidiPortalPath } from "@/legacy/babidiPortals/utils/babidiPortalPath";
 import { PORTAL_WORLDS, getPortalHue } from "@/data/scene/portalWorlds";
 import { PORTAL_ROOM_EXIT } from "@/scenes/portalRoom/one/position";
@@ -16,21 +17,7 @@ type Props = {
 export function PortalRoomWorld({ playerLevel, tileSize }: Props) {
   return (
     <>
-      <span
-        aria-hidden
-        className={styles.exit}
-        style={{
-          left: (PORTAL_ROOM_EXIT.x + 0.5) * tileSize,
-          top: (PORTAL_ROOM_EXIT.y + 0.6) * tileSize,
-          width: tileSize * 1.5,
-          height: tileSize * 1.5,
-        }}
-      >
-        <span className={styles.wave} />
-        <span className={styles.wave} />
-        <span className={styles.wave} />
-        <span className={styles.core} />
-      </span>
+      <ExitCircle {...PORTAL_ROOM_EXIT} tileSize={tileSize} />
 
       {PORTAL_WORLDS.map((world, index) => {
         const isOpen = playerLevel >= world.minLevel;

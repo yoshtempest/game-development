@@ -5,5 +5,9 @@ export function getJailsonOneInitialPosition(
     return { x: 9, y: 2, direction: "up" };
   }
 
+  if (lastPage === "/professorRoom/one") {
+    return { x: 14, y: 8, direction: "left" };
+  }
+
   return { x: 9, y: 11, direction: "up" };
 }

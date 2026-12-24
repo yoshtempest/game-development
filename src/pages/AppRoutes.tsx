@@ -5,6 +5,7 @@ import { LoadingScreen } from "@/components/Loading/Screen";
 import { Preloader } from "@/components/Loading/Preloader";
 import { GameProviders } from "@/components/Game/Providers";
 import { GameApp } from "@/components/Game/GameApp";
+import { NEW_PLACES } from "@/data/scene/newPlaces";
 
 const Loading = lazyLoad(() => import("@/pages/Loading"));
 const Intro = lazyLoad(() => import("@/pages/Intro"));
@@ -16,6 +17,8 @@ const JomasioEntrancePage = lazyLoad(() => import("@/pages/JomasioEntrance"));
 
 const BarragemPage = lazyLoad(() => import("@/pages/Barragem"));
 const PortalRoomPage = lazyLoad(() => import("@/pages/PortalRoom"));
+
+const NewPlacePage = lazyLoad(() => import("@/pages/NewPlace"));
 
 const ChapterPage = lazyLoad(() => import("@/pages/Chapter"));
 
@@ -57,6 +60,7 @@ const nonBattlePages = [
   JomasioEntrancePage,
   PortalRoomPage,
   BarragemPage,
+  NewPlacePage,
   ChapterPage,
   FirstCutscenePage,
   CantinaPage,
@@ -120,6 +124,10 @@ export function AppRoutes() {
               <Route index element={<Navigate to="/portalroom/one" />} />
               <Route path=":id" element={<PortalRoomPage />} />
             </Route>
+
+            {NEW_PLACES.map(({ path }) => (
+              <Route key={path} path={path} element={<NewPlacePage />} />
+            ))}
 
             <Route path="director">
               <Route index element={<Navigate to="/director/one" />} />
