@@ -43,6 +43,8 @@ type ContextType = {
    * updater continuar puro.
    */
   petPet: (petId: string) => PetPettingOutcome;
+  /** Fecha uma conversa: +1 ou -1 estrela, conforme a resposta (#418). */
+  talkToPet: (petId: string, affinity: 1 | -1) => void;
   /** Conta uma vitória com o pet equipado para a afinidade. */
   registerPetBattleWin: (petId: string) => void;
 };

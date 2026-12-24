@@ -14,6 +14,7 @@ type Props = {
   affinity: PetAffinityEntry;
   owned: boolean;
   onPet: () => void;
+  onTalk: () => void;
 };
 
 /**
@@ -22,7 +23,7 @@ type Props = {
  * uma só (-5..+5). O bônus em batalha é mostrado em % para o jogador ver o
  * efeito do carinho sem conhecer a fórmula.
  */
-export function PetAffinity({ affinity, owned, onPet }: Props) {
+export function PetAffinity({ affinity, owned, onPet, onTalk }: Props) {
   const value = affinity.value;
   const hate = value < 0;
   const filled = Math.abs(value);
@@ -66,9 +67,14 @@ export function PetAffinity({ affinity, owned, onPet }: Props) {
           {PET_AFFINITY_WINS_PER_STAR}
         </span>
         {owned && (
-          <button type="button" className={styles.petButton} onClick={onPet}>
-            CARINHO
-          </button>
+          <span className={styles.actions}>
+            <button type="button" className={styles.petButton} onClick={onTalk}>
+              CONVERSAR
+            </button>
+            <button type="button" className={styles.petButton} onClick={onPet}>
+              CARINHO
+            </button>
+          </span>
         )}
       </div>
     </section>

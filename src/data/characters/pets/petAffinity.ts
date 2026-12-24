@@ -15,6 +15,12 @@ export const PET_AFFINITY_PETTING_GAIN = 1;
 export const PET_AFFINITY_PETTINGS_PER_DAY = 1;
 
 /**
+ * Conversas por dia com cada pet. Quem erra a resposta ainda tem como se
+ * redimir no mesmo dia, mas ir de 0 a 5 leva pelo menos dois.
+ */
+export const PET_AFFINITY_TALKS_PER_DAY = 3;
+
+/**
  * Vitórias com o pet equipado necessárias para +1 de afinidade ("quanto mais
  * luta com o pet, maior a favorabilidade") — decisão para revisar.
  */
@@ -36,6 +42,10 @@ export type PetAffinityEntry = {
   pettingsToday: number;
   /** Vitórias acumuladas desde a última estrela ganha em batalha. */
   battleWins: number;
+  lastTalkDate: string | null;
+  talksToday: number;
+  /** Conversas de toda a vida: escolhe a próxima, para não repetir assunto. */
+  talksDone: number;
 };
 
 export type PetsAffinity = Record<string, PetAffinityEntry>;
@@ -45,6 +55,9 @@ export const PET_AFFINITY_DEFAULT_ENTRY: PetAffinityEntry = {
   lastPettingDate: null,
   pettingsToday: 0,
   battleWins: 0,
+  lastTalkDate: null,
+  talksToday: 0,
+  talksDone: 0,
 };
 
 function finiteInt(raw: unknown, fallback: number): number {
@@ -78,6 +91,10 @@ export function normalizePetAffinity(data: unknown): PetsAffinity {
           : null,
       pettingsToday: Math.max(0, finiteInt(entry.pettingsToday, 0)),
       battleWins: Math.max(0, finiteInt(entry.battleWins, 0)),
+      lastTalkDate:
+        typeof entry.lastTalkDate === "string" ? entry.lastTalkDate : null,
+      talksToday: Math.max(0, finiteInt(entry.talksToday, 0)),
+      talksDone: Math.max(0, finiteInt(entry.talksDone, 0)),
     };
   }
   return safe;

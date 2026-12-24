@@ -22,6 +22,7 @@ import {
   highestEligibleStarFor,
   ownedPetQtyByStar,
 } from "./petDetailHelpers";
+import { usePetTalk } from "./usePetTalk";
 import { usePetDetailControls } from "./usePetDetailControls";
 
 type Props = {
@@ -97,6 +98,15 @@ export function usePetDetail({ entry, onClose }: Props) {
     else playSelectRef.current();
     setMessage(PETTING_MESSAGES[outcome]);
   }
+
+  const { talk, openTalk, answerTalk, closeTalk } = usePetTalk({
+    petId: entry.id,
+    affinity,
+    onTired: () => {
+      playClose();
+      setMessage("Já conversamos bastante hoje. Volta amanhã!");
+    },
+  });
 
   function ownedQtyByStar(star: number): number {
     return ownedPetQtyByStar(entryRef.current, star);
@@ -219,6 +229,10 @@ export function usePetDetail({ entry, onClose }: Props) {
     evolutionLocked,
     affinity,
     petCurrentPet,
+    talk,
+    openTalk,
+    answerTalk,
+    closeTalk,
     foods,
     feedPet,
     hasStar,

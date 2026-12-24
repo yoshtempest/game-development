@@ -7,9 +7,11 @@ interface Props {
   prompt: string;
   options: string[];
   onSelect: (index: number) => void;
+  /** Dentro de um menu: centraliza no painel, sem o recuo dos controles. */
+  inMenu?: boolean;
 }
 
-export function ChoiceBox({ prompt, options, onSelect }: Props) {
+export function ChoiceBox({ prompt, options, onSelect, inMenu }: Props) {
   const [selected, setSelected] = useState(0);
   const { pushControls } = useGameControls();
   const onSelectRef = useLatestRef(onSelect);
@@ -44,7 +46,7 @@ export function ChoiceBox({ prompt, options, onSelect }: Props) {
   }, [pushControls, options.length, selected, onSelectRef]);
 
   return (
-    <div className={`overlay ${styles.overlay}`}>
+    <div className={`overlay ${styles.overlay} ${inMenu ? styles.inMenu : ""}`}>
       <div className={styles.box}>
         <p className={styles.prompt}>{prompt}</p>
         <ul className={styles.options}>

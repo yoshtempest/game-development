@@ -4,6 +4,10 @@
   z-index: 10000 !important;
 }
 
+.inMenu {
+  margin-left: 0;
+}
+
 .box {
   background: linear-gradient(
     155deg,
@@ -35,6 +39,7 @@
   padding: var(--fs-8) var(--small);
   margin: var(--size-025r) 0;
   cursor: pointer;
+  color: var(--text-color);
   font-size: var(--small);
   border: var(--size-1) solid rgba(34, 211, 238, 0.2);
   border-radius: var(--size-4);

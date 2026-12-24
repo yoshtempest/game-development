@@ -54,6 +54,11 @@
   color: var(--text-secondary);
 }
 
+.actions {
+  display: flex;
+  gap: var(--size-4);
+}
+
 .petButton {
   padding: var(--size-2) var(--size-3);
   border: 1px solid var(--secondary-color);

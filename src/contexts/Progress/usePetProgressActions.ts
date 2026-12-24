@@ -17,6 +17,7 @@ import {
   applyPetting,
   getLocalDateKey,
 } from "@/gameRules/pets/affinity";
+import { applyPetTalk } from "@/gameRules/pets/talk";
 import { applyPetXP } from "./petProgressHelpers";
 
 /** Resultado de `petPet`, para o menu escolher a mensagem e o som. */
@@ -84,6 +85,20 @@ export function usePetProgressActions({
     [petAffinity, setPetAffinity],
   );
 
+  const talkToPet = useCallback(
+    (petId: string, affinity: 1 | -1) => {
+      setPetAffinity((prev) => ({
+        ...prev,
+        [petId]: applyPetTalk(
+          prev[petId] ?? PET_AFFINITY_DEFAULT_ENTRY,
+          affinity,
+          getLocalDateKey(),
+        ),
+      }));
+    },
+    [setPetAffinity],
+  );
+
   const registerPetBattleWin = useCallback(
     (petId: string) => {
       setPetAffinity((prev) => ({
@@ -95,7 +110,7 @@ export function usePetProgressActions({
   );
 
   return useMemo(
-    () => ({ addPetXP, resetPetProgress, petPet, registerPetBattleWin }),
-    [addPetXP, resetPetProgress, petPet, registerPetBattleWin],
+    () => ({ addPetXP, resetPetProgress, petPet, talkToPet, registerPetBattleWin }),
+    [addPetXP, resetPetProgress, petPet, talkToPet, registerPetBattleWin],
   );
 }

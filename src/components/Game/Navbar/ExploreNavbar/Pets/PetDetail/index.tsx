@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { usePetDetail } from "@/hooks/menu/pets/usePetDetail";
 import type { PetEntry } from "@/hooks/menu/pets/menu/types";
+import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
 import { FusionOverlay } from "@/components/Game/Navbar/ExploreNavbar/Pets/FusionOverlay";
 import styles from "./styles.module.css";
 import { PetDetailHeader } from "./Header";
@@ -28,6 +29,10 @@ export function PetDetail({ entry, onClose }: Props) {
     evolutionLocked,
     affinity,
     petCurrentPet,
+    talk,
+    openTalk,
+    answerTalk,
+    closeTalk,
     foods,
     feedPet,
     hasStar,
@@ -87,6 +92,7 @@ export function PetDetail({ entry, onClose }: Props) {
                 affinity={affinity}
                 owned={entry.owned}
                 onPet={petCurrentPet}
+                onTalk={openTalk}
               />
 
               {entry.owned && (
@@ -111,6 +117,29 @@ export function PetDetail({ entry, onClose }: Props) {
 
         </main>
       </div>
+
+      {talk &&
+        (talk.answer ? (
+          <ChoiceBox
+            key="answer"
+            inMenu
+            prompt={`${entry.name}: "${talk.answer.reply}"`}
+            options={[
+              talk.answer.affinity > 0
+                ? "Continuar (+1 afinidade)"
+                : "Continuar (-1 afinidade)",
+            ]}
+            onSelect={closeTalk}
+          />
+        ) : (
+          <ChoiceBox
+            key="question"
+            inMenu
+            prompt={`${entry.name}: "${talk.talk.prompt}"`}
+            options={talk.talk.options.map(({ text }) => text)}
+            onSelect={answerTalk}
+          />
+        ))}
 
       {fusing && (
         <FusionOverlay
