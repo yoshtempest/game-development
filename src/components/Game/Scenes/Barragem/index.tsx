@@ -1,9 +1,11 @@
+import { ExitCircle } from "@/components/Game/Scenes/ExitCircle";
 import {
   BARRAGEM_PIER,
   BARRAGEM_SHORE_Y,
   barragem,
 } from "@/maps/barragem";
 import {
+  BARRAGEM_BOCAINA_ROAD,
   BARRAGEM_BUCKET,
   BARRAGEM_DIG_SPOTS,
   BARRAGEM_EXIT,
@@ -57,6 +59,11 @@ export function BarragemWorld({ tileSize, bobber }: Props) {
         aria-hidden
         className={styles.trail}
         style={box(BARRAGEM_EXIT.x, BARRAGEM_EXIT.y - 1, 1, 2)}
+      />
+      <ExitCircle
+        {...BARRAGEM_BOCAINA_ROAD}
+        tileSize={tileSize}
+        label="Bocaina"
       />
       {BARRAGEM_DIG_SPOTS.map(({ x, y }) => (
         <span

@@ -34,13 +34,22 @@ const openMap = Array.from({ length: MAP_GRID_ROWS }, () =>
   Array.from({ length: MAP_GRID_COLS }, () => 0),
 );
 
+/** Tile parado na frente do jogador: NPC, móvel, tudo que não se atravessa. */
+export type SolidTile = { x: number; y: number };
+
 export function createNewPlaceScene(
   place: NewPlace,
   exitRoute: string,
+  solids: readonly SolidTile[] = [],
 ): SceneConfig {
+  const blocked = new Set(solids.map(({ x, y }) => `${x},${y}`));
   return {
     id: "one",
-    map: openMap,
+    map: blocked.size
+      ? openMap.map((row, y) =>
+          row.map((tile, x) => (blocked.has(`${x},${y}`) ? 1 : tile)),
+        )
+      : openMap,
     scaleFix: 1.4,
     audio: { src: MUSICS.default },
     initialPosition: { x: 8, y: 9, direction: "up" },

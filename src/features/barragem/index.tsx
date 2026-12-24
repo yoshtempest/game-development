@@ -9,11 +9,12 @@ import { SceneBase } from "@/components/Game/Scenes/Base";
 
 import { BARRAGEM_SCENES } from "@/scenes/barragem";
 import {
+  BARRAGEM_BOCAINA_ROAD,
   BARRAGEM_BUCKET,
   BARRAGEM_DIG_SPOTS,
   BARRAGEM_EXIT,
 } from "@/scenes/barragem/one/position";
-import { FOOTBALLCOURT_ROUTES } from "@/scenes/shared/routes";
+import { BOCAINA_ROUTE, FOOTBALLCOURT_ROUTES } from "@/scenes/shared/routes";
 import { BARRAGEM_WATER_TILES } from "@/maps/barragem";
 import { INTERACTION_LABELS } from "@/data/messages";
 
@@ -47,7 +48,13 @@ export function BarragemScene({ sceneId }: Props) {
 
   const sceneWithExit = useMemo(
     () =>
-      scene && { ...scene, tiles: [{ ...BARRAGEM_EXIT, route: exitRoute }] },
+      scene && {
+        ...scene,
+        tiles: [
+          { ...BARRAGEM_EXIT, route: exitRoute },
+          { ...BARRAGEM_BOCAINA_ROAD, route: BOCAINA_ROUTE },
+        ],
+      },
     [scene, exitRoute],
   );
 

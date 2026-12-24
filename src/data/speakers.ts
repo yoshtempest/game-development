@@ -103,6 +103,8 @@ export const SPEAKERS = {
   rickPrime: { name: "Rick prime", base: "/rickPrime", pose: "right" },
   doofusRick: { name: "Doofus Rick", base: "/doofusRick", pose: "default" },
 
+  jax: { name: "Jax, o Pescador", base: "/jax", pose: "default" },
+
   surica: { name: "Surica", base: "/surica", pose: "default" },
   suricaIncrivel: {
     name: "Surica, o Incrível",

@@ -548,3 +548,9 @@ O código pede `.svg` nos três de batalha; onde as seções acima dizem `.webp`
 | Rick and Morty | `/#/mundo/rick-and-morty` | #221, #222 |
 | Corredor das Cápsulas | `/#/mundo/capsulas` | #457 |
 | Pântano Tóxico | `/#/mundo/toxico` | #457 |
+
+## 8. NPCs dos lugares novos
+
+Já estão no jogo com o boneco padrão. Sprite de corpo inteiro, de frente, como os outros de `npcs/ally/`.
+
+- [ ] `/assets/npcs/ally/jax/default.webp` (Jax, o Pescador, #138)

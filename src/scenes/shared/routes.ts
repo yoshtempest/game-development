@@ -29,6 +29,9 @@ export const BARRAGEM_ROUTES = {
   ONE: "/barragem/one",
 };
 
+/** Cidade ainda sem mapa: vive em `data/scene/newPlaces.ts`. */
+export const BOCAINA_ROUTE = "/bocaina";
+
 export const PORTAL_ROOM_ROUTES = {
   ONE: "/portalroom/one",
 };

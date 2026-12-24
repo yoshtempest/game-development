@@ -1,5 +1,9 @@
 import { sceneBackgrounds } from "@/data/scene/background";
-import { PROFESSOR_ROOM_ROUTES } from "@/scenes/shared/routes";
+import {
+  BARRAGEM_ROUTES,
+  BOCAINA_ROUTE,
+  PROFESSOR_ROOM_ROUTES,
+} from "@/scenes/shared/routes";
 
 /**
  * Lugar pedido numa issue que ainda não tem mapa próprio. Vira uma página
@@ -16,6 +20,8 @@ export type NewPlace = {
   issues: readonly number[];
   /** Lugar de onde se chega aqui. Sem ele, a saída volta para a história. */
   parent?: string;
+  /** Cena pronta de onde se chega aqui; é para lá que a saída volta. */
+  entrance?: string;
   background?: string;
 };
 
@@ -29,7 +35,12 @@ export const NEW_PLACES: readonly NewPlace[] = [
   },
 
   // ── Bocaina ──
-  { path: "/bocaina", name: "Bocaina", issues: [445, 55, 760] },
+  {
+    path: BOCAINA_ROUTE,
+    name: "Bocaina",
+    issues: [445, 55, 760],
+    entrance: BARRAGEM_ROUTES.ONE,
+  },
   { path: "/bocaina/loja", name: "Loja", issues: [144], parent: "/bocaina" },
   {
     path: "/bocaina/skins",
