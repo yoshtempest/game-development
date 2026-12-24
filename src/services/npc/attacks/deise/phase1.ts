@@ -27,7 +27,7 @@ export function deisePhase1(ctx: BehaviorContext, ai: DeiseAI): Phase1Result {
     setForceIdle,
   } = ctx;
 
-  const now = Date.now();
+  const { now } = ctx;
   const distance = Math.hypot(npc.x - targetX, npc.y - targetY);
   const isPlayerClose = distance <= CLOSE_RANGE;
   const canAct = now - ai.lastAction >= MIN_ACTION_GAP;

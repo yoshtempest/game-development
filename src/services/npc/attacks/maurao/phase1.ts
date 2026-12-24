@@ -25,7 +25,7 @@ export function mauraoPhase1(
   ctx: BehaviorContext,
   ai: MauraoAI,
 ): BehaviorResult {
-  const now = Date.now();
+  const { now } = ctx;
   const {
     npc,
     playerX,

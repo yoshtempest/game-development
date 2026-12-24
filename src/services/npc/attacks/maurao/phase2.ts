@@ -31,7 +31,7 @@ export function mauraoPhase2(
   ctx: BehaviorContext,
   ai: MauraoAI,
 ): BehaviorResult {
-  const now = Date.now();
+  const { now } = ctx;
   const { npc, playerX, playerY, playerDirection, targetX, onMeleeHit } = ctx;
 
   if (ai.spinState === "spinning") {

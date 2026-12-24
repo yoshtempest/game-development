@@ -132,7 +132,7 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 | Recua quando vê o aviso | chegou à 2ª fase com 43 a 50% da vida |
 | Parado | cai em 16 s; o golpe pesado tirou exatos 25% |
 
-- O ritmo mais rápido da fúria vale para quem usa o relógio comum de ataque. Chefe com cronômetros próprios (Deise, Maurão) só acelera o golpe pesado.
+- A fúria acelera o relógio comum de ataque e também os cronômetros próprios de Deise e Maurão, que leem `BehaviorContext.now`. Outro chefe com cronômetro próprio entra trocando `Date.now()` por ele.
 - No co-op, só os golpes do líder contam para a sequência que ergue a guarda.
 
 ### Etapa 4: aplicada

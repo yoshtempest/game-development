@@ -236,6 +236,8 @@ export function useNpcAI({
   const lastAttackRef = useRef(0);
   const summonTimerRef = useRef(0);
   const pressureRef = useRef(createNpcPressure());
+  /** Quanto o relógio do NPC já se adiantou na fúria, em ms. */
+  const furyLeadRef = useRef(0);
   const npcClassRef = useLatestRef(npcClass);
   const getPlayerMaxHpRef = useLatestRef(getPlayerMaxHp);
   const obstaclesRef = useLatestRef(obstacles ?? []);
@@ -796,7 +798,9 @@ export function useNpcAI({
       }
       // Fúria: adiantar o relógio do ataque vale para todo NPC que o usa, sem
       // cada comportamento precisar saber da regra.
-      lastAttackRef.current -= AI_TICK_MS * (furySpeed - 1);
+      const lead = AI_TICK_MS * (furySpeed - 1);
+      lastAttackRef.current -= lead;
+      furyLeadRef.current += lead;
 
       // Snapshot antes do `execute`: os ataques mutam `state`/`ai` no próprio
       // objeto, então a comparação do commit precisa dos valores originais.
@@ -817,6 +821,7 @@ export function useNpcAI({
         projectile: projectileRef.current,
         setProjectile,
         lastAttackRef,
+        now: Date.now() + furyLeadRef.current,
         onProjectileHit: handleProjectileHit,
         onMeleeHit: handleMeleeHit,
         setForceIdle,

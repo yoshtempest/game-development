@@ -56,8 +56,7 @@ export type DeiseAI = {
   postDashStart: number;
 };
 
-export function initDeiseAi(npcPhase: number): DeiseAI {
-  const now = Date.now();
+export function initDeiseAi(npcPhase: number, now: number): DeiseAI {
   return {
     knownPhase: npcPhase,
     lastStaffThrow: now - STAFF_COOLDOWN,

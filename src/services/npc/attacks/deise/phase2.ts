@@ -65,7 +65,7 @@ export function deisePhase2(ctx: BehaviorContext, ai: DeiseAI): Phase2Result {
     playSound,
   } = ctx;
 
-  const now = Date.now();
+  const { now } = ctx;
 
   // ── windUp: arrancada anunciada antes de correr ──
   if (ai.dashState === "windUp") {

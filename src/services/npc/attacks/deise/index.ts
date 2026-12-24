@@ -17,7 +17,7 @@ export class DeiseAttack extends NpcAttack {
 
     if (!npc.ai) npc.ai = {};
     if (!npc.ai.deise) {
-      npc.ai.deise = initDeiseAi(npcPhase);
+      npc.ai.deise = initDeiseAi(npcPhase, ctx.now);
     }
 
     const ai = npc.ai.deise;

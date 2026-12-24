@@ -15,6 +15,11 @@ export type BehaviorContext = {
   setProjectile: (p: Projectile | null) => void;
   lastAttackRef: { current: number };
   /**
+   * Relógio do NPC: anda junto com `Date.now()`, e mais rápido na fúria. NPC
+   * com cronômetros próprios lê daqui, senão a fúria não o alcança.
+   */
+  now: number;
+  /**
    * Golpe corpo a corpo. O segundo argumento é a natureza do dano e decide
    * qual coluna de armadura do player ele fura — ausente = físico. Um NPC
    * que só ataca de longe passa a natureza pelo `onProjectileHit`/`Projectile`
