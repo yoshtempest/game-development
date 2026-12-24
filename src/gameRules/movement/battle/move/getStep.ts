@@ -11,5 +11,6 @@ export function getStep(player: Player): number {
     : BATTLE_STEP;
   const speed = isPlayerParalyzed(player) ? Math.round(base / 2) : base;
   const swift = player.swift ? MageConstants.HASTE_SPEED : 1;
-  return Math.round(speed * player.movementSpeed * swift);
+  const form = player.formSpeed ?? 1;
+  return Math.round(speed * player.movementSpeed * swift * form);
 }

@@ -1,3 +1,4 @@
+import { getFormArmor } from "@/gameRules/battle/characters/ematron/forms";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useNpcMoveHints } from "@/hooks/tutorial/useNpcMoveHints";
@@ -93,6 +94,7 @@ export function useBattleCore({
   honoredRegenActive,
   babidiPassiveActive = false,
   berserkerMultiplierRef,
+  ematronFormsState,
   vastolordMultiplierRef,
   vastolordActive,
   transformationFrame,
@@ -777,6 +779,7 @@ export function useBattleCore({
     weapon: yvelWeapon,
     samuelWeapon,
     berserkerMultiplierRef,
+    formArmorMultiplier: getFormArmor(ematronFormsState.forms),
     surviveLethalHitRef: honoredLethalRef,
     lethalProtectionRef,
   });

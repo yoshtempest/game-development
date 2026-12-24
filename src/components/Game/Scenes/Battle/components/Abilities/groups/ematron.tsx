@@ -1,9 +1,13 @@
 import { EmatronCloneButton } from "@/components/Game/Battle/Buttons/Ematron/Clone";
+import {
+  EmatronKaiokenButton,
+  EmatronSsjButton,
+} from "@/components/Game/Battle/Buttons/Ematron/Forms";
 import { EmatronGenkiDamaButton } from "@/components/Game/Battle/Buttons/Ematron/GenkiDama";
 import { EmatronKamehamehaButton } from "@/components/Game/Battle/Buttons/Ematron/Kamehameha";
 import type { AbilityGroupProps } from "./types";
 
-/** Botões do Ematron: clone, Genki Dama e Kamehameha. */
+/** Botões do Ematron: clone, Genki Dama, Kamehameha, Super Saiyajin e Kaioken. */
 export function EmatronGroup({
   scene,
   abilitySlotsRef,
@@ -21,12 +25,15 @@ export function EmatronGroup({
     genkiDamaUsable,
     kamehamehaPress,
     kamehamehaUsable,
+    ematronForms,
   } = scene;
   if (player.character !== "ematron") return null;
 
   const cloneUnlocked = !isLocked("clone");
   const genkiDamaUnlocked = !isLocked("genkiDama");
   const kamehamehaUnlocked = !isLocked("kamehameha");
+  const ssjUnlocked = !isLocked("ssj");
+  const kaiokenUnlocked = !isLocked("kaioken");
 
   if (cloneUnlocked) {
     abilitySlotsRef.current.push({
@@ -54,6 +61,23 @@ export function EmatronGroup({
       abilityId: "kamehameha",
     });
   }
+  if (ssjUnlocked) {
+    abilitySlotsRef.current.push({
+      click: ematronForms.ssjPress,
+      disabled: controlsDisabled || !ematronForms.ssjUsable,
+      hold: false,
+      abilityId: "ssj",
+      remaining: ematronForms.ssjRemaining,
+    });
+  }
+  if (kaiokenUnlocked) {
+    abilitySlotsRef.current.push({
+      click: ematronForms.kaiokenPress,
+      disabled: controlsDisabled || !ematronForms.kaiokenUsable,
+      hold: false,
+      abilityId: "kaioken",
+    });
+  }
 
   return (
     <>
@@ -78,6 +102,12 @@ export function EmatronGroup({
           disabled={controlsDisabled || !kamehamehaUsable}
           onClick={kamehamehaPress}
         />
+      )}
+      {ssjUnlocked && (
+        <EmatronSsjButton api={ematronForms} disabled={controlsDisabled} />
+      )}
+      {kaiokenUnlocked && (
+        <EmatronKaiokenButton api={ematronForms} disabled={controlsDisabled} />
       )}
     </>
   );

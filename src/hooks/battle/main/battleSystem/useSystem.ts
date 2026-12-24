@@ -131,6 +131,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     weapon,
     samuelWeapon,
     berserkerMultiplierRef,
+    formArmorMultiplier = 1,
     surviveLethalHitRef,
     lethalProtectionRef,
     machineGamaShieldRef,
@@ -248,8 +249,8 @@ export function useBattleSystem(props: BattleSystemProps) {
   });
   /** Armadura com que o golpe é reduzido: a do equipamento vezes a da forma. */
   const effectiveArmor = useMemo(
-    () => scaleArmor(totalArmor, berserker.multiplier),
-    [totalArmor, berserker.multiplier],
+    () => scaleArmor(totalArmor, berserker.multiplier * formArmorMultiplier),
+    [totalArmor, berserker.multiplier, formArmorMultiplier],
   );
 
   const { blockGauge, setBlockGauge, blockLimit, resetBlockGauge } =

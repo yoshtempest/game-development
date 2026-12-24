@@ -1,4 +1,5 @@
 import { Ally } from "./Ally";
+import { EmatronFormAura } from "./Ematron/FormAura";
 import { Pet } from "./Pet";
 import { Player } from "./Player";
 import type { BattleEntitiesProps } from "./types";
@@ -38,12 +39,26 @@ export function BattlePlayerEntities({
   divergentFistActive = false,
   healPulse = 0,
   hidePlayer = false,
+  ematronForms,
+  battleScaleX,
+  battleScaleY,
 }: Props) {
   return (
     <>
       <Ally allies={allies} TILE_SIZE={TILE_SIZE} />
 
       <Pet pet={pet} TILE_SIZE={TILE_SIZE} />
+
+      {!hidePlayer && (ematronForms?.ssj || ematronForms?.kaioken) && (
+        <EmatronFormAura
+          forms={ematronForms}
+          x={player.x}
+          y={player.y}
+          PLAYER_SIZE={PLAYER_SIZE}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
 
       {!hidePlayer && (
         <Player

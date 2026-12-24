@@ -3,6 +3,9 @@ import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIn
 import { useBattleDamage } from "@/hooks/battle/main/battleDamage/useBattleDamage";
 import { useKartDomain } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
 import { useAirBubble } from "@/hooks/battle/player/characters/srGuaxinim/airBubble/useAirBubble";
+import { useEmatronForms } from "@/hooks/battle/player/characters/ematron/forms/useEmatronForms";
+import { useEmatronKi } from "@/hooks/battle/player/characters/ematron/forms/useEmatronKi";
+import { getFormDamage } from "@/gameRules/battle/characters/ematron/forms";
 import { useBombKart } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/useBombKart";
 import { useLaricellAbilities } from "@/hooks/battle/player/characters/laricell/useLaricellAbilities";
 import { useEmatronClone } from "@/hooks/battle/player/characters/ematron/clone/useClone";
@@ -77,6 +80,7 @@ export function useCombatAbilities({
     transformationFrame,
     npcType,
     bankaiActiveRef,
+    ematronFormsState,
   } = props;
 
   const srGuaxinimBombProps = {
@@ -128,6 +132,21 @@ export function useCombatAbilities({
     areaHit: handleAbilityAreaHit,
   });
 
+  // Formas do Ematron (#247): dano e armadura já saem do funil comum.
+  const ematronForms = useEmatronForms({
+    ...ematronFormsState,
+    player,
+    setPlayer,
+    freezeActionsUntilRef,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    disabledRef: cloneDisabledRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    playSound,
+    onUsed: onAbilityUsed,
+  });
+  const ematronKiRef = useEmatronKi(battleManaRef, ematronFormsState.forms);
+
   const {
     cloneVisual: ematronClone,
     press: clonePress,
@@ -136,7 +155,7 @@ export function useCombatAbilities({
   } = useEmatronClone({
     player,
     setPlayer,
-    battleManaRef,
+    battleManaRef: ematronKiRef,
     obstacles,
     freezeActionsUntilRef,
     setTimeScale,
@@ -158,7 +177,7 @@ export function useCombatAbilities({
   } = useEmatronGenkiDama({
     player,
     setPlayer,
-    battleManaRef,
+    battleManaRef: ematronKiRef,
     freezeActionsUntilRef,
     honoredFallRef,
     genkiDamaRiseStartRef,
@@ -219,6 +238,7 @@ export function useCombatAbilities({
     PLAYER_SIZE,
     char: battle.char,
     playerClass,
+    damageMultiplier: getFormDamage(ematronFormsState.forms),
     npc,
     summons,
     setSummons,
@@ -331,6 +351,7 @@ export function useCombatAbilities({
     laricell,
     bombKart,
     airBubble,
+    ematronForms,
     bankai,
   };
 }

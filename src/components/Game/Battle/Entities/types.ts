@@ -11,6 +11,7 @@ import type {
 
 import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { CoffinState } from "@/hooks/battle/summon/coffinAnimation/types";
+import type { EmatronForms } from "@/gameRules/battle/characters/ematron/forms";
 import type { AirBubbleVisual } from "@/gameRules/battle/characters/srGuaxinim/airBubble";
 import type { KillerQueenOverlay } from "@/utils/types/character/srGuaxinim";
 import type { ExtraPunchVisual } from "@/utils/types/character/srGuaxinim";
@@ -167,6 +168,7 @@ export type Props = {
   /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
   bombKartVisual?: BombKartVisual | null;
   airBubbleVisual?: AirBubbleVisual | null;
+  ematronForms?: EmatronForms;
   /** Carrinhos da Expansão de Domínio do srGuaxinim. */
   domainKarts?: readonly DomainKart[];
   /** Magias da Camy Kaze e do Levi em cena. */

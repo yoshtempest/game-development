@@ -1,5 +1,5 @@
 import type { Props } from "./types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useGameAudio } from "@/hooks/game/useGameAudio";
 import { useWorldFreezeAllowedRef } from "@/hooks/battle/utilities/useWorldFreezeAllowed";
@@ -16,6 +16,10 @@ import {
 import { useBlinkAnimation } from "@/hooks/battle/player/characters/natsuki/blinkAnimation/useBlinkAnimation";
 import { useDivergentFistAnimation } from "@/hooks/battle/player/characters/natsuki/useDivergentFistAnimation";
 import { getCharacterPassive } from "@/data/characters/passives";
+import {
+  getFormDamage,
+  NO_EMATRON_FORMS,
+} from "@/gameRules/battle/characters/ematron/forms";
 import { BANKAI_DAMAGE_MULTIPLIER } from "@/data/characters/marshadow/bankai";
 
 export function useBattlePresentation({
@@ -64,6 +68,9 @@ export function useBattlePresentation({
   const bankaiActiveRef = useRef(false);
   /** Fúria/Armadura de Berserker do Samuel: 1 fora dela. */
   const berserkerMultiplierRef = useRef(1);
+  /** Super Saiyajin e Kaioken do Ematron (#247). */
+  const [forms, setForms] = useState(NO_EMATRON_FORMS);
+  const ematronForms = useMemo(() => ({ forms, setForms }), [forms]);
 
   const vastolordDurationMs =
     getCharacterPassive(player.character, "vastolordForm")?.effect.durationMs ??
@@ -91,7 +98,8 @@ export function useBattlePresentation({
   vastolordMultiplierRef.current = () =>
     (vastolordActive ? VASTOLORD_MULTIPLIER : 1) *
     (bankaiActiveRef.current ? BANKAI_DAMAGE_MULTIPLIER : 1) *
-    berserkerMultiplierRef.current;
+    berserkerMultiplierRef.current *
+    getFormDamage(forms);
 
   useGameAudio({ src: audioSrc, loop: true, volume: 0.5 });
 
@@ -123,5 +131,6 @@ export function useBattlePresentation({
     vastolordMultiplierRef,
     bankaiActiveRef,
     berserkerMultiplierRef,
+    ematronForms,
   };
 }

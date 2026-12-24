@@ -14,6 +14,8 @@ export type KamehamehaProps = {
   /** Personagem do jogador (stats usadas para o dano base do feixe). */
   char: { stats: { strength: number } };
   playerClass: PlayerClass;
+  /** Dano multiplicado pela forma (Super Saiyajin, Kaioken). */
+  damageMultiplier: number;
   /** NPC principal (x/y lidos via latestRef; updateNpc aplica o empurrão). */
   npc: {
     x: number;

@@ -669,6 +669,8 @@ declare global {
     machineGamaThrusters?: boolean;
     /** Magia de velocidade ativa: corre mais e pula três vezes seguidas. */
     swift?: boolean;
+    /** Passo multiplicado pela forma do personagem (Super Saiyajin). */
+    formSpeed?: number;
     grabbedUntil?: number;
     /**
      * Postura do combo básico genérico (índice em `BASIC_COMBO_STEPS`) do

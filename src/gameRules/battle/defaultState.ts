@@ -15,6 +15,7 @@ export const BATTLE_DEFAULT_STATE = {
   confusedUntil: 0,
   frozenUntil: 0,
   swift: false,
+  formSpeed: 1,
   halfHealUntil: 0,
   pullFromX: 0,
   pullToX: 0,

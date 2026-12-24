@@ -626,6 +626,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     laricell,
     bombKart,
     airBubble,
+    ematronForms,
     bankai,
   } = useCombatAbilities({
     core,
@@ -888,6 +889,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     laricell,
     bombKart,
     airBubble,
+    ematronForms,
     kartDomain,
     activeAbilityUsable: activeAbilityRemaining <= 0,
     activeAbilityRemaining,

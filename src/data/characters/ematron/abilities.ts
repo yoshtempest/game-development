@@ -9,6 +9,7 @@ import {
   GENKI_DAMA_INITIAL_COST,
   GENKI_DAMA_MAX_DAMAGE_MULTIPLIER,
 } from ".";
+import { KaiokenConstants, SsjConstants } from "./forms";
 
 export const EMATRON_ACTIVE_ABILITIES: ActiveAbility[] = [
   createActiveAbility({
@@ -27,6 +28,17 @@ export const EMATRON_ACTIVE_ABILITIES: ActiveAbility[] = [
     name: "Kamehameha",
     description: `Carregue por ${EMATRON_KAMEHAMEHA_CHARGING_MS / 1000}s no sprite de carga e o feixe dispara: o efeito causa dano mágico contínuo e empurra o inimigo por 2s. O personagem fica travado durante a carga e o disparo.`,
     damageType: "magical",
+  }),
+  createActiveAbility({
+    id: "ssj",
+    name: "Super Saiyajin",
+    description: `Por ${SsjConstants.DURATION_MS / 1000}s o Ki custa metade, o Ematron anda ${SsjConstants.SPEED}x mais rápido e causa ${SsjConstants.DAMAGE}x o dano. Cooldown de ${SsjConstants.COOLDOWN_MS / 1000}s.`,
+    cooldownMs: SsjConstants.COOLDOWN_MS,
+  }),
+  createActiveAbility({
+    id: "kaioken",
+    name: "Kaioken",
+    description: `Liga e desliga à vontade: o dano é multiplicado por ${KaiokenConstants.DAMAGE} e a armadura cai pela metade. Soma com o Super Saiyajin.`,
   }),
   hakaiAbility("ematron"),
 ];

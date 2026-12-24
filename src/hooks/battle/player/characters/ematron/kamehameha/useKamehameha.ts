@@ -58,6 +58,7 @@ export function useKamehameha({
   setPlayer,
   char,
   playerClass,
+  damageMultiplier,
   npc,
   summons,
   setSummons,
@@ -106,8 +107,10 @@ export function useKamehameha({
   const setPlayerRef = useLatestRef(setPlayer);
 
   const baseDamage = useMemo(
-    () => combatService.calculatePlayerDamage(char.stats.strength, playerClass),
-    [char.stats.strength, playerClass],
+    () =>
+      combatService.calculatePlayerDamage(char.stats.strength, playerClass) *
+      damageMultiplier,
+    [char.stats.strength, playerClass, damageMultiplier],
   );
   const baseDamageRef = useLatestRef(baseDamage);
   const npcArmorRef = useLatestRef(npcArmor);

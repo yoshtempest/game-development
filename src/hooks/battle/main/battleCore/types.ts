@@ -1,3 +1,4 @@
+import type { EmatronFormsState } from "@/hooks/battle/player/characters/ematron/forms/types";
 import type { BattleObstacle } from "@/utils/types/maps/battle";
 import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { BattleCoop } from "@/hooks/battle/coop/types";
@@ -42,6 +43,8 @@ export type BattleCombatProps = {
   bankaiActiveRef: RefObject<boolean>;
   /** Multiplicador da fúria do Samuel, escrito por `useBerserkerArmor`. */
   berserkerMultiplierRef: RefObject<number>;
+  /** Formas do Ematron: lidas pelo funil e ligadas por `useEmatronForms`. */
+  ematronFormsState: EmatronFormsState;
   vastolordActive: boolean;
   /** Quadro da transformação do marshadow (0=screamOne … 3=transformated) ou null. */
   transformationFrame: number | null;

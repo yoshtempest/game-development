@@ -42,6 +42,7 @@ import type {
 } from "@/utils/types/character/babidi";
 import type { BabidiAttackVariant } from "@/utils/types/character/babidi/attack";
 import type { KartDomainApi } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
+import type { EmatronFormsApi } from "@/hooks/battle/player/characters/ematron/forms/types";
 import type { AirBubbleApi } from "@/hooks/battle/player/characters/srGuaxinim/airBubble/types";
 import type { BombKartApi } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/types";
 import type { LaricellAbilitiesApi } from "@/hooks/battle/player/characters/laricell/types";
@@ -233,6 +234,7 @@ export type BattleSceneApi = {
   /** Carrinho-bomba do SrGuaxinim. */
   bombKart: BombKartApi;
   airBubble: AirBubbleApi;
+  ematronForms: EmatronFormsApi;
   kartDomain: KartDomainApi;
   activeAbilityUsable: boolean;
   activeAbilityRemaining: number;

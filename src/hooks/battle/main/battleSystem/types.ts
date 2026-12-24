@@ -81,6 +81,8 @@ export type BattleSystemProps = {
   /** Arma do grimório do Samuel: só a espada do Guts enche a fúria. */
   samuelWeapon?: SamuelWeapon;
   berserkerMultiplierRef?: React.RefObject<number>;
+  /** Armadura multiplicada pela forma do personagem (Kaioken: metade). */
+  formArmorMultiplier?: number;
   /** Passiva O Abençoado: quando retorna true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;
   /**
