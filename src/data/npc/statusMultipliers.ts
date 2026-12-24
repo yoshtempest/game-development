@@ -42,7 +42,7 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
     damage: 0.6,
     physicalArmor: 1.4,
     magicalArmor: 0.9,
-    hp: 1.5,
+    hp: 1,
   },
   hungryDeath: { damage: 1, physicalArmor: 0.8, magicalArmor: 0.8, hp: 1.1 },
   piupiu: { damage: 1.3, physicalArmor: 0.9, magicalArmor: 0.8, hp: 1 },
@@ -50,7 +50,8 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
   goat: { damage: 1.1, physicalArmor: 1.3, magicalArmor: 2, hp: 1.2 },
   vandinhaFragment: { damage: 1.3, physicalArmor: 1, magicalArmor: 1, hp: 1.3 },
   trueVandinha: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
-  deise: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 0.8 },
+  /** Ataca de longe e enche a arena de arroz: não precisa da vida cheia. */
+  deise: { damage: 0.8, physicalArmor: 1, magicalArmor: 1, hp: 0.6 },
   rickToxico: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
   evilMorty: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
   /**
@@ -67,7 +68,7 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
    * (`gameRules/battle/mahoragaAdaptation.ts`) soma armadura por cima disto.
    * Decisão para revisar: valores iniciais sem playtest.
    */
-  mahoraga: { damage: 0.8, physicalArmor: 1.8, magicalArmor: 1.8, hp: 3 },
+  mahoraga: { damage: 0.8, physicalArmor: 1.8, magicalArmor: 1.8, hp: 2 },
 };
 
 export function getNpcStatusMultipliers(npcType: string): NpcStatusMultipliers {

@@ -1,7 +1,7 @@
 import { useCallback, useRef } from "react";
 
 import { NPCS, isNpcType } from "@/data/npc";
-import { getNpcStats } from "@/gameRules/npc/npcStats";
+import { getNpcStats, getSummonMaxHp } from "@/gameRules/npc/npcStats";
 import { hasListPoseChange } from "@/gameRules/battle/motionOnly";
 import { useEagerState } from "@/hooks/useEagerState";
 
@@ -55,7 +55,7 @@ export function useSummons({
         statMultiplier,
         npcType,
       );
-      const maxHp = stats.hp;
+      const maxHp = getSummonMaxHp(stats.hp, data.class);
 
       const spawnIndex = nextSpawnIndex.current;
       nextSpawnIndex.current += 1;

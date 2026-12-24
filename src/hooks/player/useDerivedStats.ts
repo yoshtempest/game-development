@@ -84,9 +84,10 @@ export function useDerivedStats() {
       // Três impactos distintos de propósito: `normalDmg` é o ataque básico
       // (Força), `techniqueDmg` o special físico (Técnica) e `spiritDmg` o
       // special mágico (Espírito).
-      normalDmg: 6 + totalStrength,
-      techniqueDmg: 15 + totalTechnique * 2,
-      spiritDmg: 15 + totalSpirit * 2,
+      // Saem das fórmulas da batalha: escritos à mão, já prometiam menos dano.
+      normalDmg: combatService.calculatePlayerDamage(totalStrength, null),
+      techniqueDmg: combatService.calculateSpecialDamage(totalTechnique, null),
+      spiritDmg: combatService.calculateSpecialDamage(totalSpirit, null),
       armor,
       physicalArmor: armor.physical,
       magicalArmor: armor.magical,
@@ -144,13 +145,13 @@ export function getStatIncreases(
       return getLuckIncreases(derived);
     case "technique":
       return {
-        techniqueDmg: 2,
+        techniqueDmg: 3,
         // A diferença da curva é a honestidade do menu: Technique não promete
         // um ponto inteiro de CDR quando a redução já está perto do teto.
         cooldownReduction: getCdrIncreasePercent(derived),
       };
     case "spirit":
-      return { spiritDmg: 2, maxMana: MAX_MANA_PER_SPIRIT_POINT };
+      return { spiritDmg: 3, maxMana: MAX_MANA_PER_SPIRIT_POINT };
   }
 }
 

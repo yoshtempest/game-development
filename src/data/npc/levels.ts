@@ -18,6 +18,11 @@ export const NPC_LEVELS: Partial<Record<NpcType, number>> = {
   planetarySisters: 14,
   evilMorty: 60,
   netali: 14,
+  // Sem entrada a luta caía no nível 1, mesmo contra um lendário.
+  maurao: 15,
+  rickPrime: 20,
+  rickToxico: 30,
+  technoblade: 40,
 };
 
 export function getNpcLevel(npcType: string): number {

@@ -1,6 +1,6 @@
 # Dificuldade das batalhas
 
-Avaliação de 24/12/2026 e plano. **Nada daqui foi aplicado**: os números mudam a sensação do jogo inteiro e precisam do aval do autor.
+Avaliação e plano de 24/12/2026, aplicado por etapas no mesmo dia. O andamento está em "Resultado".
 
 ## Veredito
 
@@ -9,21 +9,19 @@ Avaliação de 24/12/2026 e plano. **Nada daqui foi aplicado**: os números muda
 ## Como foi medido
 
 1. **Contas** com as fórmulas do próprio jogo, com o jogador no nível próximo ao do NPC, sem equipamento, metade dos pontos em Força e metade em Resistência.
-2. **Lutas reais** com um robô que só anda até o inimigo e aperta ataque. Não esquiva, não bloqueia e não usa habilidade.
+2. **Lutas reais** com um robô que só anda até o inimigo mais próximo e aperta ataque. Não esquiva, não bloqueia e não usa habilidade.
 
 Limites: uma luta por caso, só com Marshadow (que renasce como Vastolord), sem equipamento. Um jogador de verdade vai melhor que o robô. Em contato, o robô tirou cerca de 30 de vida por segundo.
 
-| Luta (Médio) | Resultado do robô |
+| Luta no Médio, antes do plano | Resultado do robô |
 | --- | --- |
-| Morto de Fome, nv. 2 contra 1 | venceu em ~3 s de contato, com 94% da vida |
-| Jhow Simar, nv. 1 contra 1 | venceu em ~3 s de contato, com 97% da vida |
-| Maugrelo, nv. 9 contra 10 | derrubou a 1ª fase em ~4 s; tinha 90% da vida aos 28 s |
-| Slimita, nv. 5 contra 6 | derrubou a 1ª fase em ~7 s; tinha 76% da vida aos 22 s |
-| Neimito, nv. 13 contra 13 | derrubou a 1ª fase em ~10 s; tinha 69% da vida aos 26 s |
-| Denis, nv. 18 contra 18 | derrubou a 1ª fase em ~12 s; tinha 46% da vida aos 27 s |
-| Deise, nv. 7 contra 8 | **perdeu** em 28 s: ela ataca de longe e enche a arena de arroz |
+| Morto de Fome, nv. 1 contra 1 | venceu em 6 s, com 90% da vida |
+| Maugrelo, nv. 9 contra 10 | venceu as duas fases em 24 s, com 41% da vida |
+| Deise, nv. 7 contra 8 | ainda lutava aos 32 s, com 9% da vida: ela ataca de longe |
 
-Deise mostra o caminho: ela tem os mesmos números dos outros chefes e é difícil só pelo **comportamento**. No Insano, o Morto de Fome ainda caiu em ~4 s, enquanto Maugrelo matou o robô em ~10 s quase sem perder vida.
+Deise mostra o caminho: tinha os mesmos números dos outros chefes e era difícil só pelo **comportamento**.
+
+> A primeira medição deste documento estava errada: o robô não enxergava o inimigo e batia parado. Os números acima são da medição refeita, com o balanceamento antigo.
 
 ## Causas
 
@@ -106,6 +104,17 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 3. Medir também um personagem à distância (Babidi ou Laricell) e um jogador com equipamento, que ficaram fora desta avaliação.
 4. Conferir o co-op, que já triplica vida, dano e armadura, e os alfas, que dobram.
 
+## Resultado
+
+### Etapa 1: aplicada
+
+- Tabela por classe nas quatro dificuldades, com suprema e ômega já incluídas (`gameRules/npc/npcStats.ts`).
+- Níveis: Maurão 15, Rick Prime 20, Rick Tóxico 30, Technoblade 40.
+- Ajustes por NPC: Deise com 60% da vida e 80% do dano; Hungry King sem o bônus de vida; Mahoraga com o dobro da vida em vez do triplo.
+- Ajudante invocado comum, raro ou épico tem metade da vida.
+- Robô no Médio: Morto de Fome em 9 s, com 76% da vida (era 90%); Maugrelo passou a **vencer** o robô na 2ª fase, aos 29 s.
+- O menu de Status agora lê as fórmulas da batalha.
+
 ## Achado no caminho
 
-O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu promete menos do que o jogo entrega.
+O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu prometia menos do que o jogo entrega. Corrigido na etapa 1.

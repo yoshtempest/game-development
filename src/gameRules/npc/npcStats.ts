@@ -2,57 +2,58 @@ import { getNpcStatusMultipliers } from "@/data/npc/statusMultipliers";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 
 /**
- * Tabela de dificuldade em escopo de módulo: ela é constante, mas estava
- * declarada **dentro** de `getNpcStats`, ou seja, o objeto inteiro (4
- * dificuldades × 7 classes) era alocado de novo a cada chamada — inclusive no
- * loop de spawn de summons.
+ * Status por dificuldade × classe: vida base e o ganho por nível de vida, dano
+ * e armadura.
+ *
+ * A vida base é da classe, e não uma só para todos: com base única, um chefe
+ * de nível 9 tinha quase a vida de um comum. A armadura cresce pouco de
+ * propósito, porque ela divide o dano e transformava o Insano numa esponja. O
+ * alvo de cada faixa está em `docs/melhorias/dificuldade.md`.
  */
-const DIFFICULTY_MULTIPLIERS: Record<
+type ClassStats = { baseHp: number; hp: number; dmg: number; armor: number };
+
+const DIFFICULTY_STATS: Record<
   NpcDifficulty,
-  Record<NPCClass, { hp: number; dmg: number; armor: number }>
+  Record<NPCClass, ClassStats>
 > = {
   easy: {
-    common: { hp: 0.5, dmg: 0.15, armor: 1 },
-    rare: { hp: 1.0, dmg: 0.35, armor: 3 },
-    epic: { hp: 2.0, dmg: 0.8, armor: 6 },
-    boss: { hp: 5, dmg: 3, armor: 10 },
-    legendary: { hp: 10.0, dmg: 10.0, armor: 25 },
-    supreme: { hp: 40.0, dmg: 30.0, armor: 40 },
-    omega: { hp: 100.0, dmg: 90.0, armor: 50 },
+    common: { baseHp: 90, hp: 0.5, dmg: 0.15, armor: 1 },
+    rare: { baseHp: 90, hp: 1, dmg: 0.35, armor: 2 },
+    epic: { baseHp: 110, hp: 3, dmg: 0.8, armor: 3 },
+    boss: { baseHp: 140, hp: 6, dmg: 2, armor: 4 },
+    legendary: { baseHp: 300, hp: 20, dmg: 4, armor: 5 },
+    supreme: { baseHp: 500, hp: 25, dmg: 5, armor: 6 },
+    omega: { baseHp: 700, hp: 30, dmg: 6, armor: 7 },
   },
-
   medium: {
-    common: { hp: 1.5, dmg: 0.4, armor: 2 },
-    rare: { hp: 3.0, dmg: 0.9, armor: 5 },
-    epic: { hp: 5.0, dmg: 2.0, armor: 10 },
-    boss: { hp: 6.0, dmg: 3, armor: 15 },
-    legendary: { hp: 30.0, dmg: 30.0, armor: 20 },
-    supreme: { hp: 60.0, dmg: 45.0, armor: 45 },
-    omega: { hp: 200.0, dmg: 180.0, armor: 100 },
+    common: { baseHp: 180, hp: 6, dmg: 1, armor: 2 },
+    rare: { baseHp: 260, hp: 9, dmg: 1.6, armor: 3 },
+    epic: { baseHp: 380, hp: 14, dmg: 2.4, armor: 4 },
+    boss: { baseHp: 420, hp: 20, dmg: 3.4, armor: 5 },
+    legendary: { baseHp: 700, hp: 40, dmg: 6, armor: 6 },
+    supreme: { baseHp: 1000, hp: 45, dmg: 8, armor: 6 },
+    omega: { baseHp: 1500, hp: 60, dmg: 10, armor: 8 },
   },
-
   hard: {
-    common: { hp: 4.0, dmg: 1.0, armor: 4 },
-    rare: { hp: 7.0, dmg: 2.2, armor: 8 },
-    epic: { hp: 12.0, dmg: 4.5, armor: 15 },
-    boss: { hp: 15.0, dmg: 5.0, armor: 28 },
-    legendary: { hp: 60.0, dmg: 50.0, armor: 45 },
-    supreme: { hp: 90.0, dmg: 60.0, armor: 60 },
-    omega: { hp: 400.0, dmg: 360.0, armor: 200 },
+    common: { baseHp: 220, hp: 8, dmg: 1.5, armor: 2.5 },
+    rare: { baseHp: 320, hp: 12, dmg: 2.3, armor: 3.5 },
+    epic: { baseHp: 470, hp: 19, dmg: 3.4, armor: 5 },
+    boss: { baseHp: 530, hp: 27, dmg: 4.7, armor: 6 },
+    legendary: { baseHp: 900, hp: 52, dmg: 8, armor: 7 },
+    supreme: { baseHp: 1300, hp: 58, dmg: 11, armor: 7.5 },
+    omega: { baseHp: 1900, hp: 75, dmg: 13, armor: 9 },
   },
-
   insano: {
-    common: { hp: 10.0, dmg: 2.5, armor: 10 },
-    rare: { hp: 18.0, dmg: 6.0, armor: 20 },
-    epic: { hp: 30.0, dmg: 12.0, armor: 36 },
-    boss: { hp: 50.0, dmg: 20.0, armor: 64 },
-    legendary: { hp: 160.0, dmg: 100.0, armor: 90 },
-    supreme: { hp: 250.0, dmg: 140.0, armor: 140 },
-    omega: { hp: 800.0, dmg: 720.0, armor: 400 },
+    common: { baseHp: 260, hp: 10, dmg: 2, armor: 3 },
+    rare: { baseHp: 380, hp: 16, dmg: 3, armor: 4 },
+    epic: { baseHp: 560, hp: 24, dmg: 4.4, armor: 6 },
+    boss: { baseHp: 640, hp: 34, dmg: 6, armor: 7 },
+    legendary: { baseHp: 1100, hp: 65, dmg: 10, armor: 8 },
+    supreme: { baseHp: 1700, hp: 75, dmg: 14, armor: 9 },
+    omega: { baseHp: 2400, hp: 95, dmg: 17, armor: 11 },
   },
 };
 
-const BASE_HP = 90;
 const BASE_DAMAGE = 5;
 
 /**
@@ -82,14 +83,16 @@ export function getNpcStats(
   multiplier: number = 1,
   npcType?: string,
 ): { hp: number; damage: number; armor: DamageArmor } {
-  const multipliers = DIFFICULTY_MULTIPLIERS[difficulty][npcClass];
+  const classStats = DIFFICULTY_STATS[difficulty][npcClass];
   const status = getNpcStatusMultipliers(npcType ?? "");
-  const armor = Math.round(level * multipliers.armor * multiplier);
+  const armor = Math.round(level * classStats.armor * multiplier);
 
   return {
-    hp: Math.round((BASE_HP + level * multipliers.hp) * multiplier * status.hp),
+    hp: Math.round(
+      (classStats.baseHp + level * classStats.hp) * multiplier * status.hp,
+    ),
     damage: Math.round(
-      (BASE_DAMAGE + level * multipliers.dmg) * multiplier * status.damage,
+      (BASE_DAMAGE + level * classStats.dmg) * multiplier * status.damage,
     ),
     /**
      * Mesma base nas duas colunas (como no equipamento), mas os
@@ -102,4 +105,21 @@ export function getNpcStats(
       magical: Math.round(armor * status.magicalArmor),
     },
   };
+}
+
+/** Ajudante invocado cai mais rápido que o mesmo NPC lutando sozinho. */
+const SUMMON_HP_RATIO = 0.5;
+const MINION_CLASSES: ReadonlySet<NPCClass> = new Set<NPCClass>([
+  "common",
+  "rare",
+  "epic",
+]);
+
+/**
+ * Vida de um invocado. A vida base da classe vale para uma luta só dele; em
+ * bando, ela tornava o campo impossível de limpar. Chefe que luta ao lado de
+ * outro (companheiro) mantém a vida cheia.
+ */
+export function getSummonMaxHp(hp: number, npcClass: NPCClass): number {
+  return MINION_CLASSES.has(npcClass) ? Math.round(hp * SUMMON_HP_RATIO) : hp;
 }
