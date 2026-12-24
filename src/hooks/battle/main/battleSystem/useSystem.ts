@@ -451,6 +451,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     blockGauge,
     playerShield,
     playerHP,
+    playerMaxHp,
     setPlayerHP,
     setPlayerShield,
     setBlockGauge,
@@ -469,7 +470,8 @@ export function useBattleSystem(props: BattleSystemProps) {
     onMachineGamaBreak,
   });
   releaseBerserkerRef.current = (damage) => {
-    damagePlayerHp(damage);
+    // É a soma dos golpes que a armadura segurou, não um golpe só.
+    damagePlayerHp(damage, { uncapped: true });
     spawnDamageRef.current?.(damage, playerX, playerY, "summon");
   };
 

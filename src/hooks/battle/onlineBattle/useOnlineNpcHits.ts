@@ -81,7 +81,9 @@ export function useOnlineNpcHits({
           currentBattle.npcUnblockableHit(hit.amount ?? 1);
           break;
         case "execute":
-          currentBattle.damagePlayerHp(currentBattle.playerMaxHp);
+          currentBattle.damagePlayerHp(currentBattle.playerMaxHp, {
+            uncapped: true,
+          });
           break;
         case "status":
           if (hit.status) {

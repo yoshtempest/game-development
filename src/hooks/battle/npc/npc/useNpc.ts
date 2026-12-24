@@ -1,6 +1,7 @@
 import type { Props } from "./types";
 import { useCallback } from "react";
-import { NPC_MELEE_COOLDOWN } from "@/data/cooldowns";
+import { getNpcHitCooldown, isNpcFurious } from "@/gameRules/battle/npc/npcPressure";
+import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
 
 import { handleNpcBlocking } from "@/hooks/battle/npc/blocking/useBlocking";
@@ -76,6 +77,14 @@ export function useNpcBattle({
   const npcHpRef = useLatestRef(npcHp);
   const npcMaxHpRef = useLatestRef(npcMaxHp);
   const tenacityReductionRef = useLatestRef(tenacityReduction);
+
+  const hitCooldown = useCallback(
+    () =>
+      getNpcHitCooldown(
+        isNpcFurious(npcType, npcClass, npcHpRef.current, npcMaxHpRef.current),
+      ),
+    [npcType, npcClass, npcHpRef, npcMaxHpRef],
+  );
 
   /** Estado de time do NPC principal (regra `gameRules/battle/time`). */
   const npcTime = useCallback(
@@ -259,7 +268,7 @@ export function useNpcBattle({
           npcCooldown.current = false;
           setTimeout(
             () => (npcCooldown.current = true),
-            scaleCooldown(npcTime(), NPC_MELEE_COOLDOWN),
+            scaleCooldown(npcTime(), hitCooldown()),
           );
         }
         return;
@@ -290,7 +299,10 @@ export function useNpcBattle({
         player.character,
       );
 
-      const scaledDmg = atLeastMinDamage(finalDmg * multiplier);
+      const scaledDmg = capHitDamage(
+        atLeastMinDamage(finalDmg * multiplier),
+        playerMaxHp,
+      );
 
       applyNpcDamage(scaledDmg, tx, ty, dmgType);
       onDamageTakenRef?.current?.(scaledDmg);
@@ -303,7 +315,7 @@ export function useNpcBattle({
         npcCooldown.current = false;
         setTimeout(
           () => (npcCooldown.current = true),
-          scaleCooldown(npcTime(), NPC_MELEE_COOLDOWN),
+          scaleCooldown(npcTime(), hitCooldown()),
         );
       }
     },
@@ -312,6 +324,8 @@ export function useNpcBattle({
       isEnding,
       npcCooldown,
       npcTime,
+      hitCooldown,
+      playerMaxHp,
       player.state,
       player.character,
       npcLevel,
@@ -356,7 +370,7 @@ export function useNpcBattle({
       if (Math.random() < getPetBlindMissChance(petBlindRef?.current)) {
         spawnDamageRef.current?.(0, playerX, playerY, "miss");
         npcCooldown.current = false;
-        setTimeout(() => (npcCooldown.current = true), NPC_MELEE_COOLDOWN);
+        setTimeout(() => (npcCooldown.current = true), hitCooldown());
         return;
       }
 
@@ -401,13 +415,14 @@ export function useNpcBattle({
 
       const hpRatio =
         npcMaxHpRef.current > 0 ? npcHpRef.current / npcMaxHpRef.current : 1;
-      const { finalDmg, dmgType } = rollNpcDamage(
+      const { finalDmg: rolledDmg, dmgType } = rollNpcDamage(
         dmg,
         hpRatio,
         npcType,
         npcPhase,
         player.character,
       );
+      const finalDmg = capHitDamage(rolledDmg, playerMaxHp);
 
       damagePlayerWithReflect(finalDmg);
       navigator.vibrate?.(40);
@@ -420,10 +435,12 @@ export function useNpcBattle({
       }
 
       npcCooldown.current = false;
-      setTimeout(() => (npcCooldown.current = true), NPC_MELEE_COOLDOWN);
+      setTimeout(() => (npcCooldown.current = true), hitCooldown());
     },
     [
       isEnding,
+      playerMaxHp,
+      hitCooldown,
       npcCooldown,
       player.state,
       player.battleDirection,
@@ -460,7 +477,8 @@ export function useNpcBattle({
   );
 
   const npcFixedHit = useCallback(
-    (dmg: number) => {
+    (rawDmg: number) => {
+      const dmg = capHitDamage(rawDmg, playerMaxHp);
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
@@ -517,6 +535,7 @@ export function useNpcBattle({
     },
     [
       isEnding,
+      playerMaxHp,
       player.state,
       blockGauge,
       setBlockGauge,
@@ -558,8 +577,11 @@ export function useNpcBattle({
       );
       // Mesmo funil do melee: arremessar não pode fugir da tabela elemental
       // do NPC, da coluna certa de armadura nem da resistência do player.
-      const finalDmg = atLeastMinDamage(
-        dmg * multiplier * getNpcVsPlayerMultiplier(npcType, player.character),
+      const finalDmg = capHitDamage(
+        atLeastMinDamage(
+          dmg * multiplier * getNpcVsPlayerMultiplier(npcType, player.character),
+        ),
+        playerMaxHp,
       );
 
       damagePlayerWithReflect(finalDmg);
@@ -569,6 +591,7 @@ export function useNpcBattle({
     },
     [
       isEnding,
+      playerMaxHp,
       player.state,
       npcLevel,
       npcClass,
@@ -591,7 +614,8 @@ export function useNpcBattle({
    * (bloqueio pressionado 0-50ms antes do dano) evita todo o dano.
    */
   const npcUnblockableHit = useCallback(
-    (dmg: number) => {
+    (rawDmg: number) => {
+      const dmg = capHitDamage(rawDmg, playerMaxHp);
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
@@ -626,6 +650,7 @@ export function useNpcBattle({
     },
     [
       isEnding,
+      playerMaxHp,
       player.state,
       blockGauge,
       setBlockGauge,

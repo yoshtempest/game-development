@@ -26,7 +26,11 @@ export type SyncProps = {
   refs: {
     npcRangedAttackRef: RefObject<(damageKind?: DamageKind) => void>;
     npcMeleeAttackRef: RefObject<
-      (multiplier?: number, damageKind?: DamageKind) => void
+      (
+        multiplier?: number,
+        damageKind?: DamageKind,
+        bypassCooldown?: boolean,
+      ) => void
     >;
     npcBurstAttackRef: RefObject<(pushDir: number) => void>;
     npcThrowAttackRef: RefObject<() => void>;
@@ -35,7 +39,11 @@ export type SyncProps = {
   player: { state: string; halfHealUntil: number };
   halfHealReduction: number;
   battleNpcRangedHit: (damageKind?: DamageKind) => void;
-  battleNpcMeleeHit: (multiplier?: number, damageKind?: DamageKind) => void;
+  battleNpcMeleeHit: (
+    multiplier?: number,
+    damageKind?: DamageKind,
+    bypassCooldown?: boolean,
+  ) => void;
   battleNpcBurstHit: (pushDir: number) => void;
   battleNpcThrowHit: (multiplier: number) => void;
 };

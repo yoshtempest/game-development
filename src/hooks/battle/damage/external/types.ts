@@ -10,6 +10,7 @@ export type Props = {
   blockGauge: number;
   playerShield: number;
   playerHP: number;
+  playerMaxHp: number;
   setPlayerHP: React.Dispatch<React.SetStateAction<number>>;
   setPlayerShield: React.Dispatch<React.SetStateAction<number>>;
   setBlockGauge: React.Dispatch<React.SetStateAction<number>>;

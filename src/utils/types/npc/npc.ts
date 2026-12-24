@@ -5,8 +5,16 @@ export type NPCDirection = "right" | "left";
 /**
  * - `frenzy`: status dobrados (Edson depois do grito).
  * - `untouchable`: fora de alcance, nenhum golpe entra (Rei Piu no trono).
+ * - `windup`: preparando o golpe pesado (`gameRules/battle/npc/npcPressure`).
+ * - `guard`: guarda erguida, vai contra-atacar.
+ * - `fury`: chefe com pouca vida, ataca mais rápido.
  */
-export type NpcTrait = "frenzy" | "untouchable";
+export type NpcTrait =
+  | "frenzy"
+  | "untouchable"
+  | "windup"
+  | "guard"
+  | "fury";
 
 export type NPCBattleState = {
   x: number;

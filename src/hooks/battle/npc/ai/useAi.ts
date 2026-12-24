@@ -10,8 +10,22 @@ import {
   getNpcState,
   applyObstacleCollision,
 } from "@/gameRules/battle/npc/npcPosition";
+import {
+  cancelNpcMove,
+  COUNTER_MULTIPLIER,
+  createNpcPressure,
+  getFurySpeed,
+  HEAVY_HP_RATIO,
+  isNpcFurious,
+  stepNpcPressure,
+  takePlayerHit,
+  type NpcMove,
+} from "@/gameRules/battle/npc/npcPressure";
+import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
+import type { OnBeforeNpcHit } from "@/hooks/battle/npc/blocking/useBlocking";
+import { useStableCallback } from "@/hooks/useStableCallback";
 import { stepNpcVertical } from "@/gameRules/battle/npc/npcPlatform";
-import type { NPCBattleState } from "@/utils/types/npc/npc";
+import type { NPCBattleState, NpcTrait } from "@/utils/types/npc/npc";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import {
   getFearX,
@@ -52,6 +66,14 @@ import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 import { hasPoseChange } from "@/gameRules/battle/motionOnly";
 import { useEagerState } from "@/hooks/useEagerState";
 
+const AI_TICK_MS = 20;
+
+/** O que o jogador vê em cada preparo. A recuperação não tem brilho: é a brecha. */
+const MOVE_TRAITS: Partial<Record<NpcMove, NpcTrait>> = {
+  windup: "windup",
+  guard: "guard",
+};
+
 /**
  * Mesmo alvo = mesmo id e mesmas propriedades visíveis. Usado para não
  * re-renderizar o hook a cada tick quando o alvo não mudou de posição/estado.
@@ -79,6 +101,7 @@ export function useNpcAI({
   playerCharacter,
   npcClass,
   onMeleeHit,
+  getPlayerMaxHp,
   onProjectileHit,
   isPaused,
   npcType,
@@ -212,6 +235,9 @@ export function useNpcAI({
   const onDragPlayerRef = useLatestRef(onDragPlayer);
   const lastAttackRef = useRef(0);
   const summonTimerRef = useRef(0);
+  const pressureRef = useRef(createNpcPressure());
+  const npcClassRef = useLatestRef(npcClass);
+  const getPlayerMaxHpRef = useLatestRef(getPlayerMaxHp);
   const obstaclesRef = useLatestRef(obstacles ?? []);
   /**
    * Velocidade vertical do NPC em mapa com obstáculos. Fica em ref (e não no
@@ -324,10 +350,14 @@ export function useNpcAI({
   ]);
 
   const handleMeleeHit = useCallback(
-    (multiplier?: number, damageKind?: DamageKind) => {
+    (
+      multiplier?: number,
+      damageKind?: DamageKind,
+      bypassCooldown?: boolean,
+    ) => {
       if (blindMiss()) return;
       if (routeSingle({ source: "melee", multiplier, damageKind })) return;
-      onMeleeHitRef.current?.(multiplier, damageKind);
+      onMeleeHitRef.current?.(multiplier, damageKind, bypassCooldown);
     },
     [blindMiss, routeSingle, onMeleeHitRef],
   );
@@ -429,6 +459,48 @@ export function useNpcAI({
       onFixedHitRef.current?.(amount);
     },
     [routeArea, onFixedHitRef],
+  );
+
+  /**
+   * Golpe pesado: um alvo só, ao contrário do `handleFixedHit`. A investida
+   * (dash) atravessa, como no melee.
+   */
+  const handleHeavyHit = useCallback(
+    (targetState: PlayerState) => {
+      if (ALL_PREDICATES.isDashing(targetState) || blindMiss()) return;
+      const amount = Math.max(
+        1,
+        Math.round(getPlayerMaxHpRef.current() * HEAVY_HP_RATIO),
+      );
+      if (routeSingle({ source: "fixed", amount })) return;
+      onFixedHitRef.current?.(amount);
+    },
+    [blindMiss, routeSingle, getPlayerMaxHpRef, onFixedHitRef],
+  );
+
+  /** Golpe do jogador chegando: a guarda do contra-ataque responde aqui. */
+  const reactToPlayerHit: OnBeforeNpcHit = useStableCallback(
+    (getDamage, source) => {
+      if (!npcAuthority) return { blocked: false };
+      const { blocked, remainingDamage } = takePlayerHit({
+        pressure: pressureRef.current,
+        npcType,
+        npcClass,
+        npcMaxHp: npcMaxHpRef?.current ?? 1,
+        isBasic: source === "basic",
+        getDamage,
+      });
+      if (!blocked) return { blocked: false };
+      if (remainingDamage === 0) {
+        spawnDamageRef?.current?.(
+          0,
+          npcRef.current.x,
+          npcRef.current.y,
+          "blocked",
+        );
+      }
+      return { blocked: true, remainingDamage };
+    },
   );
 
   const handleExecutePlayer = useCallback(() => {
@@ -538,6 +610,7 @@ export function useNpcAI({
 
     setProjectile(null);
     lastAttackRef.current = 0;
+    pressureRef.current = createNpcPressure();
   };
 
   useEffect(() => {
@@ -558,6 +631,7 @@ export function useNpcAI({
         next.y === base.y &&
         next.direction === base.direction &&
         next.state === base.state &&
+        next.trait === base.trait &&
         next.hidden === base.hidden
       ) {
         return;
@@ -615,8 +689,11 @@ export function useNpcAI({
       }
 
       if (npcStaggerRef.current > Date.now()) {
+        // Parry e atordoamento desarmam o golpe que ele preparava.
+        cancelNpcMove(pressureRef.current);
         commit(n, {
           ...n,
+          trait: n.trait === "untouchable" ? n.trait : undefined,
           direction: getNpcDirection(n.x, playerXRef.current),
         });
         return;
@@ -624,6 +701,7 @@ export function useNpcAI({
 
       // Com medo o NPC só foge: não escolhe alvo nem ataca neste tick.
       if (getNpcMind(npcMindRef?.current, Date.now()) === "fear") {
+        cancelNpcMove(pressureRef.current);
         const rootedNow = (rootedUntilRef?.current ?? 0) > Date.now();
         const fleeX = rootedNow
           ? n.x
@@ -677,6 +755,48 @@ export function useNpcAI({
         caught && net
           ? playerDirectionRef.current
           : (selected?.direction ?? playerDirectionRef.current);
+
+      const furious = isNpcFurious(
+        npcTypeRef.current,
+        npcClassRef.current,
+        npcHpRef?.current ?? 0,
+        npcMaxHpRef?.current ?? 1,
+      );
+      const furySpeed = getFurySpeed(furious);
+      const pressureStep = stepNpcPressure({
+        pressure: pressureRef.current,
+        npcType: npcTypeRef.current,
+        npcClass: npcClassRef.current,
+        dtMs: AI_TICK_MS * npcTime.speed * furySpeed,
+        isFree:
+          (n.state === "idle" || n.state === "walk") &&
+          !n.hidden &&
+          n.trait !== "untouchable" &&
+          npcVelYRef.current === 0 &&
+          projectilesRef.current.length === 0 &&
+          !(npcTypeRef.current === "trueVandinha" && npcPhaseRef.current === 1),
+        distanceX: Math.abs(n.x - targetX),
+        distanceY: Math.abs(n.y - targetY),
+      });
+      if (pressureStep.startedWindup) loggedPlaySound("chargeAttack");
+      if (pressureStep.strike === "counter") {
+        // O golpe normal dele pode ter acabado de sair: este não espera.
+        handleMeleeHit(COUNTER_MULTIPLIER, "physical", true);
+      } else if (pressureStep.strike === "heavy") {
+        handleHeavyHit(targetState);
+      }
+      if (pressureStep.holding) {
+        commit(n, {
+          ...n,
+          direction: getNpcDirection(n.x, targetX),
+          state: "idle",
+          trait: MOVE_TRAITS[pressureStep.holding],
+        });
+        return;
+      }
+      // Fúria: adiantar o relógio do ataque vale para todo NPC que o usa, sem
+      // cada comportamento precisar saber da regra.
+      lastAttackRef.current -= AI_TICK_MS * (furySpeed - 1);
 
       // Snapshot antes do `execute`: os ataques mutam `state`/`ai` no próprio
       // objeto, então a comparação do commit precisa dos valores originais.
@@ -799,7 +919,7 @@ export function useNpcAI({
         y: finalY,
         direction,
         hidden: result.hidden ?? n.hidden,
-        trait: result.trait,
+        trait: result.trait ?? (furious ? "fury" : undefined),
         scale: result.scale,
         state: result.state ?? getNpcState(distanceX, forceIdleRef.current),
       };
@@ -809,14 +929,14 @@ export function useNpcAI({
       // seguem sempre commitando; os demais só re-renderizam quando o tick
       // mudou algo animado.
       commit(animBase, next, n.ai != null);
-    }, 20);
+    }, AI_TICK_MS);
 
     return () => {
       clearGameInterval(interval);
       stopSound("jhowsimarVemCa");
       logStop("jhowsimarVemCa");
     };
-  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, hasMinionsRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
+  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, hasMinionsRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleHeavyHit, npcClassRef, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
 
   const updateNpc = (partial: Partial<NPCBattleState>) => {
     setNpc((n) => ({
@@ -847,5 +967,6 @@ export function useNpcAI({
     setNpc,
     setProjectiles,
     strikeProjectiles,
+    reactToPlayerHit,
   };
 }

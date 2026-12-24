@@ -40,6 +40,7 @@ export function useOnlineNpcSync({ player, npc, battle, net }: Props) {
       state: npc.state,
       direction: npc.direction,
       hidden: npc.hidden,
+      trait: npc.trait,
       phase: battle.npcPhase ?? 1,
       projectiles: npc.projectiles,
     },
@@ -74,16 +75,18 @@ export function useOnlineNpcSync({ player, npc, battle, net }: Props) {
       const state = interpolatedNpc.state ?? previous.state;
       const direction = interpolatedNpc.direction ?? previous.direction;
       const hidden = interpolatedNpc.hidden ?? previous.hidden;
+      const trait = interpolatedNpc.trait;
       if (
         previous.x === x &&
         previous.y === y &&
         previous.state === state &&
         previous.direction === direction &&
-        previous.hidden === hidden
+        previous.hidden === hidden &&
+        previous.trait === trait
       ) {
         return previous;
       }
-      return { ...previous, x, y, state, direction, hidden };
+      return { ...previous, x, y, state, direction, hidden, trait };
     });
   }, [isGuest, isPvp, interpolatedNpc, setNpc]);
 

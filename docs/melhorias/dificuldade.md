@@ -120,6 +120,21 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 - Mugetsu e Sol Cruel tiram **35% da vida máxima** de chefe para cima; até épico continuam matando na hora (`gameRules/battle/domainExecute.ts`).
 - Conferido no navegador contra o Hungry King (640 de vida): os dois tiraram 224, o domínio se quebrou e a luta seguiu normalmente. O Arroz, comum, morreu na hora.
 
+### Etapa 3: aplicada
+
+- **Contra-ataque**, **golpe pesado anunciado**, **fúria** e **teto de 35% por golpe** (`gameRules/battle/npc/npcPressure.ts` e `gameRules/battle/damage/hitCap.ts`). Aura vermelha crescendo = golpe pesado; anel azul = guarda erguida; aura laranja = fúria.
+- Ficam de fora Rei Piu, Evil Morty, a Obra-prima, o Homem mais forte e o boneco de treino, que já têm defesa ou roteiro próprio.
+- Contra o Maugrelo no Médio, duas estratégias já não dão no mesmo:
+
+| Robô | Resultado |
+| --- | --- |
+| Só esmaga o ataque | caiu na 1ª fase aos 16 s em uma luta; em outra, chegou à 2ª com 18% da vida |
+| Recua quando vê o aviso | chegou à 2ª fase com 43 a 50% da vida |
+| Parado | cai em 16 s; o golpe pesado tirou exatos 25% |
+
+- O ritmo mais rápido da fúria vale para quem usa o relógio comum de ataque. Chefe com cronômetros próprios (Deise, Maurão) só acelera o golpe pesado.
+- No co-op, só os golpes do líder contam para a sequência que ergue a guarda.
+
 ## Achado no caminho
 
 O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu prometia menos do que o jogo entrega. Corrigido na etapa 1.

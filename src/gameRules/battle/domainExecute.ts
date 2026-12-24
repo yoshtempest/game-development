@@ -1,3 +1,5 @@
+import { isBossOrAbove } from "./npc/npcRank";
+
 /**
  * Quanto a Expansão de Domínio de execução (Mugetsu e Sol Cruel) tira.
  *
@@ -7,13 +9,6 @@
  */
 export const DOMAIN_BOSS_HP_RATIO = 0.35;
 
-const DOMAIN_RESISTANT_CLASSES: ReadonlySet<NPCClass> = new Set<NPCClass>([
-  "boss",
-  "legendary",
-  "supreme",
-  "omega",
-]);
-
 export type DomainExecute = { damage: number; isLethal: boolean };
 
 export function getDomainExecute(
@@ -21,7 +16,7 @@ export function getDomainExecute(
   npcHp: number,
   npcMaxHp: number,
 ): DomainExecute {
-  if (!DOMAIN_RESISTANT_CLASSES.has(npcClass)) {
+  if (!isBossOrAbove(npcClass)) {
     return { damage: npcMaxHp, isLethal: true };
   }
   const damage = Math.round(npcMaxHp * DOMAIN_BOSS_HP_RATIO);

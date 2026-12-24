@@ -14,7 +14,11 @@ export function useBattleRefs() {
     () => {},
   );
   const npcMeleeAttackRef = useRef<
-    (multiplier?: number, damageKind?: DamageKind) => void
+    (
+      multiplier?: number,
+      damageKind?: DamageKind,
+      bypassCooldown?: boolean,
+    ) => void
   >(() => {});
   const npcBurstAttackRef = useRef<(pushDir: number) => void>(() => {});
   const npcThrowAttackRef = useRef<() => void>(() => {});

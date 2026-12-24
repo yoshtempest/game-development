@@ -15,6 +15,7 @@ import { getNpcOutroSprite } from "@/data/npc/outroSprites";
 import { isPetFollowSpritePath } from "@/utils/character/petVisuals";
 import { escanorDomainPath } from "@/utils/paths/characters/samurion/escanorDomainPath";
 import { NpcMotion } from "@/components/Game/Entities/Npc/Motion";
+import type { NpcTrait } from "@/utils/types/npc/npc";
 import styles from "./styles.module.css";
 import type { Props } from "./types";
 import {
@@ -36,6 +37,14 @@ import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 const HIT_FLASH_CLASS = ["", styles.hitFlashA, styles.hitFlashB] as const;
 
 /** Edson enfurecido: o corpo inteiro puxa para o vermelho (#675). */
+/** Aviso visual de cada condição do NPC, por cima da aura vermelha base. */
+const TRAIT_AURAS: Partial<Record<NpcTrait, string | undefined>> = {
+  frenzy: styles.frenzyAura,
+  fury: styles.furyAura,
+  windup: styles.windupAura,
+  guard: styles.guardAura,
+};
+
 const FRENZY_FILTER = "sepia(0.7) saturate(4) hue-rotate(-40deg)";
 
 export function NPCBattle({
@@ -185,7 +194,8 @@ export function NPCBattle({
   const holeX = direction === "right" ? 28 : 72;
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
-  const showAura = (isAlfa || trait === "frenzy") && !hideForDeath && !ashes;
+  const traitAura = trait ? TRAIT_AURAS[trait] : undefined;
+  const showAura = (isAlfa || !!traitAura) && !hideForDeath && !ashes;
 
   // Parado e vivo: só aí o corpo respira, como o do player.
   const isIdle =
@@ -221,7 +231,9 @@ export function NPCBattle({
         {!isHidden && isEgg && <span className={styles.phoenixEgg} />}
         {!isHidden && showAura && !isEgg && (
           <span
-            className={`${styles.alfaAura} ${trait === "frenzy" ? styles.frenzyAura : ""}`}
+            // Remonta a cada troca: o aviso precisa começar do primeiro quadro.
+            key={trait ?? "alfa"}
+            className={`${styles.alfaAura} ${traitAura ?? ""}`}
           />
         )}
         {!isHidden && !isEgg && (

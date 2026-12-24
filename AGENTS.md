@@ -197,6 +197,10 @@ Classes com constructor e backend injetado; nada de React.
   `BehaviorContext`/`BehaviorResult` (`utils/types/npc/npcBehavior.ts`) são o
   contrato: projétil, phases, sounds, summons, debuffs, push/grab — tudo opcional
   e injetado por `useNpcAI`.
+- `gameRules/battle/npc/npcPressure.ts` — contra-ataque, golpe pesado e fúria,
+  comuns a todos os NPCs. Roda no tick do `useNpcAI` **antes** do `execute`; NPC
+  com defesa ou roteiro próprio entra em `SCRIPTED_NPCS`. O aviso visual é o
+  `NpcTrait`. Golpe contra o jogador passa por `capHitDamage` (35% da vida).
 - `services/combat/` — `CombatService` (instância default `combatService`): dano,
   crítico, elemento, sorte, cooldown. `character.ts` tem `BaseCharacter` +
   `BaseNPCProps`/`BasePlayerProps` (a fundação de entidades).

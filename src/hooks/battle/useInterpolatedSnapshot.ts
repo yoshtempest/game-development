@@ -120,6 +120,7 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
             state: target.npc.state,
             direction: target.npc.direction,
             hidden: target.npc.hidden,
+            trait: target.npc.trait,
             phase: target.npc.phase,
             // Projéteis não são interpolados: o guest só desenha a lista
             // mais recente do líder.
@@ -181,6 +182,7 @@ export function useInterpolatedSnapshot(snapshot: BattleSnapshot | null) {
             state: snapshot.npc.state,
             direction: snapshot.npc.direction,
             hidden: snapshot.npc.hidden,
+            trait: snapshot.npc.trait,
             phase: snapshot.npc.phase,
             projectiles: snapshot.npc.projectiles,
           }

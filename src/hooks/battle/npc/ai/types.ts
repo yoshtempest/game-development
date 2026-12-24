@@ -17,7 +17,13 @@ export type Props = {
   /** Projétil acertou: o `Projectile.damageType` diz a natureza do dano. */
   onProjectileHit: (damageKind?: DamageKind) => void;
   /** Soco acertou: o segundo argumento diz a natureza do dano. */
-  onMeleeHit: (multiplier?: number, damageKind?: DamageKind) => void;
+  onMeleeHit: (
+    multiplier?: number,
+    damageKind?: DamageKind,
+    bypassCooldown?: boolean,
+  ) => void;
+  /** Base do golpe pesado, que tira uma fração da vida. */
+  getPlayerMaxHp: () => number;
   isPaused?: boolean;
   npcType: string;
   npcPhaseRef: React.RefObject<number>;

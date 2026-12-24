@@ -387,11 +387,12 @@ export function useBattleCore({
     onRemoteHit: coop?.sendNpcHit,
     onProjectileHit: (damageKind) =>
       refs.npcRangedAttackRef.current(damageKind),
-    onMeleeHit: (multiplier, damageKind) => {
+    getPlayerMaxHp: () => battle.playerMaxHp,
+    onMeleeHit: (multiplier, damageKind, bypassCooldown) => {
       if (npcType === "trueVandinha" && (npcPhaseRef.current ?? 1) === 1) {
         return;
       }
-      refs.npcMeleeAttackRef.current(multiplier, damageKind);
+      refs.npcMeleeAttackRef.current(multiplier, damageKind, bypassCooldown);
     },
     isPaused:
       isPausedRef.current ||
@@ -495,7 +496,8 @@ export function useBattleCore({
       showToast({ icon: SYSTEM_TOAST_ICON, text });
     },
     onFixedHit: (amount: number) => battle.npcFixedHit(amount),
-    onExecutePlayer: () => battle.damagePlayerHp(battle.playerMaxHp),
+    onExecutePlayer: () =>
+      battle.damagePlayerHp(battle.playerMaxHp, { uncapped: true }),
     obstacles,
     timeRef: refs.timeRef,
     npcStaggerRef: refs.npcStaggerRef,
@@ -594,6 +596,7 @@ export function useBattleCore({
    * cooldown do golpe como em qualquer bloqueio.
    *
    * Piupiu: bloqueio por gauge, só de perto.
+   * Os demais: a guarda do contra-ataque (`npcPressure`).
    */
   targeting.onBeforeNpcHitRef.current = (getDamage, source) => {
     if (
@@ -625,7 +628,7 @@ export function useBattleCore({
       return { blocked: false };
     }
 
-    if (npcType !== "piupiu") return { blocked: false };
+    if (npcType !== "piupiu") return npc.reactToPlayerHit(getDamage, source);
     const distanceX = Math.abs(npc.x - player.x);
     const distanceY = Math.abs(npc.y - player.y);
     if (distanceX > 50 || distanceY > 150) return { blocked: false };

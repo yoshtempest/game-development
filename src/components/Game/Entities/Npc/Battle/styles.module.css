@@ -77,6 +77,51 @@
   animation-duration: 0.5s;
 }
 
+.furyAura {
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(255, 140, 20, 0.6),
+    rgba(220, 70, 0, 0.25) 45%,
+    transparent 70%
+  );
+  animation-duration: 0.6s;
+}
+
+/* Golpe pesado: cresce durante os 600 ms de preparo (HEAVY_WINDUP_MS). */
+.windupAura {
+  inset: -22% -34% -8%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 60, 40, 0.85),
+    rgba(255, 0, 0, 0.45) 50%,
+    transparent 72%
+  );
+  animation: windupGrow 0.6s ease-in both;
+}
+
+/* Guarda erguida: anel frio, para não se confundir com o golpe. */
+.guardAura {
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    transparent 48%,
+    rgba(120, 220, 255, 0.85) 56%,
+    rgba(60, 140, 255, 0.3) 66%,
+    transparent 72%
+  );
+  animation-duration: 0.4s;
+}
+
+@keyframes windupGrow {
+  from {
+    opacity: 0.35;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
 @keyframes alfaAuraPulse {
   0%,
   100% {

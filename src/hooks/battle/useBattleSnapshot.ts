@@ -1,7 +1,11 @@
 import { useEffect } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import type { BattleSocketMessage } from "@/hooks/useBattleSocket";
-import type { NPCBattleState, NPCDirection } from "@/utils/types/npc/npc";
+import type {
+  NPCBattleState,
+  NPCDirection,
+  NpcTrait,
+} from "@/utils/types/npc/npc";
 
 export type BattleSnapshot = {
   t: number;
@@ -21,6 +25,7 @@ export type BattleSnapshot = {
     state?: NPCBattleState["state"];
     direction?: NPCDirection;
     hidden?: boolean;
+    trait?: NpcTrait;
     phase?: number;
     /**
      * Projéteis ativos do NPC. O guest não simula projétil: ele desenha os do

@@ -82,9 +82,13 @@ export function useBattleSync({
     if (player.state === "charging") charge.cancelCharge();
     battleNpcRangedHit(damageKind);
   };
-  refs.npcMeleeAttackRef.current = (multiplier, damageKind) => {
+  refs.npcMeleeAttackRef.current = (
+    multiplier,
+    damageKind,
+    bypassCooldown,
+  ) => {
     if (player.state === "charging") charge.cancelCharge();
-    battleNpcMeleeHit(multiplier, damageKind);
+    battleNpcMeleeHit(multiplier, damageKind, bypassCooldown);
   };
   refs.npcBurstAttackRef.current = (pushDir: number) => {
     if (player.state === "charging") charge.cancelCharge();

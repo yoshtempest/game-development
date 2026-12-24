@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useCallback } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { isParryPress } from "@/hooks/battle/npc/isParryPress";
+import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { combatService } from "@/services/combat";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
@@ -14,6 +15,7 @@ export function useExternalDamage({
   blockGauge,
   playerShield,
   playerHP,
+  playerMaxHp,
   setPlayerHP,
   setPlayerShield,
   setBlockGauge,
@@ -37,7 +39,10 @@ export function useExternalDamage({
   const onDamageTakenRef = useLatestRef(onDamageTaken);
 
   const damagePlayerHp = useCallback(
-    (damage: number): boolean => {
+    (rawDamage: number, options?: { uncapped?: boolean }): boolean => {
+      const damage = options?.uncapped
+        ? rawDamage
+        : capHitDamage(rawDamage, playerMaxHp);
       // A passiva que salvou o jogador mantém a invulnerabilidade até o fim da
       // própria coreografia. O gatilho é ligado por quem chamou o
       // `surviveLethalHitRef`; sem isso, o próximo pacote de dano do combo PvP
@@ -101,6 +106,7 @@ export function useExternalDamage({
       onMachineGamaHit,
       onMachineGamaBreak,
       absorbDamageRef,
+      playerMaxHp,
     ],
   );
 
@@ -116,6 +122,10 @@ export function useExternalDamage({
       attackerX?: number,
     ) => {
       if (lethalProtectionRef?.current) return;
+      // Dano verdadeiro é o do duelo, que já chega com a conta fechada.
+      const uncapped = damageKind === "true";
+      const cap = (value: number) =>
+        uncapped ? value : capHitDamage(value, playerMaxHp);
 
       const shieldSide =
         attackerX === undefined ? undefined : getShieldSide(attackerX, playerX);
@@ -138,9 +148,9 @@ export function useExternalDamage({
             spawnDamageRef.current?.(0, playerX, playerY - 40, "blocked");
             return;
           }
-          const remaining = damage - blockGauge;
+          const remaining = cap(damage - blockGauge);
           setBlockGauge(0);
-          const survived = damagePlayerHp(remaining);
+          const survived = damagePlayerHp(remaining, { uncapped });
           if (!survived) {
             setPlayer((p) => ({ ...p, state: "stun" }));
           }
@@ -148,14 +158,16 @@ export function useExternalDamage({
           return;
         }
 
-        const halved = Math.max(1, Math.round(damage / 2));
-        damagePlayerHp(halved);
+        const halved = cap(Math.max(1, Math.round(damage / 2)));
+        damagePlayerHp(halved, { uncapped });
         spawnDamageRef.current?.(halved, playerX, playerY, "summon");
         return;
       }
 
-      const reduced = combatService.applyArmor(damage, damageKind, totalArmor);
-      damagePlayerHp(reduced);
+      const reduced = cap(
+        combatService.applyArmor(damage, damageKind, totalArmor),
+      );
+      damagePlayerHp(reduced, { uncapped });
       spawnDamageRef.current?.(reduced, playerX, playerY, "summon");
     },
     [
@@ -167,6 +179,7 @@ export function useExternalDamage({
       setBlockGauge,
       setPlayer,
       damagePlayerHp,
+      playerMaxHp,
       spawnDamageRef,
       onBlockRef,
       onParry,
