@@ -136,15 +136,16 @@ export function BattleIntro({
           onError={(e) => {
             const img = e.currentTarget;
 
-            if (img.dataset.fallback === "default") {
+            if (img.dataset.fallback === "right") {
               img.dataset.fallback = "walk";
               img.src = npcPath(`/${npcType}/walk.webp`);
             } else if (img.dataset.fallback === "walk") {
-              img.dataset.fallback = "right";
-              img.src = npcPath(`/${npcType}/right.webp`);
+              // Mahoraga, Baal e outros chefes só têm a arte de frente.
+              img.dataset.fallback = "none";
+              img.src = npcPath(`/${npcType}/default.webp`);
             }
           }}
-          data-fallback="default"
+          data-fallback="right"
         />
       </div>
 

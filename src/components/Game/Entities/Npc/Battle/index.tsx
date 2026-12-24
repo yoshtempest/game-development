@@ -183,7 +183,7 @@ export function NPCBattle({
       );
       return;
     }
-    setResolvedSrc((prev) => resolveNpcFallbackSprite(prev));
+    setResolvedSrc(resolveNpcFallbackSprite(resolvedSrc));
   };
 
   // ── Sprite do outro ───────────────────────────────────────────────────────
