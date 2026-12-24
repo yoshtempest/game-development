@@ -33,6 +33,20 @@ export default defineConfig([
     },
   },
   {
+    // `test()` do node:test devolve uma promise que o próprio runner espera.
+    files: ["tests/**/*.ts"],
+    rules: {
+      "@typescript-eslint/no-floating-promises": [
+        "error",
+        {
+          allowForKnownSafeCalls: [
+            { from: "package", name: "test", package: "node:test" },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Backend próprio: tsconfig dedicado em server/, sem DOM.
     files: ["server/**/*.ts"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
