@@ -9,7 +9,7 @@ export default defineConfig([
   // `.venv` é o ambiente Python do script de migração de imagens: fora do app.
   globalIgnores(["dist", "dev-dist", ".venv"]),
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}", "tests/**/*.ts"],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommendedTypeChecked,

@@ -13,6 +13,7 @@
     "lint": "eslint . --cache",
     "test": "playwright test",
     "test:e2e": "playwright test",
+    "test:unit": "node scripts/test-unit.mjs",
     "preview": "vite preview --port 4173",
     "deploy": "gh-pages -d dist",
     "validate": "echo 'Regras invioláveis verificadas pelo TypeScript durante type-check'"

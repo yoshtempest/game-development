@@ -15,13 +15,15 @@ quais invariantes o compilador já protege. Antes de mudar arquitetura, leia
 npm run dev          # vite (porta 5173, host true)
 npm run type-check   # tsc -b  (project references: tsconfig.app + tsconfig.node)
 npm run lint         # eslint . (recommendedTypeChecked + react-hooks recommended-latest)
+npm run test:unit    # regras puras, node:test + esbuild (scripts/test-unit.mjs)
 npm run build        # tsc -b && vite build && vite build --config vite.sw.config.ts (service worker)
 npm run dev:server   # backend em :3001 (tsx watch, server/)
 ```
 
-`type-check` e `lint` passam limpos. **Não existe suíte de testes** —
-`@playwright/test` está no `package.json` mas não há spec no repo; não invente
-`npm test` como verificação. A verificação de mudança visual é manual
+`type-check` e `lint` passam limpos. `tests/*.test.ts` cobre as **regras puras**
+(dano, níveis, pressão do NPC, pesca): roda em segundos, então rode a cada
+mudança de número e acrescente um caso ao mexer numa regra de `gameRules/`. Os
+specs de navegador ficam em `e2e/` (`npm run test:e2e`). A verificação de mudança visual é manual
 (`npm run dev`; para resetar estado travado use hard reload — TODO.md).
 
 ## Stack e regras do compilador
