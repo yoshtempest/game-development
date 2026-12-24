@@ -67,7 +67,10 @@ export type NpcAiState = {
     smokeX: number;
     smokeUntil: number;
     lastSmokeTick: number;
+    skill: import("@/services/npc/attacks/rickToxico/skills").RickSkillState;
   };
+  /** Objetos e feixe que os golpes puseram em cena (`Entities/NpcArena`). */
+  arena?: import("@/utils/types/npc/arena").NpcArena;
   jhowsimar?: {
     attackCount: number;
     grabPhase: "get" | "throw" | null;

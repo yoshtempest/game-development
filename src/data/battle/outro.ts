@@ -88,6 +88,11 @@ export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
     victory: "Mané é um mané mesmo",
     defeat: "Não acredito que perdi para um mané",
   },
+  rickToxico: {
+    victory:
+      "Toma! Toma! Enfia no meio do seu c#, seu c#rn# lazarento!",
+    defeat: "Eu sou a parte ruim... e nem pra isso eu servi.",
+  },
   planetarySisters: {
     victory: "Eu, Ai, Venci, uin",
     defeat: "É.. ai losti, eu defeati..",

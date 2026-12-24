@@ -560,3 +560,10 @@ Já estão no jogo com o boneco padrão. Sprite de corpo inteiro, de frente, com
 - [ ] `/assets/npcs/ally/megumi/default.webp` (Megumi, #444)
 - [ ] `/assets/npcs/ally/rick/default.webp` (Rick qualquer que passa a missão da cápsula, #457)
 - [ ] `/assets/npcs/ally/encantador/default.webp` (Encantador, #56)
+
+## 9. O que os golpes dos NPCs põem na arena
+
+Corpo de lado, olhando para a esquerda.
+
+- [ ] `/assets/npcs/toxicCritter/default.webp` (bicho que cruza o mapa, Rick Tóxico, #458)
+- [ ] `/assets/npcs/toxicMorty/default.webp` (Morty Tóxico com medo; a arma é desenhada em código, #458)

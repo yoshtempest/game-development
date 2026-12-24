@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import type { BattleSocketMessage } from "@/hooks/useBattleSocket";
+import type { NpcArena } from "@/utils/types/npc/arena";
 import type {
   NPCBattleState,
   NPCDirection,
@@ -32,6 +33,8 @@ export type BattleSnapshot = {
      * líder, que é quem resolve colisão e dano.
      */
     projectiles?: Projectile[];
+    /** Bichos, pedras e feixes do golpe: o guest só desenha. */
+    arena?: NpcArena;
   };
 };
 

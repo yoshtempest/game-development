@@ -4,6 +4,7 @@ import { Laser } from "./Maugrelo/Laser";
 import { GroundPaper } from "./Maugrelo/GroundPaper";
 import { StuckPapers } from "./Maugrelo/StuckPapers";
 import { MainNpc } from "./MainNpc";
+import { NpcArena } from "./NpcArena";
 import { MIRROR_NPC } from "@/utils/npc/mirrorSprite";
 import { NpcProjectile } from "./Projectiles/NpcProjectile";
 import { Summon } from "./Summon";
@@ -95,6 +96,13 @@ export function BattleWorldEntities({
 
       <Laser
         laser={npc.laser}
+        battleScaleX={battleScaleX}
+        battleScaleY={battleScaleY}
+      />
+
+      {/* Luta decidida: o que o NPC pôs em cena some com ele. */}
+      <NpcArena
+        arena={npcOutroResult ? undefined : npc.ai?.arena}
         battleScaleX={battleScaleX}
         battleScaleY={battleScaleY}
       />

@@ -13,6 +13,13 @@ import {
   RICK_SMOKE_TICK_MULTIPLIER,
 } from "@/data/npc/rickToxico";
 
+import {
+  initRickSkills,
+  startRickSkill,
+  tickCritters,
+  tickRickSkill,
+} from "./rickToxico/skills";
+
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type {
   BehaviorContext,
@@ -49,6 +56,7 @@ export function ensureRickToxicoAI(npc: NPCBattleState): RickToxicoAI {
     smokeX: 0,
     smokeUntil: 0,
     lastSmokeTick: 0,
+    skill: initRickSkills(Date.now()),
   };
   return npc.ai.rickToxico;
 }
@@ -75,8 +83,8 @@ export function startRickToxicoSmoke(npc: NPCBattleState, x: number): void {
  * no funil único de dano (armadura + elemento), em vez de abrir um caminho
  * de dano próprio.
  *
- * Habilidade 1 (summon dos 5 bichos), Habilidade 2 (Morty com laser) e a
- * Expansão de Domínio ainda não estão aqui — ficam para PR seguinte.
+ * Bichos, Morty com laser e a expansão de domínio ficam em
+ * `rickToxico/skills.ts`; enquanto uma delas dura, ele não joga frasco.
  */
 export class RickToxicoAttack extends NpcAttack {
   constructor() {
@@ -101,6 +109,10 @@ export class RickToxicoAttack extends NpcAttack {
     const ai = ensureRickToxicoAI(npc);
 
     this.tickSmoke(ai, now, targetX, onMeleeHit);
+
+    tickCritters(ctx, ai.skill);
+    if (ai.skill.action === "none") startRickSkill(ctx, ai.skill);
+    if (ai.skill.action !== "none") return tickRickSkill(ctx, ai.skill);
 
     const threw = tryThrowProjectile({
       projectile,

@@ -43,6 +43,7 @@ export function useOnlineNpcSync({ player, npc, battle, net }: Props) {
       trait: npc.trait,
       phase: battle.npcPhase ?? 1,
       projectiles: npc.projectiles,
+      arena: npc.ai?.arena,
     },
   });
   const buildSnapshotRef = useLatestRef(buildSnapshot);
@@ -94,6 +95,16 @@ export function useOnlineNpcSync({ player, npc, battle, net }: Props) {
     if (!isGuest || isPvp) return;
     setNpcProjectiles(remoteSnapshot?.npc?.projectiles ?? []);
   }, [isGuest, isPvp, remoteSnapshot?.npc?.projectiles, setNpcProjectiles]);
+
+  const remoteArena = remoteSnapshot?.npc?.arena;
+  useEffect(() => {
+    if (!isGuest || isPvp) return;
+    setNpc((previous) =>
+      previous.ai?.arena === remoteArena
+        ? previous
+        : { ...previous, ai: { ...previous.ai, arena: remoteArena } },
+    );
+  }, [isGuest, isPvp, remoteArena, setNpc]);
 
   // HP que o líder mandou por último: distingue queda causada pelo guest
   // (que precisa ser relatada) de uma queda vinda do snapshot.
