@@ -66,6 +66,8 @@ export type BehaviorContext = {
   onExecutePlayer?: () => void;
   /** true quando o NPC da batalha é um alfa (sprites de alfa, special etc). */
   isAlfa?: boolean;
+  /** Há summons inimigos vivos em campo. */
+  hasMinions?: boolean;
   /** Spawna um aliado surgindo da direita, fora da vista (entry correndo). */
   onSummonFromRight?: (npcType: string) => void;
   /** Inicia o arrasto do jogador (x e y) junto ao NPC após o pulo do alfa. */
@@ -80,4 +82,6 @@ export type BehaviorResult = {
   hidden?: boolean;
   /** Direção do sprite. Quando ausente, o `useNpcAI` calcula voltada ao jogador. */
   direction?: "left" | "right";
+  trait?: NPCBattleState["trait"];
+  scale?: number;
 };

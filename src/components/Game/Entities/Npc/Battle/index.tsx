@@ -35,6 +35,9 @@ import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 
 const HIT_FLASH_CLASS = ["", styles.hitFlashA, styles.hitFlashB] as const;
 
+/** Edson enfurecido: o corpo inteiro puxa para o vermelho (#675). */
+const FRENZY_FILTER = "sepia(0.7) saturate(4) hue-rotate(-40deg)";
+
 export function NPCBattle({
   x,
   y,
@@ -49,6 +52,9 @@ export function NPCBattle({
   npcPhase = 1,
   isDying = false,
   isAlfa = false,
+  trait,
+  scale = 1,
+  isEgg = false,
   cutInEnemie = null,
   npcBleeding = false,
   ashes = false,
@@ -103,7 +109,8 @@ export function NPCBattle({
     ProjectileConstants.MAP_HEIGHT,
   );
 
-  const sizeMultiplier = getBossSizeMultiplier(npcType, npcPhase, isAlfa);
+  const sizeMultiplier =
+    getBossSizeMultiplier(npcType, npcPhase, isAlfa) * scale;
   const yOffset = getNpcSpriteYOffset(npcType);
 
   const showPushed =
@@ -178,13 +185,15 @@ export function NPCBattle({
   const holeX = direction === "right" ? 28 : 72;
   const holeMask = `radial-gradient(circle at ${holeX}% 47%, transparent 0 22%, #000 23%)`;
 
+  const showAura = (isAlfa || trait === "frenzy") && !hideForDeath && !ashes;
+
   // Parado e vivo: só aí o corpo respira, como o do player.
   const isIdle =
     state === "idle" && !hideForDeath && !isExploding && !ashes;
 
   return (
     <>
-      {!isHidden && (
+      {!isHidden && !isEgg && (
         <NpcShadowSprite
           x={x}
           TILE_SIZE={TILE_SIZE}
@@ -209,7 +218,13 @@ export function NPCBattle({
         }}
       >
         {/* 🧍 NPC (oculto quando vira alvo de bomba da killerQueen) */}
-        {!isHidden && (
+        {!isHidden && isEgg && <span className={styles.phoenixEgg} />}
+        {!isHidden && showAura && !isEgg && (
+          <span
+            className={`${styles.alfaAura} ${trait === "frenzy" ? styles.frenzyAura : ""}`}
+          />
+        )}
+        {!isHidden && !isEgg && (
           <NpcMotion idle={isIdle}>
           <img
             loading="lazy"
@@ -237,7 +252,11 @@ export function NPCBattle({
               bottom: 0,
               left: 0,
               opacity: showPurpleHole ? 1 : hideForDeath ? 0 : 1,
-              filter: hideForDeath ? "grayscale(100%)" : "none",
+              filter: hideForDeath
+                ? "grayscale(100%)"
+                : trait === "frenzy"
+                  ? FRENZY_FILTER
+                  : "none",
               ...(showPurpleHole
                 ? {
                     maskImage: holeMask,

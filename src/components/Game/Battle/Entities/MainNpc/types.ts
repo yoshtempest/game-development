@@ -1,6 +1,7 @@
 import type { BattleEntitiesBattle } from "@/components/Game/Battle/Entities/types";
 import type { CutInEnemieOverlay } from "@/hooks/battle/player/characters/marshadow/useMarshadowCutInEnemie";
 import { NPCBattle } from "@/components/Game/Entities/Npc/Battle";
+import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 
 export type MainNpcProps = {
@@ -14,6 +15,8 @@ export type MainNpcProps = {
   isHidden: boolean;
   isUnderground: boolean;
   isAlfa: boolean;
+  trait?: NpcTrait;
+  scale?: number;
   cutInEnemie?: CutInEnemieOverlay | null;
   npcBleeding?: boolean;
   /** Reduzido a cinzas pelo sol do Escanor. */

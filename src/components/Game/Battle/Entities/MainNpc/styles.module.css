@@ -1,0 +1,25 @@
+.podium {
+  position: absolute;
+  z-index: 8;
+  width: 130px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    linear-gradient(#e9c46a 0 8px, transparent 8px),
+    repeating-linear-gradient(90deg, #6d1b22 0 22px, #8c2630 22px 44px);
+  border: 2px solid #3b0d11;
+}
+
+/* Encosto do trono, atrás do rei. */
+.throne {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 78px;
+  height: 104px;
+  background: linear-gradient(#e9c46a, #a8761c);
+  border: 2px solid #5e3d08;
+  border-radius: 40px 40px 0 0;
+  box-shadow: inset 0 0 0 10px #8c2630;
+  transform: translateX(-50%);
+}

@@ -1,3 +1,4 @@
+import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
 import type { ProjectileHitDamageFn } from "@/utils/types/battle/projectileHit";
@@ -10,6 +11,8 @@ export type BattleSystemProps = {
   playerY: number;
   npcX: number;
   npcY: number;
+  npcTrait?: NpcTrait;
+  isAlfa?: boolean;
   npcLevel: number;
   npcClass:
     "common" | "rare" | "epic" | "boss" | "legendary" | "supreme" | "omega";

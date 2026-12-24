@@ -54,3 +54,62 @@
     translate: 0 -12%;
   }
 }
+
+/*
+ * Aura vermelha de todo alfa (#41). Gradiente e não `filter: drop-shadow`, que
+ * repintaria o sprite a cada quadro em celular.
+ */
+.alfaAura {
+  position: absolute;
+  inset: -8% -14% -4%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(255, 34, 34, 0.55),
+    rgba(200, 0, 0, 0.22) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: alfaAuraPulse 1.6s ease-in-out infinite;
+}
+
+.frenzyAura {
+  animation-duration: 0.5s;
+}
+
+@keyframes alfaAuraPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Ovo de fênix do Rei Piu (#693): treme até quebrar ou chocar. */
+.phoenixEgg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 44%;
+  aspect-ratio: 3 / 4;
+  margin-left: -22%;
+  border: 2px solid #8a2f0b;
+  border-radius: 50% 50% 48% 48% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #ff9d2e 55%, #c43c10);
+  transform-origin: bottom center;
+  animation: phoenixEggShake 0.5s ease-in-out infinite;
+}
+
+@keyframes phoenixEggShake {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}

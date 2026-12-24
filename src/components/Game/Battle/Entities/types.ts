@@ -60,6 +60,8 @@ export type BattleEntitiesBattle = {
    * o visual remoto (co-op/PvP) não carrega HP.
    */
   npcHP?: number;
+  /** O Rei Piu virou ovo de fênix. */
+  isNpcEgg?: boolean;
 };
 
 export type BattleEntityPositioning = {

@@ -95,7 +95,14 @@ export type NpcAiState = {
     attackCount: number;
     lastMeleeAttack: number;
     lastGrabEndTime: number;
+    /** Edson (alfa, #675): começo do farejar e do grito, e fim da fúria. */
+    smellAt?: number;
+    yellAt?: number;
+    frenzyUntil?: number;
   };
+  reiPiu?: import("@/services/npc/attacks/piupiu").ReiPiuAI;
+  strongestMan?: { strikes: number };
+  devourer?: { bornAt: number; growth: number };
   goat?: {
     jumpState: "idle" | "jumping" | "inJump" | "jumpAttack";
     jumpStartTime: number;

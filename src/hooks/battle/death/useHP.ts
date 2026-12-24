@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 
 import { useBattleHealth } from "@/contexts/Battle/BattleHealthContext";
 
+import { useEagerState } from "@/hooks/useEagerState";
 import { useLatestRef } from "@/hooks/useLatestRef";
 
 export function useBattleHP(
@@ -25,7 +26,8 @@ export function useBattleHP(
     }
     return playerMaxHp;
   });
-  const [npcHP, setNpcHP] = useState(npcMaxHp);
+  // Vida não espera o próximo desenho: morte e troca de fase saem dela.
+  const [npcHP, setNpcHP, npcHPRef] = useEagerState(npcMaxHp, () => true);
   const [playerShield, setPlayerShield] = useState(initialShield);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export function useBattleHP(
 
   useEffect(() => {
     setNpcHP(npcMaxHp);
-  }, [npcMaxHp]);
+  }, [npcMaxHp, setNpcHP]);
 
   const battleHealth = useBattleHealth();
   const playerHPRef = useLatestRef(playerHP);
@@ -101,6 +103,7 @@ export function useBattleHP(
     playerHP,
     setPlayerHP,
     npcHP,
+    npcHPRef,
     setNpcHP,
     playerShield,
     setPlayerShield,

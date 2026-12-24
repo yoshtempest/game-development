@@ -24,6 +24,8 @@ export type Props = {
   onSummon?: (npcType: string) => void;
   onPullPlayer?: (x: number) => void;
   isAlfa?: boolean;
+  /** Summons inimigos vivos: o Rei Piu só desce do trono sem eles. */
+  hasMinionsRef?: React.RefObject<boolean>;
   onSummonFromRight?: (npcType: string) => void;
   onDragPlayer?: (npcX: number, npcY: number) => void;
   obstacles?: BattleObstacle[];

@@ -11,4 +11,6 @@ import type { NpcType } from "@/data/npc";
  */
 export const ARENA_BURN_FRACTION: Partial<Record<string, number>> = {
   denis: 0.01,
+  // Derrota por cansaço (#67): 1% da vida a cada segundo na arena dela.
+  theMasterPiece: 0.01,
 } satisfies Partial<Record<NpcType, number>>;

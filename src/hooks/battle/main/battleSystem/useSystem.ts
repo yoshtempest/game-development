@@ -1,5 +1,4 @@
 import { useState, useCallback, useRef, useMemo } from "react";
-import type { SetStateAction } from "react";
 import { battleBehaviors } from "@/gameRules/battle/behaviors/player";
 import {
   getPetSkillDefinition,
@@ -71,6 +70,8 @@ import { NO_PET_BLIND } from "@/gameRules/battle/petSkill/blind";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { BattleSystemProps } from "./types";
 import { withWeaponTenacity } from "@/data/characters/samurion/weaponSkills";
+import { useNpcVitality } from "@/hooks/battle/npc/useNpcVitality";
+import { getFixedNpcHp } from "@/gameRules/battle/npc/npcGuard";
 
 /** Dano por tick do sangramento no NPC quando quem aplicou não define outro. */
 const NPC_BLEED_BASE_TICK = 2;
@@ -121,6 +122,8 @@ export function useBattleSystem(props: BattleSystemProps) {
     savedPlayerHP,
     npcStatMultiplier = 1,
     npcArmorBonus = 0,
+    npcTrait,
+    isAlfa = false,
     npcOverride = null,
     isPvp = false,
     pvpFriendly = false,
@@ -172,7 +175,8 @@ export function useBattleSystem(props: BattleSystemProps) {
   // PvP: o "NPC" é o oponente. Todo o funil (básico, special, habilidades,
   // bloqueio do NPC) lê estes três valores, então o override num ponto só
   // basta para o golpe respeitar a armadura e a tipagem de quem apanha.
-  const npcMaxHp = npcOverride?.maxHp ?? tableNpcMaxHp;
+  const npcMaxHp =
+    npcOverride?.maxHp ?? getFixedNpcHp(npcType) ?? tableNpcMaxHp;
 
   /**
    * Adaptação do Mahoraga (issue #444): golpe repetido da mesma natureza vira
@@ -325,6 +329,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     playerHP,
     setPlayerHP,
     npcHP,
+    npcHPRef,
     setNpcHP: rawSetNpcHP,
     playerShield,
     setPlayerShield,
@@ -337,22 +342,21 @@ export function useBattleSystem(props: BattleSystemProps) {
     player.character,
   );
 
-  // trueVandinha na 1ª fase é imune a dano: bloqueia reduções de HP, exceto
-  // a queda intencional a 0 (sprite fall) que dispara a cutscene.
-  const setNpcHP = useCallback(
-    (updater: SetStateAction<number>) => {
-      if (npcType === "trueVandinha" && npcPhase === 1) {
-        rawSetNpcHP((prev) => {
-          const next = typeof updater === "function" ? updater(prev) : updater;
-          if (next < prev && next !== 0) return prev;
-          return next;
-        });
-        return;
-      }
-      rawSetNpcHP(updater);
-    },
-    [npcType, npcPhase, rawSetNpcHP],
-  );
+  const { setNpcHP, isEgg: isNpcEgg } = useNpcVitality({
+    npcType,
+    npcPhase,
+    isAlfa,
+    trait: npcTrait,
+    npcX,
+    npcY,
+    npcMaxHp,
+    npcHPRef,
+    setRawNpcHP: rawSetNpcHP,
+    spawnDamageRef,
+    npcStaggerRef,
+    isPausedRef,
+    disabled: npcOverride != null,
+  });
 
   const energy = useEnergy(player, playerMaxHp, setPlayerShield);
 
@@ -735,6 +739,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcHP,
     setNpcHP,
     npcMaxHp,
+    isNpcEgg,
     npcPhase,
     setNpcPhase,
     delicia: playerBattle.delicia,

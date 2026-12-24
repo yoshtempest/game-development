@@ -2,6 +2,12 @@ import type { NpcAiState } from "./npcAi";
 
 export type NPCDirection = "right" | "left";
 
+/**
+ * - `frenzy`: status dobrados (Edson depois do grito).
+ * - `untouchable`: fora de alcance, nenhum golpe entra (Rei Piu no trono).
+ */
+export type NpcTrait = "frenzy" | "untouchable";
+
 export type NPCBattleState = {
   x: number;
   y: number;
@@ -59,8 +65,14 @@ export type NPCBattleState = {
     | "combine"
     | "problem"
     | "taBom"
-    | "nuke";
+    | "nuke"
+    | "smell"
+    | "yelling";
   direction: NPCDirection;
+  /** Condição especial em vigor (ver `gameRules/battle/npc/npcGuard`). */
+  trait?: NpcTrait;
+  /** Aumento temporário do sprite, por cima da escala do NPC. Ausente = 1. */
+  scale?: number;
   jumpLandingX?: number;
   /** Oculta o NPC (ex: alfa cavando no subsolo). Persiste até ser limpo. */
   hidden?: boolean;

@@ -9,6 +9,9 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import { FleeButton } from "@/components/Game/Battle/Buttons/Run";
 import { sfx } from "@/utils/paths";
 
+/** Fala de todo alfa ao entrar na luta (#41). */
+const ALFA_LINE = "Eu não sou como vocês, eu sou diferente, Eu sou melhor!";
+
 type Props = {
   playerCharacter: string;
   npcType: string;
@@ -119,6 +122,7 @@ export function BattleIntro({
 
       <div className={styles.right}>
         {isAlfa && <div className={styles.alfaBadge}>ALFA</div>}
+        {isAlfa && <p className={styles.alfaLine}>{ALFA_LINE}</p>}
         <img
           loading="lazy"
           decoding="async"

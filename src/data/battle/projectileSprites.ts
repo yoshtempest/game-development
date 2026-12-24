@@ -1,3 +1,4 @@
+import { FEATHER_SPRITE } from "@/data/battle/featherSprite";
 import {
   npcPathPets,
   npcPathProjectile,
@@ -14,6 +15,7 @@ export const spriteMap: Record<string, string> = {
   staff: npcPathProjectile("/staff.webp"),
   spear: npcPathProjectile("/spear.webp"),
   spoon: npcPathProjectile("/spoon.webp"),
+  feather: FEATHER_SPRITE,
   knife: npcPathProjectile("/knife.webp"),
   paper: npcPathProjectile("/paper.webp"),
   burst: npcPathProjectile("/burst.webp"),

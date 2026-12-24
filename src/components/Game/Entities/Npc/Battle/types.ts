@@ -1,4 +1,5 @@
 import type { CutInEnemieOverlay } from "@/utils/types/battle/cutInEnemie";
+import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 
 export type Props = {
@@ -60,7 +61,9 @@ export type Props = {
     | "combine"
     | "problem"
     | "taBom"
-    | "nuke";
+    | "nuke"
+    | "smell"
+    | "yelling";
   direction: "left" | "right";
   piercings?: { id: number; x: number; y: number }[];
   isExploding?: boolean;
@@ -70,6 +73,11 @@ export type Props = {
   npcPhase?: number;
   isDying?: boolean;
   isAlfa?: boolean;
+  trait?: NpcTrait;
+  /** Aumento temporário do sprite. Ausente = 1. */
+  scale?: number;
+  /** Ovo de fênix no lugar do corpo (Rei Piu). */
+  isEgg?: boolean;
   /** CutInEnemie do marshadow sobrepondo o NPC (aparece por 1s no ataque). */
   cutInEnemie?: CutInEnemieOverlay | null;
   /** NPC em sangramento: mostra o bloodIcon acima da imagem. */

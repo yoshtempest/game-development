@@ -287,3 +287,20 @@
     opacity: 1;
   }
 }
+
+.alfaLine {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  z-index: 2;
+  width: 92%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(20, 0, 0, 0.8);
+  color: #ffd0d0;
+  font-size: clamp(0.75rem, 2.4vw, 1.1rem);
+  font-weight: 700;
+  text-align: center;
+  transform: translateX(-50%);
+}

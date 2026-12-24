@@ -20,6 +20,57 @@ const GRAB_GET_DURATION = ONE_THOUSAND_MS;
 const MELEE_COOLDOWN = EIGHT_HUNDRED_MS;
 const GRAB_COOLDOWN = TWO_THOUSAND_MS;
 
+// ── Edson, o alfa (#675) ──
+/** Tempo entre o fim de uma fúria e o próximo farejar. */
+const SMELL_COOLDOWN_MS = 9000;
+const SMELL_MS = 900;
+const YELL_MS = TWO_THOUSAND_MS;
+const YELL_SCALE = 1.5;
+const FRENZY_MS = 8000;
+const FRENZY_DAMAGE = 2;
+
+type HungryDeathState = NonNullable<
+  NonNullable<BehaviorContext["npc"]["ai"]>["hungryDeath"]
+>;
+
+/**
+ * Fareja, grita crescendo 50% e fica 8 s com os status em dobro. A defesa em
+ * dobro sai do `trait` (`npcGuard`); o dano, do multiplicador do golpe. Devolve
+ * `null` quando ele está livre para lutar normalmente.
+ */
+function runEdsonYell(
+  npc: BehaviorContext["npc"],
+  state: HungryDeathState,
+  now: number,
+  playSound: BehaviorContext["playSound"],
+): BehaviorResult | null {
+  if (state.yellAt !== undefined) {
+    if (now - state.yellAt < YELL_MS) {
+      return {
+        x: npc.x,
+        y: npc.y,
+        state: "yelling",
+        scale: YELL_SCALE,
+        trait: "frenzy",
+      };
+    }
+    state.yellAt = undefined;
+    return null;
+  }
+
+  // A primeira conta começa quando ele entra em campo.
+  state.smellAt ??= now + SMELL_COOLDOWN_MS;
+  if (now < state.smellAt) return null;
+  if (now - state.smellAt < SMELL_MS) {
+    return { x: npc.x, y: npc.y, state: "smell" };
+  }
+  state.yellAt = now;
+  state.frenzyUntil = now + FRENZY_MS;
+  state.smellAt = state.frenzyUntil + SMELL_COOLDOWN_MS;
+  playSound?.("hungryDeath");
+  return { x: npc.x, y: npc.y, state: "yelling", trait: "frenzy" };
+}
+
 function chase(
   npc: BehaviorContext["npc"],
   targetX: number,
@@ -43,6 +94,12 @@ export class HungryDeathAttack extends NpcAttack {
   }
 
   execute(ctx: BehaviorContext): BehaviorResult {
+    const result = this.fight(ctx);
+    const frenzyUntil = ctx.npc.ai?.hungryDeath?.frenzyUntil ?? 0;
+    return frenzyUntil > Date.now() ? { ...result, trait: "frenzy" } : result;
+  }
+
+  private fight(ctx: BehaviorContext): BehaviorResult {
     const { npc, targetX, targetY, onMeleeHit, onGrabPlayer, playSound } = ctx;
     const now = Date.now();
 
@@ -75,7 +132,7 @@ export class HungryDeathAttack extends NpcAttack {
       }
 
       if (now - state.lastMeleeAttack > MELEE_COOLDOWN) {
-        onMeleeHit();
+        onMeleeHit((state.frenzyUntil ?? 0) > now ? FRENZY_DAMAGE : 1);
         playSound?.("bite");
         state.attackCount++;
         state.lastMeleeAttack = now;
@@ -83,6 +140,11 @@ export class HungryDeathAttack extends NpcAttack {
       }
 
       return { x: npc.x, y: npc.y, state: "meleeAttack" as const };
+    }
+
+    if (ctx.isAlfa) {
+      const yell = runEdsonYell(npc, state, now, playSound);
+      if (yell) return yell;
     }
 
     if (now - state.lastGrabEndTime < GRAB_COOLDOWN) {

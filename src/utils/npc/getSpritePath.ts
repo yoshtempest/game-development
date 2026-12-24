@@ -25,7 +25,16 @@ const ALFA_SPRITE_STATES: Record<string, string> = {
   entering: "entering",
   entered: "entered",
   special: "special",
+  smell: "smell",
+  yelling: "yelling",
 };
+
+/** Alfas com pasta `alfa/` desenhada. Os demais usam a arte da forma comum. */
+const NPCS_WITH_ALFA_ART: ReadonlySet<string> = new Set(["hungryDog"]);
+
+export function hasAlfaArt(npcType: string): boolean {
+  return NPCS_WITH_ALFA_ART.has(npcType);
+}
 
 export function getSpritePath(
   npcType: string,
@@ -33,7 +42,7 @@ export function getSpritePath(
   npcPhase: number = 1,
   isAlfa: boolean = false,
 ): string {
-  if (isAlfa) {
+  if (isAlfa && hasAlfaArt(npcType)) {
     const sprite = ALFA_SPRITE_STATES[state] ?? "idle";
     return npcPath(`/${npcType}/alfa/${sprite}.webp`);
   }

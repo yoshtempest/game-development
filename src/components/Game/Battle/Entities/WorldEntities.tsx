@@ -47,6 +47,8 @@ export function BattleWorldEntities({
         isHidden={hideMainNpc || activeBombIds.has("main")}
         isUnderground={npc.hidden ?? false}
         isAlfa={isAlfa}
+        trait={npc.trait}
+        scale={npc.scale}
         cutInEnemie={cutInEnemie}
         npcBleeding={npcBleeding}
         ashes={npcAshes}

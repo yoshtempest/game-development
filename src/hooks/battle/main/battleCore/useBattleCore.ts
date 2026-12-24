@@ -371,6 +371,10 @@ export function useBattleCore({
     player.character,
   ]);
 
+  const hasMinionsRef = useLatestRef(
+    summons.some((summon) => summon.hp > 0 && !summon.isDying),
+  );
+
   const npc = useNpcAI({
     playerX: player.x,
     playerY: player.y,
@@ -407,6 +411,7 @@ export function useBattleCore({
     playerCooldownRef: refs.playerCooldown,
     playerHitDamageRef: refs.playerHitDamageRef,
     isAlfa,
+    hasMinionsRef,
     onSummonFromRight: (summonType: string) =>
       summonNpcRef.current(summonType, BATTLE_LIMITS.maxX + 600),
     onDragPlayer,
@@ -705,6 +710,8 @@ export function useBattleCore({
     playerY: player.y,
     npcX: npc.x,
     npcY: npc.y,
+    npcTrait: npc.trait,
+    isAlfa,
     playerState: player.state,
     npcLevel,
     npcClass: npcData.class,

@@ -4,6 +4,7 @@ import styles from "./styles.module.css";
 import { npcPath } from "@/utils/paths";
 
 import type { Props } from "../types";
+import { hasAlfaArt } from "@/utils/npc/getSpritePath";
 
 type ArtworkProps = Pick<
   Props,
@@ -25,9 +26,11 @@ export function BestiaryArtwork({
   variant,
   index = 0,
 }: ArtworkProps) {
-  const spritePath = isAlfa
-    ? `/${baseNpcType}/alfa`
-    : `/${npcType}`;
+  const spritePath = !isAlfa
+    ? `/${npcType}`
+    : hasAlfaArt(baseNpcType ?? npcType)
+      ? `/${baseNpcType}/alfa`
+      : `/${baseNpcType}`;
 
   const spriteSrc = (sprite: string) =>
     npcPath(`${spritePath}/${sprite}.webp`);

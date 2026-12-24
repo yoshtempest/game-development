@@ -86,6 +86,7 @@ export function useNpcAI({
   onSummon,
   onPullPlayer,
   isAlfa,
+  hasMinionsRef,
   onSummonFromRight,
   onDragPlayer,
   obstacles,
@@ -702,6 +703,7 @@ export function useNpcAI({
         onSummon: onSummonRef.current,
         onPullPlayer: handlePullPlayer,
         isAlfa: isAlfaRef.current,
+        hasMinions: hasMinionsRef?.current,
         onSummonFromRight: (npcType) => onSummonFromRightRef.current?.(npcType),
         onDragPlayer: handleDragPlayer,
         summonTimerRef,
@@ -797,6 +799,8 @@ export function useNpcAI({
         y: finalY,
         direction,
         hidden: result.hidden ?? n.hidden,
+        trait: result.trait,
+        scale: result.scale,
         state: result.state ?? getNpcState(distanceX, forceIdleRef.current),
       };
 
@@ -812,7 +816,7 @@ export function useNpcAI({
       stopSound("jhowsimarVemCa");
       logStop("jhowsimarVemCa");
     };
-  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
+  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, hasMinionsRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
 
   const updateNpc = (partial: Partial<NPCBattleState>) => {
     setNpc((n) => ({
