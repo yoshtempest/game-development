@@ -5,13 +5,15 @@ import type { GutsSkillId } from "@/data/characters/samurion/guts";
 import { gutsSkillPath } from "@/utils/paths/characters/samurion/gutsSkillPath";
 import type { AbilityGroupProps } from "./types";
 
-const GUTS_SKILL_IMAGES: Record<GutsSkillId, string> = {
+/** Arma sem arte de botão usa o fundo padrão de habilidade. */
+const WEAPON_SKILL_IMAGES: Partial<Record<string, string>> &
+  Record<GutsSkillId, string> = {
   airSlash: gutsSkillPath("airSlash"),
   gutsDash: gutsSkillPath("dash"),
   gutsThrust: gutsSkillPath("thrust"),
 };
 
-/** Grimório do Samurion e, com a espada do Guts na mão, as habilidades dela. */
+/** Grimório do Samurion e as habilidades da arma que está na mão. */
 export function SamurionGroup({
   scene,
   abilitySlotsRef,
@@ -19,10 +21,17 @@ export function SamurionGroup({
   isLocked,
   battleMana,
 }: AbilityGroupProps) {
-  const { player, grimoirePress, grimoireRemaining, samuelWeapon, gutsSkills } =
-    scene;
+  const {
+    player,
+    grimoirePress,
+    grimoireRemaining,
+    samuelWeapon,
+    gutsSkills,
+    samuelWeaponSkills,
+  } = scene;
   if (player.character !== "samurion" || isLocked("grimoire")) return null;
 
+  const weaponButtons = [...gutsSkills.buttons, ...samuelWeaponSkills.buttons];
   const grimoireDisabled =
     controlsDisabled ||
     grimoireRemaining > 0 ||
@@ -35,7 +44,7 @@ export function SamurionGroup({
     abilityId: "grimoire",
     remaining: grimoireRemaining,
   });
-  for (const { id, remaining, usable, press } of gutsSkills.buttons) {
+  for (const { id, remaining, usable, press } of weaponButtons) {
     abilitySlotsRef.current.push({
       click: press,
       disabled: controlsDisabled || !usable,
@@ -55,12 +64,12 @@ export function SamurionGroup({
         disabled={grimoireDisabled}
         onClick={grimoirePress}
       />
-      {gutsSkills.buttons.map(({ id, remaining, usable, press }) => (
+      {weaponButtons.map(({ id, remaining, usable, press }) => (
         <GenericAbilityButton
           key={id}
           characterId="samurion"
           abilityId={id}
-          background={GUTS_SKILL_IMAGES[id]}
+          background={WEAPON_SKILL_IMAGES[id]}
           ready={remaining <= 0}
           remaining={remaining}
           disabled={controlsDisabled || !usable}

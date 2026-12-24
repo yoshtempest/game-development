@@ -87,6 +87,8 @@ import { isGutsState } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 import { useEagerState } from "@/hooks/useEagerState";
+import { useSamuelWeaponSkills } from "@/hooks/battle/player/characters/samurion/useWeaponSkills";
+import { isSamuelWeaponSkillState } from "@/gameRules/battle/characters/samurion/weaponSkills";
 
 export function useBattleCombat({
   setup,
@@ -339,7 +341,9 @@ export function useBattleCombat({
     // A armadura é da espada: trocar de arma com ela fechada deixaria o
     // dano guardado sem dono.
     if (berserkerActive || samuelDomainActiveRef.current) return;
-    if (isGutsState(player.state)) return;
+    if (isGutsState(player.state) || isSamuelWeaponSkillState(player.state)) {
+      return;
+    }
     const mana = battleManaRef.current;
     if (mana && mana.playerMana < SAMUEL_GRIMOIRE_STAMINA_COST) return;
     if (!cycleSamuelWeapon()) return;
@@ -1373,6 +1377,30 @@ export function useBattleCombat({
     onUsed: onAbilityUsed,
   });
 
+  // Habilidades do samurion com o machado do Escanor e o martelo da Diane ------
+  const samuelWeaponSkills = useSamuelWeaponSkills({
+    weapon: samuelSummoning ? null : (samuelWeapon ?? null),
+    player,
+    setPlayer,
+    npc,
+    npcHP: battle.npcHP,
+    summons,
+    setSummons,
+    battleManaRef,
+    cooldownReduction: battle.char.stats.cooldownReduction,
+    freezeActionsUntilRef,
+    isPausedRef,
+    disabledRef: cloneDisabledRef,
+    battleEndedRef: battle.isEnding,
+    areaHit: handleAbilityAreaHit,
+    summonsBleedUntilRef,
+    applyNpcBleed: battle.applyNpcBleed,
+    timeRef: refs.timeRef,
+    npcStaggerRef: refs.npcStaggerRef,
+    playSound,
+    onUsed: onAbilityUsed,
+  });
+
   // Expansão de Domínio do samurion com o machado do Escanor ------------------
   const escanorDomain = useEscanorDomain({
     enabled: samuelWeapon === "escanorAxe" && !samuelSummoning,
@@ -1990,6 +2018,7 @@ export function useBattleCombat({
     mageSpells,
     yraSeals,
     gutsSkills,
+    samuelWeaponSkills,
     escanorDomain,
     domainBackgroundActive,
     domainShattering,

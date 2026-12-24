@@ -40,6 +40,7 @@ type SceneSlice = Pick<
   | "mageSpells"
   | "yraSeals"
   | "gutsSkills"
+  | "samuelWeaponSkills"
   | "openSigilo"
   | "sphere"
   | "bluePress"

@@ -78,6 +78,13 @@ export const animationFlow: Record<PlayerState, AnimationStep | null> = {
   gutsPreThrust: null,
   gutsThrust: null,
   gutsOpeningDomain: null,
+  // Machado do Escanor e martelo da Diane: o tick é do `useSamuelWeaponSkills`.
+  escanorPreCut: null,
+  escanorCut: null,
+  dianePreSlam: null,
+  dianeSlam: null,
+  dianePreThrow: null,
+  dianeThrow: null,
 
   // Modo Escanor do Samuel: a sequência é do tick do `useEscanorDomain`.
   escanorInvokSun: null,

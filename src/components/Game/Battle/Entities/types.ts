@@ -42,6 +42,7 @@ import type {
   DomainKart,
 } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 import type { EscanorSun } from "@/gameRules/battle/characters/samurion/escanorDomain";
+import type { SamuelWeaponVisual } from "@/gameRules/battle/characters/samurion/weaponSkills";
 import type { GutsSlash } from "@/gameRules/battle/characters/samurion/gutsSkills";
 import type { YraVisual } from "@/hooks/battle/player/characters/yra/types";
 import type { MageVisual } from "@/hooks/battle/player/characters/mage/types";
@@ -170,6 +171,8 @@ export type Props = {
   yraVisual?: YraVisual;
   /** Cortes do airSlash do samurion em voo. */
   gutsSlashes?: readonly GutsSlash[];
+  /** Lança e pedras do samurion com o martelo da Diane. */
+  samuelWeaponVisual?: SamuelWeaponVisual;
   /** Sol do domínio do samurion (machado do Escanor), ou o clarão dele. */
   escanorSun?: EscanorSun | null;
   /** O NPC principal virou cinzas (sol do Escanor). */

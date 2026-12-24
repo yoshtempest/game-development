@@ -70,6 +70,7 @@ import { useMarshadowCutInEnemie } from "@/hooks/battle/player/characters/marsha
 import { NO_PET_BLIND } from "@/gameRules/battle/petSkill/blind";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { BattleSystemProps } from "./types";
+import { withWeaponTenacity } from "@/data/characters/samurion/weaponSkills";
 
 /** Dano por tick do sangramento no NPC quando quem aplicou não define outro. */
 const NPC_BLEED_BASE_TICK = 2;
@@ -179,6 +180,11 @@ export function useBattleSystem(props: BattleSystemProps) {
    * funil que já lê a armadura do NPC respeitar a adaptação. Não volta no
    * rewind de propósito — a roda já girou.
    */
+  // Passiva do machado do Escanor (samurion).
+  const tenacityReduction = withWeaponTenacity(
+    stats.tenacityReduction,
+    samuelWeapon,
+  );
   const [mahoragaAdaptation, setMahoragaAdaptation] =
     useState<MahoragaAdaptation>(EMPTY_MAHORAGA_ADAPTATION);
   const isMahoraga = npcType === "mahoraga" && !npcOverride;
@@ -545,7 +551,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcHp: npcHP,
     npcMaxHp,
     npcPhase,
-    tenacityReduction: stats.tenacityReduction,
+    tenacityReduction,
     luckBonus: stats.luckBonus,
     statMultiplier: npcStatMultiplier,
     petBlindRef: npcPetBlindRef,
@@ -790,7 +796,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcBlockGauge,
     setNpcBlockGauge,
     npcBlockLimit,
-    tenacityReduction: stats.tenacityReduction,
+    tenacityReduction,
     halfHealReduction,
     applyStatus,
     berserker,

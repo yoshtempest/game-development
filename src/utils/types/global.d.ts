@@ -559,6 +559,17 @@ declare global {
     | "gutsPreThrust"
     | "gutsThrust"
     | "gutsOpeningDomain";
+  /**
+   * Habilidades do Samuel com o machado do Escanor e o martelo da Diane. Quem
+   * conduz a sequência é o `useSamuelWeaponSkills`.
+   */
+  type PlayerSamuelWeaponState =
+    | "escanorPreCut"
+    | "escanorCut"
+    | "dianePreSlam"
+    | "dianeSlam"
+    | "dianePreThrow"
+    | "dianeThrow";
 
   /**
    * Domínio do Samuel com o machado do Escanor: invoca o sol e dá a sentença.
@@ -588,6 +599,7 @@ declare global {
     | PlayerMageState
     | PlayerYraSealState
     | PlayerGutsState
+    | PlayerSamuelWeaponState
     | PlayerEscanorState;
 
   /** O jogador não age: trava de ação, defesa ou reação a dano. */

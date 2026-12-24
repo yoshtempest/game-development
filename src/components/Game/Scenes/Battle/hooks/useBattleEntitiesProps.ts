@@ -68,6 +68,7 @@ type Deps = {
   mageVisual: EntitiesProps["mageVisual"];
   yraVisual: EntitiesProps["yraVisual"];
   gutsSlashes: EntitiesProps["gutsSlashes"];
+  samuelWeaponVisual: EntitiesProps["samuelWeaponVisual"];
   escanorSun: EntitiesProps["escanorSun"];
   npcAshes: EntitiesProps["npcAshes"];
   petSkillVisual: EntitiesProps["petSkillVisual"];
@@ -150,6 +151,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     mageVisual,
     yraVisual,
     gutsSlashes,
+    samuelWeaponVisual,
     escanorSun,
     npcAshes,
     petSkillVisual,
@@ -229,6 +231,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       mageVisual,
       yraVisual,
       gutsSlashes,
+      samuelWeaponVisual,
       escanorSun,
       npcAshes,
       petSkillVisual,
@@ -305,6 +308,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       mageVisual,
       yraVisual,
       gutsSlashes,
+      samuelWeaponVisual,
       escanorSun,
       npcAshes,
       petSkillVisual,

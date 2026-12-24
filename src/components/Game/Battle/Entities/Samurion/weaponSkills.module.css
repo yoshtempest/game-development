@@ -1,0 +1,64 @@
+.lance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  width: 96px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.shaft {
+  flex: 1;
+  height: 6px;
+  background: linear-gradient(#c9a06a, #6f4a24);
+  border-radius: 3px;
+}
+
+.tip {
+  width: 30px;
+  height: 14px;
+  background: linear-gradient(#f2f4f7, #7f8894);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 50%);
+}
+
+.rock {
+  position: absolute;
+  z-index: 12;
+  background: linear-gradient(135deg, #b39a80, #5a4a3c 70%);
+  clip-path: polygon(
+    8% 100%,
+    0 58%,
+    22% 18%,
+    48% 0,
+    78% 22%,
+    100% 62%,
+    90% 100%
+  );
+  pointer-events: none;
+  transform-origin: bottom center;
+  /* Mesma duração de `AVALANCHE_ROCK_MS`. */
+  animation: rockRise 700ms ease-out forwards;
+}
+
+@keyframes rockRise {
+  0% {
+    transform: translate(-50%, -20%) scaleY(0);
+  }
+
+  25% {
+    transform: translate(-50%, -100%) scaleY(1.15);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scaleY(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scaleY(0.5);
+  }
+}

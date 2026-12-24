@@ -56,6 +56,10 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
       blockAttack: "Diane/attacks/attack",
       fallingAttack: "Diane/attacks/attack",
       blocked: "Diane/blocked",
+      dianePreSlam: "Diane/attacks/preAttack",
+      dianeSlam: "Diane/attacks/attack",
+      dianePreThrow: "Diane/get",
+      dianeThrow: "Diane/attacks/attack",
     },
   },
   gutsSword: {
@@ -86,6 +90,8 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
   escanorAxe: {
     fallback: "Escanor/idle/idleTransformingEscanor",
     states: {
+      escanorPreCut: "Escanor/attacks/preAttackEscanor",
+      escanorCut: "Escanor/attacks/preAttack",
       escanorInvokSun: "Escanor/habilities/domainExpansion/invokSunEscanor",
       escanorSentence: "Escanor/habilities/domainExpansion/sentenceEscanor",
       idleCrounched: "Escanor/idle/idleCrounched",
