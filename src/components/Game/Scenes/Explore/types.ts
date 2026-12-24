@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PortalCutscenePhase } from "@/utils/types/scene/portalCutscene";
 import type { ItemPickupTile } from "@/utils/types/maps/exploreScene";
 
 type QuestHighlightTile = { x: number; y: number };
@@ -27,6 +28,11 @@ export type ExploreSceneExtraProps = {
   cutscene?: SceneCutscene;
   tombstoneLocationId?: string;
   renderWorld?: (tileSize: number) => ReactNode;
+  /**
+   * Cutscene de portal: `opening` esconde avisos e botões; em `entering` o
+   * jogador some no tile em que está.
+   */
+  portalCutscene?: PortalCutscenePhase;
 };
 
 export type ExploreSceneComponentProps = ExploreSceneProps &

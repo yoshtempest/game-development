@@ -1,0 +1,18 @@
+/* Sem caixa própria: cada entidade continua empilhada pela linha do mapa. */
+.layer {
+  display: contents;
+}
+
+.entering {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: enterPortal 600ms ease-in forwards;
+}
+
+@keyframes enterPortal {
+  to {
+    transform: scale(0.1) rotate(25deg);
+    opacity: 0;
+  }
+}

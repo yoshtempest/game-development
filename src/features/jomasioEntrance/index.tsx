@@ -13,14 +13,15 @@ import {
 } from "@/hooks/interaction/useHasToolEquipped";
 
 import { SceneBase } from "@/components/Game/Scenes/Base";
+import { SummonedPortal } from "@/components/Game/Scenes/SummonedPortal";
 import Talking from "@/components/Game/Interactions/Talking";
 
 import { JOMASIO_ENTRANCE_SCENES } from "@/scenes/jomasioEntrance";
 import { sceneBackgrounds } from "@/data/scene/background";
+import { DOOFUS_RICK_SPOTS } from "@/data/scene/doofusRickSpots";
 import { INTERACTION_LABELS } from "@/data/messages";
 import {
   CROP_LABELS,
-  DOOFUS_RICK_SPOTS,
   ROCK_LABELS,
   ROCK_TILES,
   buildGatherInteractions,
@@ -42,7 +43,10 @@ export function JomasioEntranceScene({ sceneId }: Props) {
   const equippedWeaponId = useEquippedWeaponId();
   const { showProfessionBadge } = useProfessionBadge();
 
-  const { doofusRickNpc } = useDoofusRick(DOOFUS_RICK_SPOTS);
+  const { doofusRickNpc, portal, portalCutscene } = useDoofusRick(
+    DOOFUS_RICK_SPOTS.jomasioEntrance,
+    scene,
+  );
 
   const sceneWithRicks = useMemo(
     () =>
@@ -110,6 +114,10 @@ export function JomasioEntranceScene({ sceneId }: Props) {
         itemPickupTiles={ROCK_TILES}
         popup={popup}
         setPopup={setPopup}
+        portalCutscene={portalCutscene}
+        renderWorld={(tileSize) =>
+          portal && <SummonedPortal {...portal} tileSize={tileSize} />
+        }
         onFinishExtra={() => ({
           addItem,
           removeItem,

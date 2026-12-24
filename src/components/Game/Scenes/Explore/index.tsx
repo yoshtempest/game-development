@@ -81,6 +81,7 @@ export function ExploreScene({
   scaleFix,
   tombstoneLocationId,
   renderWorld,
+  portalCutscene,
 }: ExploreSceneComponentProps) {
   const {
     player,
@@ -504,7 +505,7 @@ export function ExploreScene({
           cutscene={cutscene}
           handleCutsceneEnd={handleCutsceneEnd}
           TILE_SIZE={TILE_SIZE}
-          dialogueHints={dialogueSystem.isOpen ? [] : dialogueHints}
+          dialogueHints={dialogueSystem.isOpen || portalCutscene ? [] : dialogueHints}
           questNpcPositions={questNpcPositions}
           questHighlightTiles={questHighlightTiles}
           plates={plates}
@@ -537,20 +538,23 @@ export function ExploreScene({
           TILE_SIZE={TILE_SIZE}
           PLAYER_SIZE={PLAYER_SIZE}
           questDirection={questDirection}
+          enteringPortal={portalCutscene === "entering"}
         />
       </SmoothCamera>
 
-      <ExploreOverlays
-        canMount={explorePet.canMount}
-        mounted={explorePet.mounted}
-        onToggleMount={explorePet.toggleMount}
-        dialogueOpen={dialogueSystem.isOpen}
-        interactionHint={interactionHint}
-        dialogue={dialogueSystem.dialogue}
-        onDialogueSoundEnd={dialogueSystem.next}
-        playerX={player.gridX}
-        playerY={player.gridY}
-      />
+      {!portalCutscene && (
+        <ExploreOverlays
+          canMount={explorePet.canMount}
+          mounted={explorePet.mounted}
+          onToggleMount={explorePet.toggleMount}
+          dialogueOpen={dialogueSystem.isOpen}
+          interactionHint={interactionHint}
+          dialogue={dialogueSystem.dialogue}
+          onDialogueSoundEnd={dialogueSystem.next}
+          playerX={player.gridX}
+          playerY={player.gridY}
+        />
+      )}
 
       <ExploreLootBagOverlay
         activeLootBag={activeLootBag}

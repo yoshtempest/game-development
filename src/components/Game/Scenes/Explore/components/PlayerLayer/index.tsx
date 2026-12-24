@@ -4,7 +4,9 @@ import { PetFollower } from "@/components/Game/Entities/PetFollower";
 import { QuestDirectionArrow } from "@/components/Game/Quest/Indicator";
 import { isPetHidden, type PetTrail } from "@/gameRules/movement/petFollow";
 import { getEntityZIndex } from "@/utils/entityDepth";
+import { getNpcCenterX } from "@/utils/npcCenter";
 import type { ExplorePet } from "@/utils/character/explorePet";
+import styles from "./styles.module.css";
 
 type Props = {
   character: PlayerProps["character"];
@@ -24,6 +26,8 @@ type Props = {
   /** Nick de outro jogador online; presente = camada de um avatar remoto. */
   remoteName?: PlayerProps["remoteName"];
   remoteFriend?: PlayerProps["remoteFriend"];
+  /** Encolhe e some no portal do tile atual, junto do pet. */
+  enteringPortal?: boolean;
 };
 
 /**
@@ -48,9 +52,20 @@ export function ExplorePlayerLayer({
   questDirection,
   remoteName,
   remoteFriend,
+  enteringPortal = false,
 }: Props) {
   return (
-    <>
+    <div
+      className={enteringPortal ? styles.entering : styles.layer}
+      style={
+        enteringPortal
+          ? {
+              zIndex: getEntityZIndex(gridY),
+              transformOrigin: `${getNpcCenterX(gridX, TILE_SIZE)}px ${(gridY + 0.3) * TILE_SIZE}px`,
+            }
+          : undefined
+      }
+    >
       {pet && !mounted && !isPetHidden(petTrail) && (
         <PetFollower
           npcType={pet.npcType}
@@ -150,6 +165,6 @@ export function ExplorePlayerLayer({
           direction={questDirection}
         />
       )}
-    </>
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { RefObject } from "react";
 
-import { type DoofusRickSpot } from "@/hooks/scene/doofusRick/useDoofusRick";
 import { createToolInteraction } from "@/interactions/builder";
 import type { ToolDeps } from "@/utils/types/interaction";
 import type { InventoryItem } from "@/utils/types/player/inventory";
@@ -36,21 +35,6 @@ import {
 } from "@/data/messages";
 
 export const MINE_COOLDOWN_MS = THREE_THOUSAND_MS;
-
-/**
- * Pontos onde o Doofus Rick pode estar a cada visita. Só o pátio de baixo
- * (y=8..13) é alcançável — o de cima fica atrás da parede da linha 5 —, e
- * os pontos evitam as rochas (y=10), o tile do Rick Prime e o corredor
- * spawn → porta (x=7).
- */
-export const DOOFUS_RICK_SPOTS: readonly DoofusRickSpot[] = [
-  { gridX: 2, gridY: 13 },
-  { gridX: 5, gridY: 11 },
-  { gridX: 11, gridY: 12 },
-  { gridX: 12, gridY: 8 },
-  { gridX: 14, gridY: 13 },
-  { gridX: 15, gridY: 11 },
-];
 
 export const ROCK_TILES = toRockTiles(jomasioEntranceRocks);
 

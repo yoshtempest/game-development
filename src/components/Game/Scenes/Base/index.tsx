@@ -30,6 +30,7 @@ export function SceneBase({
   npcOverlays,
   cameraTargetOverride,
   renderWorld,
+  portalCutscene,
   children,
 }: SceneBaseProps) {
   const { navigateWithFade } = useTransitionCtx();
@@ -98,6 +99,7 @@ export function SceneBase({
           npcOverlays={npcOverlays}
           cameraTargetOverride={cameraTargetOverride}
           renderWorld={renderWorld}
+          portalCutscene={portalCutscene}
           cutscene={scene.cutscene}
           onFinish={() => runSceneEvents(scene, onFinishExtra)}
           onInteract={(_, x, y) => {
