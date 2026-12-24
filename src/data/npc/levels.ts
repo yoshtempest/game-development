@@ -30,6 +30,8 @@ export const NPC_LEVELS: Partial<Record<NpcType, number>> = {
   ains: 18,
   theStrongestManUnderTheHeavens: 45,
   theBlackKnight: 50,
+  // Casa em chamas de Bocaina, que só abre no nível 50.
+  baal: 50,
   theDevourerOfWorlds: 60,
   theMasterPiece: 65,
   untrackedMonster: 70,

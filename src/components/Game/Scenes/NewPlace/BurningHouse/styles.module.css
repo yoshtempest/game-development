@@ -1,0 +1,59 @@
+.room :global(.SceneMap) {
+  --place-title: #ffd166;
+
+  background: radial-gradient(circle at 50% 50%, #4a1408, #1a0603 70%, #0a0201);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 140, 40, 0.35), transparent 45%),
+    linear-gradient(rgba(255, 90, 20, 0.45), transparent 30%);
+}
+
+.flame {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+  background: radial-gradient(
+    ellipse at 50% 85%,
+    #fff3b0 0 12%,
+    #ffb020 32%,
+    #f2500f 58%,
+    transparent 74%
+  );
+  transform-origin: 50% 100%;
+  animation: flicker 0.7s ease-in-out infinite alternate;
+}
+
+.candle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(90deg, #cbbd98, #fff8e1 45%, #b9a87f);
+  box-shadow: 0 0 18px 6px rgba(255, 170, 60, 0.45);
+}
+
+.wick {
+  position: absolute;
+  left: 50%;
+  bottom: 96%;
+  width: 90%;
+  aspect-ratio: 0.6;
+  margin-left: -45%;
+  border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%;
+  background: radial-gradient(ellipse at 50% 80%, #ffffff, #ffc83d 45%, #f2690f 80%);
+  transform-origin: 50% 100%;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1, 0.86) skewX(-4deg);
+  }
+  to {
+    transform: scale(0.9, 1.12) skewX(5deg);
+  }
+}

@@ -49,6 +49,7 @@ export const ROUTE_TO_BATTLE_KEY: Record<string, string> = {
   "/battle/ricktoxico": "rickToxico",
   "/battle/evilmorty": "evilMorty",
   "/battle/mahoraga": "mahoraga",
+  "/battle/baal": "baal",
   "/training": "training",
   "/battle/pvp": "pvp",
   "/battle/rickprime": "rickPrime",

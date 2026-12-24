@@ -9,6 +9,6 @@
   font-size: var(--fs-28);
   font-weight: 900;
   white-space: nowrap;
-  color: #0c1e3d;
+  color: var(--place-title, #0c1e3d);
   pointer-events: none;
 }

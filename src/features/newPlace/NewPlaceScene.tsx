@@ -9,6 +9,7 @@ import { NewPlaceWorld } from "@/components/Game/Scenes/NewPlace";
 import placeStyles from "@/components/Game/Scenes/NewPlace/styles.module.css";
 
 import { createNewPlaceScene, type SolidTile } from "@/scenes/newPlace";
+import { createConditionalTile } from "@/scenes/shared/factories";
 import {
   FOOTBALLCOURT_ROUTES,
   JOMASIO_ENTRANCE_ROUTES,
@@ -30,6 +31,8 @@ type Props = {
   interactionLabels?: Record<string, string>;
   popup?: string | null;
   setPopup?: (message: string | null) => void;
+  /** Passagem que ainda não abriu: rota → por que não abre. */
+  lockedDoors?: Record<string, string>;
   className?: string;
   renderWorld?: (tileSize: number) => React.ReactNode;
   children?: React.ReactNode;
@@ -44,6 +47,7 @@ export function NewPlaceScene({
   interactionLabels,
   popup = null,
   setPopup,
+  lockedDoors,
   className,
   renderWorld,
   children,
@@ -69,8 +73,19 @@ export function NewPlaceScene({
       ...solids,
       ...npcs.map(({ gridX, gridY }) => ({ x: gridX, y: gridY })),
     ]);
-    return { ...base, npcs };
-  }, [place, exitRoute, solids, npcs]);
+    return {
+      ...base,
+      npcs,
+      tiles: base.tiles?.map((tile) => {
+        const reason = tile.route && lockedDoors?.[tile.route];
+        return reason
+          ? createConditionalTile(tile.x, tile.y, () => null, {
+              blockedMessage: reason,
+            })
+          : tile;
+      }),
+    };
+  }, [place, exitRoute, solids, npcs, lockedDoors]);
 
   const labels = useMemo(
     () => ({

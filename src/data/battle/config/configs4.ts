@@ -41,6 +41,15 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     background: sceneBackgrounds.CafeteriaBattle,
     audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
   },
+  baal: {
+    npcType: "baal",
+    onVictory: ({ navigate }) => {
+      void navigate(-1);
+    },
+    victoryDescription: "Você apagou as velas do Baal",
+    background: sceneBackgrounds.HellRoomBattle,
+    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+  },
   trueVandinha: {
     npcType: "trueVandinha",
     onVictory: ({ navigate }) => {

@@ -62,13 +62,20 @@ export function resolveNpcBattleSrc(params: {
   return `${basePath}`;
 }
 
-/** Fallback genérico de sprite de NPC: walk → default → walk. */
-export function resolveNpcFallbackSprite(prev: string): string {
-  if (prev.endsWith("/walk.webp")) return prev;
-  if (prev.endsWith("/default.webp")) {
-    return prev.replace(/default\.webp$/, "walk.webp");
-  }
-  return prev.replace(/[^/]+$/, "default.webp");
+/** Artes que já falharam: sem isto, `default` e `walk` ausentes se chamariam em laço. */
+const failedSprites = new Set<string>();
+
+/**
+ * Próxima arte a tentar quando `failed` não carregou: `default`, depois `walk`.
+ * Chefe que só tem `default.webp` aparece andando com ela em vez do boneco. Sem
+ * nenhuma das duas devolve a mesma, e o boneco padrão entra.
+ */
+export function resolveNpcFallbackSprite(failed: string): string {
+  failedSprites.add(failed);
+  const next = ["default.webp", "walk.webp"]
+    .map((file) => failed.replace(/[^/]+$/, file))
+    .find((src) => !failedSprites.has(src));
+  return next ?? failed;
 }
 
 export function isPetArtSprite(resolvedSrc: string, isPet: boolean): boolean {
