@@ -27,6 +27,8 @@ type Props = {
   npcs?: SceneNPCData[];
   /** Móveis e objetos que o jogador não atravessa, além dos NPCs. */
   solids?: readonly SolidTile[];
+  /** Onde o jogador nasce, quando o meio da cena está ocupado. */
+  spawn?: ExplorePosition;
   interactions?: Record<string, () => void>;
   interactionLabels?: Record<string, string>;
   popup?: string | null;
@@ -43,6 +45,7 @@ export function NewPlaceScene({
   place,
   npcs = NO_NPCS,
   solids = NO_SOLIDS,
+  spawn,
   interactions,
   interactionLabels,
   popup = null,
@@ -68,12 +71,25 @@ export function NewPlaceScene({
         ? FOOTBALLCOURT_ROUTES.ONE
         : JOMASIO_ENTRANCE_ROUTES.ONE);
 
-  const scene = useMemo<SceneConfig>(() => {
-    const base = createNewPlaceScene(place, exitRoute, [
-      ...solids,
-      ...npcs.map(({ gridX, gridY }) => ({ x: gridX, y: gridY })),
-    ]);
-    return {
+  // Mapa novo devolve o jogador ao início, então ele só pode mudar quando um
+  // obstáculo muda de lugar, e não quando um NPC ganha outra fala.
+  const solidsKey = JSON.stringify([
+    ...solids.map(({ x, y }) => ({ x, y })),
+    ...npcs.map(({ gridX, gridY }) => ({ x: gridX, y: gridY })),
+  ]);
+  const base = useMemo(
+    () =>
+      createNewPlaceScene(
+        place,
+        exitRoute,
+        JSON.parse(solidsKey) as SolidTile[],
+        spawn,
+      ),
+    [place, exitRoute, solidsKey, spawn],
+  );
+
+  const scene = useMemo<SceneConfig>(
+    () => ({
       ...base,
       npcs,
       tiles: base.tiles?.map((tile) => {
@@ -84,8 +100,9 @@ export function NewPlaceScene({
             })
           : tile;
       }),
-    };
-  }, [place, exitRoute, solids, npcs, lockedDoors]);
+    }),
+    [base, npcs, lockedDoors],
+  );
 
   const labels = useMemo(
     () => ({

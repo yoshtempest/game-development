@@ -1,0 +1,49 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #000000;
+  opacity: 0;
+  animation: nap linear both;
+}
+
+.snore {
+  color: #9ec5ff;
+  font-size: 48px;
+  font-weight: 800;
+  animation: snore 1.5s ease-in-out infinite;
+}
+
+.snore:nth-child(2) {
+  font-size: 36px;
+  animation-delay: 0.25s;
+}
+
+.snore:nth-child(3) {
+  font-size: 26px;
+  animation-delay: 0.5s;
+}
+
+@keyframes nap {
+  0% {
+    opacity: 0;
+  }
+  45%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes snore {
+  50% {
+    transform: translateY(-14px);
+    opacity: 0.5;
+  }
+}

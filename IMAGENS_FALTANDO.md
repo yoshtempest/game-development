@@ -556,3 +556,4 @@ Já estão no jogo com o boneco padrão. Sprite de corpo inteiro, de frente, com
 - [ ] `/assets/npcs/ally/jax/default.webp` (Jax, o Pescador, #138)
 - [ ] `/assets/npcs/ally/lojista/default.webp` (Lojista, #144)
 - [ ] `/assets/npcs/ally/renato/default.webp` (Renato, #83)
+- [ ] `/assets/npcs/ally/izelandia/default.webp` (Izelândia, #417)

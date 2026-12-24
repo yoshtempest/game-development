@@ -41,6 +41,7 @@ export function createNewPlaceScene(
   place: NewPlace,
   exitRoute: string,
   solids: readonly SolidTile[] = [],
+  spawn: ExplorePosition = { x: 8, y: 9, direction: "up" },
 ): SceneConfig {
   const blocked = new Set(solids.map(({ x, y }) => `${x},${y}`));
   return {
@@ -52,7 +53,7 @@ export function createNewPlaceScene(
       : openMap,
     scaleFix: 1.4,
     audio: { src: MUSICS.default },
-    initialPosition: { x: 8, y: 9, direction: "up" },
+    initialPosition: spawn,
     hideMiniMap: true,
     tiles: [
       { ...NEW_PLACE_EXIT, route: exitRoute },

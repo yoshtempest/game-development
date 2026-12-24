@@ -17,6 +17,7 @@ export const INTERACTION_LABELS = {
   CHOP: "[L] Lenhar",
   HARVEST: "[L] Colher",
   ENTER_PORTAL: "[L] Entrar",
+  SIT: "[L] Sentar",
   FISH: "[L] Pescar",
   DIG: "[L] Cavar",
   CHOOSE_BAIT: "[L] Trocar isca",
