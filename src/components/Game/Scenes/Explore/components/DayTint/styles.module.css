@@ -1,12 +1,12 @@
 /*
- * Acima do mundo e abaixo das dicas e do diálogo. Os cenários abertos foram
- * pintados à noite: o `color-dodge` acende a arte nas outras horas, em vez de
- * escurecer o que já é escuro.
+ * Logo acima do fundo do mapa e abaixo de quem está nele: sobre os sprites, a
+ * luz estoura os brancos. Os cenários abertos foram pintados à noite, e o
+ * `color-dodge` acende a arte nas outras horas em vez de escurecer mais.
  */
 .tint {
   position: absolute;
   inset: 0;
-  z-index: 90;
+  z-index: 1;
   mix-blend-mode: color-dodge;
   pointer-events: none;
 }

@@ -511,6 +511,8 @@ export function ExploreScene({
 
         {/* <LevelSteps heightMap={heightMap} TILE_SIZE={TILE_SIZE} /> */}
 
+        <DayTint pathname={location.pathname} />
+
         <Footsteps
           gridX={player.gridX}
           gridY={player.gridY}
@@ -534,8 +536,6 @@ export function ExploreScene({
           questDirection={questDirection}
         />
       </SmoothCamera>
-
-      <DayTint pathname={location.pathname} />
 
       <ExploreOverlays
         canMount={explorePet.canMount}
