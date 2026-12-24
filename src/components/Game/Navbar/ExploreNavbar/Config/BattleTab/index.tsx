@@ -1,8 +1,15 @@
-import styles from "./styles.module.css";
+import {
+  Clapperboard,
+  Gauge,
+  MousePointerClick,
+  Rocket,
+  Sparkles,
+  Swords,
+  Trophy,
+} from "lucide-react";
+
 import { usePlayer } from "@/contexts/PlayerContext";
-import { Link } from "react-router";
 import { useBattleInfo } from "@/contexts/Battle/BattleInfoContext";
-import { CardRedeem } from "./CardRedeem";
 import { ElementChart } from "@/components/Game/Navbar/shared/ElementChart";
 import {
   performanceModeStore,
@@ -10,6 +17,9 @@ import {
 } from "@/utils/battlePerformance";
 import { performanceMeterStore } from "@/utils/performanceMeter";
 import { reducedEffectsStore } from "@/utils/reducedEffects";
+import { SettingRow } from "../SettingRow";
+import { CardRedeem } from "./CardRedeem";
+import styles from "./styles.module.css";
 
 const PERFORMANCE_MODE_LABELS: Record<PerformanceMode, string> = {
   auto: "AUTO",
@@ -22,15 +32,21 @@ type Props = {
   showHighlight: boolean;
   showAbilityIntro: boolean;
   selectedIndex: number;
+  isOnTab: boolean;
   /** Clique/toque numa opção: executa a mesma ação do confirmar. */
-  onActivate?: (index: number) => void;
+  onActivate: (index: number) => void;
 };
 
+/**
+ * Aba Batalha. A ordem na tela (coluna da esquerda, da direita e rodapé) é a
+ * dos índices de `confirmBattleTab`: ↓ percorre as linhas na ordem de leitura.
+ */
 export function BattleTab({
   showComboAction,
   showHighlight,
   showAbilityIntro,
   selectedIndex,
+  isOnTab,
   onActivate,
 }: Props) {
   const battleInfoCtx = useBattleInfo();
@@ -42,66 +58,85 @@ export function BattleTab({
   const isInBattle = player.mode === "battle";
   const battleInfo = battleInfoCtx?.battleInfo;
 
+  function getRowProps(index: number) {
+    return {
+      isSelected: !isOnTab && selectedIndex === index,
+      onActivate: () => onActivate(index),
+    };
+  }
+
+  function getToggleProps(index: number, isOn: boolean) {
+    return {
+      ...getRowProps(index),
+      value: isOn ? "ON" : "OFF",
+      isOff: !isOn,
+    };
+  }
+
   return (
     <div className={styles.battleContainer}>
       {!battleInfo && !isInBattle && (
-        <>
-          <div className={styles.toggleContainer}>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 0 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(0)}
-            >
-              {selectedIndex === 0 && <span className={styles.cursor}>▼</span>}
-              <h2>Botão de combo: {showComboAction ? "ON" : "OFF"}</h2>
+        <div className={styles.columns}>
+          <section className={styles.group}>
+            <div className="navbarContainerRow sectionHeader">
+              <Swords />
+              <h2>Durante a luta</h2>
             </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 1 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(1)}
-            >
-              {selectedIndex === 1 && <span className={styles.cursor}>▼</span>}
-              <h2>Destaque da batalha: {showHighlight ? "ON" : "OFF"}</h2>
+            <SettingRow
+              icon={MousePointerClick}
+              label="Botão de combo"
+              {...getToggleProps(0, showComboAction)}
+            />
+            <SettingRow
+              icon={Trophy}
+              label="Destaque da batalha"
+              {...getToggleProps(1, showHighlight)}
+            />
+            <SettingRow
+              icon={Clapperboard}
+              label="Intro de habilidade"
+              {...getToggleProps(2, showAbilityIntro)}
+            />
+          </section>
+
+          <section className={styles.group}>
+            <div className="navbarContainerRow sectionHeader">
+              <Gauge />
+              <h2>Desempenho</h2>
             </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 2 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(2)}
-            >
-              {selectedIndex === 2 && <span className={styles.cursor}>▼</span>}
-              <h2>Intro de habilidade: {showAbilityIntro ? "ON" : "OFF"}</h2>
+            <SettingRow
+              icon={Rocket}
+              label="Modo desempenho"
+              value={PERFORMANCE_MODE_LABELS[performanceMode]}
+              isOff={performanceMode === "off"}
+              {...getRowProps(3)}
+            />
+            <SettingRow
+              icon={Sparkles}
+              label="Reduzir efeitos"
+              {...getToggleProps(4, isReducedEffects)}
+            />
+            <SettingRow
+              icon={Gauge}
+              label="Medidor de desempenho"
+              {...getToggleProps(5, isMeterOn)}
+            />
+          </section>
+
+          <section className={styles.group}>
+            <div className="navbarContainerRow sectionHeader">
+              <Swords />
+              <h2>Treino</h2>
             </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 3 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(3)}
-            >
-              {selectedIndex === 3 && <span className={styles.cursor}>▼</span>}
-              <h2>
-                Modo desempenho: {PERFORMANCE_MODE_LABELS[performanceMode]}
-              </h2>
-            </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 4 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(4)}
-            >
-              {selectedIndex === 4 && <span className={styles.cursor}>▼</span>}
-              <h2>Reduzir efeitos: {isReducedEffects ? "ON" : "OFF"}</h2>
-            </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 5 ? styles.selected : ""}`}
-              onClick={() => onActivate?.(5)}
-            >
-              {selectedIndex === 5 && <span className={styles.cursor}>▼</span>}
-              <h2>Medidor de desempenho: {isMeterOn ? "ON" : "OFF"}</h2>
-            </div>
-            <div
-              className={`${styles.toggleItem} ${selectedIndex === 6 ? styles.selected : ""}`}
-            >
-              {selectedIndex === 6 && <span className={styles.cursor}>▼</span>}
-              <Link className={styles.trainingButton} to={"/training"}>
-                Modo Treino
-              </Link>
-            </div>
-          </div>
-          <CardRedeem isSelected={selectedIndex === 7} />
-        </>
+            <SettingRow
+              icon={Swords}
+              label="Entrar no Modo Treino"
+              {...getRowProps(6)}
+            />
+          </section>
+
+          <CardRedeem isSelected={!isOnTab && selectedIndex === 7} />
+        </div>
       )}
 
       <ElementChart />

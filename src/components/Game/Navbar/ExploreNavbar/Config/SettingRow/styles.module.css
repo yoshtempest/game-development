@@ -1,0 +1,73 @@
+/* Mesmo azul e ciano dos botões da aba Geral (`Help`). */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  width: 100%;
+  padding: var(--size-8) var(--size-12);
+  border: var(--size-1) solid var(--nav-panel-line-soft);
+  border-radius: var(--size-5);
+  background: linear-gradient(
+    180deg,
+    rgba(11, 32, 64, 0.75),
+    rgba(5, 16, 36, 0.85)
+  );
+  box-shadow: inset 0 0 var(--size-12) rgba(0, 140, 255, 0.08);
+  color: var(--text-color);
+  font-size: var(--fs-16);
+  text-align: left;
+  cursor: pointer;
+  /* Folga para a rolagem não parar com a linha colada na borda do painel. */
+  scroll-margin: var(--size-30);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.row:hover {
+  border-color: var(--nav-panel-line);
+}
+
+.selected {
+  border-color: var(--nav-panel-line);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 95, 208, 0.55),
+    rgba(6, 40, 110, 0.7)
+  );
+  box-shadow: 0 0 var(--size-8) rgba(34, 211, 238, 0.45);
+}
+
+/* A seta existe para a seleção não depender só da cor. */
+.selected .label::before {
+  content: "▶ ";
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--fs-20);
+  height: var(--fs-20);
+  color: var(--nav-panel-line);
+}
+
+.label {
+  flex: 1;
+}
+
+.value {
+  flex-shrink: 0;
+  min-width: var(--size-48);
+  padding: var(--size-2) var(--size-8);
+  border: var(--size-1) solid var(--nav-panel-line);
+  border-radius: var(--radius-pill);
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--nav-panel-line);
+  font-size: var(--fs-13);
+  text-align: center;
+}
+
+.off {
+  border-color: rgba(143, 166, 196, 0.45);
+  background: transparent;
+  color: #8fa6c4;
+}

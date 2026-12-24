@@ -24,7 +24,7 @@
 
 .table th,
 .table td {
-  border: var(--size-2) solid var(--primary-color);
+  border: var(--size-1) solid var(--nav-panel-line-soft);
   padding: var(--fs-8);
   text-align: left;
   vertical-align: top;

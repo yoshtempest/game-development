@@ -1,47 +1,19 @@
 .cardRedeemSection {
-  margin-top: var(--fs-8);
-  border: var(--size-2) solid var(--border-default);
-  border-radius: var(--size-4);
-  background: var(--overlay-20);
-  position: relative;
-  width: 50%;
-  align-self: center;
-  padding: 3%;
-}
-
-.cardRedeemSection h3 {
-  color: var(--text-color);
-}
-
-.cardRedeemSection.selected {
-  outline: var(--size-2) solid var(--text-color);
-  background-color: var(--primary-color);
-}
-
-.cursor {
-  position: absolute;
-  top: calc(-1 * var(--size-5));
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.cardRedeemSection h3 {
-  margin: 0 0 var(--fs-8) 0;
-  font-size: var(--fs-14);
-  text-align: center;
+  scroll-margin: var(--size-30);
 }
 
 .cardRedeemRow {
   display: flex;
-  gap: var(--fs-8);
+  gap: var(--size-8);
 }
 
 .cardInput {
   flex: 1;
-  padding: var(--fs-8);
-  background: var(--bg-color);
-  border: var(--size-2) solid var(--border-default);
-  border-radius: var(--size-4);
+  min-width: 0;
+  padding: var(--size-8) var(--size-12);
+  border: var(--size-1) solid var(--nav-panel-line-soft);
+  border-radius: var(--size-5);
+  background: rgba(3, 10, 24, 0.8);
   color: var(--text-color);
   font-size: var(--fs-14);
   text-align: center;
@@ -49,30 +21,36 @@
 }
 
 .cardInput::placeholder {
-  color: var(--text-hint);
+  color: #8fa6c4;
+}
+
+.cardInput:focus,
+.selected .cardInput {
+  border-color: var(--nav-panel-line);
+  outline: none;
+  box-shadow: 0 0 var(--size-8) rgba(34, 211, 238, 0.45);
 }
 
 .redeemButton {
-  padding: var(--fs-8) var(--medium);
-  background: var(--primary-color);
+  padding: var(--size-8) var(--size-16);
+  border: var(--size-1) solid var(--nav-panel-line);
+  border-radius: var(--size-5);
+  background: linear-gradient(180deg, #0a5fd0, #063a9e);
   color: var(--text-color);
-  border: var(--size-2) solid var(--border-default);
-  border-radius: var(--size-4);
   font-size: var(--fs-14);
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s ease;
 }
 
 .redeemButton:hover {
-  opacity: 0.85;
+  filter: brightness(1.2);
 }
 
 .redeemMessage {
-  margin: var(--fs-8) 0 0 0;
+  margin: var(--size-6) 0 0;
+  color: #8fa6c4;
   font-size: var(--fs-14);
   text-align: center;
-  color: var(--text-hint);
 }
 
 .redeemMessage.success {

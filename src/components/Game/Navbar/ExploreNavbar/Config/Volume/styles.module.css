@@ -41,11 +41,13 @@
   flex-direction: column;
   position: relative;
   gap: var(--fs-8);
+  /* Cor dos ícones; os títulos já têm a deles. */
+  color: var(--nav-panel-line);
 }
 
 .volumeBar {
   position: relative;
-  width: var(--size-200);
+  width: 12vw;
   height: var(--smaller);
   border: var(--size-1) solid var(--nav-panel-line-soft);
   border-radius: var(--radius-pill);

@@ -3,9 +3,10 @@
   flex-direction: row;
   top: 5%;
   right: 0;
-  gap: var(--size-20);
-  width: calc(var(--game-viewport-width) - var(--size-77));
-  height: var(--vh-90);
+  gap: var(--size-12);
+  width: 94%;
+  /* O botão Voltar cobre o canto do painel: a última linha precisa subir. */
+  padding-bottom: var(--size-40);
   align-items: flex-start;
   justify-content: center;
   border-radius: var(--size-5);
@@ -13,7 +14,7 @@
 
 /** Separadores verticais entre as três colunas do painel. */
 .container > * + * {
-  padding-left: var(--size-20);
+  padding-left: var(--size-12);
   border-left: var(--size-1) solid rgba(34, 211, 238, 0.14);
 }
 

@@ -159,6 +159,7 @@ export function Config() {
           showHighlight={showHighlight}
           showAbilityIntro={showAbilityIntro}
           selectedIndex={selectedIndex}
+          isOnTab={isOnTab}
           onActivate={(index) => activateCell(0, index)}
         />
       )}

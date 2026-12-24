@@ -1,5 +1,6 @@
 import styles from "./styles.module.css";
-import { useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Ticket } from "lucide-react";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { NPC_CARDS } from "@/data/npc";
 import { REDEEMED_CARDS_KEY } from "@/data/storageKeys";
@@ -37,6 +38,11 @@ export function CardRedeem({ isSelected }: Props) {
   const [cardCode, setCardCode] = useState("");
   const [redeemMessage, setRedeemMessage] = useState<string | null>(null);
   const [redeemSuccess, setRedeemSuccess] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (isSelected) sectionRef.current?.scrollIntoView({ block: "nearest" });
+  }, [isSelected]);
 
   const handleRedeemCard = useCallback(() => {
     const code = cardCode.trim();
@@ -81,40 +87,41 @@ export function CardRedeem({ isSelected }: Props) {
   }, [cardCode, player.character, addCoins, addHyperCoins, addItem]);
 
   return (
-    <>
-      <div
-        className={`${styles.cardRedeemSection} ${isSelected ? styles.selected : ""}`}
-      >
-        {isSelected && <span className={styles.cursor}>▼</span>}
-        <h3>Resgatar Carta</h3>
-        <div className={styles.cardRedeemRow}>
-          <input
-            type="number"
-            className={styles.cardInput}
-            placeholder="Digite o código"
-            value={cardCode}
-            onChange={(e) => {
-              setCardCode(e.target.value);
-              setRedeemMessage(null);
-            }}
-            maxLength={10}
-          />
-          <button
-            className={styles.redeemButton}
-            onClick={handleRedeemCard}
-            type="button"
-          >
-            Resgatar
-          </button>
-        </div>
-        {redeemMessage && (
-          <p
-            className={`${styles.redeemMessage} ${redeemSuccess ? styles.success : ""}`}
-          >
-            {redeemMessage}
-          </p>
-        )}
+    <section
+      ref={sectionRef}
+      className={`${styles.cardRedeemSection} ${isSelected ? styles.selected : ""}`}
+    >
+      <div className="navbarContainerRow sectionHeader">
+        <Ticket />
+        <h2>Resgatar Carta</h2>
       </div>
-    </>
+      <div className={styles.cardRedeemRow}>
+        <input
+          type="number"
+          className={styles.cardInput}
+          placeholder="Digite o código"
+          value={cardCode}
+          onChange={(e) => {
+            setCardCode(e.target.value);
+            setRedeemMessage(null);
+          }}
+          maxLength={10}
+        />
+        <button
+          className={styles.redeemButton}
+          onClick={handleRedeemCard}
+          type="button"
+        >
+          Resgatar
+        </button>
+      </div>
+      {redeemMessage && (
+        <p
+          className={`${styles.redeemMessage} ${redeemSuccess ? styles.success : ""}`}
+        >
+          {redeemMessage}
+        </p>
+      )}
+    </section>
   );
 }

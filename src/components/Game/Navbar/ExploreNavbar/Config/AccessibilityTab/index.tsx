@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useStableCallback } from "@/hooks/useStableCallback";
-import {
-  REMAPPABLE_KEYS,
-  getBoundKey,
-} from "@/gameRules/controls/keyBindings";
+import { REMAPPABLE_KEYS, getBoundKey } from "@/gameRules/controls/keyBindings";
 import {
   captureKeyFor,
   keyBindingsStore,
@@ -19,6 +16,7 @@ import {
   reducedEffectsStore,
   toggleReducedEffects,
 } from "@/utils/reducedEffects";
+import { SettingRow } from "../SettingRow";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -87,27 +85,19 @@ export function AccessibilityTab({
 
   return (
     <div className={styles.grid}>
-      {rows.map(({ id, label, value }, index) => {
-        const isSelected = !isOnTab && index === selectedIndex;
-        return (
-          <button
-            key={id}
-            type="button"
-            tabIndex={-1}
-            ref={(element) => {
-              if (isSelected) element?.scrollIntoView({ block: "nearest" });
-            }}
-            className={`${styles.row} ${isSelected ? styles.selected : ""}`}
-            onClick={() => {
-              onSelect(index);
-              confirm(index);
-            }}
-          >
-            <span>{label}</span>
-            {value && <strong>{value}</strong>}
-          </button>
-        );
-      })}
+      {rows.map(({ id, label, value }, index) => (
+        <SettingRow
+          key={id}
+          label={label}
+          value={value}
+          isOff={value === "OFF"}
+          isSelected={!isOnTab && index === selectedIndex}
+          onActivate={() => {
+            onSelect(index);
+            confirm(index);
+          }}
+        />
+      ))}
       <p className={styles.note}>
         Setas, Enter, Esc e os números das habilidades não mudam. Os botões da
         tela mudam de lugar em Geral, Ajuda.
