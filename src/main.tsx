@@ -10,11 +10,13 @@ import { applyGameViewportWidth } from "@/data/grid";
 import { LANGUAGE_KEY } from "@/data/storageKeys";
 import { parseGameLanguage } from "@/data/settings/language";
 import { applyDocumentLanguage } from "@/utils/documentLanguage";
+import { installNpcImageFallback } from "@/utils/npc/installNpcImageFallback";
 
 type ContainerWithRoot = HTMLElement & {
   _reactRoot: ReturnType<typeof createRoot>;
 };
 
+installNpcImageFallback();
 applyGameViewportWidth(document.documentElement);
 applyDocumentLanguage(parseGameLanguage(localStorage.getItem(LANGUAGE_KEY)));
 
