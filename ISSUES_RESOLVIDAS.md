@@ -3,7 +3,7 @@
 Issues com a solução completa em Pull Request. Situação dos PRs em 2026-12-22.
 As que não puderam ser resolvidas, ou só em parte, estão em [ISSUES_NAO_RESOLVIDAS.md](ISSUES_NAO_RESOLVIDAS.md).
 
-Total: 77 (70 por Pull Request e 7 por commit direto na `main`, em 2026-12-24). O projeto não tem suíte de testes; o que foi verificado em cada caso está no próprio PR.
+Total: 92 (70 por Pull Request e 22 por commit direto na `main`, em 2026-12-24). O projeto não tem suíte de testes; o que foi verificado em cada caso está no próprio PR.
 
 ## Ordem de merge
 
