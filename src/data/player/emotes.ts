@@ -9,7 +9,9 @@ export const SITTING_HEAL_PER_SECOND = 1;
 
 export type ExploreEmoteOption = {
   id: ExploreEmote;
-  icon: string;
+  /** Sem ícone, o menu mostra o rótulo. */
+  icon?: string;
+  label?: string;
 };
 
 /**
@@ -21,5 +23,9 @@ export const EXPLORE_EMOTES: readonly ExploreEmoteOption[] = [
   {
     id: "sitting",
     icon: navbarIconPath("sitting.webp"),
+  },
+  {
+    id: "waiting",
+    label: "Esperar",
   },
 ];

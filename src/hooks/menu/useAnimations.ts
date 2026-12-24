@@ -42,8 +42,12 @@ export function useAnimationsMenu() {
     const exploreOptions: AnimationOption[] = EXPLORE_EMOTES.map((option) => ({
       id: option.id,
       icon: option.icon,
+      label: option.label,
       persistent: true,
-      disabled: battleEmote !== null && !battleEmote.sitAvailable,
+      // Em batalha só existe a pose de sentar.
+      disabled:
+        battleEmote !== null &&
+        (option.id !== "sitting" || !battleEmote.sitAvailable),
       onSelect: () => {
         // Em batalha a pose é um estado da luta, não o emote da exploração.
         if (battleEmote) battleEmote.sit();

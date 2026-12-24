@@ -15,6 +15,14 @@ import { ProfessionBadge } from "@/components/Game/ProfessionBadge";
 import { motion } from "motion/react";
 import type { Props } from "./types";
 
+/** Espera (issue #663): olha para os dois lados e dá dois pulinhos impacientes. */
+const WAITING_MOTION = {
+  x: 0,
+  y: [0, 0, 0, 0, -5, 0, -5, 0, 0],
+  rotate: [0, 0, 0, 0, -2, 0, 2, 0, 0],
+  scaleX: [1, 1, -1, -1, -1, -1, 1, 1, 1],
+  scaleY: [1, 1, 1, 1, 1.03, 0.97, 1.03, 0.97, 1],
+};
 
 /**
  * `memo`: a cena de exploração re-renderiza a cada passo e as props do
@@ -67,6 +75,9 @@ export const Player = memo(function Player({
   const emoteSrc =
     emote && !moving ? playerPath(`/${character}/movement/${emote}.webp`) : null;
   const src = emoteSrc && emoteSrc !== missingEmoteSrc ? emoteSrc : idleSrc;
+
+  // Sem arte de espera, o sprite parado olha em volta e bate o pé.
+  const isWaiting = emote === "waiting" && !moving;
 
   // Escala por exceção (lista em data/sprites/playerSpriteScale.ts).
   const spriteScale = getPlayerSpriteScale(src);
@@ -153,14 +164,19 @@ export const Player = memo(function Player({
             animate={
               moving
                 ? {
+                    x: 0,
                     y: 0,
                     rotate: 0,
+                    scaleX: 1,
                     scaleY: 1,
                   }
-                : {
+                : isWaiting
+                  ? WAITING_MOTION
+                  : {
                     y: [0, 1, 0],
                     x: [0, 1, 0],
                     rotate: [0, 0.5, 0, -0.5, 0],
+                    scaleX: 1,
                     scaleY: [1, 1.005, 1],
                   }
             }
@@ -171,7 +187,7 @@ export const Player = memo(function Player({
                     ease: "easeOut",
                   }
                 : {
-                    duration: 5,
+                    duration: isWaiting ? 4 : 5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }

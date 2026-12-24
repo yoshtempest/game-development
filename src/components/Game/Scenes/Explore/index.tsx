@@ -39,6 +39,7 @@ import {
   SCENE_MEMORY_WALKS,
   type SceneMemoryWalkTarget,
 } from "@/data/dialogues/sceneMemories";
+import { useIdleEmote } from "@/hooks/scene/useIdleEmote";
 import { useAutoWalk } from "@/hooks/scene/autoWalk/useAutoWalk";
 import { useRickPrimeEncounter } from "@/hooks/scene/rickPrime/useRickPrimeEncounter";
 import type { ExploreSceneComponentProps } from "./types";
@@ -182,6 +183,10 @@ export function ExploreScene({
     height: player.height,
   });
   const { play: playSansTalking } = useSansTalking(dialogueSystem.isOpen);
+  useIdleEmote({
+    emote: player.emote,
+    isBusy: dialogueSystem.isOpen || player.mode !== "explore",
+  });
   const rickPrime = useRickPrimeEncounter(location.pathname);
   const hasStarted = useRef(false);
 

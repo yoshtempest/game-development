@@ -636,7 +636,7 @@ declare global {
    * exaustivo, enquanto a animação de exploração só troca o sprite parado e
    * some no primeiro passo.
    */
-  type ExploreEmote = "sitting";
+  type ExploreEmote = "sitting" | "waiting";
 
   type Player = {
     gridX: number;
