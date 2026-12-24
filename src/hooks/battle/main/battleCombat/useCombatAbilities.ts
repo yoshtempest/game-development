@@ -6,6 +6,7 @@ import { useAirBubble } from "@/hooks/battle/player/characters/srGuaxinim/airBub
 import { useEmatronForms } from "@/hooks/battle/player/characters/ematron/forms/useEmatronForms";
 import { useEmatronKi } from "@/hooks/battle/player/characters/ematron/forms/useEmatronKi";
 import { getFormDamage } from "@/gameRules/battle/characters/ematron/forms";
+import { useArenaSprings } from "@/hooks/battle/player/arena/useArenaSprings";
 import { useBombKart } from "@/hooks/battle/player/characters/srGuaxinim/bombKart/useBombKart";
 import { useLaricellAbilities } from "@/hooks/battle/player/characters/laricell/useLaricellAbilities";
 import { useEmatronClone } from "@/hooks/battle/player/characters/ematron/clone/useClone";
@@ -82,6 +83,8 @@ export function useCombatAbilities({
     bankaiActiveRef,
     ematronFormsState,
   } = props;
+
+  useArenaSprings({ arena: npc.ai?.arena, setPlayer });
 
   const srGuaxinimBombProps = {
     player,

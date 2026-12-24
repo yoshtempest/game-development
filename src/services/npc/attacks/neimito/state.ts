@@ -2,11 +2,15 @@ import {
   EIGHT_HUNDRED_MS,
   EIGHT_THOUSAND_MS,
   FIVE_THOUSAND_MS,
+  FOUR_HUNDRED_MS,
   ONE_THOUSAND_MS,
+  SIX_THOUSAND_MS,
   TEN_THOUSAND_MS,
 } from "@/data/ms";
 import { ProjectileHpConstants } from "@/data/projectile";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
+
+import { initNeimitoArena, type NeimitoArenaState } from "./arena";
 
 /**
  * Estado da IA do Neimito, guardado em `npc.ai.neimito`.
@@ -22,7 +26,34 @@ export type NeimitoAI = {
   /** Fim da animação do golpe especial atual (0 = nenhum em curso). */
   actionUntil: number;
   actionState: NPCBattleState["state"];
+  lastKick: number;
+  lastStomp: number;
+  /** Golpe com hora marcada dentro da animação (pisão, chute, pedra). */
+  pending: { kind: "stomp" | "kick" | "heavyRock" | "kaioken"; at: number } | null;
+  /** Fase 2: já lançou a pedra pesada / já está de kaioken. */
+  hasThrownRock: boolean;
+  isBerserk: boolean;
+  arena: NeimitoArenaState;
 };
+
+/** Bola-meteoro: chute, gravidade no jogador e a queda (issue #289). */
+export const KICK_COOLDOWN = 9_000;
+
+/** Pisão: refaz as pedras que quebraram e acerta quem está no chão por perto. */
+export const STOMP_COOLDOWN = SIX_THOUSAND_MS;
+export const STOMP_RANGE = 130;
+export const STOMP_DAMAGE = 1.2;
+
+/** Quanto da animação passa antes de o golpe sair. */
+export const ACTION_IMPACT_MS = FOUR_HUNDRED_MS;
+
+/** Fase 2: parado carregando o kaioken. É a brecha para bater nele. */
+export const KAIOKEN_CHARGE_MS = 2_500;
+/** Berserker: mais rápido, mais forte, maior, e o calor do corpo queima. */
+export const BERSERK_SPEED = 2;
+export const BERSERK_DAMAGE = 1.4;
+export const BERSERK_SCALE = 1.25;
+export const BERSERK_BURN_CHANCE = 0.25;
 
 export const MELEE_RANGE = 50;
 
@@ -68,6 +99,12 @@ export function getNeimitoAi(npc: NPCBattleState, now: number): NeimitoAI {
     lastClt: now,
     actionUntil: 0,
     actionState: "idle",
+    lastKick: now - KICK_COOLDOWN / 2,
+    lastStomp: now,
+    pending: null,
+    hasThrownRock: false,
+    isBerserk: false,
+    arena: initNeimitoArena(),
   };
   return npc.ai.neimito;
 }
@@ -78,8 +115,9 @@ export function startNeimitoAction(
   ai: NeimitoAI,
   now: number,
   state: NPCBattleState["state"],
+  duration = SPECIAL_ACTION_DURATION,
 ): { x: number; y: number; state: NPCBattleState["state"] } {
-  ai.actionUntil = now + SPECIAL_ACTION_DURATION;
+  ai.actionUntil = now + duration;
   ai.actionState = state;
   return { x: npc.x, y: npc.y, state };
 }

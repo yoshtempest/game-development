@@ -83,12 +83,3 @@ export const TWIN_PLATFORMS_MAP: BattleMapConfig = {
     platform(620, 460, 160),
   ],
 };
-
-/** Campo aberto com uma pedra grande no meio para disputar o alto. */
-export const CENTER_ROCK_MAP: BattleMapConfig = {
-  obstacles: [
-    platform(260, 470, 110),
-    rock(460, 80, 70),
-    platform(630, 470, 110),
-  ],
-};

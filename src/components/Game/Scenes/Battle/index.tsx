@@ -525,12 +525,18 @@ export function BattleScene(props: Props) {
     })),
   ];
 
+  // Pedras que o golpe do NPC criou contam como chão, junto com o mapa.
+  const arenaSolids = npc.ai?.arena?.solids;
   useEffect(() => {
+    const solids = arenaSolids ?? [];
     setBattleCollision({
-      map: map ?? null,
+      map:
+        solids.length > 0
+          ? { obstacles: [...(map?.obstacles ?? []), ...solids] }
+          : (map ?? null),
       TILE_SIZE,
     });
-  }, [map, TILE_SIZE, setBattleCollision]);
+  }, [map, arenaSolids, TILE_SIZE, setBattleCollision]);
 
   useEffect(() => {
     return () => {

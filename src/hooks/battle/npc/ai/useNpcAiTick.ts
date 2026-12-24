@@ -447,6 +447,12 @@ export function useNpcAiTick({
         );
         onProjectileDestroyed();
       }
+      // Pedra que o próprio NPC pôs no campo vale para ele também.
+      const solids = n.ai?.arena?.solids ?? [];
+      const obstacles =
+        solids.length > 0
+          ? [...obstaclesRef.current, ...solids]
+          : obstaclesRef.current;
       const nextY = result.y ?? n.y;
       const direction = result.direction ?? getNpcDirection(nextX, targetX);
       const distanceX = Math.abs(n.x - targetX);
@@ -458,14 +464,14 @@ export function useNpcAiTick({
         n.y,
         nextX,
         nextY,
-        obstaclesRef.current,
+        obstacles,
       );
 
       // Ataque que devolve outro `y` (salto, subterrâneo, voo) é dono do eixo
       // vertical neste tick; a física de plataforma só cuida de quem anda.
       const attackOwnsY = result.y !== undefined && result.y !== n.y;
       let finalY = collision.y;
-      if (attackOwnsY || obstaclesRef.current.length === 0) {
+      if (attackOwnsY || obstacles.length === 0) {
         npcVelYRef.current = 0;
       } else {
         const vertical = stepNpcVertical({
@@ -476,7 +482,7 @@ export function useNpcAiTick({
           targetX,
           targetY,
           canJump: !rooted,
-          obstacles: obstaclesRef.current,
+          obstacles,
         });
         npcVelYRef.current = vertical.velY;
         finalY = vertical.y;

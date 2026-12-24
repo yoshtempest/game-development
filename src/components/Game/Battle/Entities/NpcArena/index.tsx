@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 import { BattleBeam } from "@/components/Game/Battle/Entities/Beam";
 import type { BattleEntityPositioning } from "@/components/Game/Battle/Entities/types";
-import { npcPath } from "@/utils/paths";
+import { mapAssetPath, npcPath } from "@/utils/paths";
 import type {
   NpcArena as NpcArenaState,
   NpcArenaKind,
@@ -18,6 +18,8 @@ type Props = BattleEntityPositioning & {
 const SPRITES: Partial<Record<NpcArenaKind, string>> = {
   toxicCritter: npcPath("/toxicCritter/default.webp"),
   toxicMorty: npcPath("/toxicMorty/default.webp"),
+  floatingStone: mapAssetPath("rock.webp"),
+  heavyRock: mapAssetPath("rock.webp"),
 };
 
 /** O que é só forma e luz é desenhado em CSS. */
@@ -25,6 +27,17 @@ const SHAPES: Partial<Record<NpcArenaKind, string | undefined>> = {
   toxicTower: styles.tower,
   toxicNet: styles.net,
   toxicBlast: `${styles.blast} screenFlash`,
+  spring: styles.spring,
+  meteorBall: styles.meteor,
+  meteorWarning: styles.warning,
+  meteorBlast: styles.impact,
+};
+
+/** Como a imagem se comporta. Ausente = parada, de pé no chão. */
+const BODY_CLASS: Partial<Record<NpcArenaKind, string | undefined>> = {
+  toxicMorty: styles.scared,
+  floatingStone: styles.stone,
+  heavyRock: styles.rock,
 };
 
 const COVERS_ARENA: ReadonlySet<NpcArenaKind> = new Set([
@@ -43,7 +56,7 @@ export function NpcArena({ arena, battleScaleX, battleScaleY }: Props) {
 
   return (
     <>
-      {objects.map(({ id, kind, x, y, width, height, direction }) => {
+      {objects.map(({ id, kind, x, y, width, height, direction, hits }) => {
         if (COVERS_ARENA.has(kind)) {
           // Cobre o mapa inteiro a partir de (x, y): a ponta da torre.
           const origin = {
@@ -63,7 +76,8 @@ export function NpcArena({ arena, battleScaleX, battleScaleY }: Props) {
               <img
                 src={sprite}
                 alt=""
-                className={kind === "toxicMorty" ? styles.scared : styles.body}
+                className={BODY_CLASS[kind] ?? styles.body}
+                data-hits={hits}
                 // A arte de NPC olha para a esquerda.
                 style={{ scale: direction === "right" ? "-1 1" : undefined }}
               />

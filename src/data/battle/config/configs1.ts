@@ -2,7 +2,6 @@ import type { BattleConfig } from "./types";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { backgroundAudioPath } from "@/utils/paths";
 import {
-  CENTER_ROCK_MAP,
   ROCKY_FIELD_MAP,
 } from "@/data/battle/maps";
 
@@ -66,7 +65,6 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     victoryDescription: "Você derrotou 'Neimito, o mestre do calor'",
     background: sceneBackgrounds.FootballCourtBattle,
     audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
-    map: CENTER_ROCK_MAP,
   },
   hallJailson: {
     npcType: "slimita",
