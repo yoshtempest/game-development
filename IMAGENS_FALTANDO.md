@@ -554,3 +554,4 @@ O código pede `.svg` nos três de batalha; onde as seções acima dizem `.webp`
 Já estão no jogo com o boneco padrão. Sprite de corpo inteiro, de frente, como os outros de `npcs/ally/`.
 
 - [ ] `/assets/npcs/ally/jax/default.webp` (Jax, o Pescador, #138)
+- [ ] `/assets/npcs/ally/lojista/default.webp` (Lojista, #144)

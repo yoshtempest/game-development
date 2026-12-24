@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import { NewPlaceScene } from "./NewPlaceScene";
 import { FisherShopPlace } from "./places/FisherShop";
+import { GeneralShopPlace } from "./places/GeneralShop";
 import type { NewPlace } from "@/data/scene/newPlaces";
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
 
 /** Lugares que já têm o que fazer. Fora daqui, só o nome e a saída. */
 const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
+  "/bocaina/loja": GeneralShopPlace,
   "/bocaina/pescador": FisherShopPlace,
 };
 
