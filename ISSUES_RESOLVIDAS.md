@@ -3,7 +3,7 @@
 Issues com a solução completa em Pull Request. Situação dos PRs em 2026-12-22.
 As que não puderam ser resolvidas, ou só em parte, estão em [ISSUES_NAO_RESOLVIDAS.md](ISSUES_NAO_RESOLVIDAS.md).
 
-Total: 70. O projeto não tem suíte de testes; o que foi verificado em cada caso está no próprio PR.
+Total: 77 (70 por Pull Request e 7 por commit direto na `main`, em 2026-12-24). O projeto não tem suíte de testes; o que foi verificado em cada caso está no próprio PR.
 
 ## Ordem de merge
 
@@ -17,6 +17,13 @@ Total: 70. O projeto não tem suíte de testes; o que foi verificado em cada cas
 
 | Issue | Título | Pull Request |
 |---|---|---|
+| [#868](https://github.com/yoshtempest/game-development/issues/868) | Samurion habilidades para o modo Escanor e modo Diane | commit `0942fcf4f` na `main` |
+| [#693](https://github.com/yoshtempest/game-development/issues/693) | O Rei piu deve ficar sentado em um trono emcima de um palanque assistindo os pius imperiais lutarem por ele | commit `57586a745` na `main` |
+| [#136](https://github.com/yoshtempest/game-development/issues/136) | Agricultor | commit `fa35ecb9d` na `main` |
+| [#71](https://github.com/yoshtempest/game-development/issues/71) | the world devourer npc | commit `57586a745` na `main` |
+| [#70](https://github.com/yoshtempest/game-development/issues/70) | the strongest man under the heavens | commit `1d682783d` na `main` |
+| [#67](https://github.com/yoshtempest/game-development/issues/67) | the masterpiece npc | commit `57586a745` na `main` |
+| [#41](https://github.com/yoshtempest/game-development/issues/41) | Alfas | commit `57586a745` na `main` |
 | [#837](https://github.com/yoshtempest/game-development/issues/837) | A cutscene de Neimito e Ematron deve ocorrer assim que o jogador recebe a missão na Brodiclass, o jogador deve visualizar a library com a cutscene | [#844](https://github.com/yoshtempest/game-development/pull/844) (aberto) |
 | [#833](https://github.com/yoshtempest/game-development/issues/833) | Adicionar imagens de fundo para as habilidades dos buttons de machineGama | [#843](https://github.com/yoshtempest/game-development/pull/843) (aberto) |
 | [#832](https://github.com/yoshtempest/game-development/issues/832) | MachineGama deve utilizar o laser dos olhos, atualmente o laser está saindo das pernas dele | [#842](https://github.com/yoshtempest/game-development/pull/842) (aberto) |

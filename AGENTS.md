@@ -249,6 +249,19 @@ Classes com constructor e backend injetado; nada de React.
 - Ordem de `z-index` alta é intencional (navbar 9999999, overlays 99999999) —
   não "limpe" sem entender.
 
+## Desempenho da batalha
+
+- **Um relógio só**: timer de batalha usa `setGameInterval`/`clearGameInterval`
+  (`utils/gameTicker.ts`), nunca `setInterval`. Tudo que vence no mesmo passo
+  de 20 ms vira um render só.
+- Estado que muda por passo usa `useEagerState`: o ref vale na hora e não há
+  render quando nada mudou.
+- Quem anda na arena se move por `transform` com a classe `battleMover`, que o
+  modo desempenho (`utils/battlePerformance.ts`) interpola.
+- A vida que a IA do NPC lê (`npcAiHpRef`) é escrita só no `useBattleSync`.
+- Clarão de tela cheia leva a classe `screenFlash` e tremor consulta
+  `hasReducedEffects()` (`utils/reducedEffects.ts`).
+
 ## Elementos em batalha
 
 Não existe raça: a tipagem elemental é o único eixo de diferença entre

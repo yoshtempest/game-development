@@ -147,6 +147,9 @@ O escopo atual abrange:
 | RF71 | O ataque básico do Machine Gama é só a rajada de mísseis que sai da cabeça dele: não abre portal nem dispara junto o ataque básico do Babidi | Alta |
 | RF72 | Andando ou correndo no chão o personagem não ataca: o ataque básico só sai parado (`idle`), e continua valendo no ar, mesmo em movimento | Alta |
 | RF73 | Clone de sombra da Yra (Preparar > Misturar > Preparar): por 10 s um clone anda até perto do inimigo mais próximo e arremessa uma lâmina de água por segundo (0,5x o ataque básico, sem render carga). Os inimigos não miram nele, ele não atravessa portais, e um clone novo substitui o anterior | Alta |
+| RF74 | Agricultor: com a enxada equipada, o canteiro da entrada rende a melhor planta do nível do jogador (uma a cada 5 níveis, do 0 ao 155), a sobra e, com sorte, a forma rara; 3 s entre colheitas | Média |
+| RF75 | Na primeira exploração o jogo ensina a andar e a interagir, com o texto do aparelho (teclado ou toque), uma vez por aparelho | Média |
+| RF76 | Config → Batalha → Reduzir efeitos desliga tremor, clarões de tela cheia e ondas dos passos; sem escolha salva, segue a preferência do sistema | Média |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais

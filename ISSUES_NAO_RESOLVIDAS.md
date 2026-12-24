@@ -1,16 +1,22 @@
 # Issues não resolvidas
 
-Issues sem solução completa. Situação em 2026-12-22.
+Issues sem solução completa. Situação em 2026-12-24.
 As resolvidas estão em [ISSUES_RESOLVIDAS.md](ISSUES_RESOLVIDAS.md).
 
 ## Resolvidas em parte
 
 | Issue | Título | O que falta | Pull Request |
 |---|---|---|---|
+| [#675](https://github.com/yoshtempest/game-development/issues/675) | O npc Alfa, Edson possui a habilidade "smell" em que ele troca para o sprite smell e depois disso troca para o sprite yelling.svg | Farejar, grito e fúria prontos. Faltam os sprites `smell` e `yelling` do Edson, e o escudo e a espada do meme. | commit na `main` |
+| [#674](https://github.com/yoshtempest/game-development/issues/674) | Percebi que no Otpokemon, tudo tem uma animação para parecer que o mundo está vivo, apesar de estar parado | Luz por hora do dia nos mapas abertos e ondas nos passos. Faltam chuva, neblina e vegetação que reage (o cenário é uma imagem só). | commit na `main` |
+| [#663](https://github.com/yoshtempest/game-development/issues/663) | Animações para personagens no modo explore | Pose de espera depois de 10 s, por animação, e no menu. Faltam os sprites `movement/waiting.webp`, `sitting.webp` da maioria e a animação especial de cada um. | commit na `main` |
+| [#546](https://github.com/yoshtempest/game-development/issues/546) | Melhorias na interface | Opção Reduzir efeitos e vibração ao toque. Faltam tamanho de fonte, contraste e troca de teclas. | commit na `main` |
+| [#542](https://github.com/yoshtempest/game-development/issues/542) | Melhorias para o OnBoarding | Dica de andar e interagir por aparelho, e do L na tela inicial. Falta o menu Novo jogo / Continuar. | commit na `main` |
+| [#57](https://github.com/yoshtempest/game-development/issues/57) | Ajustar isso para melhorar a retenção inicial do jogo | Controles ensinados na exploração e classes com os números reais. Faltam a cutscene de abertura e algo a descobrir no primeiro mapa. | commit na `main` |
 | [#739](https://github.com/yoshtempest/game-development/issues/739) | O carregamento de energia para cada personagem irá consistir em | Animação pronta para a Yra. Falta a pasta `inFight/energy/` dos outros personagens. | [#847](https://github.com/yoshtempest/game-development/pull/847) (aberto) |
 | [#718](https://github.com/yoshtempest/game-development/issues/718) | Para Samurion, sempre que ele entrar em uma forma diferente, o personagem fica idle e recebe um flash deixando o personagem todo branco | Clarão e pose parada prontos. Faltam as imagens de rosto do Escanor e da Diane. | [#845](https://github.com/yoshtempest/game-development/pull/845) (aberto) |
 | [#700](https://github.com/yoshtempest/game-development/issues/700) | Tenta jogar com o personagem Babidi pra tu ver o tanto de erro que tem | Corrigido o jogador desenhado em dobro, que cobria o Modo Tóxico do Babidi. A issue não lista os outros erros. | [#846](https://github.com/yoshtempest/game-development/pull/846) (aberto) |
-| [#664](https://github.com/yoshtempest/game-development/issues/664) | Melhorar desempenho do jogo pois está muito pesado em celulares, estudar abordagens para resolver isso | Logs de depuração removidos. Rollback, previsão no cliente e mensagens menores são mudanças de arquitetura. | [#849](https://github.com/yoshtempest/game-development/pull/849) (aberto) |
+| [#664](https://github.com/yoshtempest/game-development/issues/664) | Melhorar desempenho do jogo pois está muito pesado em celulares, estudar abordagens para resolver isso | Relógio único de batalha e modo desempenho prontos (`docs/melhorias/desempenho.md`); falta medir em celular real. Rollback, previsão no cliente e mensagens menores são mudanças de arquitetura. | [#849](https://github.com/yoshtempest/game-development/pull/849) (aberto) |
 | [#329](https://github.com/yoshtempest/game-development/issues/329) | Para trocar de arma, Samuel utiliza o grimório de 5 folhas do Asta | Sprites, invocação do grimório e Fúria prontos. Faltam o domínio de jackpot e as habilidades de cada arma. | [#818](https://github.com/yoshtempest/game-development/pull/818) (mesclado) |
 
 ## Bloqueadas: falta imagem ou áudio
@@ -19,7 +25,6 @@ Só avançam com arte ou som novos.
 
 | Issue | Título | Observação |
 |---|---|---|
-| [#675](https://github.com/yoshtempest/game-development/issues/675) | O npc Alfa, Edson possui a habilidade "smell" em que ele troca para o sprite smell e depois disso troca para o sprite yelling.svg | Sprites `smell` e `yelling` do Edson. |
 | [#657](https://github.com/yoshtempest/game-development/issues/657) | Adicionar voz da Belatrix para a personagem Kamy Kaze | Voz de vitória da Camy Kaze. |
 | [#637](https://github.com/yoshtempest/game-development/issues/637) | Criar icones para as classes de npcs | Ícones das classes de NPC. |
 | [#602](https://github.com/yoshtempest/game-development/issues/602) | Adicionar select.mp3 para cada personagem | `select.mp3` de cada personagem. |
@@ -96,11 +101,8 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 
 | Issue | Título | Observação |
 |---|---|---|
-| [#693](https://github.com/yoshtempest/game-development/issues/693) | O Rei piu deve ficar sentado em um trono emcima de um palanque assistindo os pius imperiais lutarem por ele |  |
 | [#676](https://github.com/yoshtempest/game-development/issues/676) | Colocar o pedro magias no jogo como um npc da escola que ajuda o jogador por meio de magias |  |
-| [#674](https://github.com/yoshtempest/game-development/issues/674) | Percebi que no Otpokemon, tudo tem uma animação para parecer que o mundo está vivo, apesar de estar parado |  |
 | [#669](https://github.com/yoshtempest/game-development/issues/669) | Adicionar evento aleatório de interferência nos portais do Doofus Rick |  |
-| [#663](https://github.com/yoshtempest/game-development/issues/663) | Animações para personagens no modo explore |  |
 | [#502](https://github.com/yoshtempest/game-development/issues/502) | A lagoa do Canto vai estar tomada por indigenas e dinossauros, será lá que o jogador irá encontrar o pet scaryMonters |  |
 | [#470](https://github.com/yoshtempest/game-development/issues/470) | A fome estará atacando a grovila e Kim-Jon-Panda é um dos sobreviventes que está em seu Bunker |  |
 | [#452](https://github.com/yoshtempest/game-development/issues/452) | Jogador poderá ter uma casa acima da mãe do hawk |  |
@@ -124,7 +126,6 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#193](https://github.com/yoshtempest/game-development/issues/193) | O jogador poderá coletar as cartas de reincardion com os capítulos, pelo mapa do jomásio |  |
 | [#188](https://github.com/yoshtempest/game-development/issues/188) | Levi |  |
 | [#168](https://github.com/yoshtempest/game-development/issues/168) | Criar puzzles de tipagem para missões secundárias |  |
-| [#136](https://github.com/yoshtempest/game-development/issues/136) | Agricultor |  |
 | [#90](https://github.com/yoshtempest/game-development/issues/90) | O jogador poderá comprar casas na bocaina e fazer várias coisas: |  |
 | [#84](https://github.com/yoshtempest/game-development/issues/84) | New divines in game |  |
 | [#83](https://github.com/yoshtempest/game-development/issues/83) | Dôjo in Bocaina |  |
@@ -133,13 +134,10 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#79](https://github.com/yoshtempest/game-development/issues/79) | Bocaina Almanax map idea |  |
 | [#77](https://github.com/yoshtempest/game-development/issues/77) | Levi character idea |  |
 | [#76](https://github.com/yoshtempest/game-development/issues/76) | Bet minigame |  |
-| [#74](https://github.com/yoshtempest/game-development/issues/74) | New pet interaction |  |
+| [#74](https://github.com/yoshtempest/game-development/issues/74) | New pet interaction | Carinho e afinidade prontos. Falta alimentar os pets. |
 | [#73](https://github.com/yoshtempest/game-development/issues/73) | Baal npc ideia |  |
-| [#71](https://github.com/yoshtempest/game-development/issues/71) | the world devourer npc |  |
-| [#70](https://github.com/yoshtempest/game-development/issues/70) | the strongest man under the heavens |  |
 | [#69](https://github.com/yoshtempest/game-development/issues/69) | the dark knight npc |  |
 | [#68](https://github.com/yoshtempest/game-development/issues/68) | untracked monster npc |  |
-| [#67](https://github.com/yoshtempest/game-development/issues/67) | the masterpiece npc |  |
 | [#66](https://github.com/yoshtempest/game-development/issues/66) | the chaos creator npc |  |
 | [#65](https://github.com/yoshtempest/game-development/issues/65) | The first nightmare npc |  |
 | [#62](https://github.com/yoshtempest/game-development/issues/62) | Criar plausabilidade ao jogo no capítulo 3 |  |
@@ -148,7 +146,6 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#59](https://github.com/yoshtempest/game-development/issues/59) | Adicionar o npc inimigo e também pet Zeca urubu |  |
 | [#56](https://github.com/yoshtempest/game-development/issues/56) | As cartas dropadas por npcs devem ter |  |
 | [#55](https://github.com/yoshtempest/game-development/issues/55) | adicionar eventos mensais que acontecem em cidades diferentes do mapa, por exemplo festa junina e essas coisas |  |
-| [#41](https://github.com/yoshtempest/game-development/issues/41) | Alfas |  |
 
 ## Ideias, planos e notas
 
@@ -160,11 +157,9 @@ Não descrevem uma mudança fechada no código.
 | [#668](https://github.com/yoshtempest/game-development/issues/668) | Plano de otimização para o modo online |  |
 | [#633](https://github.com/yoshtempest/game-development/issues/633) | Como ganhar dinheiro com o jogo |  |
 | [#547](https://github.com/yoshtempest/game-development/issues/547) | Melhorias de aúdio |  |
-| [#546](https://github.com/yoshtempest/game-development/issues/546) | Melhorias na interface |  |
 | [#545](https://github.com/yoshtempest/game-development/issues/545) | Melhorias nas quests |  |
 | [#544](https://github.com/yoshtempest/game-development/issues/544) | Melhorias para o combate |  |
 | [#543](https://github.com/yoshtempest/game-development/issues/543) | Melhoria na exploração |  |
-| [#542](https://github.com/yoshtempest/game-development/issues/542) | Melhorias para o OnBoarding |  |
 | [#541](https://github.com/yoshtempest/game-development/issues/541) | Melhorias "Social" |  |
 | [#536](https://github.com/yoshtempest/game-development/issues/536) | Plano de refatoração para o useBattleCombat |  |
 | [#446](https://github.com/yoshtempest/game-development/issues/446) | Quando ocorrer o RateLimit exceed, basta usar /models e trocar o modelo para outro que tenha créditos |  |
@@ -173,5 +168,4 @@ Não descrevem uma mudança fechada no código.
 | [#110](https://github.com/yoshtempest/game-development/issues/110) | Expansão de domínio |  |
 | [#109](https://github.com/yoshtempest/game-development/issues/109) | Ideas of each character |  |
 | [#78](https://github.com/yoshtempest/game-development/issues/78) | Multiplayer idea |  |
-| [#57](https://github.com/yoshtempest/game-development/issues/57) | Ajustar isso para melhorar a retenção inicial do jogo |  |
-| [#40](https://github.com/yoshtempest/game-development/issues/40) | Pesca |  |
+| [#40](https://github.com/yoshtempest/game-development/issues/40) | Pesca | Regras prontas (varas, 2 a 7 s, fim de semana em dobro, Leviathan a 0,5%). Falta a barragem: nenhuma cena chama o `FishingService`. |
