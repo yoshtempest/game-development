@@ -131,6 +131,7 @@ export type NpcAiState = {
     spinHitCount: number;
   };
   maugrelo?: import("@/services/npc/attacks/maugrelo/state").MaugreloAI;
+  otherSelf?: import("@/services/npc/attacks/otherSelf").OtherSelfAI;
   evilMorty?: import("@/services/npc/attacks/evilMorty/state").EvilMortyAI;
   hungryDog?: import("@/services/npc/attacks/hungryDog/state").HungryDogAI;
   denis?: import("@/services/npc/attacks/denis/state").DenisAI;

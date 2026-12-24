@@ -1,3 +1,4 @@
+import type { CharacterId } from "@/data/characters/list";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 
 import type { NewPlayerStatus } from "@/gameRules/battle/status/statusEffects";
@@ -9,6 +10,8 @@ export type BehaviorContext = {
   playerY: number;
   playerState: PlayerState;
   playerDirection: Direction;
+  /** Personagem de quem está na mira (a cópia do multiverso luta como ele). */
+  playerCharacter: CharacterId;
   targetX: number;
   targetY: number;
   projectile: Projectile | null;

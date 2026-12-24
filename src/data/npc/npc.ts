@@ -64,6 +64,9 @@ export const NPC_CLASSES = {
   /* Shibuya (evento diário) */
   mahoraga: "boss",
 
+  /* Multiverso */
+  otherSelf: "boss" /* cópia do personagem do jogador (issue #669) */,
+
   /* Training */
   dummy: "common",
 

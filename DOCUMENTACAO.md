@@ -150,6 +150,8 @@ O escopo atual abrange:
 | RF74 | Agricultor: com a enxada equipada, o canteiro da entrada rende a melhor planta do nível do jogador (uma a cada 5 níveis, do 0 ao 155), a sobra e, com sorte, a forma rara; 3 s entre colheitas | Média |
 | RF75 | Na primeira exploração o jogo ensina a andar e a interagir, com o texto do aparelho (teclado ou toque), uma vez por aparelho | Média |
 | RF76 | Config → Batalha → Reduzir efeitos desliga tremor, clarões de tela cheia e ondas dos passos; sem escolha salva, segue a preferência do sistema | Média |
+| RF77 | Convencer o Doofus Rick abre a sala dos portais. Ele aparece na entrada do colégio e também na quadra, porque a entrada sai do mapa depois do capítulo 1. É por ali que se chega aos primordiais, ao Rick Tóxico, ao Evil Morty, ao Technoblade e ao Ains | Média |
+| RF78 | Ao entrar num portal há 15% de chance de sair dele o "Eu", cópia do personagem atual vinda de um universo destruído. Depois da conversa começa a luta (`/battle/eu`), no nível do jogador. Ele usa as habilidades do próprio personagem (`data/npc/mirrorMoves.ts`), anuncia cada uma e dá 0,75 s de aviso vermelho antes | Média |
 | RF48 | Após obter o Mapa Escolar, o jogo mantém no canto superior direito um mini-mapa da cena com paredes, entradas, NPCs e a posição do jogador, ajustável por botões circulares de − e + | Média      |
 
 ### 3.2 Requisitos Não Funcionais
@@ -224,6 +226,7 @@ O escopo atual abrange:
 | RN52 | Perder custa 5 de fome e 5% das moedas do personagem (no máximo 200), mostrados na tela de derrota. PvP e treino não cobram |
 | RN53 | Vencer sem levar golpe rende +50% de XP; com 3 parries ou mais, +25%. Só o maior vale, é do personagem (o pet recebe o XP normal) e tentar de novo zera a contagem |
 | RN55 | Na primeira vez que cada aviso do NPC aparece (golpe pesado, guarda, fúria), um toast de 7 s explica a cor e o que fazer (`data/battle/npcMoveHints.ts`). É do aparelho, não do slot |
+| RN56 | A sala dos portais (`/portalroom/one`) é branca de propósito, sem piso nem minimapa. Tem 12 portais (`data/scene/portalWorlds.ts`), cada um com uma cor, um nível mínimo e um chefe; o círculo azul devolve o jogador à cena de onde veio. Os mundos ainda não têm mapa: o portal leva direto à batalha, e vencer volta para a sala |
 
 ### 3.4 Restrições de Hardware
 

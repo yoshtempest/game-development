@@ -31,5 +31,7 @@ export type SceneBaseProps = {
   tileDialogues?: Record<string, Dialogue[]>;
   npcOverlays?: { gridX: number; gridY: number; element: React.ReactNode }[];
   cameraTargetOverride?: { x: number; y: number } | null;
+  /** Arte da cena desenhada no mundo, junto do jogador (acompanha a câmera). */
+  renderWorld?: (tileSize: number) => React.ReactNode;
   children?: React.ReactNode;
 };

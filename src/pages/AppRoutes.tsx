@@ -14,6 +14,8 @@ const CombatTutorial = lazyLoad(() => import("@/pages/CombatTutorial"));
 
 const JomasioEntrancePage = lazyLoad(() => import("@/pages/JomasioEntrance"));
 
+const PortalRoomPage = lazyLoad(() => import("@/pages/PortalRoom"));
+
 const ChapterPage = lazyLoad(() => import("@/pages/Chapter"));
 
 const FirstCutscenePage = lazyLoad(() => import("@/pages/FirstCutscene"));
@@ -52,6 +54,7 @@ const nonBattlePages = [
   CombatTutorial,
   Home,
   JomasioEntrancePage,
+  PortalRoomPage,
   ChapterPage,
   FirstCutscenePage,
   CantinaPage,
@@ -104,6 +107,11 @@ export function AppRoutes() {
             <Route path="jomasioentrance">
               <Route index element={<Navigate to="/jomasioentrance/one" />} />
               <Route path=":id" element={<JomasioEntrancePage />} />
+            </Route>
+
+            <Route path="portalroom">
+              <Route index element={<Navigate to="/portalroom/one" />} />
+              <Route path=":id" element={<PortalRoomPage />} />
             </Route>
 
             <Route path="director">
@@ -173,6 +181,8 @@ export function AppRoutes() {
             <Route path="battle/rice" element={<BattlePage />} />
             <Route path="battle/manim" element={<BattlePage />} />
             <Route path="battle/goat" element={<BattlePage />} />
+            <Route path="battle/eu" element={<BattlePage />} />
+            <Route path="battle/world/:worldId" element={<BattlePage />} />
             <Route path="battle/rickprime" element={<BattlePage />} />
 
             <Route

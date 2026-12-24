@@ -283,6 +283,8 @@ declare global {
     tiles?: SceneTile[];
     plates?: ScenePlateData[];
     signs?: SceneSign[];
+    /** Lugar em que se perder faz parte: nem com o mapa na mochila ele aparece. */
+    hideMiniMap?: boolean;
   };
 
   // ── NPC ─────────────────────────────────────────────────

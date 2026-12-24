@@ -9,6 +9,7 @@ export const ATTACK_FOLDER_ALT = new Set([
   "camyKaze",
   "yra",
   "ematron",
+  "drika",
 ]);
 
 export const CHARACTER_STATE_FOLDER_ALT: Record<

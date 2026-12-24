@@ -1,6 +1,7 @@
 import type { Props } from "./types";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { getNpcAttack } from "@/services/npc";
+import { DEFAULT_CHARACTER, isCharacter } from "@/data/characters/list";
 import { startRickToxicoSmoke } from "@/services/npc/attacks/rickToxico";
 import { RICK_FLASK_POISON_CHANCE } from "@/data/npc/rickToxico";
 import { useProjectile } from "@/hooks/battle/npc/useProjectile";
@@ -223,6 +224,9 @@ export function useNpcAI({
   const playerYRef = useLatestRef(playerY);
   const playerStateRef = useLatestRef(playerState);
   const playerDirectionRef = useLatestRef(playerDirection);
+  const playerCharacterRef = useLatestRef(
+    isCharacter(playerCharacter) ? playerCharacter : DEFAULT_CHARACTER,
+  );
   const forceIdleRef = useLatestRef(forceIdle);
   const isPausedRef = useLatestRef(isPaused);
   const npcTypeRef = useLatestRef(npcType);
@@ -815,6 +819,7 @@ export function useNpcAI({
         playerY: targetY,
         playerState: targetState,
         playerDirection: targetDirection,
+        playerCharacter: playerCharacterRef.current,
         targetX,
         targetY,
         npcPhase: npcPhaseRef.current,
@@ -941,7 +946,7 @@ export function useNpcAI({
       stopSound("jhowsimarVemCa");
       logStop("jhowsimarVemCa");
     };
-  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, hasMinionsRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleHeavyHit, npcClassRef, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
+  }, [timeRef, npcStaggerRef, rootedUntilRef, fishingNetRef, honoredFleeRef, barrierRef, npcMindRef, projectilesRef, onProjectileDestroyed, npcPhaseRef, npcBlockedRef, npcHpRef, npcMaxHpRef, playSound, loggedPlaySound, stopSound, updateProximitySound, forceIdleRef, isPausedRef, npcTypeRef, npcRef, obstaclesRef, onSummonRef, isAlfaRef, hasMinionsRef, onSummonFromRightRef, lastBlockPressRef, lastAttackPressRef, onPaperExplodeRef, onArmorBuffRef, playerXRef, playerYRef, playerStateRef, playerDirectionRef, playerCharacterRef, projectileRef, setProjectile, npcAuthorityRef, currentTargetRef, getEffectiveTargets, handleProjectileHit, handleMeleeHit, handlePullPlayer, handlePushPlayer, handleRamPushPlayer, handleGrabPlayer, handleThrowStart, handleThrowPlayer, handleDragPlayer, handleBurstHit, handleGroundPaperHit, handleStuckPaperExplode, handleLaserHit, handleApplyDebuff, onSystemMessageRef, handleFixedHit, handleHeavyHit, npcClassRef, handleExecutePlayer, setNpc, setActiveTarget, setProjectiles]);
 
   const updateNpc = (partial: Partial<NPCBattleState>) => {
     setNpc((n) => ({

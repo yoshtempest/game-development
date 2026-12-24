@@ -24,6 +24,7 @@ export function MainNpc({
   purpleHole = false,
   pushCount,
   outroResult = null,
+  mirrorCharacter,
 }: MainNpcProps) {
   const isOnThrone = npcType === "piupiu" && trait === "untouchable";
   const { width, height } = getViewportSize();
@@ -63,6 +64,7 @@ export function MainNpc({
         hp={battle.npcHP}
         pushCount={pushCount}
         outroResult={outroResult}
+        mirrorCharacter={mirrorCharacter}
       />
     </>
   );

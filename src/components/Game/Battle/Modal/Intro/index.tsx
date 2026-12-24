@@ -1,4 +1,5 @@
 import { npcPath, playerPath } from "@/utils/paths";
+import { getMirrorPortrait, MIRROR_NPC } from "@/utils/npc/mirrorSprite";
 import styles from "./styles.module.css";
 import { useEffect, useRef } from "react";
 import { useAudio } from "@/hooks/audio/useAudio";
@@ -126,7 +127,11 @@ export function BattleIntro({
         <img
           loading="lazy"
           decoding="async"
-          src={npcPath(`/${npcType}/right.webp`)}
+          src={
+            npcType === MIRROR_NPC
+              ? getMirrorPortrait(playerCharacter)
+              : npcPath(`/${npcType}/right.webp`)
+          }
           alt=""
           onError={(e) => {
             const img = e.currentTarget;

@@ -1,6 +1,7 @@
 import {
   cenariosPath,
   jomasioPath,
+  playerAbilityPath,
   resolveAsset,
   rootAssetPath,
 } from "@/utils/paths";
@@ -14,6 +15,10 @@ const routeSceneMap: Record<string, SceneInfo> = {
   "/jomasioEntrance": {
     label: "Entrada do Jomásio",
     image: jomasioPath("/jomasioEntrance.webp"),
+  },
+  "/portalroom": {
+    label: "Sala dos Portais",
+    image: playerAbilityPath("babidi", "portals", "defaultPortal.webp"),
   },
   "/tutorial": {
     label: "Tutorial",

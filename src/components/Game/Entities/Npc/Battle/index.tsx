@@ -1,4 +1,5 @@
 import { npcPath, npcPathProjectile } from "@/utils/paths";
+import { getMirrorPortrait, getMirrorSprite } from "@/utils/npc/mirrorSprite";
 import {
   getSpritePath,
   getBossSizeMultiplier,
@@ -72,6 +73,7 @@ export function NPCBattle({
   hp,
   pushCount,
   outroResult = null,
+  mirrorCharacter,
 }: Props) {
   const { playSound } = useSoundEffects();
   const hitFlash = useHitFlash(hp);
@@ -137,10 +139,15 @@ export function NPCBattle({
 
   const src = resolveNpcBattleSrc({
     isExploding,
-    outroSrc: outroResult ? getNpcOutroSprite(npcType, outroResult) : null,
+    outroSrc:
+      outroResult && !mirrorCharacter
+        ? getNpcOutroSprite(npcType, outroResult)
+        : null,
     isHungryDeathRunning,
     runFrame,
-    basePath,
+    basePath: mirrorCharacter
+      ? getMirrorSprite(mirrorCharacter, state)
+      : basePath,
     npcPathProjectile,
     npcPath,
   });
@@ -156,9 +163,14 @@ export function NPCBattle({
   // a arte de NPC é desenhada virada para a esquerda. O espelhamento segue a
   // origem do arquivo que está na tela, inclusive depois de um fallback.
   const isPetArt = isPetArtSprite(resolvedSrc, isPet);
-  const flipX = computeFlipX(isPetArt, direction);
+  // Arte de personagem jogável também olha para a direita.
+  const flipX = computeFlipX(isPetArt || !!mirrorCharacter, direction);
 
   const handleSpriteError = () => {
+    if (mirrorCharacter) {
+      setResolvedSrc(getMirrorPortrait(mirrorCharacter));
+      return;
+    }
     if (isPetFollowSpritePath(resolvedSrc)) {
       setFollowUnavailableFor(npcType);
       setResolvedSrc(

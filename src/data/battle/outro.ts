@@ -104,6 +104,10 @@ export const NPC_OUTRO_LINES: Partial<Record<NpcType, OutroLines>> = {
     victory: "Vamos falar sobre a arte pré-cabralina hoje, passei a noite sem dormir preparando esse material!",
     defeat: "O Jailson... Ele precisa de mim..",
   },
+  otherSelf: {
+    victory: "Desculpa. Eu prometo cuidar bem da sua vida.",
+    defeat: "Então... cuida deles por mim também.",
+  },
   trueVandinha: {
     victory: "Sinta o poder do meu prime, moleque!",
     defeat: "Ai que dor na lombar meu fi...",

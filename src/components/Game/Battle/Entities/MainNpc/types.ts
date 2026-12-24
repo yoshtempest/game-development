@@ -1,6 +1,7 @@
 import type { BattleEntitiesBattle } from "@/components/Game/Battle/Entities/types";
 import type { CutInEnemieOverlay } from "@/hooks/battle/player/characters/marshadow/useMarshadowCutInEnemie";
 import { NPCBattle } from "@/components/Game/Entities/Npc/Battle";
+import type { CharacterId } from "@/data/characters/list";
 import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 
@@ -25,4 +26,5 @@ export type MainNpcProps = {
   /** Total de knockbacks do NPC (pose `pushed.webp`). */
   pushCount?: number;
   outroResult?: BattleOutroResult | null;
+  mirrorCharacter?: CharacterId;
 };

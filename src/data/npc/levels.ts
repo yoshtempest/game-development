@@ -23,6 +23,16 @@ export const NPC_LEVELS: Partial<Record<NpcType, number>> = {
   rickPrime: 20,
   rickToxico: 30,
   technoblade: 40,
+  // Chefes da sala dos portais: o nível acompanha a trava de cada mundo.
+  ains: 18,
+  theStrongestManUnderTheHeavens: 45,
+  theBlackKnight: 50,
+  theDevourerOfWorlds: 60,
+  theMasterPiece: 65,
+  untrackedMonster: 70,
+  theFirstNightmare: 80,
+  theChaosCreator: 90,
+  ouroboros: 100,
 };
 
 export function getNpcLevel(npcType: string): number {

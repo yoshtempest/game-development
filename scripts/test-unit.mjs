@@ -32,7 +32,27 @@ await build({
   outExtension: { ".js": ".mjs" },
   alias: { "@": path.join(root, "src") },
   external: ["react", "react-router"],
+  // Asset importado vira só o caminho, como no Vite: ninguém toca som aqui.
+  plugins: [
+    {
+      name: "public-assets",
+      setup({ onResolve, onLoad }) {
+        onResolve({ filter: /^\/assets\// }, ({ path: file }) => ({
+          path: file,
+          namespace: "asset",
+        }));
+        onLoad({ filter: /.*/, namespace: "asset" }, ({ path: file }) => ({
+          contents: file,
+          loader: "text",
+        }));
+      },
+    },
+  ],
   define: { "import.meta.env": '{"BASE_URL":"/","DEV":false,"PROD":true}' },
+  // O save escolhe o backend ao ser importado; aqui não há navegador.
+  banner: {
+    js: "globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };",
+  },
   logLevel: "warning",
 });
 

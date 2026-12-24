@@ -1,3 +1,4 @@
+import { MIRROR_NPC } from "@/utils/npc/mirrorSprite";
 import { BattleHudFrame } from "@/components/Game/Battle/HUD/Frame";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
@@ -87,6 +88,11 @@ export function BattleHUD({
           npcMaxHp={battle.npcMaxHp}
           isAlfa={isAlfa}
           npcElementTypes={getNpcElementTypes(npcType)}
+          faceSrc={
+            npcType === MIRROR_NPC
+              ? playerPath(`/${player.character}/face.webp`)
+              : undefined
+          }
           blockGauge={npcType === "piupiu" ? battle.npcBlockGauge : undefined}
           blockLimit={npcType === "piupiu" ? battle.npcBlockLimit : undefined}
           specialGauge={npcSpecialGauge}

@@ -26,6 +26,7 @@ export type ExploreSceneExtraProps = {
   }[];
   cutscene?: SceneCutscene;
   tombstoneLocationId?: string;
+  renderWorld?: (tileSize: number) => ReactNode;
 };
 
 export type ExploreSceneComponentProps = ExploreSceneProps &

@@ -1,9 +1,8 @@
 import { defineDialogue } from "@/data/dialogues/defineDialogue";
 
 /**
- * Conversa com o Doofus Rick (issue #445). Ele termina prometendo mostrar um
- * portal, mas a sala branca com os portais por nível ainda não existe — por
- * isso o diálogo para no "Olha aqui ó" sem navegar para lugar nenhum.
+ * Conversa com o Doofus Rick (issue #445). Termina com ele abrindo o portal
+ * para a sala branca (`useDoofusRick`).
  */
 export const doofusRickDialogue = defineDialogue([
   [

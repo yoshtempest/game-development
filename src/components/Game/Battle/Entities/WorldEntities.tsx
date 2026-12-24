@@ -4,6 +4,7 @@ import { Laser } from "./Maugrelo/Laser";
 import { GroundPaper } from "./Maugrelo/GroundPaper";
 import { StuckPapers } from "./Maugrelo/StuckPapers";
 import { MainNpc } from "./MainNpc";
+import { MIRROR_NPC } from "@/utils/npc/mirrorSprite";
 import { NpcProjectile } from "./Projectiles/NpcProjectile";
 import { Summon } from "./Summon";
 import type { BattleEntitiesProps } from "./types";
@@ -55,6 +56,9 @@ export function BattleWorldEntities({
         purpleHole={purpleHole}
         pushCount={npc.pushCount}
         outroResult={npcOutroResult}
+        mirrorCharacter={
+          npcType === MIRROR_NPC ? player.character : undefined
+        }
       />
 
       <NpcProjectile

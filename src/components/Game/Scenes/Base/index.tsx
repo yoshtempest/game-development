@@ -29,6 +29,7 @@ export function SceneBase({
   tileDialogues,
   npcOverlays,
   cameraTargetOverride,
+  renderWorld,
   children,
 }: SceneBaseProps) {
   const { navigateWithFade } = useTransitionCtx();
@@ -96,6 +97,7 @@ export function SceneBase({
           tileDialogues={tileDialogues}
           npcOverlays={npcOverlays}
           cameraTargetOverride={cameraTargetOverride}
+          renderWorld={renderWorld}
           cutscene={scene.cutscene}
           onFinish={() => runSceneEvents(scene, onFinishExtra)}
           onInteract={(_, x, y) => {
@@ -123,7 +125,7 @@ export function SceneBase({
         scene={scene}
         player={player}
         currentRoute={currentRoute}
-        showMiniMap={hasItem("jorjao_map")}
+        showMiniMap={hasItem("jorjao_map") && !scene.hideMiniMap}
       />
 
       {popup && <div className="SceneOverlay">{children}</div>}

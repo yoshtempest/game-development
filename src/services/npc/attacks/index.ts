@@ -57,6 +57,7 @@ import { UntrackedMonsterAttack } from "./untrackedMonster";
 import { VandinhaFragmentAttack } from "./vandinhaFragment";
 import { YangKaiAttack } from "./yangKai";
 import { OuroborosAttack } from "./ouroboros";
+import { OtherSelfAttack } from "./otherSelf";
 import { RickToxicoAttack } from "./rickToxico";
 import { EvilMortyAttack } from "./evilMorty";
 
@@ -68,6 +69,9 @@ import { EvilMortyAttack } from "./evilMorty";
  * estendendo `NpcAttack` (ou `DefaultNpcAttack`) e de uma entrada aqui.
  */
 export const npcAttacks = {
+  /* Multiverso */
+  otherSelf: new OtherSelfAttack("otherSelf"),
+
   /* Jomasio */
   hungryDeath: new HungryDeathAttack(),
   piupiu: new PiupiuAttack(),

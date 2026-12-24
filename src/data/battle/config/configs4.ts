@@ -59,6 +59,15 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     background: sceneBackgrounds.PcRoomBattle,
     audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
   },
+  otherSelf: {
+    npcType: "otherSelf",
+    onVictory: ({ navigate }) => {
+      void navigate(-1);
+    },
+    victoryDescription: "Só sobrou 1 de vocês 2",
+    background: sceneBackgrounds.HallCenterBattle,
+    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+  },
   rickPrime: {
     npcType: "rickPrime",
     onVictory: ({ navigate }) => {

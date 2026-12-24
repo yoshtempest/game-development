@@ -1,4 +1,5 @@
 import type { CutInEnemieOverlay } from "@/utils/types/battle/cutInEnemie";
+import type { CharacterId } from "@/data/characters/list";
 import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { BattleOutroResult } from "@/utils/types/battle/outro";
 
@@ -113,4 +114,6 @@ export type Props = {
    * cadeia de fallback do `onError` cai no `default.webp`.
    */
   outroResult?: BattleOutroResult | null;
+  /** Veste o corpo deste personagem jogável (o "Eu" do multiverso). */
+  mirrorCharacter?: CharacterId;
 };

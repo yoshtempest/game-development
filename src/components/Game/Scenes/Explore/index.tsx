@@ -80,6 +80,7 @@ export function ExploreScene({
   backgroundSize,
   scaleFix,
   tombstoneLocationId,
+  renderWorld,
 }: ExploreSceneComponentProps) {
   const {
     player,
@@ -490,6 +491,8 @@ export function ExploreScene({
         backgroundUrl={background}
         backgroundSize={backgroundSize}
       >
+        {renderWorld?.(TILE_SIZE)}
+
         <ExploreWorldEntities
           resolvedNpcs={resolvedNpcs}
           encounterNpc={encounterNpc}

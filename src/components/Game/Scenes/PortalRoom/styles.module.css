@@ -1,0 +1,101 @@
+/* O vazio: branco igual em toda parte, sem nada que mostre onde é o chão. */
+.void :global(.SceneMap) {
+  background: var(--white);
+}
+
+.portal {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.sprite {
+  display: block;
+  width: 100%;
+  animation: portalSway 2.4s ease-in-out infinite;
+}
+
+.locked {
+  opacity: 0.45;
+}
+
+.label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: #1b2230;
+}
+
+.exit {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%) scaleY(0.5);
+  pointer-events: none;
+}
+
+.core,
+.wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.core {
+  inset: 18%;
+  background: radial-gradient(circle, #9fd0ff 0%, #2f7bff 55%, #1546c8 100%);
+  box-shadow: 0 0 var(--size-20) var(--blue-strong);
+  animation: exitShake 0.24s linear infinite;
+}
+
+.wave {
+  border: var(--size-3) solid var(--blue-strong);
+  opacity: 0;
+  animation: exitWave 1.8s ease-out infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes portalSway {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes exitShake {
+  25% {
+    transform: translate(3%, -2%);
+  }
+
+  50% {
+    transform: translate(-3%, 2%) scale(1.04);
+  }
+
+  75% {
+    transform: translate(2%, 3%);
+  }
+}
+
+@keyframes exitWave {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}

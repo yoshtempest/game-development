@@ -16,6 +16,7 @@ export const INTERACTION_LABELS = {
   MINE: "[L] Minerar",
   CHOP: "[L] Lenhar",
   HARVEST: "[L] Colher",
+  ENTER_PORTAL: "[L] Entrar",
 } as const;
 
 /** Motivo pelo qual uma passagem não liberou. */

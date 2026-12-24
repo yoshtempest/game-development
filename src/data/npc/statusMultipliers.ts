@@ -61,6 +61,8 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
    */
   planetarySisters: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 0.7 },
   netali: { damage: 0.9, physicalArmor: 1, magicalArmor: 1, hp: 0.7 },
+  /** Tem o corpo de um jogador: bate forte e aguenta menos que um chefe. */
+  otherSelf: { damage: 1.1, physicalArmor: 1, magicalArmor: 1, hp: 0.7 },
   rickPrime: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
   /**
    * Super tanque: a issue #444 pede um boss de evento que aguente a janela

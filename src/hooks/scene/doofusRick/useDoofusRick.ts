@@ -1,7 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
+import { useLocation } from "react-router";
+
+import { useSoundEffects } from "@/contexts/SoundEffectsContext";
+import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
 
 import { doofusRickDialogue } from "@/data/dialogues/doofusRick";
 
+import { PORTAL_ROOM_ROUTES } from "@/scenes/shared/routes";
 import { npcPath } from "@/utils/paths";
 import type { SceneNPCData } from "@/utils/types/maps/exploreScene";
 import type { DialogueSystem } from "@/utils/types/sceneHooks";
@@ -21,13 +26,19 @@ export type DoofusRickSpot = {
  * arbitrário que pode ser parede.
  */
 export function useDoofusRick(spots: readonly DoofusRickSpot[]) {
+  const { pathname } = useLocation();
+  const { playSound } = useSoundEffects();
+  const { navigateWithFade } = useTransitionCtx();
   const [spot] = useState<DoofusRickSpot | null>(
     () => spots[Math.floor(Math.random() * spots.length)] ?? null,
   );
 
   const talk = useCallback((dialogueSystem: DialogueSystem) => {
-    dialogueSystem.start(doofusRickDialogue);
-  }, []);
+    dialogueSystem.start(doofusRickDialogue, () => {
+      playSound("openPortal");
+      navigateWithFade(PORTAL_ROOM_ROUTES.ONE, { state: { from: pathname } });
+    });
+  }, [playSound, navigateWithFade, pathname]);
 
   const doofusRickNpc = useMemo<SceneNPCData | null>(
     () =>

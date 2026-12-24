@@ -3,6 +3,7 @@ import { battleConfigs1 } from "./config/configs1";
 import { battleConfigs2 } from "./config/configs2";
 import { battleConfigs3 } from "./config/configs3";
 import { battleConfigs4 } from "./config/configs4";
+import { portalWorldConfigs, portalWorldRoutes } from "./config/portalWorlds";
 
 export type { BattleConfig, BattleCtx } from "./config/types";
 export { getBattleBackgroundFromRoute } from "./config/background";
@@ -15,6 +16,7 @@ export const BATTLE_CONFIGS: Record<string, BattleConfig> = {
   ...battleConfigs2,
   ...battleConfigs3,
   ...battleConfigs4,
+  ...portalWorldConfigs,
 };
 
 
@@ -50,4 +52,6 @@ export const ROUTE_TO_BATTLE_KEY: Record<string, string> = {
   "/training": "training",
   "/battle/pvp": "pvp",
   "/battle/rickprime": "rickPrime",
+  "/battle/eu": "otherSelf",
+  ...portalWorldRoutes,
 };

@@ -4,6 +4,7 @@ import {
   npcPathProjectile,
   playerProjectilePath,
 } from "@/utils/paths";
+import { yraSkillPath } from "@/utils/paths/characters/yra/yraSkillPath";
 
 export const spriteMap: Record<string, string> = {
   dish: npcPathProjectile("/dish.webp"),
@@ -29,6 +30,8 @@ export const spriteMap: Record<string, string> = {
   blueSphere: playerProjectilePath("/blueSphere.webp"),
   redSphere: playerProjectilePath("/redSphere.webp"),
   purpleSphere: playerProjectilePath("/purpleSphere.webp"),
+  fireball: playerProjectilePath("/fireball.webp"),
+  waterBlade: yraSkillPath("blade"),
   energyAttack: playerProjectilePath("/energyAttack.webp"),
   yellowDog: playerProjectilePath("/yellowDog.webp"),
   blueDog: playerProjectilePath("/blueDog.webp"),

@@ -43,6 +43,7 @@ const NPC_DISPLAY_NAMES: Record<NpcType, string> = {
   ains: "Ains",
   dragonKing: "Rei Dragão",
   technoblade: "Technoblade",
+  otherSelf: "Eu",
   dummy: "Boneco de Treino",
   piupiu: "Piupiu",
   rice: "Rice",
