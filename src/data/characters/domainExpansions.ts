@@ -8,8 +8,8 @@ import { ONE_THOUSAND_FIVE_HUNDRED_MS } from "@/data/ms";
  * Todo personagem tem o botão (é a barra da Expansão que é universal, não a
  * habilidade em si). `kind` escolhe o efeito:
  *
- * - `mugetsu`: o execute bespoke do marshadow (varre o mapa, 100% da vida
- *   máxima) — ver `useDomainExpansion`.
+ * - `mugetsu`: o execute bespoke do marshadow (varre o mapa; de chefe para
+ *   cima fere em vez de matar) — ver `useDomainExpansion`.
  * - `muryokusho`: o domínio bespoke do natsuki — congela o mundo, segura a
  *   pose `rioiki.webp` por 5s e drena 0,2% da vida MÁXIMA dos inimigos a cada
  *   50ms — ver `useNatsukiDomainExpansion`.
@@ -134,7 +134,7 @@ export const DOMAIN_EXPANSION_FORM_VARIANTS: Partial<
     escanor: {
       name: "Sol Cruel",
       description:
-        "Só com o Machado do Escanor: invoca um sol gigante que voa até o inimigo principal e o reduz a cinzas, causando 100% da vida máxima.",
+        "Só com o Machado do Escanor: invoca um sol gigante que voa até o inimigo principal e o reduz a cinzas. Contra chefe ou acima, tira 35% da vida máxima.",
       accent: "#f97316",
       kind: "cruelSun",
     },

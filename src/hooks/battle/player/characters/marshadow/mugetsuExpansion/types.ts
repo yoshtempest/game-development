@@ -23,6 +23,8 @@ export type Props = {
   mainNpcPhase: number;
   /** O NPC principal é boss? (decide se a fase 2 sobrevive e o vidro quebra). */
   mainNpcIsBoss: boolean;
+  /** Do chefe para cima, a varredura fere em vez de matar. */
+  mainNpcClass: NPCClass;
   isAlfa: boolean;
   /** Summons inimigos — todos os cruzados pela varredura morrem. */
   summons: SummonedNpc[];
@@ -35,7 +37,7 @@ export type Props = {
   projectiles: Projectile[];
   setProjectiles: Dispatch<SetStateAction<Projectile[]>>;
   setNpcHP: Dispatch<SetStateAction<number>>;
-  /** Vida máxima do NPC principal — o dano exibido é 100% dela. */
+  npcHP: number;
   npcMaxHp: number;
   giveSummonRewards: (npcClass: NPCClass) => void;
   spawnDamageNumber: (

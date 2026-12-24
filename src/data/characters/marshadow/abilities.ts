@@ -36,8 +36,8 @@ export const MARSHADOW_ACTIVE_ABILITIES: ActiveAbility[] = [
     id: "domainExpansion",
     name: DOMAIN_EXPANSIONS.marshadow.name,
     description: DOMAIN_EXPANSIONS.marshadow.description,
-    // Sem uso hoje, e é proposital: a Expansão de Domínio é um *execute*
-    // (`setNpcHP(0)`), então não existe conta de dano para a armadura
+    // Sem uso hoje, e é proposital: a Expansão de Domínio tira uma fração
+    // da vida (`getDomainExecute`), então não existe conta de dano para a armadura
     // reduzir. A declaração existe para fixar a semântica da habilidade caso
     // ela um dia vire dano verdadeiro proporcional — e para deixar explícito
     // que nada aqui deve ser lido como "o Domínio passa pelo funil".

@@ -115,6 +115,11 @@ Pode reaproveitar a pose de defesa e de ataque existentes. Se quiser poses novas
 - Robô no Médio: Morto de Fome em 9 s, com 76% da vida (era 90%); Maugrelo passou a **vencer** o robô na 2ª fase, aos 29 s.
 - O menu de Status agora lê as fórmulas da batalha.
 
+### Etapa 2: aplicada
+
+- Mugetsu e Sol Cruel tiram **35% da vida máxima** de chefe para cima; até épico continuam matando na hora (`gameRules/battle/domainExecute.ts`).
+- Conferido no navegador contra o Hungry King (640 de vida): os dois tiraram 224, o domínio se quebrou e a luta seguiu normalmente. O Arroz, comum, morreu na hora.
+
 ## Achado no caminho
 
 O menu de Status mostra dano de Força como `6 + Força` e de Técnica como `15 + 2 × Técnica`; a batalha usa `12 + Força` e `18 + 3 × Técnica`. O menu prometia menos do que o jogo entrega. Corrigido na etapa 1.

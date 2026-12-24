@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { applyVampirism } from "@/gameRules/battle/vampirism/applyVampirism";
 import { getProjectileCenter } from "@/gameRules/npc/projectile/projectileDamage";
+import { getDomainExecute } from "@/gameRules/battle/domainExecute";
 import { applyTime, clearTime, freezeWorldSpec } from "@/gameRules/battle/time";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
@@ -39,8 +40,8 @@ import {
  * Expansão de Domínio do marshadow: o jogador troca para preMugetsu.webp, dá um
  * blink visual e se teletransporta para a ponta mais próxima do mapa; no pico
  * (mugetsu.webp) uma nova instância (mugetsuEffect.webp) cobre toda a altura do
- * mapa e varre de uma ponta à outra, matando instantaneamente (100% da vida
- * máxima) tudo que toca. A batalha só encerra quando a varredura chega na
+ * mapa e varre de uma ponta à outra, matando tudo que toca — menos o NPC
+ * principal de chefe para cima, que perde parte da vida (`getDomainExecute`). A batalha só encerra quando a varredura chega na
  * outra ponta (via onNpcKilled) — por isso o isEnding é setado no spawn do
  * efeito, bloqueando o lifecycle enquanto ela percorre o mapa. Custo: as 40
  * cargas da barra da Expansão (sem cooldown próprio).
@@ -52,6 +53,7 @@ export function useMugetsuExpansion({
   mainNpcType,
   mainNpcPhase,
   mainNpcIsBoss,
+  mainNpcClass,
   isAlfa,
   summons,
   setSummons,
@@ -61,6 +63,7 @@ export function useMugetsuExpansion({
   projectiles,
   setProjectiles,
   setNpcHP,
+  npcHP,
   npcMaxHp,
   giveSummonRewards,
   spawnDamageNumber,
@@ -93,6 +96,8 @@ export function useMugetsuExpansion({
   /** Conta síncrona de alvos ainda desintegrando (independe do state commit). */
   const pendingDisintegrationsRef = useRef(0);
   const npcKilledRef = useRef(false);
+  /** A varredura passou pelo NPC principal e ele continuou de pé. */
+  const npcSurvivedRef = useRef(false);
   const killedSummonIdsRef = useRef(new Set<string>());
   const disintegratedProjectileIdsRef = useRef(new Set<string>());
   const completeFiredRef = useRef(false);
@@ -107,7 +112,9 @@ export function useMugetsuExpansion({
   const summonsRef = useLatestRef(summons);
   const projectilesRef = useLatestRef(projectiles);
   const sweepRef = useLatestRef(mugetsuSweep);
+  const npcHPRef = useLatestRef(npcHP);
   const npcMaxHpRef = useLatestRef(npcMaxHp);
+  const mainNpcClassRef = useLatestRef(mainNpcClass);
   const onNpcKilledRef = useLatestRef(onNpcKilled);
   const mainNpcTypeRef = useLatestRef(mainNpcType);
   const mainNpcPhaseRef = useLatestRef(mainNpcPhase);
@@ -196,7 +203,19 @@ export function useMugetsuExpansion({
       completeFiredRef.current = true;
       onNpcKilledRef.current();
     }
-  }, [clearTimers, clearTimer, onNpcKilledRef, setPlayer, timeRef]);
+    // Ninguém morreu: devolve a luta que o início da varredura travou.
+    if (npcSurvivedRef.current) {
+      npcSurvivedRef.current = false;
+      battleEndedRef.current = false;
+    }
+  }, [
+    battleEndedRef,
+    clearTimers,
+    clearTimer,
+    onNpcKilledRef,
+    setPlayer,
+    timeRef,
+  ]);
 
   const finishRef = useLatestRef(finish);
 
@@ -207,15 +226,15 @@ export function useMugetsuExpansion({
   const cleanupRef = useLatestRef(cleanup);
 
   /**
-   * Sobrou inimigo depois da varredura? A varredura cobre o mapa inteiro,
-   * então o único sobrevivente possível é a fase 2 de um boss (o mugetsu
-   * "mata" a fase 1 e o lifecycle segue para a fase seguinte).
+   * Sobrou inimigo depois da varredura? Ou o NPC aguentou o golpe, ou é a
+   * fase 2 de um boss (o mugetsu "mata" a fase 1 e o lifecycle segue).
    */
   const hasSurvivor = useCallback(() => {
     return (
-      npcKilledRef.current &&
-      mainNpcIsBossRef.current &&
-      mainNpcPhaseRef.current === 1
+      npcSurvivedRef.current ||
+      (npcKilledRef.current &&
+        mainNpcIsBossRef.current &&
+        mainNpcPhaseRef.current === 1)
     );
   }, [mainNpcIsBossRef, mainNpcPhaseRef]);
 
@@ -276,7 +295,7 @@ export function useMugetsuExpansion({
     [],
   );
 
-  /** Mata instantaneamente (100% da vida máxima) tudo que a varredura cruzou. */
+  /** Aplica o golpe em tudo que a varredura cruzou. */
   const applyKillAt = useCallback(
     (frontX: number) => {
       const sweep = sweepRef.current;
@@ -286,10 +305,18 @@ export function useMugetsuExpansion({
       // varredura + desintegração. O sprite-base some (hidden) e o corte na
       // cena assume o visual a partir de agora.
       const main = npcRef.current;
-      if (!npcKilledRef.current && hasCrossed(main.x, sweep, frontX)) {
-        npcKilledRef.current = true;
-        const damage = npcMaxHpRef.current;
-        setNpcHP(0);
+      const alreadyHit = npcKilledRef.current || npcSurvivedRef.current;
+      if (!alreadyHit && hasCrossed(main.x, sweep, frontX)) {
+        const { damage, isLethal } = getDomainExecute(
+          mainNpcClassRef.current,
+          npcHPRef.current,
+          npcMaxHpRef.current,
+        );
+        npcKilledRef.current = isLethal;
+        npcSurvivedRef.current = !isLethal;
+        // Por função quando ele sobrevive: assim valem as defesas do NPC
+        // (aparo, esquiva, 1ª fase imune) que o execute ignora.
+        setNpcHP(isLethal ? 0 : (hp) => Math.max(1, hp - damage));
         spawnDamageNumber(damage, main.x, main.y, "special");
         registerHitRef.current?.(damage);
         // O execute não tem conta de dano para a armadura reduzir, mas a
@@ -303,7 +330,7 @@ export function useMugetsuExpansion({
           playerMaxHp,
           setPlayerHP,
         });
-        registerDisintegration({
+        if (isLethal) registerDisintegration({
           id: "main",
           npcType: mainNpcTypeRef.current,
           state: main.state,
@@ -314,7 +341,7 @@ export function useMugetsuExpansion({
           direction: sweep.direction,
           startedAt: Date.now(),
         });
-        main.updateNpc({ state: "hit", hidden: true });
+        main.updateNpc({ state: "hit", hidden: isLethal });
       }
 
       // Summons inimigos: removidos (com recompensa rare) no toque — o visual
@@ -381,6 +408,8 @@ export function useMugetsuExpansion({
       isAlfaRef,
       mainNpcPhaseRef,
       mainNpcTypeRef,
+      mainNpcClassRef,
+      npcHPRef,
       npcMaxHpRef,
       npcRef,
       playerMaxHp,
@@ -472,6 +501,7 @@ export function useMugetsuExpansion({
     setShattering(false);
     setDisintegrating([]);
     npcKilledRef.current = false;
+    npcSurvivedRef.current = false;
     killedSummonIdsRef.current.clear();
     disintegratedProjectileIdsRef.current.clear();
     completeFiredRef.current = false;

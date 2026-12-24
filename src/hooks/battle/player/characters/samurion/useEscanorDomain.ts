@@ -11,6 +11,7 @@ import {
   isEscanorState,
   type EscanorSun,
 } from "@/gameRules/battle/characters/samurion/escanorDomain";
+import { getDomainExecute } from "@/gameRules/battle/domainExecute";
 import { applyTime, clearTime, freezeWorldSpec } from "@/gameRules/battle/time";
 import {
   applyVampirism,
@@ -28,6 +29,8 @@ type Props = {
   player: Player;
   setPlayer: Dispatch<SetStateAction<Player>>;
   npc: { x: number; y: number };
+  /** Do chefe para cima, o sol fere em vez de matar. */
+  npcClass: NPCClass;
   npcHP: number;
   npcMaxHp: number;
   setNpcHP: Dispatch<SetStateAction<number>>;
@@ -66,6 +69,7 @@ export function useEscanorDomain({
   player,
   setPlayer,
   npc,
+  npcClass,
   npcHP,
   npcMaxHp,
   setNpcHP,
@@ -93,6 +97,8 @@ export function useEscanorDomain({
   const [ashes, setAshes] = useState(false);
   const activeRef = useRef(false);
   const ageRef = useRef(0);
+  /** O inimigo aguentou o sol: o domínio quebra e a luta continua. */
+  const survivedRef = useRef(false);
 
   const { usable, usableRef, shouldCancelRef } = useSkillGuard({
     player,
@@ -129,12 +135,15 @@ export function useEscanorDomain({
   }
 
   function burnEnemy() {
-    setNpcHP(0);
-    setAshes(true);
-    spawnDamageNumber(npcMaxHp, npc.x, npc.y, "special");
-    registerHitRef.current(npcMaxHp);
+    const { damage, isLethal } = getDomainExecute(npcClass, npcHP, npcMaxHp);
+    survivedRef.current = !isLethal;
+    // Por função quando ele sobrevive: valem as defesas próprias do NPC.
+    setNpcHP(isLethal ? 0 : (hp) => Math.max(1, hp - damage));
+    if (isLethal) setAshes(true);
+    spawnDamageNumber(damage, npc.x, npc.y, "special");
+    registerHitRef.current(damage);
     applyVampirism({
-      damage: npcMaxHp,
+      damage,
       source: "other",
       vampirism,
       playerMaxHp,
@@ -160,17 +169,20 @@ export function useEscanorDomain({
       setPose("escanorSentence");
     }
     if (reached(IMPACT_AT)) burnEnemy();
-    if (reached(ESCANOR_DOMAIN_MS) && hasNextPhase) {
+    const breaks = hasNextPhase || survivedRef.current;
+    if (reached(ESCANOR_DOMAIN_MS) && breaks) {
       // A quebra é só visual: o jogador já volta a agir.
       releasePlayer();
       setShattering(true);
       playSound("domainBreak");
     }
 
-    const end = ESCANOR_DOMAIN_MS + (hasNextPhase ? DOMAIN_SHATTER_MS : 0);
+    const end = ESCANOR_DOMAIN_MS + (breaks ? DOMAIN_SHATTER_MS : 0);
     if (age >= end) {
       finish();
-      onNpcKilled();
+      // Sobreviveu: destrava a luta que a sentença tinha encerrado.
+      if (survivedRef.current) battleEndedRef.current = false;
+      else onNpcKilled();
       return;
     }
     setSun(getEscanorSun(age, player, npc));
@@ -195,6 +207,7 @@ export function useEscanorDomain({
     if (activeRef.current || !usableRef.current) return;
     activeRef.current = true;
     ageRef.current = 0;
+    survivedRef.current = false;
     setDelicia(0);
     // Folga: quem encerra é o `finish`, e o tick pode atrasar em aparelho lento.
     const maxMs = (ESCANOR_DOMAIN_MS + DOMAIN_SHATTER_MS) * 2;

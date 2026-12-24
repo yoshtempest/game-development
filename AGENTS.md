@@ -330,7 +330,7 @@ DamageKind (physical | magical | true) + DamageArmor (physical | magical)
   passa `"true"` pelo funil. O único uso é o receptor do duelo
   (`usePvpProxy` → `battle.damagePlayer(amount, "true")`), porque a armadura
   do defensor já foi aplicada no funil do atacante. A Expansão de Domínio
-  declara `damageType: "true"` no dado, mas é um _execute_ (`setNpcHP(0)`) —
+  declara `damageType: "true"` no dado, mas tira fração fixa da vida (`gameRules/battle/domainExecute.ts`: 35% de chefe para cima, tudo nos demais) —
   não existe conta de dano para a armadura reduzir.
 - **Exceções intencionais** (não são armadura que o golpe deveria furar):
   execute da Expansão de Domínio, reflexo e o reflect do Babidi, ticks de

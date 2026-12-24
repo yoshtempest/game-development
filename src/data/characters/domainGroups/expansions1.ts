@@ -4,7 +4,7 @@ export const domainExpansions1 = {
   marshadow: {
     name: "Mugetsu",
     description:
-      "Teleporta para a ponta mais próxima do mapa e varre tudo, causando 100% da vida máxima a quem atravessa.",
+      "Teleporta para a ponta mais próxima do mapa e varre tudo, matando quem atravessa. Contra chefe ou acima, tira 35% da vida máxima.",
     accent: "#8b5cf6",
     kind: "mugetsu",
     hasBackgroundArt: true,
