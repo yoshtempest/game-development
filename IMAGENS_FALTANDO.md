@@ -567,3 +567,8 @@ Corpo de lado, olhando para a esquerda.
 
 - [ ] `/assets/npcs/toxicCritter/default.webp` (bicho que cruza o mapa, Rick Tóxico, #458)
 - [ ] `/assets/npcs/toxicMorty/default.webp` (Morty Tóxico com medo; a arma é desenhada em código, #458)
+
+Golpes novos de chefes que já existem. Enquanto faltarem, aparece o boneco padrão.
+
+- [ ] `/assets/npcs/enemies/neimito/` — `kick`, `jumpAttack`, `throwing`, `charging` (chute, pisão, pedra e kaioken, #289)
+- [ ] `/assets/npcs/enemies/planetarySisters/phase2/` — `idle`, `preAttack`, `prePunch`, `punch`, `meleeAttack`, `get`, `throw`, `kick`, `charging`, `laser`, `fall` (Maria Maria, a fusão, #298)

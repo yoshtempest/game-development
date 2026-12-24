@@ -17,6 +17,21 @@ Total: 77 (70 por Pull Request e 7 por commit direto na `main`, em 2026-12-24). 
 
 | Issue | Título | Pull Request |
 |---|---|---|
+| [#56](https://github.com/yoshtempest/game-development/issues/56) | As cartas dropadas por npcs | commit `197005729` |
+| [#73](https://github.com/yoshtempest/game-development/issues/73) | Baal npc ideia | commit `3e7a27a93` |
+| [#79](https://github.com/yoshtempest/game-development/issues/79) | Bocaina Almanax map idea | commit `6acf492b3` |
+| [#83](https://github.com/yoshtempest/game-development/issues/83) | Dôjo in Bocaina | commit `a77969035` |
+| [#138](https://github.com/yoshtempest/game-development/issues/138) | Criar mecânicas de iscas para a pesca | commit `140828c39` |
+| [#144](https://github.com/yoshtempest/game-development/issues/144) | Adicionar venda de itens | commit `a8c8dc344` |
+| [#247](https://github.com/yoshtempest/game-development/issues/247) | Ematron habilities | commit `538b9f006` |
+| [#289](https://github.com/yoshtempest/game-development/issues/289) | Neimito battle | commit `02b5a3d16` |
+| [#298](https://github.com/yoshtempest/game-development/issues/298) | As irmãs planetárias | commit `b42f83241` |
+| [#417](https://github.com/yoshtempest/game-development/issues/417) | Sala dos prof | commit `ee425759e` |
+| [#418](https://github.com/yoshtempest/game-development/issues/418) | Sistema de afinidade | commit `14072aac4` |
+| [#444](https://github.com/yoshtempest/game-development/issues/444) | Mahoraga em Shibuya | commit `9da4b7169` |
+| [#457](https://github.com/yoshtempest/game-development/issues/457) | Rick tóxico npc lendário | commit `571d3a9f6` |
+| [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico | commit `62658708a` |
+| [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades | commit `ae4bc2717` |
 | [#868](https://github.com/yoshtempest/game-development/issues/868) | Samurion habilidades para o modo Escanor e modo Diane | commit `0942fcf4f` na `main` |
 | [#693](https://github.com/yoshtempest/game-development/issues/693) | O Rei piu deve ficar sentado em um trono emcima de um palanque assistindo os pius imperiais lutarem por ele | commit `57586a745` na `main` |
 | [#136](https://github.com/yoshtempest/game-development/issues/136) | Agricultor | commit `fa35ecb9d` na `main` |

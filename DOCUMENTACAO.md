@@ -231,6 +231,12 @@ O escopo atual abrange:
 | RN53 | Vencer sem levar golpe rende +50% de XP; com 3 parries ou mais, +25%. Só o maior vale, é do personagem (o pet recebe o XP normal) e tentar de novo zera a contagem |
 | RN55 | Na primeira vez que cada aviso do NPC aparece (golpe pesado, guarda, fúria), um toast de 7 s explica a cor e o que fazer (`data/battle/npcMoveHints.ts`). É do aparelho, não do slot |
 | RN56 | A sala dos portais (`/portalroom/one`) é branca de propósito, sem piso nem minimapa. Tem 12 portais (`data/scene/portalWorlds.ts`), cada um com uma cor, um nível mínimo e um chefe; o círculo azul devolve o jogador à cena de onde veio. Os mundos ainda não têm mapa: o portal leva direto à batalha, e vencer volta para a sala |
+| RN57 | No Neimito o campo tem molas e pedras flutuantes. Três golpes derrubam uma pedra, e na fase 2 o pisão dele a refaz. A pedra pesada da fase 2 vale como parede até o fim da luta |
+| RN58 | A fusão Maria Maria (fase 2 das Irmãs Planetárias) é luta de sobrevivência: nada a fere, a barra de vida é o relógio de 1 minuto e, ao zerar, ela quebra e o jogador vence |
+| RN59 | O SSJ do Ematron dura 20 s e recarrega em 60 s; o Kaioken fica ligado até ser desligado. Os dois juntos multiplicam o dano por 2,5 |
+| RN60 | Cada equipamento aceita uma carta de NPC, gasta ao encantar. Ela dá 1/10 dos próprios pontos (resistência vira armadura), e a mesma carta não entra em duas peças |
+| RN61 | Conversar com o pet vale até 3 vezes por dia, e a escolha sobe ou desce a afinidade |
+| RN62 | A loja da Bocaina paga metade do valor do Mercantil pelos itens vendidos |
 
 ### 3.4 Restrições de Hardware
 

@@ -367,6 +367,19 @@ acima do chão, e desce inclinado até o inimigo mais próximo à frente
 
 O jato da Yra (`yraHydroPump`) também segue as três.
 
+## O que o NPC põe na arena
+
+Bicho, pedra, mola, esfera ou feixe de golpe de NPC é dado em `npc.ai.arena`
+(`utils/types/npc/arena.ts`, funções em `gameRules/npc/arena.ts`), movido pelo
+próprio ataque a cada tick e desenhado por `Entities/NpcArena`. O co-op já o
+sincroniza no snapshot. Peça nova = `NpcArenaKind` + entrada em `SPRITES` ou
+`SHAPES`; não crie um componente por NPC. Pedra em que se pisa entra em
+`syncArenaSolids`, que junta com os obstáculos do mapa para o jogador e o NPC.
+
+`onLaunchPlayer` joga o jogador na vertical. `onSetNpcHp` escreve a vida do NPC
+sem passar pelas regras de dano: só para luta em que a barra não é vida, com o
+`trait: "untouchable"`.
+
 ## Selos da Yra
 
 O combo é dado: `data/characters/yra/seals.ts` (`YRA_SEAL_MENUS` diz o que cada

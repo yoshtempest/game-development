@@ -55,7 +55,6 @@ Só avançam com arte ou som novos.
 | [#620](https://github.com/yoshtempest/game-development/issues/620) | Multiplayer - Raids | Raids precisam de servidor e de rotação semanal. |
 | [#619](https://github.com/yoshtempest/game-development/issues/619) | Adicionar sistema de troca de itens entre jogadores | Troca de itens precisa de validação no servidor. |
 | [#300](https://github.com/yoshtempest/game-development/issues/300) | Y.R.A deve ter uma interação especial ao passar na frente da casa de Denis em Bocaina Saga | Não existem cenas da Bocaina. |
-| [#144](https://github.com/yoshtempest/game-development/issues/144) | Adicionar venda de itens | A loja da Bocaina não existe. O menu Mercantil já faz ofertas de compra e venda. |
 
 ## Precisam de esclarecimento
 
@@ -76,22 +75,13 @@ Encontrei código relacionado, mas não comparei item por item. Confira antes de
 
 | Issue | Título | Observação |
 |---|---|---|
-| [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades |  |
 | [#477](https://github.com/yoshtempest/game-development/issues/477) | A habilidade de Rapariga vai ser invocar um gato para batalha, esse gato pode ser | Gatos em `petSkills/raparigaCats.ts`. |
-| [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico |  |
-| [#457](https://github.com/yoshtempest/game-development/issues/457) | Rick tóxico npc lendário |  |
-| [#444](https://github.com/yoshtempest/game-development/issues/444) | Mahoraga, boss super tank em shibuya, boss de evento, 1 vez por dai, o mahoraga aparece (de 2 da tarde até 7 da noite ele pode aparecer) | Evento do Mahoraga com notificação. |
-| [#418](https://github.com/yoshtempest/game-development/issues/418) | Sistema de afinidade | Afinidade no menu de Pets. |
 | [#301](https://github.com/yoshtempest/game-development/issues/301) | Denis Battle | Ataque próprio do Denis. |
-| [#298](https://github.com/yoshtempest/game-development/issues/298) | As irmãs planetárias seram duas npcs juntas na mesma batalha, Netali e Marquesa | Netali, Marquesa e fusão registradas. |
 | [#292](https://github.com/yoshtempest/game-development/issues/292) | Manim battle | Ataque próprio do Manim, com fases. |
-| [#289](https://github.com/yoshtempest/game-development/issues/289) | Neimito battle | Ataque próprio do Neimito. |
-| [#247](https://github.com/yoshtempest/game-development/issues/247) | Ematron habilities |  |
 | [#217](https://github.com/yoshtempest/game-development/issues/217) | Yvel | A carga do Yvel congela o mundo e troca a arma. |
 | [#183](https://github.com/yoshtempest/game-development/issues/183) | Yvel |  |
 | [#182](https://github.com/yoshtempest/game-development/issues/182) | Character passive habilities | Passivas em `data/characters/passives`. |
 | [#146](https://github.com/yoshtempest/game-development/issues/146) | Iscas | Iscas de batalha e de recurso implementadas. |
-| [#138](https://github.com/yoshtempest/game-development/issues/138) | Criar mecânicas de iscas para a pesca | Iscas implementadas; falta o NPC Jax na Bocaina. |
 | [#108](https://github.com/yoshtempest/game-development/issues/108) | Yvel será inspirado no Archer |  |
 | [#53](https://github.com/yoshtempest/game-development/issues/53) | Criar expansões de domínio | Domínios implementados para parte dos personagens. |
 
@@ -108,7 +98,6 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#452](https://github.com/yoshtempest/game-development/issues/452) | Jogador poderá ter uma casa acima da mãe do hawk |  |
 | [#445](https://github.com/yoshtempest/game-development/issues/445) | Doofus Rick anda pela bocaina e pode ser encontrado em qualquer lugar |  |
 | [#443](https://github.com/yoshtempest/game-development/issues/443) | Sukuna faz a limpa em Shybuya para conseguir as cargas da joia totalizadora e juntar seus dedos, dai independente do resultado da batalha, ele foge |  |
-| [#417](https://github.com/yoshtempest/game-development/issues/417) | Sala dos prof |  |
 | [#377](https://github.com/yoshtempest/game-development/issues/377) | Criar um personagem jogável, só é possível ver a silhueta do personagem, ele veste um terno de empresário e utiliza somente os punhos na batalha |  |
 | [#327](https://github.com/yoshtempest/game-development/issues/327) | Mesclar Jibaro com mundo de OnePiece |  |
 | [#322](https://github.com/yoshtempest/game-development/issues/322) | Em prol de reaproveitar as imagens, irei criar os npcs que serão usados tanto na Bocaina quanto no Jomasio serão a V1 ou V2 do mesmo personagem |  |
@@ -128,14 +117,11 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#168](https://github.com/yoshtempest/game-development/issues/168) | Criar puzzles de tipagem para missões secundárias |  |
 | [#90](https://github.com/yoshtempest/game-development/issues/90) | O jogador poderá comprar casas na bocaina e fazer várias coisas: |  |
 | [#84](https://github.com/yoshtempest/game-development/issues/84) | New divines in game |  |
-| [#83](https://github.com/yoshtempest/game-development/issues/83) | Dôjo in Bocaina |  |
 | [#82](https://github.com/yoshtempest/game-development/issues/82) | New skins |  |
 | [#81](https://github.com/yoshtempest/game-development/issues/81) | New pet kraken |  |
-| [#79](https://github.com/yoshtempest/game-development/issues/79) | Bocaina Almanax map idea |  |
 | [#77](https://github.com/yoshtempest/game-development/issues/77) | Levi character idea |  |
 | [#76](https://github.com/yoshtempest/game-development/issues/76) | Bet minigame |  |
 | [#74](https://github.com/yoshtempest/game-development/issues/74) | New pet interaction | Carinho e afinidade prontos. Falta alimentar os pets. |
-| [#73](https://github.com/yoshtempest/game-development/issues/73) | Baal npc ideia |  |
 | [#69](https://github.com/yoshtempest/game-development/issues/69) | the dark knight npc |  |
 | [#68](https://github.com/yoshtempest/game-development/issues/68) | untracked monster npc |  |
 | [#66](https://github.com/yoshtempest/game-development/issues/66) | the chaos creator npc |  |
@@ -144,7 +130,6 @@ Mundos, chefes, NPCs, personagens e sistemas. Precisam de arte e de um plano pr�
 | [#61](https://github.com/yoshtempest/game-development/issues/61) | Adicionar profundidade ao jogo |  |
 | [#60](https://github.com/yoshtempest/game-development/issues/60) | No segundo capítulo do jogo |  |
 | [#59](https://github.com/yoshtempest/game-development/issues/59) | Adicionar o npc inimigo e também pet Zeca urubu |  |
-| [#56](https://github.com/yoshtempest/game-development/issues/56) | As cartas dropadas por npcs devem ter |  |
 | [#55](https://github.com/yoshtempest/game-development/issues/55) | adicionar eventos mensais que acontecem em cidades diferentes do mapa, por exemplo festa junina e essas coisas |  |
 
 ## Ideias, planos e notas

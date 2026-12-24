@@ -2,7 +2,7 @@
 
 Situação em 2026-12-24. Comparei o texto de cada issue aberta citada aqui com o código. Isso não é o mesmo que jogar cada uma do início ao fim: se quiser garantia, teste antes de fechar.
 
-## Pode fechar (15)
+## Pode fechar (30)
 
 | Issue | Título | O que foi feito | Commit |
 |---|---|---|---|
@@ -21,6 +21,21 @@ Situação em 2026-12-24. Comparei o texto de cada issue aberta citada aqui com 
 | [#669](https://github.com/yoshtempest/game-development/issues/669) | Adicionar evento aleatório de interferência nos portais do Doofus Rick | O "Eu" aparece nos portais e usa as habilidades do personagem do jogador. | `ab65aad41` |
 | [#693](https://github.com/yoshtempest/game-development/issues/693) | O Rei piu deve ficar sentado em um trono emcima de um palanque assistindo os pius imperiais… | Trono, pius imperiais, chute de entrada, voo com penas e o ovo de fênix. | `57586a745` |
 | [#868](https://github.com/yoshtempest/game-development/issues/868) | Samurion habilidades para o modo Escanor e modo Diane | Corte profundo e tenacidade do Escanor; Punhal Gladius e Avalanche da Diane. | `0942fcf4f` |
+| [#56](https://github.com/yoshtempest/game-development/issues/56) | As cartas dropadas por npcs | O Encantador da Bocaina gasta a carta para dar 1/10 dos pontos dela a um equipamento. | `197005729` |
+| [#73](https://github.com/yoshtempest/game-development/issues/73) | Baal npc ideia | Casa em chamas do Baal, aberta no nível 50, com luta opcional. | `3e7a27a93` |
+| [#79](https://github.com/yoshtempest/game-development/issues/79) | Bocaina Almanax map idea | Almanax dá 10% da barra de XP uma vez por dia. | `6acf492b3` |
+| [#83](https://github.com/yoshtempest/game-development/issues/83) | Dôjo in Bocaina | Renato e as celas da dungeon, com 5 monstros do nível 20 ao 48. | `a77969035` |
+| [#138](https://github.com/yoshtempest/game-development/issues/138) | Criar mecânicas de iscas para a pesca | Loja do Jax, o Pescador, na Bocaina, além das iscas que já funcionavam. | `140828c39` |
+| [#144](https://github.com/yoshtempest/game-development/issues/144) | Adicionar venda de itens | Loja da Bocaina compra itens por kwanzas, por metade do valor do Mercantil. | `a8c8dc344` |
+| [#247](https://github.com/yoshtempest/game-development/issues/247) | Ematron habilities | SSJ por 20 s e Kaioken, que podem ser usados juntos. | `538b9f006` |
+| [#289](https://github.com/yoshtempest/game-development/issues/289) | Neimito battle | Molas, pedras flutuantes que quebram, pisão, bola-meteoro, pedra pesada e o kaioken berserker. | `02b5a3d16` |
+| [#298](https://github.com/yoshtempest/game-development/issues/298) | As irmãs planetárias | Fusão Maria Maria: aguentar 1 minuto dos golpes da issue até ela quebrar. | `b42f83241` |
+| [#417](https://github.com/yoshtempest/game-development/issues/417) | Sala dos prof | A aula da Izelândia faz o personagem dormir e recupera o sono. | `ee425759e` |
+| [#418](https://github.com/yoshtempest/game-development/issues/418) | Sistema de afinidade | Conversas com escolha, 3 por dia, que sobem ou descem a afinidade. | `14072aac4` |
+| [#444](https://github.com/yoshtempest/game-development/issues/444) | Mahoraga em Shibuya | O Megumi vende o pergaminho por 1000 kwanzas, e o Mahoraga aparece em Shibuya. | `9da4b7169` |
+| [#457](https://github.com/yoshtempest/game-development/issues/457) | Rick tóxico npc lendário | Missão da cápsula entupida, que leva ao Pântano Tóxico. | `571d3a9f6` |
+| [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico | Bichos que cruzam o mapa, laser do Morty e expansão de domínio. | `62658708a` |
+| [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades | Bolha explosiva: apertar de novo estoura. | `ae4bc2717` |
 
 ## Olhe antes de fechar (4)
 
@@ -33,25 +48,15 @@ O pedido principal está pronto, mas resta uma dúvida que só você resolve.
 | [#751](https://github.com/yoshtempest/game-development/issues/751) | Yra poderá utilizar habilidades diferentes com base na sequência de selos. | A sequência de selos decide a magia (`data/characters/yra/seals.ts`). | A issue não tem descrição: veja se os combos são os que você queria. |
 | [#292](https://github.com/yoshtempest/game-development/issues/292) | Manim battle | Átomo, chutes, poções, cálculos, "tá bom?" e as bombas de 1 minuto (`4507cf2f2`). | Não achei a silhueta do jogador no fim, e falta a imagem da poção. |
 
-## Ainda não feche (19)
+## Ainda não feche (9)
 
 Têm trabalho feito, mas falta uma parte do que a issue pede.
 
 | Issue | Título | O que falta |
 |---|---|---|
-| [#56](https://github.com/yoshtempest/game-development/issues/56) | As cartas dropadas por npcs devem ter | A carta gira em 3D, mas ainda não encanta equipamentos. |
 | [#57](https://github.com/yoshtempest/game-development/issues/57) | Ajustar isso para melhorar a retenção inicial do jogo | Faltam a cutscene de abertura e algo a descobrir no primeiro mapa. |
-| [#138](https://github.com/yoshtempest/game-development/issues/138) | Criar mecânicas de iscas para a pesca | As iscas funcionam, mas não existe a loja do Jax, o Pescador. |
-| [#247](https://github.com/yoshtempest/game-development/issues/247) | Ematron habilities | Faltam a transformação SSJ e o Kaioken. |
-| [#289](https://github.com/yoshtempest/game-development/issues/289) | Neimito battle | Só a fase 1. Faltam molas, pedras flutuantes, pisão e a fase 2. |
-| [#298](https://github.com/yoshtempest/game-development/issues/298) | As irmãs planetárias seram duas npcs juntas na mesma batalha, Netali e Marquesa | Falta a luta da fusão Maria Maria: a fase 2 usa o ataque padrão. |
-| [#418](https://github.com/yoshtempest/game-development/issues/418) | Sistema de afinidade | Há afinidade, mas não os diálogos com escolha. |
-| [#444](https://github.com/yoshtempest/game-development/issues/444) | Mahoraga, boss super tank em shibuya, boss de evento, 1 vez por dai, o mahoraga aparece (de… | Evento, aviso e esferas prontos. Falta o Megumi, que vende a técnica do pet. |
 | [#445](https://github.com/yoshtempest/game-development/issues/445) | Doofus Rick anda pela bocaina e pode ser encontrado em qualquer lugar | Conversa e sala de portais prontas, mas ele fica só na entrada do Jomasio e os mundos levam direto ao chefe. |
 | [#454](https://github.com/yoshtempest/game-development/issues/454) | Caso o jogador esteja com o pet "rapariga" equipado, o npc gato falante possui uma interação… | Diálogos prontos, mas o Gato Falante não está em nenhuma cena. |
-| [#457](https://github.com/yoshtempest/game-development/issues/457) | Rick tóxico npc lendário | Faltam a missão das cápsulas e o pântano explorável. |
-| [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico | Faltam os 5 bichos, o laser do Morty e a expansão de domínio. |
-| [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades | Não encontrei a bolha explosiva. |
 | [#663](https://github.com/yoshtempest/game-development/issues/663) | Animações para personagens no modo explore | Faltam sprites de espera e a animação especial de cada personagem. |
 | [#664](https://github.com/yoshtempest/game-development/issues/664) | Melhorar desempenho do jogo pois está muito pesado em celulares, estudar abordagens para res… | Falta medir em celular real (`docs/melhorias/medir-no-celular.md`). |
 | [#668](https://github.com/yoshtempest/game-development/issues/668) | Plano de otimização para o modo online | Falta o rollback (`docs/melhorias/online.md`). |
@@ -66,5 +71,5 @@ As outras issues abertas não entraram: dependem de arte, de áudio ou de conte�
 Fecha só as da primeira tabela:
 
 ```bash
-for n in 40 41 67 70 71 74 136 146 182 301 477 542 669 693 868; do gh issue close $n; done
+for n in 40 41 67 70 71 74 136 146 182 301 477 542 669 693 868 56 73 79 83 138 144 247 289 298 417 418 444 457 458 521; do gh issue close $n; done
 ```
