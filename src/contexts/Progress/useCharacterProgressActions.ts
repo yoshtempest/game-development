@@ -13,6 +13,7 @@ import type {
 import { MAX_HUNGER } from "@/data/player/hunger";
 import { MAX_SLEEP } from "@/data/player/sleep";
 import { getXpBuffMultiplier } from "@/utils/buffs/xpBuff";
+import { purifyStats, refundStatPoints } from "@/gameRules/player/statPoints";
 import { DIFFICULTY_XP_MULTIPLIER } from "@/data/player/xp";
 
 import {
@@ -251,6 +252,20 @@ export function useCharacterProgressActions({
     [setProgress],
   );
 
+  const refundStats = useCallback(
+    (character: Character) => {
+      setProgress((prev) => patchCharacter(prev, character, refundStatPoints));
+    },
+    [setProgress],
+  );
+
+  const purify = useCallback(
+    (character: Character) => {
+      setProgress((prev) => patchCharacter(prev, character, purifyStats));
+    },
+    [setProgress],
+  );
+
   return useMemo(
     () => ({
       addXP,
@@ -258,6 +273,8 @@ export function useCharacterProgressActions({
       addCoins,
       addHyperCoins,
       addStat,
+      refundStats,
+      purify,
       incrementKills,
       reduceHunger,
       restoreHunger,
@@ -276,6 +293,8 @@ export function useCharacterProgressActions({
       addCoins,
       addHyperCoins,
       addStat,
+      refundStats,
+      purify,
       incrementKills,
       reduceHunger,
       restoreHunger,

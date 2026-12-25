@@ -1,0 +1,20 @@
+.lake {
+  position: absolute;
+  border: var(--size-3) solid #2f5a1c;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 35%, #c4ff6b, #63b81f 55%, #2f6b12);
+  pointer-events: none;
+}
+
+.clean {
+  border-color: #cfe9f5;
+  background: radial-gradient(ellipse at 40% 35%, #f2fdff, #7fdcff 50%, #2a94c9);
+  box-shadow: 0 0 24px #9fe8ffaa;
+  animation: lakeGlow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes lakeGlow {
+  to {
+    box-shadow: 0 0 42px #d8f8ff;
+  }
+}

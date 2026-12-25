@@ -210,7 +210,7 @@ export const NEW_PLACES: readonly NewPlace[] = [
   },
   {
     path: "/mundo/gabinete-do-evil-morty",
-    name: "Gabinete do Evil Morty",
+    name: "Gabinete da Cidadela",
     issues: [222],
     parent: "/mundo/rick-and-morty",
   },
@@ -219,6 +219,13 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Janela do Tempo",
     issues: [222],
     parent: "/mundo/rick-and-morty",
+  },
+  {
+    path: "/mundo/mente-do-gato",
+    name: "Mente do Gato",
+    issues: [222],
+    parent: "/mundo/rick-and-morty",
+    hasNoDoor: true,
   },
   {
     path: "/mundo/toxico",

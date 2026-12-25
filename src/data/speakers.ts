@@ -112,6 +112,7 @@ export const SPEAKERS = {
   rickToxico: { name: "Rick Tóxico", base: "/rickToxico", pose: "default" },
   mortyToxico: { name: "Morty Tóxico", base: "/mortyToxico", pose: "default" },
   evilMorty: { name: "Evil Morty", base: "/evilMorty", pose: "default" },
+  doofusJerry: { name: "Doofus Jerry", base: "/doofusJerry", pose: "default" },
   corvoPassado: { name: "Corvo do Passado", base: "/crows", pose: "default" },
   corvoFuturo: { name: "Corvo do Futuro", base: "/crows", pose: "default" },
   babidi: {

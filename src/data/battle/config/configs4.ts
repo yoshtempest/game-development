@@ -70,6 +70,16 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     background: sceneBackgrounds.PcRoomBattle,
     audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
   },
+  doofusJerry: {
+    npcType: "doofusJerry",
+    onVictory: ({ navigate, setFlag }) => {
+      setFlag("doofusJerry");
+      void navigate(-1);
+    },
+    victoryDescription: "Você derrotou o Doofus Jerry",
+    background: sceneBackgrounds.PcRoomBattle,
+    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+  },
   hungryFish: {
     npcType: "hungryFish",
     onVictory: ({ navigate }) => {

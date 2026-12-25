@@ -34,6 +34,8 @@ export const JESO_FOOD_KEY = "jeso_food_last_delivery";
 export const CHAR_UNLOCK_DATES_KEY = "char_unlock_dates";
 export const DIFFICULTY_KEY = "difficulty";
 export const VISITED_LOCATIONS_KEY = "visitedLocations";
+/** Lugares da Portal Gun: lugar → última rota dele. */
+export const VISITED_PLACES_KEY = "visited_places";
 export const SCENE_MEMORIES_KEY = "scene_memories_seen";
 /** Diálogos de NPC já ouvidos (ícone "!" vira "?"). */
 export const HEARD_DIALOGUES_KEY = "heard_npc_dialogues";

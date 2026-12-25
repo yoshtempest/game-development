@@ -58,6 +58,63 @@ export const babidiFreed = defineDialogue([
   ],
 ]);
 
+/** O Evil Morty já caiu, mas ninguém abriu a cela. */
+export const rickAsksOpenCell = defineDialogue([
+  ["rickQualquer", "Você derrubou o Evil Morty e esqueceu o *burp* Babidi preso no gabinete?"],
+  ["protagonista", "Tinha alguém preso lá?"],
+  ["rickQualquer", "Na cela do canto. A que tem grade. Vai lá abrir."],
+]);
+
+// ── Doofus Jerry no comando ──
+
+export const doofusJerryDialogue = defineDialogue([
+  ["doofusJerry", "Alto lá! Quem manda na Cidadela agora sou eu. O Doofus Jerry. Tem até crachá."],
+  ["protagonista", "O que aconteceu com o Evil Morty?"],
+  [
+    "doofusJerry",
+    "Você ganhou dele e foi embora. A cadeira ficou vazia, eu sentei. Foi assim que eu consegui todos os meus empregos.",
+  ],
+  ["protagonista", "E essa arma na sua mão?"],
+  [
+    "doofusJerry",
+    "Uma Portal Gun! Veio com a cadeira. Leva a qualquer lugar, e não, você não pode dar uma olhada.",
+  ],
+  ["protagonista", "Eu ia pedir com jeito. Agora vai ser sem."],
+]);
+
+export const doofusJerryRematch = defineDialogue([
+  ["doofusJerry", "Voltou pra devolver a arma? Não? Então volta pra perder. Desta vez eu treinei."],
+]);
+
+/** Quem está sem a arma (mochila cheia, ou perdida) recebe outra. */
+export const doofusJerryGivesGun = defineDialogue([
+  ["doofusJerry", "Você ganhou, eu sei, eu sei. Toma a Portal Gun. Eu só abri portal pro banheiro mesmo."],
+]);
+
+// ── Mente do Gato Falante ──
+
+export const catAsksMind = defineDialogue([
+  ["gatoFalante", "Miau. Cheguei por um portal e ninguém perguntou nada. Adoro este lugar."],
+  ["protagonista", "O que tem para ver por aqui?"],
+  [
+    "gatoFalante",
+    "Dois corvos numa janela, que eu respeito e não como. Um corredor que fede. E a minha cabeça, que é o melhor passeio.",
+  ],
+  ["protagonista", "A sua cabeça?"],
+  [
+    "gatoFalante",
+    "Já vi todos os mundos, e eles ainda estão passando aqui dentro. Quem entra sai com a mente zerada: todo ponto que você gastou volta para gastar de novo.",
+  ],
+]);
+
+export const catMindAgain = defineDialogue([
+  ["gatoFalante", "Arrependido de como distribuiu seus pontos? A minha cabeça continua aberta."],
+]);
+
+export const catMindChat = defineDialogue([
+  ["gatoFalante", "Pronto. Sua cabeça está arrumada. A minha, não. Cuidado com o novelo na saída."],
+]);
+
 // ── Os dois corvos ──
 
 export const crowsAskFeathers = defineDialogue([
@@ -92,15 +149,6 @@ export const crowsChat = defineDialogue([
 ]);
 
 // ── Moradores ──
-
-export const citadelCatDialogue = defineDialogue([
-  ["gatoFalante", "Miau. Cheguei por um portal e ninguém perguntou nada. Adoro este lugar."],
-  ["protagonista", "O que tem para ver por aqui?"],
-  [
-    "gatoFalante",
-    "Dois corvos numa janela, que eu respeito e não como. Um corredor que fede. E um gabinete onde só entra quem não pretende sair.",
-  ],
-]);
 
 export const mortyToxicoBefore = defineDialogue([
   ["mortyToxico", "A-ai, cara, não fala com ele! Ele é a parte ruim do Rick, e eu sou a parte medrosa do Morty!"],

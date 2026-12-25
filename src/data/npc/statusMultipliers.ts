@@ -53,6 +53,7 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
   /** Ataca de longe e enche a arena de arroz: não precisa da vida cheia. */
   deise: { damage: 0.8, physicalArmor: 1, magicalArmor: 1, hp: 0.6 },
   rickToxico: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
+  doofusJerry: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
   evilMorty: { damage: 1, physicalArmor: 1, magicalArmor: 1, hp: 1 },
   /**
    * Decisão para revisar: as Irmãs Planetárias lutam juntas, então cada uma

@@ -73,6 +73,7 @@ export const NPC_CATEGORY: Record<string, NpcCategory> = {
   theChaosCreator: "enemies",
   theFirstNightmare: "enemies",
   evilMorty: "enemies",
+  doofusJerry: "enemies",
   theDevourerOfWorlds: "enemies",
   rickPrime: "enemies",
   doofusRick: "ally",

@@ -166,6 +166,12 @@ export const HISTORY_QUESTS = createQuests({
     1000,
     3,
   ),
+  cat_mind: historyQuest(
+    "Dentro da cabeça do gato",
+    npcPath("/talkingCat/default.webp"),
+    "Entre na mente do Gato Falante, na praça da Cidadela",
+    800,
+  ),
   cancel_baal_invocation: historyQuest(
     "Impeça a invocação de Baal",
     npcPath("/brothers/default.webp"),

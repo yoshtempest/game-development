@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useFlags } from "@/contexts/FlagContext";
+import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
 
@@ -12,12 +13,16 @@ import { NewPlaceScene } from "../NewPlaceScene";
 import { createNpc } from "@/scenes/shared/factories";
 import {
   babidiFreed,
+  doofusJerryDialogue,
+  doofusJerryGivesGun,
+  doofusJerryRematch,
   evilMortyDialogue,
   evilMortyRematch,
 } from "@/data/dialogues/citadel";
 import { QUESTS } from "@/data/quests";
 import {
   BABIDI_CELL,
+  DOOFUS_JERRY_BATTLE_ROUTE,
   EVIL_MORTY_BATTLE_ROUTE,
   RESCUE_QUEST,
 } from "@/data/scene/citadel";
@@ -28,36 +33,86 @@ type Props = {
   place: NewPlace;
 };
 
-const EVIL_MORTY_NAME = { evilMorty: "Evil Morty" };
-const WITH_BABIDI = { ...EVIL_MORTY_NAME, babidi: "Babidi" };
+const PORTAL_GUN = "portalGun";
 
-/** Gabinete do Evil Morty: vencê-lo abre a cela e desbloqueia o Babidi. */
+/**
+ * Gabinete de quem manda na Cidadela. Vencer o Evil Morty abre a cela do
+ * Babidi; na visita seguinte a cadeira é do Doofus Jerry, que perde a Portal
+ * Gun junto com a luta.
+ */
 export function EvilMortyOfficePlace({ place }: Props) {
   const { hasFlag, setFlag } = useFlags();
   const { quests, addQuest, updateProgress } = useQuests();
+  const { hasItem, addItem } = useInventory();
   const { navigateWithFade } = useTransitionCtx();
   const [popup, setPopup] = useState<string | null>(null);
-  const [isAsking, setIsAsking] = useState(false);
+  const [rematchRoute, setRematchRoute] = useState<string | null>(null);
   const feather = useCrowFeather(place.path, setPopup);
 
   const isBeaten = hasFlag("evilMorty");
+  const isJerryRuling = isBeaten && hasFlag("doofusJerryRules");
+  const isJerryBeaten = hasFlag("doofusJerry");
+  const gotGun = hasFlag("got_portal_gun");
+  const hasGun = hasItem(PORTAL_GUN);
   const quest = quests.find(({ id }) => id === RESCUE_QUEST);
   const hasQuest = quest !== undefined;
   const isFreed = quest?.completed === true;
 
+  // A luta devolve o jogador para cá. Mochila cheia não perde a arma: ela
+  // espera a próxima visita ou a conversa com o Jerry.
+  // Um instante depois: com a página aberta já aqui, o carregamento do save
+  // repõe a mochila e apagaria a arma recém-entregue.
+  useEffect(() => {
+    if (!isJerryBeaten || gotGun) return;
+    const id = setTimeout(() => {
+      if (hasGun || addItem({ id: PORTAL_GUN })) {
+        setFlag("got_portal_gun");
+        setPopup(
+          "Doofus Jerry largou a Portal Gun! Use pela mochila para viajar aos lugares em que você já esteve.",
+        );
+      } else {
+        setPopup("Sua mochila está cheia. Abra espaço e fale com o Doofus Jerry.");
+      }
+    }, 300);
+    return () => clearTimeout(id);
+  }, [isJerryBeaten, gotGun, hasGun, addItem, setFlag]);
+
   const npcs = useMemo(
     () => [
-      createNpc(npcPath("/evilMorty/default.webp"), 8, 7, {
-        id: "evilMorty",
-        interaction: (dialogueSystem) => {
-          if (isBeaten)
-            dialogueSystem.start(evilMortyRematch, () => setIsAsking(true));
-          else
-            dialogueSystem.start(evilMortyDialogue, () =>
-              navigateWithFade(EVIL_MORTY_BATTLE_ROUTE),
-            );
-        },
-      }),
+      // Os dois sentam no mesmo tile: trocar um pelo outro não muda o mapa.
+      isJerryRuling
+        ? createNpc(npcPath("/doofusJerry/default.webp"), 8, 7, {
+            id: "doofusJerry",
+            interaction: (dialogueSystem) => {
+              if (!isJerryBeaten)
+                dialogueSystem.start(doofusJerryDialogue, () =>
+                  navigateWithFade(DOOFUS_JERRY_BATTLE_ROUTE),
+                );
+              else if (!hasGun)
+                dialogueSystem.start(doofusJerryGivesGun, () => {
+                  if (addItem({ id: PORTAL_GUN }, { showToast: true }))
+                    setFlag("got_portal_gun");
+                  else setPopup("Sua mochila está cheia.");
+                });
+              else
+                dialogueSystem.start(doofusJerryRematch, () =>
+                  setRematchRoute(DOOFUS_JERRY_BATTLE_ROUTE),
+                );
+            },
+          })
+        : createNpc(npcPath("/evilMorty/default.webp"), 8, 7, {
+            id: "evilMorty",
+            interaction: (dialogueSystem) => {
+              if (isBeaten)
+                dialogueSystem.start(evilMortyRematch, () =>
+                  setRematchRoute(EVIL_MORTY_BATTLE_ROUTE),
+                );
+              else
+                dialogueSystem.start(evilMortyDialogue, () =>
+                  navigateWithFade(EVIL_MORTY_BATTLE_ROUTE),
+                );
+            },
+          }),
       createNpc(
         playerPath("/babidi/movement/down.webp"),
         BABIDI_CELL.x,
@@ -86,6 +141,10 @@ export function EvilMortyOfficePlace({ place }: Props) {
     ],
     [
       isBeaten,
+      isJerryRuling,
+      isJerryBeaten,
+      hasGun,
+      addItem,
       isFreed,
       hasQuest,
       addQuest,
@@ -99,7 +158,11 @@ export function EvilMortyOfficePlace({ place }: Props) {
     <NewPlaceScene
       place={place}
       npcs={npcs}
-      npcNames={isFreed ? EVIL_MORTY_NAME : WITH_BABIDI}
+      npcNames={{
+        evilMorty: "Evil Morty",
+        doofusJerry: "Doofus Jerry",
+        babidi: isFreed ? undefined : "Babidi",
+      }}
       interactions={feather.interactions}
       interactionLabels={feather.interactionLabels}
       popup={popup}
@@ -111,13 +174,13 @@ export function EvilMortyOfficePlace({ place }: Props) {
         </>
       )}
     >
-      {isAsking && (
+      {rematchRoute && (
         <ChoiceBox
-          prompt="Lutar com o Evil Morty de novo?"
+          prompt="Lutar de novo?"
           options={["Lutar", "Agora não"]}
           onSelect={(index) => {
-            setIsAsking(false);
-            if (index === 0) navigateWithFade(EVIL_MORTY_BATTLE_ROUTE);
+            setRematchRoute(null);
+            if (index === 0) navigateWithFade(rematchRoute);
           }}
         />
       )}

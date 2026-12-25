@@ -58,6 +58,7 @@ const NPC_DISPLAY_NAMES: Record<NpcType, string> = {
   ouroboros: "Ouroboros",
   rickToxico: "Rick Tóxico",
   evilMorty: "Evil Morty",
+  doofusJerry: "Doofus Jerry",
   rickPrime: "Rick Prime",
   mahoraga: "Mahoraga, o General Divino",
 };

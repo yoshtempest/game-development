@@ -103,6 +103,7 @@ export const NPC_TYPINGS = {
   theChaosCreator: ["Darkus"],
   theFirstNightmare: ["Draco", "Umbra"],
   theDevourerOfWorlds: ["Draco", "Darkus"],
+  doofusJerry: ["Normalis", "Psychicus"],
   evilMorty: ["Psychicus", "Metallum"],
 
   /* Pets (sem NPC de batalha próprio) */

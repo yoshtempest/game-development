@@ -15,6 +15,10 @@ export type CharacterProgressContextType = {
     character: Character,
     stat: keyof Omit<CharacterStats, "points">,
   ) => void;
+  /** Devolve todos os pontos de status gastos. */
+  refundStats: (character: Character) => void;
+  /** Bônus do lago do Pântano Tóxico, uma vez por personagem. */
+  purify: (character: Character) => void;
   incrementKills: (character: Character) => void;
   reduceHunger: (character: Character, amount: number) => void;
   restoreHunger: (character: Character, amount: number) => void;

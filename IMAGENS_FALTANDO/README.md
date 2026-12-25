@@ -43,6 +43,7 @@ A arte que o jogo ainda precisa, um arquivo por personagem ou NPC. O agente não
 | Denis | [denis.md](npcs/denis.md) | 14 |
 | Rei Dragão | [dragonKing.md](npcs/dragonKing.md) | 8 |
 | Boneco de Treino | [dummy.md](npcs/dummy.md) | 2 |
+| Doofus Jerry | [doofusJerry.md](npcs/doofusJerry.md) | 9 |
 | Cachorro de Natsuki | [duque.md](npcs/duque.md) | 13 |
 | Crocodilo de Elite | [elitCrocodile.md](npcs/elitCrocodile.md) | 6 |
 | Encantador | [encantador.md](npcs/encantador.md) | 1 |

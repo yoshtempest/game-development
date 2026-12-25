@@ -15,9 +15,11 @@ import { CapsuleHallPlace } from "./places/CapsuleHall";
 import { RickWorldPlace } from "./places/RickWorld";
 import { ToxicWorldPlace } from "./places/ToxicWorld";
 import { EvilMortyOfficePlace } from "./places/EvilMortyOffice";
+import { CatMindPlace } from "./places/CatMind";
 import { TimeWindowPlace } from "./places/TimeWindow";
 import { WorldPlace } from "./places/World";
 import {
+  CAT_MIND_ROUTE,
   EVIL_MORTY_OFFICE_ROUTE,
   TIME_WINDOW_ROUTE,
 } from "@/data/scene/citadel";
@@ -42,6 +44,7 @@ const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
   [TOXIC_WORLD_ROUTE]: ToxicWorldPlace,
   [EVIL_MORTY_OFFICE_ROUTE]: EvilMortyOfficePlace,
   [TIME_WINDOW_ROUTE]: TimeWindowPlace,
+  [CAT_MIND_ROUTE]: CatMindPlace,
   "/bocaina/masmorra": DungeonPlace,
   "/bocaina/dojo": DojoPlace,
   "/bocaina": BocainaPlace,

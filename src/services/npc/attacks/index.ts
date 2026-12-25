@@ -58,6 +58,7 @@ import { VandinhaFragmentAttack } from "./vandinhaFragment";
 import { YangKaiAttack } from "./yangKai";
 import { OuroborosAttack } from "./ouroboros";
 import { OtherSelfAttack } from "./otherSelf";
+import { DoofusJerryAttack } from "./doofusJerry";
 import { RickToxicoAttack } from "./rickToxico";
 import { EvilMortyAttack } from "./evilMorty";
 
@@ -155,6 +156,7 @@ export const npcAttacks = {
   ouroboros: new OuroborosAttack("ouroboros"),
   rickToxico: new RickToxicoAttack(),
   evilMorty: new EvilMortyAttack(),
+  doofusJerry: new DoofusJerryAttack("doofusJerry"),
 
   /* Conselho dos vilões */
   rickPrime: new RickPrimeAttack("rickPrime"),

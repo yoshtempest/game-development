@@ -4,12 +4,15 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
+import { SummonedPortal } from "@/components/Game/Scenes/SummonedPortal";
+import { usePortalGun } from "@/hooks/scene/portalGun/usePortalGun";
 import { ExploreScene } from "@/components/Game/Scenes/Explore";
 import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { useExitTile } from "@/hooks/scene/useExitTile";
 import { useQuestWaypoints } from "@/hooks/quest/useQuestWaypoints";
 import { canStepTo } from "@/gameRules/movement/levels";
 import { findInteraction } from "./findInteraction";
+import { PortalGunMenu } from "./PortalGunMenu";
 import { SceneBaseOverlays } from "./SceneBaseOverlays";
 import { useSceneEventRunner } from "./useSceneEventRunner";
 import type { SceneBaseProps } from "./types";
@@ -70,6 +73,9 @@ export function SceneBase({
     setMode("explore");
   }, [closeNavbar, setMode]);
 
+  const portalGun = usePortalGun(scene);
+  const { portal } = portalGun;
+
   const runSceneEvents = useSceneEventRunner();
 
   if (!scene) {
@@ -98,8 +104,20 @@ export function SceneBase({
           tileDialogues={tileDialogues}
           npcOverlays={npcOverlays}
           cameraTargetOverride={cameraTargetOverride}
-          renderWorld={renderWorld}
-          portalCutscene={portalCutscene}
+          renderWorld={(tileSize) => (
+            <>
+              {renderWorld?.(tileSize)}
+              {portal && (
+                <SummonedPortal
+                  key={`${portal.x},${portal.y},${portal.route}`}
+                  x={portal.x}
+                  y={portal.y}
+                  tileSize={tileSize}
+                />
+              )}
+            </>
+          )}
+          portalCutscene={portalCutscene ?? portalGun.phase}
           cutscene={scene.cutscene}
           onFinish={() => runSceneEvents(scene, onFinishExtra)}
           onInteract={(_, x, y) => {
@@ -129,6 +147,14 @@ export function SceneBase({
         currentRoute={currentRoute}
         showMiniMap={hasItem("jorjao_map") && !scene.hideMiniMap}
       />
+
+      {portalGun.isAiming && (
+        <PortalGunMenu
+          currentRoute={currentRoute}
+          onSelect={portalGun.openPortal}
+          onClose={portalGun.close}
+        />
+      )}
 
       {popup && <div className="SceneOverlay">{children}</div>}
     </div>

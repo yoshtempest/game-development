@@ -19,6 +19,7 @@ export type ItemServicePorts = {
   getSleep: (character: CharacterId) => number;
   restoreSleep: (character: CharacterId, amount: number) => void;
   removeItem: (id: ItemId) => void;
+  aimPortalGun: () => void;
   playSFX?: (src: string, volume?: number) => void;
 };
 
@@ -55,6 +56,12 @@ export class ItemService {
         return () => {
           this.ports.playSFX?.(action.sfxSrc, 0.6);
           this.ports.setMode("map");
+        };
+
+      case "portalGun":
+        return () => {
+          this.ports.closeNavbar();
+          this.ports.aimPortalGun();
         };
 
       case "xpPotion": {

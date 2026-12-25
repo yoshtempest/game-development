@@ -81,6 +81,7 @@ export function normalizeProgress(data: unknown): CharactersProgress {
         luck: normalizeNum(savedChar?.stats?.luck, 1),
         points: normalizeNum(savedChar?.stats?.points, 0),
       },
+      statBonus: normalizeNum(savedChar?.statBonus, 0),
       battleHP:
         typeof savedChar?.battleHP === "number" ? savedChar.battleHP : null,
       battleMana:

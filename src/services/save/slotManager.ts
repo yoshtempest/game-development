@@ -150,6 +150,7 @@ export const GAME_STATE_KEYS = [
   "difficulty",
   "replays",
   "visitedLocations",
+  "visited_places",
   "scene_memories_seen",
   "heard_npc_dialogues",
   "tombstones",

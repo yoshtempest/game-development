@@ -20,6 +20,8 @@ export type CharacterProgress = {
   coins: number;
   hyperCoins: number;
   stats: CharacterStats;
+  /** Quanto a purificação somou a cada status; não conta como ponto gasto. */
+  statBonus?: number;
   battleHP?: number | null;
   battleMana?: number | null;
 };

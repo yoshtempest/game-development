@@ -25,7 +25,8 @@ export type ShopEntry = {
 type Props = {
   title: string;
   subtitle: string;
-  coins: number;
+  /** Ausente = a lista não mexe em dinheiro. */
+  coins?: number;
   entries: readonly ShopEntry[];
   actionLabel: string;
   emptyText: string;
@@ -53,6 +54,8 @@ export function ShopPanel({
 
   // Vender a última unidade encurta a lista com o cursor no fim.
   const index = Math.min(cursor, Math.max(0, entries.length - 1));
+
+  const hasImages = entries.some(({ image }) => image);
 
   function move(step: number) {
     if (entries.length === 0) return true;
@@ -102,10 +105,12 @@ export function ShopPanel({
             <h2 className={styles.title}>{title}</h2>
             <p className={styles.subtitle}>{subtitle}</p>
           </div>
-          <span className={styles.coins}>
-            <img src={coinPath("kwanzas.webp")} alt="Kwanzas" />
-            {formatCompactNumber(coins)}
-          </span>
+          {coins !== undefined && (
+            <span className={styles.coins}>
+              <img src={coinPath("kwanzas.webp")} alt="Kwanzas" />
+              {formatCompactNumber(coins)}
+            </span>
+          )}
           <button
             type="button"
             className={styles.close}
@@ -126,11 +131,13 @@ export function ShopPanel({
                 className={`${styles.entry} ${i === index ? styles.entrySelected : ""}`}
                 onPointerDown={() => setCursor(i)}
               >
-                <span className={styles.icon}>
-                  {entry.image && (
-                    <img src={entry.image} alt="" onError={hideBrokenImage} />
-                  )}
-                </span>
+                {hasImages && (
+                  <span className={styles.icon}>
+                    {entry.image && (
+                      <img src={entry.image} alt="" onError={hideBrokenImage} />
+                    )}
+                  </span>
+                )}
                 <span className={styles.info}>
                   <span className={styles.name}>
                     {entry.name}

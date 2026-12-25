@@ -5,6 +5,11 @@
 export const EVIL_MORTY_OFFICE_ROUTE = "/mundo/gabinete-do-evil-morty";
 export const TIME_WINDOW_ROUTE = "/mundo/janela-do-tempo";
 export const EVIL_MORTY_BATTLE_ROUTE = "/battle/evilmorty";
+export const DOOFUS_JERRY_BATTLE_ROUTE = "/battle/doofusjerry";
+
+/** Só se entra pela conversa com o Gato Falante. */
+export const CAT_MIND_ROUTE = "/mundo/mente-do-gato";
+export const CAT_MIND_QUEST = "cat_mind";
 
 export const RESCUE_QUEST = "save_babidi";
 

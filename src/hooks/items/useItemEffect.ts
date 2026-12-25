@@ -3,6 +3,7 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
+import { setPortalGunAiming } from "@/utils/portalGun";
 import { ItemService } from "@/services/items/itemService";
 
 type Props = {
@@ -33,6 +34,7 @@ export function useItemEffect({ playSFX }: Props) {
       getSleep: (character) => progress[character].sleep,
       restoreSleep,
       removeItem,
+      aimPortalGun: () => setPortalGunAiming(true),
       playSFX,
     });
 

@@ -4,12 +4,15 @@ import { Navigate } from "react-router";
 import { useFlags } from "@/contexts/FlagContext";
 import { useQuests } from "@/contexts/Navbar/QuestContext";
 import { usePlayer } from "@/contexts/PlayerContext";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
 
 import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
+import { ToxicLake } from "@/components/Game/Scenes/NewPlace/ToxicLake";
 import swampStyles from "@/components/Game/Scenes/NewPlace/ToxicSwamp/styles.module.css";
 
 import { NewPlaceScene } from "../NewPlaceScene";
+import { PURIFICATION_BONUS } from "@/gameRules/player/statPoints";
 import { createNpc } from "@/scenes/shared/factories";
 import {
   mortyToxicoAfter,
@@ -22,6 +25,7 @@ import {
   CAPSULE_HALL_ROUTE,
   CAPSULE_QUEST,
   RICK_TOXICO_BATTLE_ROUTE,
+  TOXIC_LAKE,
 } from "@/data/scene/toxicWorld";
 import { npcPath } from "@/utils/paths";
 import type { SceneNPCData } from "@/utils/types/maps/exploreScene";
@@ -41,6 +45,7 @@ export function ToxicWorldPlace({ place }: Props) {
   const { player } = usePlayer();
   const { hasFlag } = useFlags();
   const { quests, updateProgress } = useQuests();
+  const { progress, purify } = useCharacterProgress();
   const { navigateWithFade } = useTransitionCtx();
   const isDefeated = hasFlag("rickToxico");
   const [popup, setPopup] = useState<string | null>(() =>
@@ -48,6 +53,23 @@ export function ToxicWorldPlace({ place }: Props) {
   );
 
   const [isAsking, setIsAsking] = useState(false);
+  const [isAtLake, setIsAtLake] = useState(false);
+  const isPurified = Boolean(progress[player.character].statBonus);
+
+  const { interactions, interactionLabels } = useMemo(() => {
+    const touchLake = () => {
+      if (!isDefeated) setPopup("O lago ferve de veneno. Enquanto o Rick Tóxico mandar aqui, não dá para entrar.");
+      else if (isPurified) setPopup("A água limpa reflete você. O lago já te deu tudo o que tinha.");
+      else setIsAtLake(true);
+    };
+    const keys = TOXIC_LAKE.map(({ x, y }) => `${x},${y}`);
+    return {
+      interactions: Object.fromEntries(keys.map((key) => [key, touchLake])),
+      interactionLabels: Object.fromEntries(
+        keys.map((key) => [key, "[L] Tocar no lago"]),
+      ),
+    };
+  }, [isDefeated, isPurified]);
 
   const quest = quests.find(({ id }) => id === CAPSULE_QUEST);
   const isQuestOpen = quest !== undefined && !quest.completed;
@@ -89,10 +111,28 @@ export function ToxicWorldPlace({ place }: Props) {
       place={place}
       npcs={npcs}
       npcNames={NAMES}
+      solids={TOXIC_LAKE}
+      interactions={interactions}
+      interactionLabels={interactionLabels}
+      renderWorld={(tileSize) => (
+        <ToxicLake tileSize={tileSize} isClean={isDefeated} />
+      )}
       className={swampStyles.swamp}
       popup={popup}
       setPopup={setPopup}
     >
+      {isAtLake && (
+        <ChoiceBox
+          prompt="Sem o Rick Tóxico, a água do lago ficou limpa. Entrar e se purificar?"
+          options={["Purificar-se", "Agora não"]}
+          onSelect={(index) => {
+            setIsAtLake(false);
+            if (index !== 0) return;
+            purify(player.character);
+            setPopup(`A toxicidade foi embora. +${PURIFICATION_BONUS} em todos os status!`);
+          }}
+        />
+      )}
       {isAsking && (
         <ChoiceBox
           prompt="Esperar o Rick Tóxico se refazer e lutar de novo?"

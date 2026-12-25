@@ -16,7 +16,7 @@ O que não é de personagem nem de NPC. Caminhos relativos a `public/`.
 
 ## Cenários dos lugares novos
 
-36 lugares pedidos em issues que já têm página e URL, com fundo branco e sem paredes. Formato dos cenários atuais: 1536 × 1024. Quando a imagem existir, registre o caminho em `src/data/scene/background.ts` e preencha `background` do lugar em `src/data/scene/newPlaces.ts`.
+37 lugares pedidos em issues que já têm página e URL, com fundo branco e sem paredes. Formato dos cenários atuais: 1536 × 1024. Quando a imagem existir, registre o caminho em `src/data/scene/background.ts` e preencha `background` do lugar em `src/data/scene/newPlaces.ts`.
 
 | Lugar | URL | Issue |
 |---|---|---|
@@ -50,7 +50,8 @@ O que não é de personagem nem de NPC. Caminhos relativos a `public/`.
 | Jibaro | `/#/mundo/jibaro` | #221, #327 |
 | Cidadela | `/#/mundo/rick-and-morty` | #221, #222 |
 | Corredor das Cápsulas | `/#/mundo/capsulas` | #457 |
-| Gabinete do Evil Morty | `/#/mundo/gabinete-do-evil-morty` | #222 |
+| Gabinete da Cidadela | `/#/mundo/gabinete-do-evil-morty` | #222 |
+| Mente do Gato | `/#/mundo/mente-do-gato` | #222 |
 | Janela do Tempo | `/#/mundo/janela-do-tempo` | #222 |
 | Pântano Tóxico | `/#/mundo/toxico` | #457 |
 | Dracula | `/#/mundo/dracula` | #445 |
@@ -64,6 +65,7 @@ Quadrados, ~256 × 256, fundo transparente.
 - [ ] `/assets/items/alchemy_flask.webp`
 - [ ] `/assets/items/manaPotion/great.webp`
 - [ ] `/assets/items/manaPotion/small.webp`
+- [ ] `/assets/items/portalGun.webp`
 - [ ] `/assets/items/prof_mat_bodyBuilder.webp`
 - [ ] `/assets/items/prof_mat_butcher.webp`
 - [ ] `/assets/items/prof_mat_farmer.webp`

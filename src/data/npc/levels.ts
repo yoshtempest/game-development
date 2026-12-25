@@ -17,6 +17,8 @@ export const NPC_LEVELS: Partial<Record<NpcType, number>> = {
   neimito: 13,
   planetarySisters: 14,
   evilMorty: 60,
+  // Vem depois do Evil Morty, já de Portal Gun na mão.
+  doofusJerry: 65,
   netali: 14,
   // Sem entrada a luta caía no nível 1, mesmo contra um lendário.
   maurao: 15,

@@ -78,6 +78,7 @@ export function rollEncounter() {
 export type ItemAction =
   | { kind: "encounter"; sfxSrc: string }
   | { kind: "openMap"; sfxSrc: string }
+  | { kind: "portalGun" }
   | { kind: "xpPotion"; sfxSrc: string }
   | { kind: "food"; restore: number; sfxSrc: string }
   | { kind: "energetic"; hunger: number; sleep: number; sfxSrc: string };
@@ -97,6 +98,7 @@ const SFX = {
 export const ITEM_ACTIONS: Partial<Record<ItemId, ItemAction>> = {
   good_powder: { kind: "encounter", sfxSrc: SFX.encounter },
   jorjao_map: { kind: "openMap", sfxSrc: SFX.openMap },
+  portalGun: { kind: "portalGun" },
 
   ...Object.fromEntries(
     Object.keys(POTION_CONFIG).map((id) => [

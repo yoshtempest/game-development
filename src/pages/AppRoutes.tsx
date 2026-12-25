@@ -187,6 +187,7 @@ export function AppRoutes() {
             <Route path="battle/truevandinha" element={<BattlePage />} />
             <Route path="battle/ricktoxico" element={<BattlePage />} />
             <Route path="battle/evilmorty" element={<BattlePage />} />
+            <Route path="battle/doofusjerry" element={<BattlePage />} />
             <Route path="battle/baal" element={<BattlePage />} />
             <Route path="battle/mahoraga" element={<BattlePage />} />
             <Route path="battle/jhowsimar" element={<BattlePage />} />

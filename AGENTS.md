@@ -401,6 +401,12 @@ lugar de `NEW_PLACES`. Mundo novo = entrada nas duas tabelas + chefe em
 história própria ganha componente em `PLACE_CONTENT`, como a Cidadela
 (`RickWorld`, `EvilMortyOffice`, `TimeWindow`, `data/scene/citadel.ts`).
 
+## Portal Gun
+
+`TRAVEL_PLACES` (`data/scene/travelPlaces.ts`) lista os destinos: lugar de
+`NEW_PLACES` entra sozinho, cena da escola entra por `SCENE_MAP`. `useTravelLog`
+anota a visita e `usePortalGun` (no `SceneBase`) abre o portal em qualquer cena.
+
 ## Destaque da batalha (highlight)
 
 O destaque redesenha a cena real: a cada quadro gravado, `useSceneShots` guarda

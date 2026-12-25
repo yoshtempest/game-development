@@ -79,6 +79,7 @@ export const NPC_CLASSES = {
   theMasterPiece: "legendary",
   theChaosCreator: "legendary",
   theFirstNightmare: "legendary",
+  doofusJerry: "legendary" /* assume a Cidadela depois do Evil Morty */,
   evilMorty: "supreme" /* 3 fases: entediado, sério, irritado */,
 
   /* Conselho dos vilões */

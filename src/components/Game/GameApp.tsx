@@ -33,6 +33,7 @@ import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressConte
 import { useHungerTimer } from "@/hooks/hunger/useHungerTimer";
 import { useSleepTimer } from "@/hooks/sleep/useSleepTimer";
 import { useRegenTimer } from "@/hooks/player/useRegenTimer";
+import { useTravelLog } from "@/hooks/scene/useTravelLog";
 import { useExploreLocation } from "@/hooks/scene/useExploreLocation";
 import { CombatTutorialProvider } from "@/contexts/Battle/CombatTutorialContext";
 import { SocialOverlay } from "@/components/Game/Social/SocialOverlay";
@@ -78,6 +79,7 @@ export function GameApp() {
   useSleepTimer();
   useRegenTimer();
   useExploreLocation();
+  useTravelLog(location.pathname);
 
   // Presença para friendlist (servidor opcional).
   const maxLevel = Math.max(0, ...Object.values(progress).map((p) => p?.level ?? 0));
