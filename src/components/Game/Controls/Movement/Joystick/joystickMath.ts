@@ -40,11 +40,20 @@ const HALF_SECTOR_DEG = 22.5;
 /** Folga para sair de uma direção já ativa: o dedo tremendo na borda não alterna. */
 const HYSTERESIS_DEG = 6;
 
+/** Guarda vertical: quanto do curso e que ângulo pular/agachar exigem. */
+const GUARD_TILT_RATIO = 0.6;
+const GUARD_ANGLE_DEG = 35;
+
 type DirOptions = {
   /** Distância do centro (px) abaixo da qual nada responde. */
   deadzone: number;
   /** Direções ativas agora, para a folga de saída. */
   active?: ReadonlySet<JoystickDir>;
+  /**
+   * Curso total (px) quando a vertical precisa de um gesto decidido. Na batalha
+   * cima pula e baixo agacha, e andar com o polegar torto disparava os dois.
+   */
+  verticalGuardRadius?: number;
 };
 
 /**
@@ -54,10 +63,11 @@ type DirOptions = {
 export function getDirsFromOffset(
   x: number,
   y: number,
-  { deadzone, active }: DirOptions,
+  { deadzone, active, verticalGuardRadius }: DirOptions,
 ): Set<JoystickDir> {
   const next = new Set<JoystickDir>();
-  if (Math.hypot(x, y) <= deadzone) return next;
+  const distance = Math.hypot(x, y);
+  if (distance <= deadzone) return next;
 
   const vertical: JoystickDir = y < 0 ? "up" : "down";
   const horizontal: JoystickDir = x < 0 ? "left" : "right";
@@ -66,7 +76,14 @@ export function getDirsFromOffset(
   /** 0° = totalmente na horizontal; 90° = totalmente na vertical. */
   const angle = (Math.atan2(Math.abs(y), Math.abs(x)) * 180) / Math.PI;
 
-  if (angle >= HALF_SECTOR_DEG - slack(vertical)) next.add(vertical);
+  const isGuarded = verticalGuardRadius !== undefined;
+  const minAngle = isGuarded ? GUARD_ANGLE_DEG : HALF_SECTOR_DEG;
+  const isTiltedEnough =
+    !isGuarded ||
+    active?.has(vertical) ||
+    distance >= verticalGuardRadius * GUARD_TILT_RATIO;
+
+  if (isTiltedEnough && angle >= minAngle - slack(vertical)) next.add(vertical);
   if (angle <= 90 - HALF_SECTOR_DEG + slack(horizontal)) next.add(horizontal);
   return next;
 }

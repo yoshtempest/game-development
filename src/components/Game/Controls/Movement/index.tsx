@@ -50,6 +50,7 @@ export function Movement() {
               pressed={pressed}
               onPressDir={press}
               onReleaseDir={release}
+              guardVertical={player.mode === "battle"}
             />
           ) : (
             <ButtonsMovement

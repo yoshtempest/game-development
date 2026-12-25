@@ -18,6 +18,8 @@ type Props = {
   pressed: Set<string>;
   onPressDir?: (dir: Dir) => void;
   onReleaseDir?: (dir: Dir) => void;
+  /** Batalha: exige mais inclinação para pular e agachar do que para andar. */
+  guardVertical?: boolean;
 };
 
 export function JoystickMovement({
@@ -25,6 +27,7 @@ export function JoystickMovement({
   pressed,
   onPressDir,
   onReleaseDir,
+  guardVertical = false,
 }: Props) {
   const { highlightedControl } = useCombatTutorial();
   const activeDir = useRef<Set<Dir>>(new Set());
@@ -108,6 +111,7 @@ export function JoystickMovement({
     const newDir = getDirsFromOffset(clamped.x, clamped.y, {
       deadzone: maxRadius * JOYSTICK_DEADZONE_RATIO,
       active: activeDir.current,
+      verticalGuardRadius: guardVertical ? maxRadius : undefined,
     });
 
     activeDir.current.forEach((dir) => {

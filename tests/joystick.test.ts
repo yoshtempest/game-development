@@ -56,3 +56,12 @@ test("tremer na borda de uma direção não a solta", () => {
   assert.deepEqual(dirsAt(20), ["right"]);
   assert.deepEqual(dirsAt(20, new Set(["right", "down"])), ["down", "right"]);
 });
+
+test("na batalha, andar torto não pula e meio curso não agacha", () => {
+  const guard = { deadzone: 5, verticalGuardRadius: 20 };
+  // 27° acima da horizontal: fora da batalha seria diagonal.
+  assert.deepEqual([...getDirsFromOffset(18, -9, guard)], ["right"]);
+  assert.equal(getDirsFromOffset(0, 10, guard).size, 0);
+  assert.deepEqual([...getDirsFromOffset(0, 14, guard)], ["down"]);
+  assert.deepEqual([...getDirsFromOffset(14, -14, guard)], ["up", "right"]);
+});
