@@ -153,6 +153,19 @@ export const HISTORY_QUESTS = createQuests({
     "Com o Babidi, desentupa a cápsula verde no corredor das cápsulas",
     1500,
   ),
+  save_babidi: historyQuest(
+    "Resgate na Cidadela",
+    playerPath("/babidi/expressions/default.webp"),
+    "Vença o Evil Morty e abra a cela do Babidi no gabinete",
+    1500,
+  ),
+  crow_feathers: historyQuest(
+    "Entre o passado e o futuro",
+    npcPath("/crows/default.webp"),
+    "Ache as três penas dos corvos da Cidadela e volte à Janela do Tempo",
+    1000,
+    3,
+  ),
   cancel_baal_invocation: historyQuest(
     "Impeça a invocação de Baal",
     npcPath("/brothers/default.webp"),

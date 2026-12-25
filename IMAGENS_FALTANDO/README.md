@@ -73,6 +73,7 @@ A arte que o jogo ainda precisa, um arquivo por personagem ou NPC. O agente não
 | Maurão | [maurao.md](npcs/maurao.md) | 4 |
 | Megumi | [megumi.md](npcs/megumi.md) | 1 |
 | Moby Dick | [mobyDick.md](npcs/mobyDick.md) | 6 |
+| Morty Tóxico | [mortyToxico.md](npcs/mortyToxico.md) | 1 |
 | Muriçoca Soca Soca | [mosquito.md](npcs/mosquito.md) | 7 |
 | Muy Macho | [muyMacho.md](npcs/muyMacho.md) | 7 |
 | Necromante | [necromancer.md](npcs/necromancer.md) | 5 |

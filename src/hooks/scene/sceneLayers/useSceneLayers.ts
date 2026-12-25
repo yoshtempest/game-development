@@ -42,7 +42,7 @@ export function useSceneLayers({
 
     if (!canStepTo(player.height, heightMap, x, y)) return null;
 
-    const npc = npcs.find((n) => isNpcInFront(player, n));
+    const npc = npcs.find((n) => !n.hidden && isNpcInFront(player, n));
     if (npc) return INTERACTION_LABELS.TALK;
 
     const hasInteractionKey = interactionKeys?.some((key) => {

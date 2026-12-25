@@ -24,13 +24,8 @@ export function Characters() {
   const listRef = useRef<HTMLDivElement>(null);
 
   const selectableCharacters = useMemo(
-    () =>
-      getSelectableCharacters({
-        samurionUnlocked: hasFlag("samurionUnlocked"),
-        yvelUnlocked: hasFlag("yvelUnlocked"),
-        srGuaxinimUnlocked: hasFlag("srGuaxinimUnlocked"),
-      }),
-    [hasFlag],
+    () => getSelectableCharacters({ hasFlag, progress }),
+    [hasFlag, progress],
   );
 
   const [selectedIndex, setSelectedIndex] = useState(() =>

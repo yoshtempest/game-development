@@ -1,6 +1,7 @@
 import type { CharacterOption } from "@/utils/types/player/character";
 import type { CharacterId } from "@/data/characters/list";
 
+/** `selectable: false` = desbloqueado na história (`CHAR_UNLOCK_FLAGS`). */
 export const CHARACTERS: CharacterOption[] = [
   { name: "Marshadow", image: "marshadow", selectable: true },
   { name: "Drika", image: "drika", selectable: true },
@@ -11,7 +12,7 @@ export const CHARACTERS: CharacterOption[] = [
   { name: "Y.R.A", image: "yra", selectable: true },
   { name: "Camy Kaze", image: "camyKaze", selectable: true },
   { name: "Yvel", image: "yvel", selectable: true },
-  { name: "Babidi n.º 78==Dζ3", image: "babidi", selectable: true },
+  { name: "Babidi n.º 78==Dζ3", image: "babidi", selectable: false },
   { name: "Natsuki", image: "natsuki", selectable: true },
   { name: "Levi", image: "levi", selectable: true },
 ];

@@ -6,6 +6,7 @@ import { useFlags } from "@/contexts/FlagContext";
 import Talking from "@/components/Game/Interactions/Talking";
 import { SceneBase } from "@/components/Game/Scenes/Base";
 import { NewPlaceWorld } from "@/components/Game/Scenes/NewPlace";
+import { NpcNameTag } from "@/components/Game/Scenes/NewPlace/NpcNameTag";
 import placeStyles from "@/components/Game/Scenes/NewPlace/styles.module.css";
 
 import { createNewPlaceScene, type SolidTile } from "@/scenes/newPlace";
@@ -25,6 +26,8 @@ type Props = {
   place: NewPlace;
   /** Precisa ser estável (`useMemo`): entra na montagem da cena. */
   npcs?: SceneNPCData[];
+  /** Nome no chão de cada NPC, pelo `id` dele. */
+  npcNames?: Partial<Record<string, string>>;
   /** Móveis e objetos que o jogador não atravessa, além dos NPCs. */
   solids?: readonly SolidTile[];
   /** Onde o jogador nasce, quando o meio da cena está ocupado. */
@@ -44,6 +47,7 @@ type Props = {
 export function NewPlaceScene({
   place,
   npcs = NO_NPCS,
+  npcNames,
   solids = NO_SOLIDS,
   spawn,
   interactions,
@@ -134,6 +138,20 @@ export function NewPlaceScene({
         renderWorld={(tileSize) => (
           <>
             <NewPlaceWorld place={place} tileSize={tileSize} />
+            {npcs.map(({ id, gridX, gridY }) => {
+              const name = id && npcNames?.[id];
+              return (
+                name && (
+                  <NpcNameTag
+                    key={id}
+                    gridX={gridX}
+                    gridY={gridY}
+                    tileSize={tileSize}
+                    name={name}
+                  />
+                )
+              );
+            })}
             {renderWorld?.(tileSize)}
           </>
         )}

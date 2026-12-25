@@ -14,6 +14,14 @@ import { ShibuyaPlace } from "./places/Shibuya";
 import { CapsuleHallPlace } from "./places/CapsuleHall";
 import { RickWorldPlace } from "./places/RickWorld";
 import { ToxicWorldPlace } from "./places/ToxicWorld";
+import { EvilMortyOfficePlace } from "./places/EvilMortyOffice";
+import { TimeWindowPlace } from "./places/TimeWindow";
+import { WorldPlace } from "./places/World";
+import {
+  EVIL_MORTY_OFFICE_ROUTE,
+  TIME_WINDOW_ROUTE,
+} from "@/data/scene/citadel";
+import { PORTAL_WORLDS } from "@/data/scene/portalWorlds";
 import {
   CAPSULE_HALL_ROUTE,
   RICK_WORLD_ROUTE,
@@ -32,6 +40,8 @@ const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
   [RICK_WORLD_ROUTE]: RickWorldPlace,
   [CAPSULE_HALL_ROUTE]: CapsuleHallPlace,
   [TOXIC_WORLD_ROUTE]: ToxicWorldPlace,
+  [EVIL_MORTY_OFFICE_ROUTE]: EvilMortyOfficePlace,
+  [TIME_WINDOW_ROUTE]: TimeWindowPlace,
   "/bocaina/masmorra": DungeonPlace,
   "/bocaina/dojo": DojoPlace,
   "/bocaina": BocainaPlace,
@@ -42,6 +52,11 @@ const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
 };
 
 export function NewPlaceFeature({ place }: Props) {
+  const world = PORTAL_WORLDS.find(({ path }) => path === place.path);
+  // A Cidadela tem conteúdo próprio; os outros mundos dividem o mesmo.
+  if (world && world.id !== "rickAndMorty") {
+    return <WorldPlace place={place} worldId={world.id} />;
+  }
   const Content = PLACE_CONTENT[place.path] ?? NewPlaceScene;
   return <Content place={place} />;
 }

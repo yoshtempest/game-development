@@ -70,7 +70,7 @@ export const MIRROR_MOVES: Record<CharacterId, readonly MirrorMove[]> = {
   srGuaxinim: [
     { abilityId: "killerQueen", kind: "blast", radius: 200, multiplier: 1.8 },
     { abilityId: "bombKart", kind: "behind", multiplier: 1.4 },
-    { abilityId: "airBubble", kind: "blast", radius: 170, multiplier: 1.6 },
+    { abilityId: "strayCat", kind: "blast", radius: 170, multiplier: 1.6 },
   ],
   yra: [
     {

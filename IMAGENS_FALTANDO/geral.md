@@ -16,7 +16,7 @@ O que não é de personagem nem de NPC. Caminhos relativos a `public/`.
 
 ## Cenários dos lugares novos
 
-31 lugares pedidos em issues que já têm página e URL, com fundo branco e sem paredes. Formato dos cenários atuais: 1536 × 1024. Quando a imagem existir, registre o caminho em `src/data/scene/background.ts` e preencha `background` do lugar em `src/data/scene/newPlaces.ts`.
+36 lugares pedidos em issues que já têm página e URL, com fundo branco e sem paredes. Formato dos cenários atuais: 1536 × 1024. Quando a imagem existir, registre o caminho em `src/data/scene/background.ts` e preencha `background` do lugar em `src/data/scene/newPlaces.ts`.
 
 | Lugar | URL | Issue |
 |---|---|---|
@@ -40,17 +40,22 @@ O que não é de personagem nem de NPC. Caminhos relativos a `public/`.
 | Casa na Mãe do Hawk | `/#/casa-do-hawk` | #452 |
 | Tanque dos Cravos | `/#/tanque-dos-cravos` | #758 |
 | Fate | `/#/mundo/fate` | #221, #226 |
-| Nanatsu | `/#/mundo/nanatsu` | #221 |
+| Nanatsu no Taizai | `/#/mundo/nanatsu` | #221 |
 | Jujutsu | `/#/mundo/jujutsu` | #221 |
 | Dragon Ball | `/#/mundo/dragon-ball` | #221 |
 | Jojo | `/#/mundo/jojo` | #221 |
 | Bleach | `/#/mundo/bleach` | #221, #224 |
-| Dragon | `/#/mundo/dragon` | #221, #260 |
-| Sobrenatural | `/#/mundo/sobrenatural` | #221 |
+| Draconicum Domain | `/#/mundo/dragon` | #221, #260 |
+| Supernatural | `/#/mundo/sobrenatural` | #221 |
 | Jibaro | `/#/mundo/jibaro` | #221, #327 |
-| Rick and Morty | `/#/mundo/rick-and-morty` | #221, #222 |
+| Cidadela | `/#/mundo/rick-and-morty` | #221, #222 |
 | Corredor das Cápsulas | `/#/mundo/capsulas` | #457 |
+| Gabinete do Evil Morty | `/#/mundo/gabinete-do-evil-morty` | #222 |
+| Janela do Tempo | `/#/mundo/janela-do-tempo` | #222 |
 | Pântano Tóxico | `/#/mundo/toxico` | #457 |
+| Dracula | `/#/mundo/dracula` | #445 |
+| Harry Potter | `/#/mundo/harry-potter` | #445 |
+| Plano transcendente | `/#/mundo/transcendente` | #445 |
 
 ## Itens
 

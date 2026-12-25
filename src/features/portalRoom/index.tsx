@@ -26,8 +26,7 @@ import {
 } from "@/data/dialogues/otherSelf";
 import { INTERACTION_LABELS } from "@/data/messages";
 import { getNewPlace } from "@/data/scene/newPlaces";
-import { PORTAL_WORLDS, getPortalWorldRoute } from "@/data/scene/portalWorlds";
-import { CAPSULE_CHARACTER, RICK_WORLD_ROUTE } from "@/data/scene/toxicWorld";
+import { PORTAL_WORLDS } from "@/data/scene/portalWorlds";
 import { getMirrorPortrait } from "@/utils/npc/mirrorSprite";
 import { playerPath } from "@/utils/paths";
 
@@ -51,7 +50,6 @@ export function PortalRoomScene({ sceneId }: Props) {
   const [twin, setTwin] = useState<Twin | null>(null);
 
   const playerName = localStorage.getItem("playerName") || "Protagonista";
-  const isBabidi = player.character === CAPSULE_CHARACTER;
   const playerLevel = progress[player.character]?.level ?? 1;
 
   // Save carregado dentro da sala não diz de onde o jogador veio. A entrada
@@ -122,17 +120,11 @@ export function PortalRoomScene({ sceneId }: Props) {
               setTwin({ gridX: world.gridX, gridY: world.gridY, line: 0 });
               return;
             }
-            // O Babidi entra pela história do Rick Tóxico (issue #457); os
-            // outros continuam caindo direto na luta.
-            navigateWithFade(
-              world.id === "toxic" && isBabidi
-                ? RICK_WORLD_ROUTE
-                : getPortalWorldRoute(world.id),
-            );
+            navigateWithFade(world.path);
           },
         ]),
       ),
-    [playerLevel, isBabidi, playSound, navigateWithFade],
+    [playerLevel, playSound, navigateWithFade],
   );
 
   const interactionLabels = useMemo(

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { usePlayer } from "@/contexts/PlayerContext";
-import { CHARACTERS } from "@/data/options/characters";
+import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import {
   circularNext,
   circularPrev,
   gridMove,
 } from "@/gameRules/menu/navigation";
 import { getSelected } from "@/gameRules/menu/selection";
-import { getSelectableCharacters } from "@/gameRules/menu/selectableCharacters";
+import { getCharacterOptions } from "@/gameRules/menu/selectableCharacters";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useStableCallback } from "@/hooks/useStableCallback";
 import { useMenuSFX } from "@/hooks/menu/useMenuSFX";
@@ -24,23 +24,10 @@ export function useCharacterMenu(
   const { pushControls } = useGameControls();
   const { playMove, playSelect } = useMenuSFX();
   const { hasFlag } = useFlags();
+  const { progress } = useCharacterProgress();
 
-  const flags = {
-    samurionUnlocked: hasFlag("samurionUnlocked"),
-    yvelUnlocked: hasFlag("yvelUnlocked"),
-    srGuaxinimUnlocked: hasFlag("srGuaxinimUnlocked"),
-  };
-
-  const selectableCharacters = getSelectableCharacters(flags);
-
-  const characters = CHARACTERS.map((c) => ({
-    ...c,
-    selectable:
-      c.selectable ||
-      (c.image === "samurion" && flags.samurionUnlocked) ||
-      (c.image === "yvel" && flags.yvelUnlocked) ||
-      (c.image === "srGuaxinim" && flags.srGuaxinimUnlocked),
-  }));
+  const characters = getCharacterOptions({ hasFlag, progress });
+  const selectableCharacters = characters.filter((c) => c.selectable);
 
   // Personagem cujo Status está em tela (null = mostrando os cards).
   const [statusFor, setStatusFor] = useState<CharacterId | null>(null);

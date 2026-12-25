@@ -3,9 +3,18 @@ import { test } from "node:test";
 import {
   PORTAL_WORLDS,
   getPortalHue,
-  getPortalWorldByRoute,
-  getPortalWorldRoute,
 } from "@/data/scene/portalWorlds";
+import {
+  CHIEF_WORLD_IDS,
+  getWorldBattleRoute,
+  getWorldFlag,
+} from "@/data/scene/worldChiefs";
+import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
+import { WORLD_TALKS } from "@/data/dialogues/worlds";
+import { FLAGS } from "@/data/flags";
+import { QUESTS } from "@/data/quests";
+import { getNewPlace } from "@/data/scene/newPlaces";
+import { PORTAL_ROOM_ROUTES } from "@/scenes/shared/routes";
 import { oneScene } from "@/scenes/portalRoom/one/scene";
 import { PORTAL_ROOM_EXIT } from "@/scenes/portalRoom/one/position";
 
@@ -17,9 +26,24 @@ test("cada portal tem id, lugar e cor próprios", () => {
   assert.equal(unique(PORTAL_WORLDS.map((_, i) => getPortalHue(i))), total);
 });
 
-test("a rota de cada portal leva a ele mesmo", () => {
+test("cada portal leva a um mapa, e a saída do mapa volta à sala", () => {
   for (const world of PORTAL_WORLDS) {
-    assert.equal(getPortalWorldByRoute(getPortalWorldRoute(world.id)), world);
+    const place = getNewPlace(world.path);
+    assert.ok(place, `${world.id} sem mapa`);
+    assert.equal(place.entrance, PORTAL_ROOM_ROUTES.ONE, world.id);
+  }
+});
+
+test("todo mundo tem chefe, conversa, missão e flag, menos a Cidadela", () => {
+  assert.deepEqual(
+    PORTAL_WORLDS.map(({ id }) => id).filter((id) => id !== "rickAndMorty"),
+    CHIEF_WORLD_IDS,
+  );
+  for (const id of CHIEF_WORLD_IDS) {
+    assert.ok(WORLD_TALKS[id].challenge.length > 0, id);
+    assert.equal(QUESTS[getWorldFlag(id)].id, getWorldFlag(id));
+    assert.ok(getWorldFlag(id) in FLAGS, id);
+    assert.ok(ROUTE_TO_BATTLE_KEY[getWorldBattleRoute(id)], id);
   }
 });
 

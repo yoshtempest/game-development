@@ -1,10 +1,9 @@
-import { AirBubbleButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/AirBubble";
 import { BombKartButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/BombKart";
 import { KillerQueenButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/KillerQueen";
 import { StrayCatButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/StrayCat";
 import type { AbilityGroupProps } from "./types";
 
-/** Botões da Killer Queen, do carrinho-bomba, da bolha e da Stray Cat do Sr. Guaxinim. */
+/** Botões da Killer Queen, do carrinho-bomba e da Stray Cat do Sr. Guaxinim. */
 export function SrGuaxinimGroup({
   scene,
   abilitySlotsRef,
@@ -17,14 +16,12 @@ export function SrGuaxinimGroup({
     activeAbilityUsable,
     activeAbilityRemaining,
     bombKart,
-    airBubble,
     strayCat,
   } = scene;
   if (player.character !== "srGuaxinim") return null;
 
   const killerQueenUnlocked = !isLocked("killerQueen");
   const bombKartUnlocked = !isLocked("bombKart");
-  const airBubbleUnlocked = !isLocked("airBubble");
   const strayCatUnlocked = !isLocked("strayCat");
 
   if (killerQueenUnlocked) {
@@ -43,15 +40,6 @@ export function SrGuaxinimGroup({
       hold: false,
       abilityId: "bombKart",
       remaining: bombKart.remaining,
-    });
-  }
-  if (airBubbleUnlocked) {
-    abilitySlotsRef.current.push({
-      click: airBubble.press,
-      disabled: controlsDisabled || !airBubble.usable,
-      hold: false,
-      abilityId: "airBubble",
-      remaining: airBubble.remaining,
     });
   }
   if (strayCatUnlocked) {
@@ -80,15 +68,6 @@ export function SrGuaxinimGroup({
           remaining={bombKart.remaining}
           disabled={controlsDisabled || !bombKart.usable}
           onClick={bombKart.press}
-        />
-      )}
-      {airBubbleUnlocked && (
-        <AirBubbleButton
-          ready={airBubble.remaining <= 0}
-          remaining={airBubble.remaining}
-          isFloating={airBubble.bubble?.phase === "floating"}
-          disabled={controlsDisabled || !airBubble.usable}
-          onClick={airBubble.press}
         />
       )}
       {strayCatUnlocked && (

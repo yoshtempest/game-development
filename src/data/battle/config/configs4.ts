@@ -62,7 +62,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
   },
   evilMorty: {
     npcType: "evilMorty",
-    onVictory: ({ navigate }) => {
+    onVictory: ({ navigate, setFlag }) => {
+      setFlag("evilMorty");
       void navigate(-1);
     },
     victoryDescription: "Você derrotou o Evil Morty",

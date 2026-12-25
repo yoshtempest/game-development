@@ -16,8 +16,11 @@ export const StrayCatConstants = {
   HIT_PX: 40,
   /** Sem encostar em ninguém, estoura no fim da vida. */
   LIFETIME_MS: 5_000,
-  /** Menor que a da Bolha Explosiva: aqui são três estouros. */
+  /** Altura do voo, na linha do peito do inimigo. */
+  FLIGHT_HEIGHT_PX: 70,
+  /** Contido de propósito: são três estouros. */
   EXPLOSION_RADIUS_PX: 120,
+  EXPLOSION_MS: 400,
   /** Por bolha. */
   DAMAGE_MULTIPLIER: 1,
 } as const;

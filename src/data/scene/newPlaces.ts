@@ -121,25 +121,103 @@ export const NEW_PLACES: readonly NewPlace[] = [
   { path: "/tanque-dos-cravos", name: "Tanque dos Cravos", issues: [758] },
 
   // ── Mundos ──
-  { path: "/mundo/fate", name: "Fate", issues: [221, 226] },
-  { path: "/mundo/nanatsu", name: "Nanatsu", issues: [221] },
-  { path: "/mundo/jujutsu", name: "Jujutsu", issues: [221] },
-  { path: "/mundo/dragon-ball", name: "Dragon Ball", issues: [221] },
-  { path: "/mundo/jojo", name: "Jojo", issues: [221] },
-  { path: "/mundo/bleach", name: "Bleach", issues: [221, 224] },
-  { path: "/mundo/dragon", name: "Dragon", issues: [221, 260] },
-  { path: "/mundo/sobrenatural", name: "Sobrenatural", issues: [221] },
-  { path: "/mundo/jibaro", name: "Jibaro", issues: [221, 327] },
+  // Atrás dos portais do Doofus Rick (`data/scene/portalWorlds.ts`).
+  {
+    path: "/mundo/jibaro",
+    name: "Jibaro",
+    issues: [221, 327],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/dracula",
+    name: "Dracula",
+    issues: [445],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/jujutsu",
+    name: "Jujutsu",
+    issues: [221],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/nanatsu",
+    name: "Nanatsu no Taizai",
+    issues: [221],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/harry-potter",
+    name: "Harry Potter",
+    issues: [445],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/dragon",
+    name: "Draconicum Domain",
+    issues: [221, 260],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/jojo",
+    name: "Jojo",
+    issues: [221],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/bleach",
+    name: "Bleach",
+    issues: [221, 224],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/dragon-ball",
+    name: "Dragon Ball",
+    issues: [221],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/fate",
+    name: "Fate",
+    issues: [221, 226],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/sobrenatural",
+    name: "Supernatural",
+    issues: [221],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
+  {
+    path: "/mundo/transcendente",
+    name: "Plano transcendente",
+    issues: [445],
+    entrance: PORTAL_ROOM_ROUTES.ONE,
+  },
   {
     path: "/mundo/rick-and-morty",
-    name: "Rick and Morty",
+    name: "Cidadela",
     issues: [221, 222, 457],
     entrance: PORTAL_ROOM_ROUTES.ONE,
   },
+
+  // ── Dentro da Cidadela ──
   {
     path: "/mundo/capsulas",
     name: "Corredor das Cápsulas",
     issues: [457],
+    parent: "/mundo/rick-and-morty",
+  },
+  {
+    path: "/mundo/gabinete-do-evil-morty",
+    name: "Gabinete do Evil Morty",
+    issues: [222],
+    parent: "/mundo/rick-and-morty",
+  },
+  {
+    path: "/mundo/janela-do-tempo",
+    name: "Janela do Tempo",
+    issues: [222],
     parent: "/mundo/rick-and-morty",
   },
   {

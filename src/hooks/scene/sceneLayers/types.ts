@@ -14,7 +14,7 @@ export type Params = {
   map: MapData;
   heightMap?: MapData;
   isReady: boolean;
-  npcs: { gridX: number; gridY: number }[];
+  npcs: { gridX: number; gridY: number; hidden?: boolean }[];
   itemPickupTiles?: ItemPickupTile[];
   plates: { gridX: number; gridY: number; message?: string }[];
   interactionKeys?: string[];

@@ -1,11 +1,6 @@
 import { defineDialogue } from "@/data/dialogues/defineDialogue";
 
-/**
- * Fala padrão do Gato Falante, sem a Rapariga por perto.
- *
- * O falante `gatoFalante` ainda não tem `base` em `SPEAKERS`: sem sprite no
- * repo, o diálogo mostra só o nome em vez de uma imagem quebrada.
- */
+/** Fala padrão do Gato Falante, sem a Rapariga por perto. */
 export const talkingCatDefaultDialogue = defineDialogue([
   ["gatoFalante", "Miau. Quer dizer... olá, humano."],
   ["protagonista", "Um gato que fala?!"],

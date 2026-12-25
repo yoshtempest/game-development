@@ -1,0 +1,15 @@
+.cell {
+  position: absolute;
+  border: var(--size-3) solid #2c3550;
+  border-radius: var(--size-4);
+  background: repeating-linear-gradient(
+    90deg,
+    #4a5678 0 var(--size-3),
+    #0000 var(--size-3) 22%
+  );
+  pointer-events: none;
+}
+
+.open {
+  background: none;
+}

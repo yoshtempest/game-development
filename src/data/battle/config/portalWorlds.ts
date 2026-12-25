@@ -1,27 +1,41 @@
 import type { BattleConfig } from "./types";
-import { PORTAL_WORLDS, getPortalWorldRoute } from "@/data/scene/portalWorlds";
+import { PORTAL_WORLDS } from "@/data/scene/portalWorlds";
+import {
+  CHIEF_WORLD_IDS,
+  WORLD_CHIEFS,
+  getWorldBattleRoute,
+  getWorldFlag,
+} from "@/data/scene/worldChiefs";
 import { getNpcDisplayName } from "@/data/npc/displayNames";
 import { backgroundAudioPath } from "@/utils/paths";
 
 const configKey = (worldId: string) => `portal_${worldId}`;
 
-/** Uma batalha por portal; vencer devolve o jogador à sala branca. */
+function getWorldName(worldId: string): string {
+  return PORTAL_WORLDS.find(({ id }) => id === worldId)?.name ?? worldId;
+}
+
+/** A luta com o chefe de cada mundo; vencer devolve o jogador ao mapa dele. */
 export const portalWorldConfigs: Record<string, BattleConfig> =
   Object.fromEntries(
-    PORTAL_WORLDS.map((world) => [
-      configKey(world.id),
-      {
-        npcType: world.npcType,
-        onVictory: ({ navigate }) => {
-          void navigate(-1);
-        },
-        victoryDescription: `${world.name}: você derrotou ${getNpcDisplayName(world.npcType)}`,
-        background: world.background,
-        audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
-      } satisfies BattleConfig,
-    ]),
+    CHIEF_WORLD_IDS.map((worldId) => {
+      const { npcType, background } = WORLD_CHIEFS[worldId];
+      return [
+        configKey(worldId),
+        {
+          npcType,
+          onVictory: ({ navigate, setFlag }) => {
+            setFlag(getWorldFlag(worldId));
+            void navigate(-1);
+          },
+          victoryDescription: `${getWorldName(worldId)}: você derrotou ${getNpcDisplayName(npcType)}`,
+          background,
+          audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
+        } satisfies BattleConfig,
+      ];
+    }),
   );
 
 export const portalWorldRoutes: Record<string, string> = Object.fromEntries(
-  PORTAL_WORLDS.map(({ id }) => [getPortalWorldRoute(id), configKey(id)]),
+  CHIEF_WORLD_IDS.map((id) => [getWorldBattleRoute(id), configKey(id)]),
 );

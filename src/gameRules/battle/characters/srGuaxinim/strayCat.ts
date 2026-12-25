@@ -1,12 +1,13 @@
-import { AirBubbleConstants } from "@/data/characters/srGuaxinim/airBubble";
 import { StrayCatConstants } from "@/data/characters/srGuaxinim/strayCat";
-import { burstAirBubble, type AirBubbleVisual } from "./airBubble";
 
 type Point = { x: number; y: number };
 export type StrayCatEnemy = Point & { id: string };
 
-export type StrayCatBubble = AirBubbleVisual & {
+export type StrayCatBubble = Point & {
   id: number;
+  phase: "floating" | "exploding";
+  /** Tempo na fase atual. */
+  ageMs: number;
   forward: 1 | -1;
   /** Inimigo que ela persegue; se ele cair, passa para o mais próximo. */
   targetId: string | null;
@@ -76,14 +77,14 @@ function stepBubble(
 ): StrayCatBubble | null {
   const ageMs = bubble.ageMs + TICK_MS;
   if (bubble.phase === "exploding") {
-    return ageMs >= AirBubbleConstants.EXPLOSION_MS
+    return ageMs >= StrayCatConstants.EXPLOSION_MS
       ? null
       : { ...bubble, ageMs };
   }
 
   const distanceTo = (enemy: Point) => ({
     dx: enemy.x - bubble.x,
-    dy: enemy.y - AirBubbleConstants.FLIGHT_HEIGHT_PX - bubble.y,
+    dy: enemy.y - StrayCatConstants.FLIGHT_HEIGHT_PX - bubble.y,
   });
   // Estoura em quem estiver no caminho, não só em quem ela persegue.
   const hasTouched = enemies.some((enemy) => {
@@ -91,7 +92,7 @@ function stepBubble(
     return Math.hypot(dx, dy) <= StrayCatConstants.HIT_PX;
   });
   if (hasTouched || ageMs >= StrayCatConstants.LIFETIME_MS) {
-    return { ...bubble, ...burstAirBubble(bubble) };
+    return { ...bubble, phase: "exploding", ageMs: 0 };
   }
 
   const target =

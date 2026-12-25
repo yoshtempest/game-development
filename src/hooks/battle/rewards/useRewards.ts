@@ -13,10 +13,8 @@ import {
   PET_XP_MULTIPLIER,
   petStarsFromEnhance,
 } from "@/data/characters/pets/petProgress";
-import {
-  getUnlockedCharacters,
-  distributeSharedXp,
-} from "@/gameRules/rewards/sharedXp";
+import { getSelectableCharacters } from "@/gameRules/menu/selectableCharacters";
+import { distributeSharedXp } from "@/gameRules/rewards/sharedXp";
 import { buildLootBags } from "@/gameRules/battle/loot/buildLootBags";
 import type { SkillBonus } from "@/gameRules/battle/skillBonus";
 import { getCoinReward } from "@/data/battle/lootbags";
@@ -41,7 +39,7 @@ export function useBattleRewards({
   isAlfa = false,
 }: Props) {
   const { player } = usePlayer();
-  const { addXP, addCoins, addHyperCoins } = useCharacterProgress();
+  const { progress, addXP, addCoins, addHyperCoins } = useCharacterProgress();
   const { addPetXP, registerPetBattleWin } = usePetProgress();
   const { getEquippedInfo, addDrop } = useEquipment();
   const { addItem, items: inventoryItems } = useInventory();
@@ -66,7 +64,7 @@ export function useBattleRewards({
 
   function giveXp(amount: number) {
     if (sharedXp) {
-      const unlocked = getUnlockedCharacters(hasFlag);
+      const unlocked = getSelectableCharacters({ hasFlag, progress });
       const distribution = distributeSharedXp(
         amount,
         player.character,

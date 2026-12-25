@@ -392,6 +392,15 @@ sincroniza no snapshot. Peça nova = `NpcArenaKind` + entrada em `SPRITES` ou
 sem passar pelas regras de dano: só para luta em que a barra não é vida, com o
 `trait: "untouchable"`.
 
+## Mundos dos portais
+
+Portal do Doofus Rick leva a mapa, nunca a luta: `PORTAL_WORLDS` aponta para um
+lugar de `NEW_PLACES`. Mundo novo = entrada nas duas tabelas + chefe em
+`data/scene/worldChiefs.ts`, falas em `data/dialogues/worlds` e missão/flag
+`world_<id>`; `features/newPlace/places/World.tsx` monta o resto. Mundo com
+história própria ganha componente em `PLACE_CONTENT`, como a Cidadela
+(`RickWorld`, `EvilMortyOffice`, `TimeWindow`, `data/scene/citadel.ts`).
+
 ## Destaque da batalha (highlight)
 
 O destaque redesenha a cena real: a cada quadro gravado, `useSceneShots` guarda

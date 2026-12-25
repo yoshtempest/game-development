@@ -1,25 +1,3 @@
-import { CHARACTERS } from "@/data/options/characters";
-
-const CHAR_UNLOCK_FLAGS: Record<string, FlagId> = {
-  samurion: "samurionUnlocked",
-  srGuaxinim: "srGuaxinimUnlocked",
-  ematron: "ematronUnlocked",
-  laricell: "laricellUnlocked",
-  yra: "yraUnlocked",
-  camyKaze: "kamykazeUnlocked",
-  yvel: "yvelUnlocked",
-  babidi: "babidiUnlocked",
-  natsuki: "natsukiUnlocked",
-};
-
-export function getUnlockedCharacters(hasFlag: (flag: FlagId) => boolean) {
-  return CHARACTERS.filter(
-    (c) =>
-      c.selectable ||
-      (c.image in CHAR_UNLOCK_FLAGS && hasFlag(CHAR_UNLOCK_FLAGS[c.image]!)),
-  );
-}
-
 export function distributeSharedXp(
   totalXp: number,
   winner: CharacterId,

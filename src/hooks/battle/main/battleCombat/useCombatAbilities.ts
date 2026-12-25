@@ -2,7 +2,6 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIntro";
 import { useBattleDamage } from "@/hooks/battle/main/battleDamage/useBattleDamage";
 import { useKartDomain } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
-import { useAirBubble } from "@/hooks/battle/player/characters/srGuaxinim/airBubble/useAirBubble";
 import { useStrayCat } from "@/hooks/battle/player/characters/srGuaxinim/strayCat/useStrayCat";
 import { useEmatronForms } from "@/hooks/battle/player/characters/ematron/forms/useEmatronForms";
 import { useEmatronKi } from "@/hooks/battle/player/characters/ematron/forms/useEmatronKi";
@@ -103,7 +102,6 @@ export function useCombatAbilities({
     areaHit: handleAbilityAreaHit,
   };
   const bombKart = useBombKart(srGuaxinimBombProps);
-  const airBubble = useAirBubble(srGuaxinimBombProps);
   const strayCat = useStrayCat({ ...srGuaxinimBombProps, isKillerQueenBusy });
 
   // Expansão de Domínio do srGuaxinim: carrinhos-bomba dos dois lados.
@@ -357,7 +355,6 @@ export function useCombatAbilities({
     atomicRemaining,
     laricell,
     bombKart,
-    airBubble,
     strayCat,
     ematronForms,
     bankai,

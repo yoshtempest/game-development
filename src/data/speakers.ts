@@ -99,7 +99,7 @@ export const SPEAKERS = {
   garfield: { name: "Garfield", base: "/cats/garfield", pose: "default" },
   tom: { name: "Tom", base: "/cats/tom", pose: "default" },
   meowth: { name: "Meowth", base: "/cats/meowth", pose: "default" },
-  gatoFalante: { name: "Gato Falante" },
+  gatoFalante: { name: "Gato Falante", base: "/talkingCat", pose: "default" },
   rickPrime: { name: "Rick prime", base: "/rickPrime", pose: "right" },
   doofusRick: { name: "Doofus Rick", base: "/doofusRick", pose: "default" },
 
@@ -110,6 +110,57 @@ export const SPEAKERS = {
   megumi: { name: "Megumi", base: "/megumi", pose: "default" },
   rickQualquer: { name: "Um Rick qualquer", base: "/rick", pose: "default" },
   rickToxico: { name: "Rick Tóxico", base: "/rickToxico", pose: "default" },
+  mortyToxico: { name: "Morty Tóxico", base: "/mortyToxico", pose: "default" },
+  evilMorty: { name: "Evil Morty", base: "/evilMorty", pose: "default" },
+  corvoPassado: { name: "Corvo do Passado", base: "/crows", pose: "default" },
+  corvoFuturo: { name: "Corvo do Futuro", base: "/crows", pose: "default" },
+  babidi: {
+    name: "Babidi",
+    kind: "player",
+    base: "/babidi",
+    pose: "expressions/default",
+  },
+
+  // ── Chefes dos mundos dos portais ──
+  ains: { name: "Ains", base: "/ains", pose: "default" },
+  technoblade: { name: "Technoblade", base: "/technoblade", pose: "right" },
+  theFirstNightmare: {
+    name: "O primeiro pesadelo",
+    base: "/theFirstNightmare",
+    pose: "default",
+  },
+  theStrongestManUnderTheHeavens: {
+    name: "O homem mais forte abaixo dos céus",
+    base: "/theStrongestManUnderTheHeavens",
+    pose: "default",
+  },
+  theBlackKnight: {
+    name: "O cavaleiro negro",
+    base: "/theBlackKnight",
+    pose: "default",
+  },
+  theChaosCreator: {
+    name: "O criador do caos",
+    base: "/theChaosCreator",
+    pose: "default",
+  },
+  theDevourerOfWorlds: {
+    name: "O devorador de mundos",
+    base: "/theDevourerOfWorlds",
+    pose: "default",
+  },
+  theMasterPiece: {
+    name: "A obra-prima",
+    base: "/theMasterPiece",
+    pose: "default",
+  },
+  untrackedMonster: {
+    name: "Monstro não encontrado",
+    base: "/untrackedMonster",
+    pose: "default",
+  },
+  ouroboros: { name: "Ouroboros", base: "/ouroboros", pose: "default" },
+
   encantador: { name: "Encantador", base: "/encantador", pose: "default" },
   jax: { name: "Jax, o Pescador", base: "/jax", pose: "default" },
 

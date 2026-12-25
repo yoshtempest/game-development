@@ -8,6 +8,7 @@ import { useTransitionCtx } from "@/contexts/Transition/TransitionContext";
 import { ChoiceBox } from "@/components/Game/Interactions/ChoiceBox";
 import { CapsuleHall } from "@/components/Game/Scenes/NewPlace/CapsuleHall";
 
+import { useCrowFeather } from "@/hooks/scene/newPlace/useCrowFeather";
 import { NewPlaceScene } from "../NewPlaceScene";
 import type { NewPlace } from "@/data/scene/newPlaces";
 import {
@@ -31,6 +32,7 @@ export function CapsuleHallPlace({ place }: Props) {
   const { playSound } = useSoundEffects();
   const { navigateWithFade } = useTransitionCtx();
   const [popup, setPopup] = useState<string | null>(null);
+  const feather = useCrowFeather(place.path, setPopup);
   const [isAsking, setIsAsking] = useState(false);
 
   const quest = quests.find(({ id }) => id === CAPSULE_QUEST);
@@ -61,11 +63,15 @@ export function CapsuleHallPlace({ place }: Props) {
     <NewPlaceScene
       place={place}
       solids={CAPSULES}
-      interactions={interactions}
+      interactions={{ ...interactions, ...feather.interactions }}
+      interactionLabels={feather.interactionLabels}
       popup={popup}
       setPopup={setPopup}
       renderWorld={(tileSize) => (
-        <CapsuleHall isClogged={isClogged} tileSize={tileSize} />
+        <>
+          <CapsuleHall isClogged={isClogged} tileSize={tileSize} />
+          {feather.render?.(tileSize)}
+        </>
       )}
     >
       {isAsking && (

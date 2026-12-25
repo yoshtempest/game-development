@@ -1,0 +1,18 @@
+.feather {
+  position: absolute;
+  color: #14101f;
+  filter: drop-shadow(0 0 6px #8a5cff);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: featherSway 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes featherSway {
+  from {
+    rotate: -10deg;
+  }
+
+  to {
+    rotate: 14deg;
+  }
+}
