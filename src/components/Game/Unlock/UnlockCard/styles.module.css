@@ -99,6 +99,11 @@
   object-fit: contain;
 }
 
+/* Sprite do jogo no lugar do banner: pixel art não pode borrar. */
+.sprite {
+  image-rendering: pixelated;
+}
+
 .button {
   padding: var(--fs-10) var(--size-32);
   font-size: var(--small);

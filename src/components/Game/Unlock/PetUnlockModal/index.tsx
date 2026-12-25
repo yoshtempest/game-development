@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 
-import { useGameControlsLayer } from "@/hooks/game/useGameControlsLayer";
+import { UnlockCard } from "@/components/Game/Unlock/UnlockCard";
 
 import { ROUTE_TO_BATTLE_KEY } from "@/data/battle/config";
 import { PET_DROPS } from "@/data/characters/pets/petDrops";
@@ -16,23 +16,8 @@ import {
   petNpcType,
 } from "@/utils/character/petVisuals";
 
-import styles from "./styles.module.css";
-
 /**
- * Ordem de tentativa da imagem: a arte dedicada de unlock (mesma convenção do
- * `unlockment.webp` dos personagens) e, sem ela, o sprite padrão do pet — que
- * todo pet já tem — para o modal nunca abrir vazio enquanto a arte não chega.
- */
-type ImageStage = "unlockment" | "fallback" | "none";
-
-function getImageSrc(npcType: string, stage: ImageStage): string | null {
-  if (stage === "unlockment") return npcPath(`/${npcType}/unlockment.webp`);
-  if (stage === "fallback") return petFallbackImagePath(npcType);
-  return null;
-}
-
-/**
- * Modal de "pet desbloqueado" (issue #480): flash + imagem + som, espelhando o
+ * Modal de "pet desbloqueado" (issue #480): a mesma carta do
  * `CharacterUnlockModal`.
  *
  * A fila é local e alimentada pelo `newlyUnlockedPetIds` do
@@ -51,7 +36,6 @@ export function PetUnlockModal() {
   const location = useLocation();
 
   const [queue, setQueue] = useState<string[]>([]);
-  const [imageStage, setImageStage] = useState<ImageStage>("unlockment");
   const seenRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -64,39 +48,9 @@ export function PetUnlockModal() {
   const inBattle = ROUTE_TO_BATTLE_KEY[location.pathname] !== undefined;
   const current = inBattle ? null : (queue[0] ?? null);
 
-  useEffect(() => {
-    if (!current) return;
-    setImageStage("unlockment");
-    playSound("petUnlocked");
-  }, [current, playSound]);
-
   function dismiss() {
     setQueue((prev) => prev.slice(1));
   }
-
-  useGameControlsLayer(
-    current
-      ? {
-          onUp: () => true,
-          onDown: () => true,
-          onLeft: () => true,
-          onRight: () => true,
-          onCancel: () => true,
-          onConfirm: () => {
-            dismiss();
-            return true;
-          },
-          onUpRelease: () => {},
-          onDownRelease: () => {},
-          onLeftRelease: () => {},
-          onRightRelease: () => {},
-          onCancelRelease: () => {},
-          onConfirmRelease: () => {},
-          blockGlobalOpen: true,
-        }
-      : null,
-    [current],
-  );
 
   if (!current) return null;
 
@@ -106,33 +60,18 @@ export function PetUnlockModal() {
     id: current,
     dropNpc: PET_DROPS[current]?.npcType ?? null,
   });
-  const src = getImageSrc(npcType, imageStage);
 
   return (
-    <div className="overlay">
-      <div className={styles.flash} key={`flash-${current}`} />
-      <div className={`modal ${styles.modal}`}>
-        <span className={styles.title}>Novo pet desbloqueado!</span>
-        {src && (
-          <img
-            key={src}
-            decoding="async"
-            className={styles.image}
-            src={src}
-            alt={petName}
-            onError={() =>
-              setImageStage((prev) =>
-                prev === "unlockment" ? "fallback" : "none",
-              )
-            }
-          />
-        )}
-        <span className={styles.name}>{petName}</span>
-
-        <button className={styles.button} onClick={dismiss}>
-          Continuar
-        </button>
-      </div>
-    </div>
+    <UnlockCard
+      key={current}
+      headline="Novo pet desbloqueado!"
+      name={petName}
+      art={[
+        npcPath(`/${npcType}/unlockment.webp`),
+        petFallbackImagePath(npcType),
+      ]}
+      onReveal={() => playSound("petUnlocked")}
+      onDismiss={dismiss}
+    />
   );
 }
