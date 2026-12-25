@@ -1,3 +1,4 @@
+import { PARRY_STAGGER_MS, type ParryGrade } from "@/gameRules/battle/parry";
 import { createBattleFeats } from "@/gameRules/battle/skillBonus";
 import { useState, useCallback, useRef, useMemo } from "react";
 import { battleBehaviors } from "@/gameRules/battle/behaviors/player";
@@ -382,7 +383,11 @@ export function useBattleSystem(props: BattleSystemProps) {
     isPaused: isEnding.current,
   });
 
+  /** Até quando o próximo básico aproveita a brecha do parry perfeito. */
+  const riposteUntilRef = useRef(0);
+
   const playerBattle = usePlayerBattle({
+    riposteUntilRef,
     player,
     playerClass,
     char,
@@ -440,8 +445,11 @@ export function useBattleSystem(props: BattleSystemProps) {
   const { setDelicia } = playerBattle;
   const featsRef = useRef(createBattleFeats());
   const onParry = useCallback(
-    (attackerX?: number) => {
+    (grade: ParryGrade, attackerX?: number) => {
       featsRef.current.parries += 1;
+      if (grade === "perfect") {
+        riposteUntilRef.current = Date.now() + PARRY_STAGGER_MS.perfect;
+      }
       setDelicia((d) => gainSpecial(d, HITS_TO_SPECIAL));
       if (attackerX === undefined) return;
       // O toque para longe vira o personagem de costas: sem desvirar, o

@@ -42,7 +42,7 @@ export function ReplayDamageNumbers({ damage, frame, npcType, layout }: Props) {
         return (
           <div
             key={index}
-            className={`${styles.dmgNum} ${d.c ? styles.dmgCrit : ""}${d.ty === "miss" ? styles.dmgMiss : ""} ${d.ty === "blocked" ? styles.dmgBlocked : ""} ${d.ty === "parry" ? styles.dmgParry : ""}`}
+            className={`${styles.dmgNum} ${d.c ? styles.dmgCrit : ""}${d.ty === "miss" ? styles.dmgMiss : ""} ${d.ty === "blocked" ? styles.dmgBlocked : ""} ${d.ty === "parry" || d.ty === "perfectParry" ? styles.dmgParry : ""}`}
             style={{
               left: d.x,
               top: d.y - headOffset,
@@ -53,6 +53,8 @@ export function ReplayDamageNumbers({ damage, frame, npcType, layout }: Props) {
               "BLOCKED!"
             ) : d.ty === "parry" ? (
               "PARRY!"
+            ) : d.ty === "perfectParry" ? (
+              "PERFECT PARRY!"
             ) : d.ty === "miss" ? (
               "MISS!"
             ) : d.c ? (

@@ -4,7 +4,9 @@ import { test } from "node:test";
 import {
   PARRY_REARM_MS,
   PARRY_WINDOW_MS,
+  PERFECT_PARRY_WINDOW_MS,
   createParryTaps,
+  getParryGrade,
   getParryTapAge,
   getParryWindowMs,
   registerParryTap,
@@ -40,4 +42,11 @@ test("martelar a direção não abre janela nova; a outra direção segue livre"
   assert.equal(taps.left, 1100);
   registerParryTap(taps, "right", 1000 + PARRY_REARM_MS);
   assert.equal(taps.right, 1000 + PARRY_REARM_MS);
+});
+
+test("em cima da hora é perfeito; no duelo não há perfeito", () => {
+  assert.equal(getParryGrade(PERFECT_PARRY_WINDOW_MS, false, false), "perfect");
+  assert.equal(getParryGrade(PARRY_WINDOW_MS, false, false), "parry");
+  assert.equal(getParryGrade(PARRY_WINDOW_MS + 1, false, false), null);
+  assert.equal(getParryGrade(0, false, true), "parry");
 });

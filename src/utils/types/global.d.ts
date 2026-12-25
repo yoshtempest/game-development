@@ -790,6 +790,7 @@ declare global {
     | "projectile"
     | "blocked"
     | "parry"
+    | "perfectParry"
     | "crit"
     | "charge"
     | "reflect"

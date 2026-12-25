@@ -127,6 +127,12 @@
   animation: floatBlocked 0.8s ease-out forwards;
 }
 
+.perfectParry {
+  composes: parry;
+  color: var(--white);
+  font-size: var(--fs-32);
+}
+
 .reflect {
   color: var(--ability-vastolord-deep);
   text-shadow:

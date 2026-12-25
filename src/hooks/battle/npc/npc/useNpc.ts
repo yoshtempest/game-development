@@ -5,7 +5,7 @@ import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
 
 import { handleNpcBlocking } from "@/hooks/battle/npc/blocking/useBlocking";
-import { isParryTap } from "@/hooks/battle/npc/isParryTap";
+import { readParry } from "@/hooks/battle/npc/readParry";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { logPlay } from "@/utils/replay/audioEventLog";
@@ -484,7 +484,7 @@ export function useNpcBattle({
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
-      if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
+      if (readParry({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
         const parried = handleNpcBlocking({
           dmg,
           isBlocking: false,
@@ -621,7 +621,7 @@ export function useNpcBattle({
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
-      if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
+      if (readParry({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
         handleNpcBlocking({
           dmg,
           isBlocking: false,

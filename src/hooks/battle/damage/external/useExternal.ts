@@ -1,7 +1,8 @@
 import type { Props } from "./types";
 import { useCallback } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { isParryTap } from "@/hooks/battle/npc/isParryTap";
+import { PARRY_TEXT } from "@/gameRules/battle/parry";
+import { readParry } from "@/hooks/battle/npc/readParry";
 import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { combatService } from "@/services/combat";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
@@ -130,16 +131,16 @@ export function useExternalDamage({
         attackerX === undefined ? undefined : getShieldSide(attackerX, playerX);
 
       // Só o duelo manda dano verdadeiro.
-      const isParry = isParryTap({
+      const parry = readParry({
         taps: parryTapsRef?.current,
         playerX,
         attackerX,
         isPvp: uncapped,
       });
-      if (isParry) {
-        onParry?.(attackerX);
+      if (parry) {
+        onParry?.(parry, attackerX);
         onBlockRef?.current?.(shieldSide);
-        spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");
+        spawnDamageRef.current?.(0, playerX, playerY - 40, PARRY_TEXT[parry]);
         return;
       }
 

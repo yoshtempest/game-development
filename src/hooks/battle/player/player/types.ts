@@ -55,6 +55,8 @@ export type Props = {
   /** Devolve o multiplicador atual do ataque básico do srGuaxinim (escala ORA). */
   srGuaxinimOraMultiplierRef?: React.RefObject<() => number>;
   /** Devolve o multiplicador atual da Forma Vastolord do marshadow. */
+  /** Fim da brecha do parry perfeito: o básico que entrar antes bate mais. */
+  riposteUntilRef: React.RefObject<number>;
   vastolordMultiplierRef?: React.RefObject<() => number>;
   /** Punho Divergente do natsuki: true quando o próximo ataque dobra o dano. */
   divergentFistRef?: React.RefObject<boolean>;

@@ -1,4 +1,4 @@
-import type { ParryTaps } from "@/gameRules/battle/parry";
+import type { ParryGrade, ParryTaps } from "@/gameRules/battle/parry";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
@@ -23,7 +23,7 @@ export type Props = {
   absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   lastBlockPressRef: React.RefObject<number>;
   parryTapsRef?: React.RefObject<ParryTaps>;
-  onParry?: (attackerX?: number) => void;
+  onParry?: (grade: ParryGrade, attackerX?: number) => void;
   onDamageTaken?: () => void;
   /** Passiva O Abençoado: se retornar true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;

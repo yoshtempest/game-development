@@ -29,6 +29,45 @@ export function getParryWindowMs(isTouch: boolean, isPvp: boolean): number {
  */
 export const PARRY_REARM_MS = 500;
 
+/**
+ * - `parry`: zera o golpe e trava o NPC por pouco tempo.
+ * - `perfect`: em cima da hora; trava por mais tempo e o próximo básico do
+ *   jogador bate mais forte.
+ */
+export type ParryGrade = "parry" | "perfect";
+
+/** Parte final da janela que vale como perfeito. */
+export const PERFECT_PARRY_WINDOW_MS = 50;
+export const TOUCH_PERFECT_PARRY_WINDOW_MS = 70;
+
+/** Tempo em que quem bateu fica sem agir. */
+export const PARRY_STAGGER_MS: Record<ParryGrade, number> = {
+  parry: 800,
+  perfect: 1500,
+};
+
+/** Tipo do aviso que sobe da cabeça do jogador. */
+export const PARRY_TEXT = {
+  parry: "parry",
+  perfect: "perfectParry",
+} as const satisfies Record<ParryGrade, DamageType>;
+
+/** Dano do básico que aproveita a brecha do parry perfeito. */
+export const RIPOSTE_MULTIPLIER = 1.5;
+
+/** Null = o toque veio cedo demais. No duelo não há perfeito. */
+export function getParryGrade(
+  tapAge: number,
+  isTouch: boolean,
+  isPvp: boolean,
+): ParryGrade | null {
+  if (tapAge > getParryWindowMs(isTouch, isPvp)) return null;
+  const perfectMs = isTouch
+    ? TOUCH_PERFECT_PARRY_WINDOW_MS
+    : PERFECT_PARRY_WINDOW_MS;
+  return !isPvp && tapAge <= perfectMs ? "perfect" : "parry";
+}
+
 type Side = "left" | "right";
 
 /** Instante do último toque que valeu em cada direção. */

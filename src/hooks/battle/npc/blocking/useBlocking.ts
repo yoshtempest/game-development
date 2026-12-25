@@ -5,18 +5,13 @@ import {
   NPC_GUARD_BREAK_COOLDOWN,
   NPC_RECENT_BLOCK_COOLDOWN,
 } from "@/data/cooldowns";
-import {
-  ONE_THOUSAND_FIVE_HUNDRED_MS,
-  THREE_HUNDRED_MS,
-} from "@/data/ms";
-import { isParryTap } from "@/hooks/battle/npc/isParryTap";
+import { THREE_HUNDRED_MS } from "@/data/ms";
+import { PARRY_STAGGER_MS, PARRY_TEXT } from "@/gameRules/battle/parry";
+import { readParry } from "@/hooks/battle/npc/readParry";
 import { applyGuardBreak } from "@/hooks/battle/npc/apply/applyGuardBreak";
 import { applyDesperateBlock } from "@/hooks/battle/npc/apply/applyDesperateBlock";
 import { applyHitstop } from "@/gameRules/battle/time";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
-
-/** Time em que o NPC fica impedido de atacar depois de levar um parry. */
-export const PARRY_STAGGER_MS = ONE_THOUSAND_FIVE_HUNDRED_MS;
 
 /** Fracão mínima do gauge (%) para o NPC tentar bloquear o jogador. */
 export const NPC_BLOCK_MIN_PCT = 0.1;
@@ -63,15 +58,26 @@ export function handleNpcBlocking({
 }: HandleBlockingParams): boolean {
   const now = Date.now();
 
-  if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX })) {
-    onParry?.(attackerX);
-    spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");
+  const parry = readParry({
+    taps: parryTapsRef?.current,
+    playerX,
+    attackerX,
+  });
+  if (parry) {
+    const staggerMs = PARRY_STAGGER_MS[parry];
+    onParry?.(parry, attackerX);
+    spawnDamageRef.current?.(
+      0,
+      playerX,
+      playerY - 40,
+      PARRY_TEXT[parry],
+    );
     timeRef.current = applyHitstop(timeRef.current, 80, now);
-    npcStaggerRef.current = now + PARRY_STAGGER_MS;
+    npcStaggerRef.current = now + staggerMs;
     npcCooldown.current = false;
     onFullBlock?.();
     onBlockRef?.current?.(getShieldSide(attackerX, playerX));
-    setTimeout(() => (npcCooldown.current = true), PARRY_STAGGER_MS);
+    setTimeout(() => (npcCooldown.current = true), staggerMs);
     return true;
   }
 

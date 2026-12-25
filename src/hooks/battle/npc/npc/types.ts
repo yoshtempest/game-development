@@ -1,4 +1,4 @@
-import type { ParryTaps } from "@/gameRules/battle/parry";
+import type { ParryGrade, ParryTaps } from "@/gameRules/battle/parry";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
@@ -47,7 +47,7 @@ export type Props = {
   onDamageTakenRef?: React.RefObject<(amount: number) => void>;
   onDodgeRef?: React.RefObject<() => void>;
   onHalfHeal?: () => void;
-  onParry?: (attackerX?: number) => void;
+  onParry?: (grade: ParryGrade, attackerX?: number) => void;
 
   npcType: string;
   npcHp: number;

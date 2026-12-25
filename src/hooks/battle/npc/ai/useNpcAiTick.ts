@@ -4,7 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import type { Props } from "./types";
 import { useEffect } from "react";
 import { getNpcAttack } from "@/services/npc";
-import { isParryTap } from "@/hooks/battle/npc/isParryTap";
+import { readParry } from "@/hooks/battle/npc/readParry";
 import {
   getNpcDirection,
   getNpcState,
@@ -435,11 +435,11 @@ export function useNpcAiTick({
         onPushPlayer: handlePushPlayer,
         onRamPushPlayer: handleRamPushPlayer,
         isPlayerParrying: () =>
-          isParryTap({
+          readParry({
             taps: parryTapsRef?.current,
             playerX: playerXRef.current,
             attackerX: n.x,
-          }),
+          }) !== null,
         onGroundPaperHit: handleGroundPaperHit,
         onPaperExplode: onPaperExplodeRef.current,
         onArmorBuff: onArmorBuffRef.current,

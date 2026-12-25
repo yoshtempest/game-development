@@ -1,6 +1,7 @@
 import {
+  getParryGrade,
   getParryTapAge,
-  getParryWindowMs,
+  type ParryGrade,
   type ParryTaps,
 } from "@/gameRules/battle/parry";
 import { isTouchDevice } from "@/utils/inputDevice";
@@ -13,16 +14,17 @@ type ParryCheck = {
   isPvp?: boolean;
 };
 
-/** Ponto único: todo golpe que aceita parry pergunta aqui. */
-export function isParryTap({
+/** Ponto único: todo golpe que aceita parry pergunta aqui. Null = não aparou. */
+export function readParry({
   taps,
   playerX,
   attackerX,
   isPvp = false,
-}: ParryCheck): boolean {
-  if (!taps) return false;
-  return (
-    getParryTapAge(taps, playerX, attackerX, Date.now()) <=
-    getParryWindowMs(isTouchDevice(), isPvp)
+}: ParryCheck): ParryGrade | null {
+  if (!taps) return null;
+  return getParryGrade(
+    getParryTapAge(taps, playerX, attackerX, Date.now()),
+    isTouchDevice(),
+    isPvp,
   );
 }

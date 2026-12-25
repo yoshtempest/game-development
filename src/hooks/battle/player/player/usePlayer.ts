@@ -1,3 +1,4 @@
+import { RIPOSTE_MULTIPLIER } from "@/gameRules/battle/parry";
 import type { Props } from "./types";
 import { useEffect, useRef, useState, useCallback } from "react";
 import {
@@ -77,6 +78,7 @@ export function usePlayerBattle({
   setPlayer,
   srGuaxinimOraMultiplierRef,
   vastolordMultiplierRef,
+  riposteUntilRef,
   divergentFistRef,
   onDivergentFistConsumedRef,
   onBeforeNpcHitRef,
@@ -140,12 +142,16 @@ export function usePlayerBattle({
       // Ataque básico do srGuaxinim escala pelo count de extraPunches na tela.
       // Forma Vastolord multiplica o dano do marshadow por 4.
       const vastolordMult = vastolordMultiplierRef?.current?.() ?? 1;
+      const isRiposte =
+        options?.isBasicAttack === true && riposteUntilRef.current > Date.now();
       const mult =
         (srGuaxinimOraMultiplierRef?.current &&
         player.character === "srGuaxinim" &&
         damageMultiplier === 1
           ? (srGuaxinimOraMultiplierRef.current() ?? damageMultiplier)
-          : damageMultiplier) * vastolordMult;
+          : damageMultiplier) *
+        vastolordMult *
+        (isRiposte ? RIPOSTE_MULTIPLIER : 1);
 
       const hitCritRate = critRate * (options?.critMultiplier ?? 1) + (options?.critBonus ?? 0);
 
@@ -219,6 +225,8 @@ export function usePlayerBattle({
         playerY,
       });
       if (outcome.kind !== "proceed") return;
+      // Só o golpe que entrou gasta a brecha.
+      if (isRiposte) riposteUntilRef.current = 0;
 
       // Golpe que não rende carga (`grantCharge: false`, o dano contínuo das
       // esferas do natsuki): o `behavior` é quem escreve na barra da Expansão,
@@ -333,6 +341,7 @@ export function usePlayerBattle({
       npcElementTypes,
       weapon,
       srGuaxinimOraMultiplierRef,
+      riposteUntilRef,
       vastolordMultiplierRef,
       divergentFistRef,
       onDivergentFistConsumedRef,

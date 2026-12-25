@@ -18,6 +18,7 @@ export const TYPE_CLASS: Record<string, string> = {
   projectile: styles.projectile!,
   blocked: styles.blocked!,
   parry: styles.parry!,
+  perfectParry: styles.perfectParry!,
   reflect: styles.reflect!,
   crit: styles.crit!,
   charge: styles.charge!,

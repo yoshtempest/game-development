@@ -51,6 +51,8 @@ export function DamageNumbers({
               "BLOCKED!"
             ) : n.type === "parry" ? (
               "PARRY!"
+            ) : n.type === "perfectParry" ? (
+              "PERFECT PARRY!"
             ) : n.type === "miss" ? (
               "MISS!"
             ) : n.type === "blind" ? (
