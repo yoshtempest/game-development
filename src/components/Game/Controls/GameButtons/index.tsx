@@ -1,5 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 
+import { getComboAction } from "@/data/battle/comboActions";
+import { useSettings } from "@/hooks/settings/useSetting";
+import { resolveBattleSprite } from "@/utils/paths";
 import type { UIButtonType } from "@/data/uiButtonKeys";
 import { useKeyHints } from "@/utils/keyBindings";
 import { UI_BUTTON_KEYS } from "@/data/uiButtonKeys";
@@ -62,6 +65,14 @@ export function GameButtons() {
     [setControlPosition],
   );
   const { loose } = useKeyHints();
+  // O golpe do momento (contra-ataque, golpe aéreo) aparece no próprio L: num
+  // botão à parte, o polegar largava o movimento para alcançá-lo.
+  const { showComboAction } = useSettings();
+  const combo = player.mode === "battle" ? getComboAction(player.state) : null;
+  const comboSprite =
+    combo && showComboAction
+      ? resolveBattleSprite(player.character, combo.sprite)
+      : null;
   const confirmRef = useRef<HTMLButtonElement | null>(null);
   const isSlidToConfirmRef = useRef(false);
   const drag = useDraggableControl({ enabled: isEditing, onMove });
@@ -182,7 +193,7 @@ export function GameButtons() {
 
           <button
             ref={confirmRef}
-            className={`${styles.button} ${styles.confirm} ${flashing.confirm ? styles.pressed : ""}`}
+            className={`${styles.button} ${styles.confirm} ${comboSprite ? styles.combo : ""} ${flashing.confirm ? styles.pressed : ""}`}
             style={
               highlightedControl === "confirm"
                 ? { border: "3px solid white" }
@@ -192,7 +203,16 @@ export function GameButtons() {
             onPointerUp={handleConfirmUp}
             onPointerLeave={handleConfirmUp}
           >
-            {loose("L")}
+            {comboSprite ? (
+              <img
+                className={styles.comboSprite}
+                src={comboSprite}
+                alt={combo?.label ?? ""}
+                draggable={false}
+              />
+            ) : (
+              loose("L")
+            )}
           </button>
         </div>
       </div>

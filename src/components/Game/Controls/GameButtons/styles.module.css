@@ -63,6 +63,27 @@
   height: var(--confirm-size);
 }
 
+/* O golpe só vale por um instante: o anel dourado pulsa para chamar o dedo. */
+.combo {
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle, #3b2a08 0%, #0a0f1d 75%);
+  box-shadow: 0 0 var(--size-16) var(--gold-50);
+  animation: comboCall 0.7s ease-in-out infinite alternate;
+}
+
+.comboSprite {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@keyframes comboCall {
+  to {
+    box-shadow: 0 0 var(--size-26) var(--gold-85);
+  }
+}
+
 .cancel {
   width: var(--cancel-size);
   height: var(--cancel-size);

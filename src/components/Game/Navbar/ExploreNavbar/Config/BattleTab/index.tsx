@@ -84,7 +84,7 @@ export function BattleTab({
             </div>
             <SettingRow
               icon={MousePointerClick}
-              label="Botão de combo"
+              label="Mostrar combo no botão L"
               {...getToggleProps(0, showComboAction)}
             />
             <SettingRow

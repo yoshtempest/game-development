@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import { TransformationAura } from "@/components/Game/Battle/Effects/TransformationAura";
-import { ComboAction } from "@/components/Game/Battle/Buttons/ComboAction";
 import { TrainingOverlay } from "@/components/Game/Battle/Overlay/Training";
 import Talking from "@/components/Game/Interactions/Talking";
 import { MageElementPanel } from "@/components/Game/Battle/MageElementPanel";
@@ -81,8 +80,6 @@ export function BattleSceneOverlays({
     <>
       <TransformationAura active={vastolordActive} paused={battlePaused} />
       <BattleModals {...battleModalsProps} />
-
-      <ComboAction />
 
       <BattleAbilities {...abilitiesProps} />
 

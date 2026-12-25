@@ -1,7 +1,7 @@
 /**
- * Botão de combo que aparece sobre o jogador durante a batalha: cada estado
+ * Golpe que o botão L mostra durante a batalha: cada estado
  * "de espera" tem um golpe encadeável (contra-ataque ao sair do bloqueio,
- * golpe aéreo ao cair). Fonte única para o botão (`ComboAction`) e para o
+ * golpe aéreo ao cair). Fonte única para o botão (`GameButtons`) e para o
  * snapshot de replay (`useBattleSnapshots`).
  */
 export type ComboActionConfig = {
