@@ -1,7 +1,7 @@
 import type { Props } from "./types";
 import { useCallback } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { PARRY_TEXT } from "@/gameRules/battle/parry";
+import { PARRY_TEXT, type ParryGrade } from "@/gameRules/battle/parry";
 import { readParry } from "@/hooks/battle/npc/readParry";
 import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { combatService } from "@/services/combat";
@@ -113,15 +113,16 @@ export function useExternalDamage({
   /**
    * Dano vindo de fora do NPC principal (summons inimigos). Reduz pela coluna
    * de armadura que a natureza do golpe dictate — pela MESMA função que o melee
-   * do NPC usa, que era a diferença entre os dois caminhos.
+   * do NPC usa, que era a diferença entre os dois caminhos. Devolve o parry,
+   * para que quem bateu saiba que deve ficar travado.
    */
   const damagePlayer = useCallback(
     (
       damage: number,
       damageKind: DamageKind = "physical",
       attackerX?: number,
-    ) => {
-      if (lethalProtectionRef?.current) return;
+    ): ParryGrade | null => {
+      if (lethalProtectionRef?.current) return null;
       // Dano verdadeiro é o do duelo, que já chega com a conta fechada.
       const uncapped = damageKind === "true";
       const cap = (value: number) =>
@@ -141,7 +142,7 @@ export function useExternalDamage({
         onParry?.(parry, attackerX);
         onBlockRef?.current?.(shieldSide);
         spawnDamageRef.current?.(0, playerX, playerY - 40, PARRY_TEXT[parry]);
-        return;
+        return parry;
       }
 
       // O block consome o golpe **bruto**, como já fazia antes da divisão da
@@ -153,7 +154,7 @@ export function useExternalDamage({
           if (damage <= blockGauge) {
             setBlockGauge((g) => Math.max(0, g - damage));
             spawnDamageRef.current?.(0, playerX, playerY - 40, "blocked");
-            return;
+            return null;
           }
           const remaining = cap(damage - blockGauge);
           setBlockGauge(0);
@@ -162,13 +163,13 @@ export function useExternalDamage({
             setPlayer((p) => ({ ...p, state: "stun" }));
           }
           spawnDamageRef.current?.(remaining, playerX, playerY, "summon");
-          return;
+          return null;
         }
 
         const halved = cap(Math.max(1, Math.round(damage / 2)));
         damagePlayerHp(halved, { uncapped });
         spawnDamageRef.current?.(halved, playerX, playerY, "summon");
-        return;
+        return null;
       }
 
       const reduced = cap(
@@ -176,6 +177,7 @@ export function useExternalDamage({
       );
       damagePlayerHp(reduced, { uncapped });
       spawnDamageRef.current?.(reduced, playerX, playerY, "summon");
+      return null;
     },
     [
       player.state,

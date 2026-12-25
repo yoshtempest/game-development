@@ -1,3 +1,4 @@
+import type { ParryGrade } from "@/gameRules/battle/parry";
 import type { NpcBlind } from "@/utils/types/battle/npcControl";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
@@ -17,7 +18,7 @@ export type Props = {
     damage: number,
     damageKind?: DamageKind,
     attackerX?: number,
-  ) => void;
+  ) => ParryGrade | null;
   spawnDamageRef: React.RefObject<
     (value: number, x: number, y: number, type: DamageType) => void
   >;

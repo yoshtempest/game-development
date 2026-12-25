@@ -13,6 +13,7 @@ import {
 } from "@/hooks/battle/summon/computeSummonDamage";
 import { applyHitstop, getTime, scaleCooldown } from "@/gameRules/battle/time";
 
+import { PARRY_STAGGER_MS } from "@/gameRules/battle/parry";
 import { clampX } from "@/gameRules/movement/clampX";
 import { SUMMON_SHOUTS } from "@/data/npc";
 import type { NewPlayerStatus } from "@/utils/types/battle/status";
@@ -48,6 +49,8 @@ export function useSummonAI({
   applyStatus,
 }: Props) {
   const summonLastAttacksRef = useRef<Record<string, number>>({});
+  /** Summon aparado: até quando fica sem agir, por id. */
+  const staggeredUntilRef = useRef<Record<string, number>>({});
   /** Instante do último grito por summon (cooldown + duração da pose `debuff`). */
   const summonLastShoutRef = useRef<Record<string, number>>({});
 
@@ -118,6 +121,7 @@ export function useSummonAI({
       // o "Cannot update a component while rendering a different component".
       // O tick coleta os golpes na passada pura e aplica depois do commit.
       const attackEvents: {
+        id: string;
         damage: number;
         attackerX: number;
         status?: NewPlayerStatus;
@@ -139,6 +143,9 @@ export function useSummonAI({
         // listar o id dele em `exempt`.
         const time = getTime(timeRef.current, "summon", s.id);
         if (time.speed === 0) return s;
+        if ((staggeredUntilRef.current[s.id] ?? 0) > Date.now()) {
+          return s.state === "idle" ? s : { ...s, state: "idle" };
+        }
 
         // A escala de time afeta o deslocamento, não o estado do sprite:
         // `speed` segue sendo a velocidade "de projeto" (o hungryDog só corre
@@ -172,6 +179,7 @@ export function useSummonAI({
             );
             if (damage !== null) {
               attackEvents.push({
+                id: s.id,
                 damage,
                 attackerX: s.x,
                 status: shout.status,
@@ -225,7 +233,7 @@ export function useSummonAI({
             if (blindMiss) {
               missEvents += 1;
             } else if (damage !== null) {
-              attackEvents.push({ damage, attackerX: s.x });
+              attackEvents.push({ id: s.id, damage, attackerX: s.x });
             }
           }
         }
@@ -248,8 +256,16 @@ export function useSummonAI({
         );
       }
 
-      for (const { damage, attackerX, status } of attackEvents) {
-        damagePlayerRef.current(damage, SUMMON_DAMAGE_KIND, attackerX);
+      for (const { id, damage, attackerX, status } of attackEvents) {
+        const parry = damagePlayerRef.current(
+          damage,
+          SUMMON_DAMAGE_KIND,
+          attackerX,
+        );
+        if (parry) {
+          staggeredUntilRef.current[id] = Date.now() + PARRY_STAGGER_MS[parry];
+          continue;
+        }
         if (status) applyStatusRef.current?.(status);
         spawnDamageRef.current?.(
           damage,
