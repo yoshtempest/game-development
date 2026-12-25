@@ -1,5 +1,14 @@
 .actionsSlot {
+  /* Piso em px: abaixo de ~48 px o polegar erra o botão. */
+  --confirm-size: clamp(64px, 5vw, 88px);
+  --cancel-size: clamp(56px, 4.4vw, 76px);
+  --gap: 10px;
+  --edge-x: calc((var(--confirm-size) + var(--cancel-size) + var(--gap)) / 2 + 8px);
+  --edge-y: calc(var(--confirm-size) * 1.4);
+
   position: fixed;
+  left: clamp(var(--edge-x), var(--anchor-x), calc(100% - var(--edge-x)));
+  top: clamp(var(--edge-y), var(--anchor-y), calc(100% - var(--edge-y)));
   transform: translate(-50%, -50%);
   z-index: 9999999999999;
   touch-action: none;
@@ -7,7 +16,7 @@
 
 .gameButtons {
   display: flex;
-  gap: var(--size-32);
+  gap: var(--gap);
   align-items: flex-end;
   flex-direction: column;
   position: relative;
@@ -16,10 +25,8 @@
 .button {
   composes: techButton from global;
   display: flex;
-  width: var(--size-46);
-  height: var(--size-46);
-  font-size: var(--fs-120vw);
-  border-radius: var(--size-10);
+  font-size: clamp(18px, var(--fs-120vw), 28px);
+  border-radius: 50%;
   align-items: center;
   justify-content: center;
   touch-action: manipulation;
@@ -31,8 +38,8 @@
 .open {
   composes: techButton from global;
   display: flex;
-  width: var(--size-46);
-  height: var(--vw-1-2);
+  width: var(--confirm-size);
+  height: 28px;
   border-radius: var(--fs-10);
   touch-action: manipulation;
   user-select: none;
@@ -49,11 +56,24 @@
   transform: none;
 }
 
+/* Em arco, como o polegar gira: B mais baixo e para dentro, L mais alto e para
+   fora. Lado a lado, um dedo só cobria os dois. */
+.confirm {
+  width: var(--confirm-size);
+  height: var(--confirm-size);
+}
+
+.cancel {
+  width: var(--cancel-size);
+  height: var(--cancel-size);
+  margin-top: calc(var(--confirm-size) * 0.75);
+}
+
 .row {
   display: flex;
-  gap: var(--medium);
+  gap: var(--gap);
   flex-direction: row;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .row button {
@@ -62,27 +82,9 @@
 
 @media (orientation: portrait) {
   /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
-  .open {
-    width: 3.6vh;
-    height: 1.2vh;
-  }
-  .button {
-    width: 3.6vh;
-    height: 3.6vh;
-  }
-}
-
-@media (max-width: 1000px) and (max-height: 512px) {
-  .gameButtons {
-    align-items: center;
-    justify-content: center;
-  }
-  .row {
-    flex-direction: column;
-  }
-  .button {
-    width: var(--size-64);
-    height: var(--size-64);
+  .actionsSlot {
+    --confirm-size: clamp(64px, 5vh, 88px);
+    --cancel-size: clamp(56px, 4.4vh, 76px);
   }
 }
 

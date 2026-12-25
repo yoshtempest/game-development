@@ -10,6 +10,7 @@ import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
+import { getAnchorStyle } from "@/components/Game/Controls/anchorStyle";
 import { useDraggableControl } from "@/components/Game/Controls/useDraggableControl";
 
 /** Toque curto de vibração ao apertar B/L: o dedo cobre o botão. */
@@ -121,7 +122,7 @@ export function GameButtons() {
   return (
     <div
       className={`${styles.actionsSlot} ${isEditing ? styles.editing : ""}`}
-      style={{ left: `${layout.actions.x}%`, top: `${layout.actions.y}%` }}
+      style={getAnchorStyle(layout.actions)}
       onPointerDown={drag.onPointerDown}
       onPointerMove={drag.onPointerMove}
       onPointerUp={drag.onPointerUp}
@@ -137,7 +138,7 @@ export function GameButtons() {
         </div>
         <div className={styles.row}>
           <button
-            className={`${styles.button} ${flashing.cancel ? styles.pressed : ""}`}
+            className={`${styles.button} ${styles.cancel} ${flashing.cancel ? styles.pressed : ""}`}
             style={
               highlightedControl === "cancel"
                 ? { border: "3px solid white" }
@@ -151,7 +152,7 @@ export function GameButtons() {
           </button>
 
           <button
-            className={`${styles.button} ${flashing.confirm ? styles.pressed : ""}`}
+            className={`${styles.button} ${styles.confirm} ${flashing.confirm ? styles.pressed : ""}`}
             style={
               highlightedControl === "confirm"
                 ? { border: "3px solid white" }
