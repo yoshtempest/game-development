@@ -9,6 +9,8 @@ type Props = {
   characters: CharacterOption[];
   selectedCharacter: CharacterId;
   onSelectCharacter: (id: CharacterId) => void;
+  onUnlock: () => void;
+  onPreviewCard: (id: CharacterId) => void;
   xpAmount: string;
   onXpAmountChange: (value: string) => void;
   onGrantXp: () => void;
@@ -26,6 +28,8 @@ export function AdminCharacters({
   characters,
   selectedCharacter,
   onSelectCharacter,
+  onUnlock,
+  onPreviewCard,
   xpAmount,
   onXpAmountChange,
   onGrantXp,
@@ -68,6 +72,20 @@ export function AdminCharacters({
           <h3 className={styles.actionsTitle}>
             Conceder para: {selected.name} ({selected.image})
           </h3>
+
+          <div className={styles.actionRow}>
+            <span className={styles.label}>Carta</span>
+            <button type="button" className={styles.button} onClick={onUnlock}>
+              Desbloquear
+            </button>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => onPreviewCard(selected.image)}
+            >
+              Ver carta
+            </button>
+          </div>
 
           <div className={styles.actionRow}>
             <label className={styles.label}>XP</label>

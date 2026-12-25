@@ -20,6 +20,8 @@ type ContextType = {
   current: CharacterId | null;
   /** Fecha o modal atual e revela o próximo da fila, se houver. */
   dismiss: () => void;
+  /** Mostra a carta sem desbloquear ninguém (painel de admin). */
+  preview: (character: CharacterId) => void;
 };
 
 const CharacterUnlockContext = createContext<ContextType | null>(null);
@@ -45,9 +47,13 @@ export function CharacterUnlockProvider({ children }: { children: ReactNode }) {
     setQueue((prev) => prev.slice(1));
   }, []);
 
+  const preview = useCallback((character: CharacterId) => {
+    setQueue((prev) => [...prev, character]);
+  }, []);
+
   const value = useMemo(
-    () => ({ current: queue[0] ?? null, dismiss }),
-    [queue, dismiss],
+    () => ({ current: queue[0] ?? null, dismiss, preview }),
+    [queue, dismiss, preview],
   );
 
   return (

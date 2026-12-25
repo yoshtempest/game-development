@@ -1,4 +1,6 @@
 import { ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/data/admin";
+import { CHAR_UNLOCK_FLAGS } from "@/data/flags/charUnlockFlags";
+import { getCharacterName } from "@/data/options/characters";
 import type { EquipmentId } from "@/data/equipment";
 import { QUESTS } from "@/data/quests";
 import { loadGame } from "@/services/save/saveService";
@@ -40,6 +42,8 @@ type Params = {
   setAdminXpAmount: (value: string) => void;
   adminItemId: ItemId;
   adminQuestId: string;
+  hasFlag: (flag: FlagId) => boolean;
+  setFlag: (flag: FlagId) => void;
 };
 
 /**
@@ -68,6 +72,8 @@ export function createAdminActions({
   setAdminXpAmount,
   adminItemId,
   adminQuestId,
+  hasFlag,
+  setFlag,
 }: Params) {
   function unlock(entered: string): boolean {
     if (entered !== ADMIN_PASSWORD) return false;
@@ -209,6 +215,28 @@ export function createAdminActions({
     });
   }
 
+  /** Liga a flag da história: a carta aparece pelo mesmo caminho do jogo. */
+  function unlockSelectedCharacter() {
+    const name = getCharacterName(adminSelectedCharacter);
+    const flag = CHAR_UNLOCK_FLAGS[adminSelectedCharacter];
+    if (!flag) {
+      setFeedback({
+        kind: "error",
+        text: `${name} não tem desbloqueio na história. Use "Ver carta".`,
+      });
+      return;
+    }
+    if (hasFlag(flag)) {
+      setFeedback({
+        kind: "error",
+        text: `${name} já está desbloqueado neste save. Use "Ver carta".`,
+      });
+      return;
+    }
+    setFlag(flag);
+    setFeedback({ kind: "success", text: `${name} desbloqueado.` });
+  }
+
   return {
     unlock,
     lock,
@@ -221,5 +249,6 @@ export function createAdminActions({
     grantXpToSelectedCharacter,
     giveItemToSelectedPlayer,
     giveQuestToSelectedPlayer,
+    unlockSelectedCharacter,
   };
 }

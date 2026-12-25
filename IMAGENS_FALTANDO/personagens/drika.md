@@ -4,7 +4,6 @@
 
 - [ ] `/assets/player/drika/specialBackground.webp` — fundo da abertura do especial
 - [ ] `/assets/player/drika/expressions/defeat.webp`
-- [ ] `/assets/player/drika/unlockment.webp` — carta de desbloqueio, proporção ~59:86, modelo `srGuaxinim/unlockment.webp` (#143)
 - [ ] `/assets/player/drika/movement/sitting.webp` — sentado na exploração, modelo `movement/right.webp` (#52)
 
 ## Batalha

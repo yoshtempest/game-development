@@ -59,6 +59,8 @@ export default function Admin() {
               characters={panel.filteredCharacters}
               selectedCharacter={panel.adminSelectedCharacter}
               onSelectCharacter={panel.setAdminSelectedCharacter}
+              onUnlock={panel.unlockSelectedCharacter}
+              onPreviewCard={panel.previewUnlockCard}
               xpAmount={panel.adminXpAmount}
               onXpAmountChange={panel.setAdminXpAmount}
               onGrantXp={panel.grantXpToSelectedCharacter}

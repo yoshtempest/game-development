@@ -3,7 +3,6 @@
 ## Sprites
 
 - [ ] `/assets/player/marshadow/specialBackground.webp` — fundo da abertura do especial
-- [ ] `/assets/player/marshadow/unlockment.webp` — carta de desbloqueio, proporção ~59:86, modelo `srGuaxinim/unlockment.webp` (#143)
 
 ## Batalha
 

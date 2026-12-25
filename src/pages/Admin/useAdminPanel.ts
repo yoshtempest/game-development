@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
+import { useCharacterUnlock } from "@/contexts/CharacterUnlockContext";
+import { useFlags } from "@/contexts/FlagContext";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { useEquipment } from "@/contexts/Navbar/EquipmentContext";
 import { useInventory } from "@/contexts/Navbar/InventoryContext";
@@ -37,6 +39,8 @@ export function useAdminPanel() {
   const { grantXP } = useCharacterProgress();
   const { addDrop, getQuantityTotal, getEquippedInfo } = useEquipment();
   const { quests, addQuest } = useQuests();
+  const { hasFlag, setFlag } = useFlags();
+  const { preview: previewUnlockCard } = useCharacterUnlock();
 
   const character = player.character;
   const equippedPetId = getEquippedInfo(character, "pet")?.id ?? null;
@@ -127,11 +131,14 @@ export function useAdminPanel() {
     setAdminXpAmount,
     adminItemId,
     adminQuestId,
+    hasFlag,
+    setFlag,
   });
 
   return {
     unlocked,
     ...actions,
+    previewUnlockCard,
     bagCount: items.length,
     maxSlots,
     tab,

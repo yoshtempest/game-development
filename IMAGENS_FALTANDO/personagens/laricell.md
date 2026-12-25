@@ -3,7 +3,6 @@
 ## Sprites
 
 - [ ] `/assets/player/laricell/specialBackground.webp` — fundo da abertura do especial
-- [ ] `/assets/player/laricell/unlockment.webp` — carta de desbloqueio, proporção ~59:86, modelo `srGuaxinim/unlockment.webp` (#143)
 - [ ] `/assets/player/laricell/movement/sitting.webp` — sentado na exploração, modelo `movement/right.webp` (#52)
 
 ## Batalha

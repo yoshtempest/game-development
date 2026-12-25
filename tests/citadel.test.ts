@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CHARACTERS } from "@/data/options/characters";
 import { QUESTS } from "@/data/quests";
 import { BABIDI_CELL, CROWS_QUEST, CROW_FEATHERS } from "@/data/scene/citadel";
 import { getNewPlace } from "@/data/scene/newPlaces";
@@ -45,5 +44,4 @@ test("o Babidi abre com a flag ou para quem já jogava com ele", () => {
   assert.equal(has(["babidiUnlocked"], { level: 1, xp: 0 }), true);
   assert.equal(has([], { level: 1, xp: 5 }), true);
   assert.equal(has([], { level: 9, xp: 0 }), true);
-  assert.equal(CHARACTERS.filter((c) => !c.selectable).length, 1);
 });

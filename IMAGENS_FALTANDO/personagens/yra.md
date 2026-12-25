@@ -4,7 +4,6 @@
 
 - [ ] `/assets/player/yra/specialBackground.webp` — fundo da abertura do especial
 - [ ] `/assets/player/yra/expressions/defeat.webp`
-- [ ] `/assets/player/yra/unlockment.webp` — carta de desbloqueio, proporção ~59:86, modelo `srGuaxinim/unlockment.webp` (#143)
 - [ ] `/assets/player/yra/movement/sitting.webp` — sentado na exploração, modelo `movement/right.webp` (#52)
 
 ## Sprites de luta

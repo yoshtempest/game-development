@@ -14,19 +14,19 @@ A arte que o jogo ainda precisa, um arquivo por personagem ou NPC. O agente não
 
 | Nome | Arquivo | Pendências |
 |---|---|---|
-| Lucauã | [babidi.md](personagens/babidi.md) | 33 |
-| Camilly | [camyKaze.md](personagens/camyKaze.md) | 82 |
-| Eduarda | [drika.md](personagens/drika.md) | 35 |
-| Emanuel | [ematron.md](personagens/ematron.md) | 13 |
+| Lucauã | [babidi.md](personagens/babidi.md) | 32 |
+| Camilly | [camyKaze.md](personagens/camyKaze.md) | 81 |
+| Eduarda | [drika.md](personagens/drika.md) | 34 |
+| Emanuel | [ematron.md](personagens/ematron.md) | 12 |
 | firstPrototype | [firstPrototype.md](personagens/firstPrototype.md) | 2 |
-| Larissa | [laricell.md](personagens/laricell.md) | 18 |
-| Levi | [levi.md](personagens/levi.md) | 82 |
-| Marcelo | [marshadow.md](personagens/marshadow.md) | 19 |
-| Riquelme | [natsuki.md](personagens/natsuki.md) | 12 |
-| Samuel | [samurion.md](personagens/samurion.md) | 27 |
+| Larissa | [laricell.md](personagens/laricell.md) | 17 |
+| Levi | [levi.md](personagens/levi.md) | 81 |
+| Marcelo | [marshadow.md](personagens/marshadow.md) | 18 |
+| Riquelme | [natsuki.md](personagens/natsuki.md) | 11 |
+| Samuel | [samurion.md](personagens/samurion.md) | 26 |
 | Artur | [srGuaxinim.md](personagens/srGuaxinim.md) | 10 |
-| Mayra | [yra.md](personagens/yra.md) | 23 |
-| Lucas | [yvel.md](personagens/yvel.md) | 46 |
+| Mayra | [yra.md](personagens/yra.md) | 22 |
+| Lucas | [yvel.md](personagens/yvel.md) | 45 |
 
 ## NPCs e pets
 

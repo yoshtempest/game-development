@@ -31,9 +31,13 @@
 }
 
 .cardScene {
-  width: var(--size-240);
-  aspect-ratio: 59 / 86;
-  perspective: var(--size-563);
+  /* Deitada como as artes, que são banners com o nome já desenhado. */
+  width: var(--size-640);
+  aspect-ratio: 16 / 9;
+  perspective: var(--size-768);
+  /* A opacidade fica aqui: no `.card` ela achata o 3D e a carta termina
+     mostrando o verso. */
+  animation: unlockAppear 0.42s ease-out backwards;
 }
 
 .card {
@@ -64,14 +68,14 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--size-8);
-  padding: var(--size-12);
+  overflow: hidden;
   box-sizing: border-box;
   background: linear-gradient(160deg, #5a3a0a 0%, var(--background-color) 100%);
   border: var(--size-4) solid var(--gold);
 }
 
 .cardName {
+  margin: var(--size-12) var(--size-12) 0;
   padding: var(--size-4) var(--size-8);
   font-size: var(--fs-20);
   font-weight: 800;
@@ -87,22 +91,12 @@
   align-items: center;
   justify-content: center;
   min-height: 0;
-  background: var(--white-05);
-  border: var(--size-4) solid var(--gold-50);
 }
 
 .art {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.cardFooter {
-  font-size: var(--fs-12);
-  color: var(--text-color);
-  text-align: center;
-  opacity: 0.85;
 }
 
 .button {
@@ -129,15 +123,18 @@
 @keyframes unlockFlip {
   0% {
     transform: scale(0.2) rotateY(0deg);
-    opacity: 0;
   }
   30% {
     transform: scale(1) rotateY(0deg);
-    opacity: 1;
   }
   100% {
     transform: scale(1) rotateY(180deg);
-    opacity: 1;
+  }
+}
+
+@keyframes unlockAppear {
+  from {
+    opacity: 0;
   }
 }
 
@@ -159,7 +156,8 @@
     display: none;
   }
 
-  .headline {
+  .headline,
+  .cardScene {
     animation: none;
   }
 

@@ -11,7 +11,7 @@ import styles from "./styles.module.css";
 
 /**
  * Ordem de tentativa da arte da carta. `unlockment.webp` é a ilustração
- * dedicada (estilo carta de Yu-Gi-Oh); enquanto ela não existir para o
+ * dedicada, um banner 16:9 que já traz o nome; enquanto ela não existir para o
  * personagem, a carta cai no `face.webp` — que todo personagem jogável tem —
  * em vez de mostrar uma moldura vazia.
  */
@@ -102,7 +102,7 @@ function UnlockCard({ character, onDismiss }: CardProps) {
           <div className={styles.card}>
             <div className={`${styles.face} ${styles.back}`} />
             <div className={`${styles.face} ${styles.front}`}>
-              <span className={styles.cardName}>{name}</span>
+              {artIndex > 0 && <span className={styles.cardName}>{name}</span>}
               <div className={styles.artFrame}>
                 {artFile && (
                   <img
@@ -114,9 +114,6 @@ function UnlockCard({ character, onDismiss }: CardProps) {
                   />
                 )}
               </div>
-              <span className={styles.cardFooter}>
-                Agora disponível na seleção de personagens
-              </span>
             </div>
           </div>
         </div>
