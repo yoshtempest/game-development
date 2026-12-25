@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getSpringLaunch } from "@/gameRules/battle/arenaSprings";
 import { getNpcArena } from "@/gameRules/npc/arena";
+import { createMeleeWindup } from "@/gameRules/npc/meleeWindup";
 import { NeimitoAttack } from "@/services/npc/attacks/neimito";
 import {
   getHeavyRockX,
@@ -32,6 +33,7 @@ function fight(ticks: number, script: Script) {
       setProjectile: () => {},
       setForceIdle: () => {},
       lastAttackRef: { current: Date.now() + 1e9 },
+      meleeWindup: createMeleeWindup(),
       onMeleeHit: () => (log.hits += 1),
       onApplyDebuff: (status: string) => log.statuses.push(status),
       ...script(tick),

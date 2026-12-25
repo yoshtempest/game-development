@@ -17,6 +17,10 @@ import {
   isNpcFurious,
   stepNpcPressure,
 } from "@/gameRules/battle/npc/npcPressure";
+import {
+  cancelMeleeWindup,
+  stepMeleeWindup,
+} from "@/gameRules/npc/meleeWindup";
 import { stepNpcVertical } from "@/gameRules/battle/npc/npcPlatform";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import { getFearX, getNpcMind } from "@/gameRules/battle/npcMind";
@@ -135,6 +139,7 @@ export function useNpcAiTick({
     obstaclesRef,
     isPausedRef,
     pressureRef,
+    meleeWindupRef,
     npcTypeRef,
     playerYRef,
     playerStateRef,
@@ -257,6 +262,7 @@ export function useNpcAiTick({
       if (npcStaggerRef.current > Date.now()) {
         // Parry e atordoamento desarmam o golpe que ele preparava.
         cancelNpcMove(pressureRef.current);
+        cancelMeleeWindup(meleeWindupRef.current);
         commit(n, {
           ...n,
           trait: n.trait === "untouchable" ? n.trait : undefined,
@@ -268,6 +274,7 @@ export function useNpcAiTick({
       // Com medo o NPC só foge: não escolhe alvo nem ataca neste tick.
       if (getNpcMind(npcMindRef?.current, Date.now()) === "fear") {
         cancelNpcMove(pressureRef.current);
+        cancelMeleeWindup(meleeWindupRef.current);
         const rootedNow = (rootedUntilRef?.current ?? 0) > Date.now();
         const fleeX = rootedNow
           ? n.x
@@ -356,11 +363,26 @@ export function useNpcAiTick({
         handleHeavyHit(targetState);
       }
       if (pressureStep.holding) {
+        cancelMeleeWindup(meleeWindupRef.current);
         commit(n, {
           ...n,
           direction: getNpcDirection(n.x, targetX),
           state: "idle",
           trait: MOVE_TRAITS[pressureStep.holding],
+        });
+        return;
+      }
+      if (
+        stepMeleeWindup(
+          meleeWindupRef.current,
+          AI_TICK_MS * npcTime.speed * furySpeed,
+        )
+      ) {
+        commit(n, {
+          ...n,
+          direction: getNpcDirection(n.x, targetX),
+          state: "idle",
+          trait: "strike",
         });
         return;
       }
@@ -390,6 +412,7 @@ export function useNpcAiTick({
         projectile: projectileRef.current,
         setProjectile,
         lastAttackRef,
+        meleeWindup: meleeWindupRef.current,
         now: Date.now() + furyLeadRef.current,
         onProjectileHit: handleProjectileHit,
         onMeleeHit: handleMeleeHit,
@@ -427,6 +450,11 @@ export function useNpcAiTick({
         onFixedHit: handleFixedHit,
         onExecutePlayer: handleExecutePlayer,
       });
+
+      // O ataque escolheu outro golpe no tick em que este sairia: não sobra
+      // para depois. No ar ele também não prepara, senão pararia no meio do pulo.
+      meleeWindupRef.current.isReady = false;
+      if (npcVelYRef.current !== 0) cancelMeleeWindup(meleeWindupRef.current);
 
       const now = Date.now();
       if (
@@ -586,6 +614,7 @@ export function useNpcAiTick({
     setNpc,
     setActiveTarget,
     setProjectiles,
+    meleeWindupRef,
     pressureRef,
     npcVelYRef,
     lastAttackRef,

@@ -22,6 +22,7 @@ export class DummyAttack extends NpcAttack {
       range: 40,
       cooldown: NPC_MELEE_COOLDOWN,
       lastAttackRef,
+      windup: ctx.meleeWindup,
       onHit: onMeleeHit,
     });
 

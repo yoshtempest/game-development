@@ -71,6 +71,7 @@ export class OtherSelfAttack extends NpcAttack {
       range: MELEE_RANGE,
       cooldown: MELEE_COOLDOWN_MS,
       lastAttackRef,
+      windup: ctx.meleeWindup,
       onHit: onMeleeHit,
     });
     if (Date.now() - lastAttackRef.current < STRIKE_POSE_MS) {

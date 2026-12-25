@@ -1,6 +1,7 @@
 import type { Props } from "./types";
 import { useRef, useCallback } from "react";
 import { DEFAULT_CHARACTER, isCharacter } from "@/data/characters/list";
+import { createMeleeWindup } from "@/gameRules/npc/meleeWindup";
 import { createNpcPressure } from "@/gameRules/battle/npc/npcPressure";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
@@ -77,6 +78,7 @@ export function useNpcLiveRefs({
   const lastAttackRef = useRef(0);
   const summonTimerRef = useRef(0);
   const pressureRef = useRef(createNpcPressure());
+  const meleeWindupRef = useRef(createMeleeWindup());
   /** Quanto o relógio do NPC já se adiantou na fúria, em ms. */
   const furyLeadRef = useRef(0);
   const npcClassRef = useLatestRef(npcClass);
@@ -148,6 +150,7 @@ export function useNpcLiveRefs({
     onFixedHitRef,
     getPlayerMaxHpRef,
     pressureRef,
+    meleeWindupRef,
     onExecutePlayerRef,
     onApplyDebuffRef,
     npcTypeRef,

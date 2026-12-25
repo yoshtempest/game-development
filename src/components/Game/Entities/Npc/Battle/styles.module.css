@@ -99,6 +99,18 @@
   animation: windupGrow 0.6s ease-in both;
 }
 
+/* Golpe comum: menor e dourado; cheio na hora do golpe (MELEE_WINDUP_MS). */
+.strikeAura {
+  inset: -10% -18% -4%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 244, 190, 0.8),
+    rgba(255, 205, 60, 0.4) 48%,
+    transparent 70%
+  );
+  animation: windupGrow 0.36s ease-in both;
+}
+
 /* Guarda erguida: anel frio, para não se confundir com o golpe. */
 .guardAura {
   background: radial-gradient(

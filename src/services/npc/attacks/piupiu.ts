@@ -36,6 +36,7 @@ function fight(ctx: BehaviorContext): BehaviorResult {
     range: MELEE_RANGE,
     cooldown: NPC_MELEE_COOLDOWN,
     lastAttackRef,
+    windup: ctx.meleeWindup,
     onHit: onMeleeHit,
   });
 

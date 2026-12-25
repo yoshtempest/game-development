@@ -10,6 +10,8 @@ import type {
 const MELEE_RANGE = 55;
 const CHASE_SPEED = 1.8;
 const STRIKE_COOLDOWN_MS = 420;
+/** Curto: o aviso cheio comeria a sequência rápida, que é a luta dele. */
+const STRIKE_WINDUP_MS = 200;
 const STRIKE_POSE_MS = 220;
 
 /** Só socos e chutes, sempre em sequência; o último dedo no olho cega. */
@@ -46,6 +48,8 @@ export class TheStrongestManUnderTheHeavensAttack extends NpcAttack {
       range: MELEE_RANGE,
       cooldown: STRIKE_COOLDOWN_MS,
       lastAttackRef,
+      windup: ctx.meleeWindup,
+      windupMs: STRIKE_WINDUP_MS,
       onHit: onMeleeHit,
       multiplier: strike.multiplier,
     });

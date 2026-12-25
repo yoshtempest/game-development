@@ -1,4 +1,4 @@
-import { canAttack, registerAttack, isNear } from "@/gameRules/npc/behavior";
+import { tryStrike, type MeleeWindup } from "@/gameRules/npc/meleeWindup";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
 
 type MeleeAttackParams = {
@@ -9,12 +9,17 @@ type MeleeAttackParams = {
   range: number;
   cooldown: number;
   lastAttackRef: React.RefObject<number>;
+  /** Preparo do golpe: o `meleeWindup` do contexto. */
+  windup: MeleeWindup;
+  /** Preparo mais curto, só para quem vive da velocidade. */
+  windupMs?: number;
   onHit: (multiplier?: number, damageKind?: DamageKind) => void;
   /** Natureza do golpe; o NPC mágico declara aqui em vez de todo melee. */
   damageKind?: DamageKind;
   multiplier?: number;
 };
 
+/** Golpe corpo a corpo comum, com preparo. True só quando acerta. */
 export function tryMeleeAttack({
   npcX,
   npcY,
@@ -23,20 +28,26 @@ export function tryMeleeAttack({
   range,
   cooldown,
   lastAttackRef,
+  windup,
+  windupMs,
   onHit,
   damageKind,
   multiplier,
 }: MeleeAttackParams) {
-  const near = isNear(npcX, npcY, playerX, playerY, range);
-
-  if (!near) return false;
-
-  if (!canAttack(lastAttackRef, cooldown)) {
-    return false;
-  }
+  const landed = tryStrike({
+    windup,
+    npcX,
+    npcY,
+    playerX,
+    playerY,
+    range,
+    cooldown,
+    lastAttackRef,
+    windupMs,
+  });
+  if (!landed) return false;
 
   onHit(multiplier, damageKind);
-  registerAttack(lastAttackRef);
 
   return true;
 }

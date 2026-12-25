@@ -35,6 +35,7 @@ export class SrGuaxinimAttack extends NpcAttack {
       range: MELEE_RANGE,
       cooldown: NPC_MELEE_COOLDOWN,
       lastAttackRef,
+      windup: ctx.meleeWindup,
       onHit: onMeleeHit,
     });
 

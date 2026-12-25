@@ -104,6 +104,7 @@ export class NeimitoAttack extends NpcAttack {
         range: MELEE_RANGE,
         cooldown: NPC_MELEE_COOLDOWN,
         lastAttackRef,
+        windup: ctx.meleeWindup,
         onHit: () => onMeleeHit(ai.isBerserk ? BERSERK_DAMAGE : 1),
       });
       if (hit && ai.isBerserk && Math.random() < BERSERK_BURN_CHANCE) {

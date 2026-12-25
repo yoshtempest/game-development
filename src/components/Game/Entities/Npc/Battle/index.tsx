@@ -43,6 +43,7 @@ const TRAIT_AURAS: Partial<Record<NpcTrait, string | undefined>> = {
   frenzy: styles.frenzyAura,
   fury: styles.furyAura,
   windup: styles.windupAura,
+  strike: styles.strikeAura,
   guard: styles.guardAura,
 };
 

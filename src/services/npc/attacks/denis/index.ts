@@ -146,6 +146,7 @@ function fight(
     range: DENIS_MELEE_RANGE,
     cooldown: NPC_MELEE_COOLDOWN,
     lastAttackRef,
+    windup: ctx.meleeWindup,
     onHit: onMeleeHit,
     damageKind: "magical",
   });

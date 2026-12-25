@@ -59,6 +59,7 @@ export function rangedChaseBehavior(
       range: melee.range,
       cooldown: melee.cooldown,
       lastAttackRef,
+      windup: ctx.meleeWindup,
       onHit: onMeleeHit,
       damageKind: melee.damageKind,
     });
@@ -71,6 +72,8 @@ export function rangedChaseBehavior(
         y: npc.y,
       };
     }
+    // Preparando o golpe: não arremessa por cima.
+    if (ctx.meleeWindup.leftMs > 0) return { x: npc.x, y: npc.y };
   }
 
   tryThrowProjectile({

@@ -90,6 +90,7 @@ export function runChase(
     range: MANIM_MELEE_RANGE,
     cooldown: NPC_MELEE_COOLDOWN,
     lastAttackRef,
+    windup: ctx.meleeWindup,
     onHit: onMeleeHit,
   });
 

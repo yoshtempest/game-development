@@ -1,4 +1,5 @@
 import type { CharacterId } from "@/data/characters/list";
+import type { MeleeWindup } from "@/gameRules/npc/meleeWindup";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 
 import type { NewPlayerStatus } from "@/gameRules/battle/status/statusEffects";
@@ -17,6 +18,8 @@ export type BehaviorContext = {
   projectile: Projectile | null;
   setProjectile: (p: Projectile | null) => void;
   lastAttackRef: { current: number };
+  /** Preparo do golpe comum (`gameRules/npc/meleeWindup`). */
+  meleeWindup: MeleeWindup;
   /**
    * Relógio do NPC: anda junto com `Date.now()`, e mais rápido na fúria. NPC
    * com cronômetros próprios lê daqui, senão a fúria não o alcança.
