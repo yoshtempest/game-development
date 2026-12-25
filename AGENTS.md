@@ -544,7 +544,8 @@ até você preencher — use isso a seu favor:
 **Lugar citado numa issue e ainda sem mapa**: crie a página já, sem esperar a
 arte. Basta uma entrada em `data/scene/newPlaces.ts` (URL, nome, issues,
 `parent` se fica dentro de outro lugar): fundo branco, sem paredes, com saída.
-Registre o cenário que falta na seção 7 de `IMAGENS_FALTANDO.md`. Quando ganhar
+Registre o cenário que falta em "Cenários dos lugares novos" de
+`IMAGENS_FALTANDO/geral.md`. Quando ganhar
 mapa de verdade, sai da tabela e vira cena completa.
 
 **Botão ou painel novo**: `composes: techButton from global` (`styles/buttons.css`)

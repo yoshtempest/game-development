@@ -11,7 +11,7 @@ type Props = {
 
 /**
  * Lança do Punhal Gladius e pedras da Avalanche, em CSS: não há arte delas em
- * `public/` (os caminhos esperados estão em IMAGENS_FALTANDO.md).
+ * `public/` (os caminhos esperados estão em IMAGENS_FALTANDO/personagens/samurion.md).
  */
 export function SamuelWeaponEffects({
   visual,

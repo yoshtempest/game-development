@@ -108,7 +108,7 @@ const SAMUEL_BATTLE_SPRITES: Record<SamuelSpriteSetId, SamuelSpriteSet> = {
       fallingAttack: "Escanor/attacks/preAttack",
     },
   },
-  // Só existe a pose parada da armadura; as demais estão em IMAGENS_FALTANDO.
+  // Só existe a pose parada da armadura; as demais estão em IMAGENS_FALTANDO/personagens/samurion.md.
   berserkerArmor: {
     fallback: "Guts/idle/berserkArmor",
     states: GUTS_SKILL_SPRITES,

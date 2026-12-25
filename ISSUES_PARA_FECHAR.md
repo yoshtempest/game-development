@@ -12,7 +12,7 @@ Situação em 2026-12-24. Comparei o texto de cada issue aberta citada aqui com 
 | [#70](https://github.com/yoshtempest/game-development/issues/70) | the strongest man under the heavens | Só socos e chutes, esquiva constante, 100 de vida e 99,9% de redução de dano. | `57586a745`, `1d682783d` |
 | [#71](https://github.com/yoshtempest/game-development/issues/71) | the world devourer npc | Dorme, acorda e fica mais forte, rápido e maior quanto mais tempo vive. | `57586a745` |
 | [#74](https://github.com/yoshtempest/game-development/issues/74) | New pet interaction | Carinho e vitórias aumentam a afinidade, que chega a dobrar o efeito do pet; comida dá XP. | `a378084f3`, `88567077c` |
-| [#136](https://github.com/yoshtempest/game-development/issues/136) | Agricultor | Plantações por nível, com colheita e forma rara. As imagens que faltam estão em `IMAGENS_FALTANDO.md`. | `fa35ecb9d` |
+| [#136](https://github.com/yoshtempest/game-development/issues/136) | Agricultor | Plantações por nível, com colheita e forma rara. As imagens que faltam estão em `IMAGENS_FALTANDO/geral.md`. | `fa35ecb9d` |
 | [#146](https://github.com/yoshtempest/game-development/issues/146) | Iscas | Iscas de batalha sempre trazem monstro; a de recurso nunca traz. Saem da terra fofa da barragem. | `7a9e834de` |
 | [#182](https://github.com/yoshtempest/game-development/issues/182) | Character passive habilities | Os 12 personagens têm passiva em `data/characters/passives`. | `e88b21c1d` |
 | [#301](https://github.com/yoshtempest/game-development/issues/301) | Denis Battle | Incêndio com 1% da vida por segundo, pistola com chumbo explosivo, toque que carboniza e o domínio cancelado pelo Sistema. | `9c676a39e` |

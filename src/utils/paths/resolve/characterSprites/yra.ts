@@ -42,7 +42,7 @@ const MOVING_STATES: ReadonlySet<PlayerState> = new Set<PlayerState>([
 
 /**
  * Substituto para o sprite de batalha que a Yra ainda não tem (ver
- * `IMAGENS_FALTANDO.md`). Só entra quando o arquivo do estado falha, então a
+ * `IMAGENS_FALTANDO/personagens/yra.md`). Só entra quando o arquivo do estado falha, então a
  * arte definitiva aparece sozinha assim que for colocada na pasta.
  */
 export function getYraStandInSprite(state: PlayerState): string {
