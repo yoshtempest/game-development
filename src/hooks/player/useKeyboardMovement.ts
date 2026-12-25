@@ -4,11 +4,20 @@ import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { isMovementLocked } from "@/gameRules/movement/state";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
+import { MOVEMENT_CONTROL_MODE_KEY } from "@/data/storageKeys";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { useDashDetection } from "./dashDetection/useDashDetection";
 
 import { DIR_KEYS, type Dir } from "./useKeyboardMovementHelpers";
 import { createMovementControls } from "./movementControls";
+
+type MovementControlMode = "joystick" | "buttons";
+
+function readControlMode(): MovementControlMode {
+  return localStorage.getItem(MOVEMENT_CONTROL_MODE_KEY) === "buttons"
+    ? "buttons"
+    : "joystick";
+}
 
 export function useKeyboardMovement() {
   const {
@@ -41,7 +50,10 @@ export function useKeyboardMovement() {
   const isLocked = isMovementLocked(player.mode, isNavOpen);
   const isBattle = player.mode === "battle";
 
-  const [mode, setMode] = useState<"joystick" | "buttons">("joystick");
+  const [mode, setMode] = useState<MovementControlMode>(readControlMode);
+  useEffect(() => {
+    localStorage.setItem(MOVEMENT_CONTROL_MODE_KEY, mode);
+  }, [mode]);
   const [pressed, setPressed] = useState<Set<Dir>>(new Set());
 
   const press = useCallback((dir: Dir) => {
