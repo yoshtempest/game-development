@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 
 import type { UIButtonType } from "@/data/uiButtonKeys";
 import { useKeyHints } from "@/utils/keyBindings";
-import { UI_BUTTON_COOLDOWNS, UI_BUTTON_KEYS } from "@/data/uiButtonKeys";
+import { UI_BUTTON_KEYS } from "@/data/uiButtonKeys";
 import styles from "./styles.module.css";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
@@ -14,9 +14,11 @@ import { useDraggableControl } from "@/components/Game/Controls/useDraggableCont
 
 /** Toque curto de vibração ao apertar B/L: o dedo cobre o botão. */
 const TOUCH_FEEDBACK_MS = 10;
+/** Tempo aceso após o aperto, no toque ou na tecla; não é recarga. */
+const UI_BUTTON_FLASH_MS = 150;
 
-function useUiButtonCooldowns() {
-  const [cooldowns, setCooldowns] = useState<Record<UIButtonType, boolean>>({
+function useUiButtonFlash() {
+  const [flashing, setFlashing] = useState<Record<UIButtonType, boolean>>({
     confirm: false,
     cancel: false,
     open: false,
@@ -26,12 +28,12 @@ function useUiButtonCooldowns() {
   >({});
 
   const trigger = useCallback((id: UIButtonType) => {
-    setCooldowns((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+    setFlashing((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
     if (timersRef.current[id]) clearTimeout(timersRef.current[id]);
     timersRef.current[id] = setTimeout(() => {
-      setCooldowns((prev) => ({ ...prev, [id]: false }));
+      setFlashing((prev) => ({ ...prev, [id]: false }));
       timersRef.current[id] = undefined;
-    }, UI_BUTTON_COOLDOWNS[id]);
+    }, UI_BUTTON_FLASH_MS);
   }, []);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ function useUiButtonCooldowns() {
     };
   }, []);
 
-  return { cooldowns, trigger };
+  return { flashing, trigger };
 }
 
 export function GameButtons() {
@@ -52,7 +54,7 @@ export function GameButtons() {
   const { openNavbar } = useNavbar();
   const { isBattleNavOpen, toggleBattleNavbar } = useBattleNavbar();
   const { player } = usePlayer();
-  const { cooldowns, trigger } = useUiButtonCooldowns();
+  const { flashing, trigger } = useUiButtonFlash();
   const { layout, isEditing, setControlPosition } = useTouchControlsLayout();
   const onMove = useCallback(
     (pos: { x: number; y: number }) => setControlPosition("actions", pos),
@@ -129,13 +131,13 @@ export function GameButtons() {
       <div className={`${styles.gameButtons} ${isEditing ? styles.editBlocker : ""}`}>
         <div className={styles.row}>
           <button
-            className={`${styles.open} ${cooldowns.open ? styles.cooldown : ""}`}
+            className={`${styles.open} ${flashing.open ? styles.pressed : ""}`}
             onPointerDown={handleOpen}
           />
         </div>
         <div className={styles.row}>
           <button
-            className={`${styles.button} ${cooldowns.cancel ? styles.cooldown : ""}`}
+            className={`${styles.button} ${flashing.cancel ? styles.pressed : ""}`}
             style={
               highlightedControl === "cancel"
                 ? { border: "3px solid white" }
@@ -149,7 +151,7 @@ export function GameButtons() {
           </button>
 
           <button
-            className={`${styles.button} ${cooldowns.confirm ? styles.cooldown : ""}`}
+            className={`${styles.button} ${flashing.confirm ? styles.pressed : ""}`}
             style={
               highlightedControl === "confirm"
                 ? { border: "3px solid white" }

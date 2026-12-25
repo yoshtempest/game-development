@@ -25,19 +25,7 @@
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    opacity 0.1s,
-    transform 0.1s;
-}
-
-.button:active {
-  background: linear-gradient(180deg, #0ea5e9, #0648b8);
-  transform: scale(0.9);
-}
-
-.button.cooldown {
-  opacity: 0.4;
-  transform: scale(0.85);
+  transition: background 0.1s;
 }
 
 .open {
@@ -51,14 +39,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.open:active {
+/* Aceso ao apertar, sem encolher nem apagar: o botão já aceita outro toque, e
+   a área de toque encolhia junto com o desenho. */
+.button:active,
+.button.pressed,
+.open:active,
+.open.pressed {
   background: linear-gradient(180deg, #0ea5e9, #0648b8);
-  transform: scale(0.9);
-}
-
-.open.cooldown {
-  opacity: 0.4;
-  transform: scale(0.85);
+  transform: none;
 }
 
 .row {
