@@ -2,8 +2,7 @@
 
 ## Sprites
 
-- [ ] `/assets/player/levi/specialBackground.webp` — fundo da abertura do especial
-- [ ] `/assets/player/levi/movement/sitting.webp` — sentado na exploração, modelo `movement/right.webp` (#52)
+- [ ] `/assets/player/levi/specialBackground.webp` — fundo da abertura do especial(#52)
 
 ## Batalha
 

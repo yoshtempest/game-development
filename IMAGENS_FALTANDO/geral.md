@@ -65,7 +65,6 @@ Quadrados, ~256 × 256, fundo transparente.
 - [ ] `/assets/items/alchemy_flask.webp`
 - [ ] `/assets/items/manaPotion/great.webp`
 - [ ] `/assets/items/manaPotion/small.webp`
-- [ ] `/assets/items/portalGun.webp`
 - [ ] `/assets/items/prof_mat_bodyBuilder.webp`
 - [ ] `/assets/items/prof_mat_butcher.webp`
 - [ ] `/assets/items/prof_mat_farmer.webp`
@@ -76,8 +75,6 @@ Quadrados, ~256 × 256, fundo transparente.
 - [ ] `/assets/items/prof_mat_painter.webp`
 - [ ] `/assets/items/prof_mat_pastryChef.webp`
 - [ ] `/assets/items/secret_ingredient.webp`
-- [ ] `/assets/items/sementeDosDeuses.webp` — item lendário de cura, #519
-- [ ] `/assets/items/skool.webp`
 - [ ] `/assets/items/healingPotion.webp` — poção de cura, ou uma por tier como `xpPotion/` (#50)
 - [ ] `/assets/items/assopra.webp` — resistência a queimadura (#48)
 - [ ] `/assets/items/chaCamomila.webp` — resistência a veneno (#48)
