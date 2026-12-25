@@ -1,5 +1,6 @@
 import { ChevronsRight } from "lucide-react";
 
+import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
 import { useKeyboardMovement } from "@/hooks/player/useKeyboardMovement";
 import { JoystickMovement } from "./Joystick";
@@ -12,10 +13,18 @@ import styles from "./styles.module.css";
 export function Movement() {
   const { pressed, mode, setMode, activeControls, press, release, dashForward, canDash } =
     useKeyboardMovement();
-  const { settings, isEditing } = useTouchControlsLayout();
+  const { layout, settings, isEditing } = useTouchControlsLayout();
+  const { isNavOpen } = useNavbar();
   const { face } = usePlayerActions();
   const { player } = usePlayerState();
   const isExplore = player.mode === "explore";
+  // Só com a cena na frente: num menu, o toque é da rolagem e dos cards.
+  const canFloat =
+    settings.floatingJoystick &&
+    !isEditing &&
+    !isNavOpen &&
+    (isExplore || player.mode === "battle");
+  const joystickSide = layout.movement.x < 50 ? "left" : "right";
 
   return (
     <>
@@ -36,6 +45,7 @@ export function Movement() {
             onPressDir={press}
             onReleaseDir={release}
             guardVertical={player.mode === "battle"}
+            floatingSide={canFloat ? joystickSide : null}
           />
         ) : (
           <ButtonsMovement

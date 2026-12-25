@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { useStableCallback } from "@/hooks/useStableCallback";
 import type { GameControlLayer } from "@/utils/types/player/controls";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import {
@@ -10,6 +11,7 @@ import {
   type JoystickDir,
 } from "./joystickMath";
 import { toGamePoint } from "@/utils/viewport";
+import { useFloatingJoystick } from "./useFloatingJoystick";
 import { DpadArrows } from "./DpadArrows";
 
 type Dir = JoystickDir;
@@ -21,6 +23,8 @@ type Props = {
   onReleaseDir?: (dir: Dir) => void;
   /** Batalha: exige mais inclinação para pular e agachar do que para andar. */
   guardVertical?: boolean;
+  /** Lado em que o joystick flutua, ou `null` para ele ficar fixo. */
+  floatingSide?: "left" | "right" | null;
 };
 
 export function JoystickMovement({
@@ -29,6 +33,7 @@ export function JoystickMovement({
   onPressDir,
   onReleaseDir,
   guardVertical = false,
+  floatingSide = null,
 }: Props) {
   const { highlightedControl } = useCombatTutorial();
   const activeDir = useRef<Set<Dir>>(new Set());
@@ -131,24 +136,50 @@ export function JoystickMovement({
     activeDir.current = new Set(newDir);
   }
 
+  const pointerIdRef = useRef<number | null>(null);
+
   function handleStart(e: React.PointerEvent) {
+    if (isDragging.current) return;
     isDragging.current = true;
+    pointerIdRef.current = e.pointerId;
     const el = e.currentTarget as HTMLElement;
     el.setPointerCapture(e.pointerId);
     updateDirection(e.clientX, e.clientY);
   }
 
   function handleMove(e: React.PointerEvent) {
-    if (!isDragging.current) return;
+    if (e.pointerId !== pointerIdRef.current) return;
     updateDirection(e.clientX, e.clientY);
   }
 
-  function handleEnd() {
+  function handleEnd(e: React.PointerEvent) {
+    if (e.pointerId !== pointerIdRef.current) return;
+    pointerIdRef.current = null;
+    stopDrag();
+  }
+
+  function stopDrag() {
     isDragging.current = false;
     activeDir.current.forEach((dir) => execute(dir, false));
     activeDir.current.clear();
     syncInnerToKeyboard();
   }
+
+  useFloatingJoystick({
+    enabled: floatingSide !== null,
+    side: floatingSide ?? "left",
+    joystickRef: centerRef,
+    isBusy: () => isDragging.current,
+    onStart: () => {
+      isDragging.current = true;
+    },
+    onMove: updateDirection,
+    onEnd: stopDrag,
+  });
+
+  // Trocar para as setas com o dedo no joystick não pode prender a direção.
+  const releaseAll = useStableCallback(stopDrag);
+  useEffect(() => () => releaseAll(), [releaseAll]);
 
   return (
     <div

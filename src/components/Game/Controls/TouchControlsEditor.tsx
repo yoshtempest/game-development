@@ -101,6 +101,11 @@ export function TouchControlsEditor() {
         </div>
         <div className={styles.actions}>
           <ControlToggle
+            label="Joystick flutuante"
+            isOn={settings.floatingJoystick}
+            onChange={(floatingJoystick) => updateSettings({ floatingJoystick })}
+          />
+          <ControlToggle
             label="Botão de dash"
             isOn={settings.dashButton}
             onChange={(dashButton) => updateSettings({ dashButton })}

@@ -6,6 +6,8 @@ export type TouchControlsSettings = {
   opacity: number;
   /** Botão de dash na batalha, no lugar dos dois toques no direcional. */
   dashButton: boolean;
+  /** O joystick nasce onde o polegar encostar, no lado dele da tela. */
+  floatingJoystick: boolean;
 };
 
 export const DEFAULT_TOUCH_CONTROLS_SETTINGS: TouchControlsSettings = {
@@ -13,6 +15,7 @@ export const DEFAULT_TOUCH_CONTROLS_SETTINGS: TouchControlsSettings = {
   buttonsScale: 1,
   opacity: 1,
   dashButton: false,
+  floatingJoystick: true,
 };
 
 export const CONTROL_SCALE_RANGE = { min: 0.8, max: 1.6 };
@@ -58,6 +61,10 @@ export function parseTouchControlsSettings(
         defaults.opacity,
       ),
       dashButton: readFlag(saved.dashButton, defaults.dashButton),
+      floatingJoystick: readFlag(
+        saved.floatingJoystick,
+        defaults.floatingJoystick,
+      ),
     };
   } catch {
     return defaults;

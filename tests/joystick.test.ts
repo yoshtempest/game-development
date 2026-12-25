@@ -6,6 +6,7 @@ import {
   getDirsFromOffset,
   type JoystickDir,
 } from "@/components/Game/Controls/Movement/Joystick/joystickMath";
+import { isInFloatingArea } from "@/components/Game/Controls/Movement/Joystick/floatingArea";
 
 /** Curso do joystick (px) em telas de 667 a 1920 px de largura. */
 const RADII = [18, 22, 25, 34, 50];
@@ -64,4 +65,12 @@ test("na batalha, andar torto não pula e meio curso não agacha", () => {
   assert.equal(getDirsFromOffset(0, 10, guard).size, 0);
   assert.deepEqual([...getDirsFromOffset(0, 14, guard)], ["down"]);
   assert.deepEqual([...getDirsFromOffset(14, -14, guard)], ["up", "right"]);
+});
+
+test("o joystick flutuante nasce só no lado dele e abaixo do topo", () => {
+  const viewport = { width: 800, height: 360 };
+  assert.ok(isInFloatingArea({ x: 200, y: 200 }, viewport, "left"));
+  assert.ok(!isInFloatingArea({ x: 600, y: 200 }, viewport, "left"));
+  assert.ok(isInFloatingArea({ x: 600, y: 200 }, viewport, "right"));
+  assert.ok(!isInFloatingArea({ x: 200, y: 40 }, viewport, "left"));
 });
