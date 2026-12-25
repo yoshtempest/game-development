@@ -1,7 +1,7 @@
 import type { Props } from "./types";
 import { useCallback } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { isParryPress } from "@/hooks/battle/npc/isParryPress";
+import { isParryPress, isPvpParryPress } from "@/hooks/battle/npc/isParryPress";
 import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { combatService } from "@/services/combat";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
@@ -130,7 +130,9 @@ export function useExternalDamage({
       const shieldSide =
         attackerX === undefined ? undefined : getShieldSide(attackerX, playerX);
 
-      if (isParryPress(lastBlockPressRef, lastAttackPressRef)) {
+      // Só o duelo manda dano verdadeiro.
+      const isParry = uncapped ? isPvpParryPress : isParryPress;
+      if (isParry(lastBlockPressRef, lastAttackPressRef)) {
         onParry?.();
         onBlockRef?.current?.(shieldSide);
         spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");

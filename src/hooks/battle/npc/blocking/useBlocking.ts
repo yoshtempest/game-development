@@ -6,21 +6,15 @@ import {
   NPC_RECENT_BLOCK_COOLDOWN,
 } from "@/data/cooldowns";
 import {
-  FIFTY_MS,
   ONE_THOUSAND_FIVE_HUNDRED_MS,
   THREE_HUNDRED_MS,
 } from "@/data/ms";
 import { timeSinceParryInput } from "@/hooks/battle/npc/timeSinceParryInput";
+import { isParryPress } from "@/hooks/battle/npc/isParryPress";
 import { applyGuardBreak } from "@/hooks/battle/npc/apply/applyGuardBreak";
 import { applyDesperateBlock } from "@/hooks/battle/npc/apply/applyDesperateBlock";
 import { applyHitstop } from "@/gameRules/battle/time";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
-
-/**
- * Janela de time (ms) entre a entrada do jogador e sofrer o dano para o
- * parry disparar. Precisa ser um toque bem no timing do hit (0-50ms antes).
- */
-export const PARRY_WINDOW_MS = FIFTY_MS;
 
 /** Time em que o NPC fica impedido de atacar depois de levar um parry. */
 export const PARRY_STAGGER_MS = ONE_THOUSAND_FIVE_HUNDRED_MS;
@@ -71,7 +65,7 @@ export function handleNpcBlocking({
   const now = Date.now();
   const sincePress = timeSinceParryInput(lastBlockPressRef, lastAttackPressRef);
 
-  if (sincePress <= PARRY_WINDOW_MS) {
+  if (isParryPress(lastBlockPressRef, lastAttackPressRef)) {
     onParry?.();
     spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");
     timeRef.current = applyHitstop(timeRef.current, 80, now);

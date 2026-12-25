@@ -611,7 +611,7 @@ export function useNpcBattle({
 
   /**
    * Dano inbloqueável: o bloqueio normal não reduz nada, mas um parry
-   * (bloqueio pressionado 0-50ms antes do dano) evita todo o dano.
+   * (bloqueio pressionado dentro da janela de parry) evita todo o dano.
    */
   const npcUnblockableHit = useCallback(
     (rawDmg: number) => {
