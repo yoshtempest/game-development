@@ -10,6 +10,7 @@ import { TOUCH_CONTROLS_LAYOUT_KEY } from "@/data/storageKeys";
 import {
   DEFAULT_TOUCH_CONTROLS_LAYOUT,
   clampControlPosition,
+  mirrorTouchControlsLayout,
   parseTouchControlsLayout,
   type ControlPosition,
   type TouchControlId,
@@ -23,6 +24,8 @@ type TouchControlsLayoutContextValue = {
   stopEditing: () => void;
   setControlPosition: (id: TouchControlId, position: ControlPosition) => void;
   resetLayout: () => void;
+  /** Inverte os lados, para jogar com a mão esquerda nos botões. */
+  mirrorLayout: () => void;
 };
 
 const TouchControlsLayoutContext =
@@ -67,6 +70,10 @@ export function TouchControlsLayoutProvider({ children }: Props) {
     setLayout(DEFAULT_TOUCH_CONTROLS_LAYOUT);
   }, []);
 
+  const mirrorLayout = useCallback(() => {
+    setLayout(mirrorTouchControlsLayout);
+  }, []);
+
   const value = useMemo(
     () => ({
       layout,
@@ -75,8 +82,9 @@ export function TouchControlsLayoutProvider({ children }: Props) {
       stopEditing,
       setControlPosition,
       resetLayout,
+      mirrorLayout,
     }),
-    [layout, isEditing, startEditing, stopEditing, setControlPosition, resetLayout],
+    [layout, isEditing, startEditing, stopEditing, setControlPosition, resetLayout, mirrorLayout],
   );
 
   return (

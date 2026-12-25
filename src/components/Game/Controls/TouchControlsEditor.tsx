@@ -3,7 +3,7 @@ import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
 import styles from "./touchControlsEditor.module.css";
 
 export function TouchControlsEditor() {
-  const { isEditing, stopEditing, resetLayout } = useTouchControlsLayout();
+  const { isEditing, stopEditing, resetLayout, mirrorLayout } = useTouchControlsLayout();
 
   useEffect(() => {
     if (!isEditing) return;
@@ -23,10 +23,13 @@ export function TouchControlsEditor() {
     <div className={styles.overlay}>
       <div className={styles.panel}>
         <p className={styles.title}>Posicionar controles</p>
-        <p className={styles.hint}>Arraste o direcional e os botões para onde quiser.</p>
+        <p className={styles.hint}>Arraste o direcional e cada botão para onde quiser.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.button} onClick={resetLayout}>
             Resetar
+          </button>
+          <button type="button" className={styles.button} onClick={mirrorLayout}>
+            Inverter lados (canhoto)
           </button>
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={stopEditing}>
             Concluir

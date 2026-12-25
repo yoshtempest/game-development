@@ -1,4 +1,4 @@
-export type TouchControlId = "movement" | "actions";
+export type TouchControlId = "movement" | "confirm" | "cancel" | "open";
 
 export type ControlPosition = {
   /** Percentual da largura da viewport (0-100), ponto âncora do controle. */
@@ -11,8 +11,14 @@ export type TouchControlsLayout = Record<TouchControlId, ControlPosition>;
 
 export const DEFAULT_TOUCH_CONTROLS_LAYOUT: TouchControlsLayout = {
   movement: { x: 6, y: 50 },
-  actions: { x: 93.5, y: 50 },
+  // Em arco, como o polegar gira: B mais baixo e para dentro, L mais alto.
+  confirm: { x: 94, y: 44 },
+  cancel: { x: 85, y: 60 },
+  open: { x: 94, y: 28 },
 };
+
+/** Onde ficava o grupo único B/L/menu, antes de cada um ter a sua posição. */
+const LEGACY_ACTIONS_POSITION: ControlPosition = { x: 93.5, y: 50 };
 
 export function clampControlPosition(pos: ControlPosition): ControlPosition {
   return {
@@ -21,21 +27,52 @@ export function clampControlPosition(pos: ControlPosition): ControlPosition {
   };
 }
 
+/** Troca os lados: o direcional vai para a direita e os botões para a esquerda. */
+export function mirrorTouchControlsLayout(
+  layout: TouchControlsLayout,
+): TouchControlsLayout {
+  const mirror = ({ x, y }: ControlPosition) => ({ x: 100 - x, y });
+  return {
+    movement: mirror(layout.movement),
+    confirm: mirror(layout.confirm),
+    cancel: mirror(layout.cancel),
+    open: mirror(layout.open),
+  };
+}
+
+type SavedPositions = Partial<Record<string, Partial<ControlPosition>>>;
+
+function readPosition(
+  saved: Partial<ControlPosition> | undefined,
+  fallback: ControlPosition,
+): ControlPosition {
+  return clampControlPosition({
+    x: typeof saved?.x === "number" ? saved.x : fallback.x,
+    y: typeof saved?.y === "number" ? saved.y : fallback.y,
+  });
+}
+
 export function parseTouchControlsLayout(raw: string | null): TouchControlsLayout {
   if (!raw) return DEFAULT_TOUCH_CONTROLS_LAYOUT;
   try {
-    const parsed = JSON.parse(raw) as Partial<Record<TouchControlId, Partial<ControlPosition>>>;
-    const movement = parsed.movement;
-    const actions = parsed.actions;
+    const parsed = JSON.parse(raw) as SavedPositions;
+    const legacy = readPosition(parsed.actions, LEGACY_ACTIONS_POSITION);
+    // Quem já tinha movido o grupo encontra os três botões no mesmo lugar.
+    const read = (id: "confirm" | "cancel" | "open") => {
+      const base = DEFAULT_TOUCH_CONTROLS_LAYOUT[id];
+      return readPosition(parsed[id], {
+        x: base.x + legacy.x - LEGACY_ACTIONS_POSITION.x,
+        y: base.y + legacy.y - LEGACY_ACTIONS_POSITION.y,
+      });
+    };
     return {
-      movement: clampControlPosition({
-        x: typeof movement?.x === "number" ? movement.x : DEFAULT_TOUCH_CONTROLS_LAYOUT.movement.x,
-        y: typeof movement?.y === "number" ? movement.y : DEFAULT_TOUCH_CONTROLS_LAYOUT.movement.y,
-      }),
-      actions: clampControlPosition({
-        x: typeof actions?.x === "number" ? actions.x : DEFAULT_TOUCH_CONTROLS_LAYOUT.actions.x,
-        y: typeof actions?.y === "number" ? actions.y : DEFAULT_TOUCH_CONTROLS_LAYOUT.actions.y,
-      }),
+      movement: readPosition(
+        parsed.movement,
+        DEFAULT_TOUCH_CONTROLS_LAYOUT.movement,
+      ),
+      confirm: read("confirm"),
+      cancel: read("cancel"),
+      open: read("open"),
     };
   } catch {
     return DEFAULT_TOUCH_CONTROLS_LAYOUT;

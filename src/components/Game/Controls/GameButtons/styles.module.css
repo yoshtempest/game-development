@@ -1,30 +1,36 @@
-.actionsSlot {
-  /* Piso em px: abaixo de ~48 px o polegar erra o botão. */
-  --confirm-size: clamp(64px, 5vw, 88px);
-  --cancel-size: clamp(56px, 4.4vw, 76px);
-  --gap: 10px;
-  --edge-x: calc((var(--confirm-size) + var(--cancel-size) + var(--gap)) / 2 + 8px);
-  --edge-y: calc(var(--confirm-size) * 1.4);
-
-  position: fixed;
-  left: clamp(var(--edge-x), var(--anchor-x), calc(100% - var(--edge-x)));
-  top: clamp(var(--edge-y), var(--anchor-y), calc(100% - var(--edge-y)));
-  transform: translate(-50%, -50%);
-  z-index: 9999999999999;
-  touch-action: none;
+/* Piso em px: abaixo de ~48 px o polegar erra o botão. */
+.confirmSlot {
+  --slot-width: clamp(64px, 5vw, 88px);
+  --slot-height: var(--slot-width);
 }
 
-.gameButtons {
-  display: flex;
-  gap: var(--gap);
-  align-items: flex-end;
-  flex-direction: column;
-  position: relative;
+.cancelSlot {
+  --slot-width: clamp(56px, 4.4vw, 76px);
+  --slot-height: var(--slot-width);
+}
+
+.openSlot {
+  --slot-width: clamp(64px, 5vw, 88px);
+  --slot-height: 28px;
+}
+
+@media (orientation: portrait) {
+  /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
+  .confirmSlot,
+  .openSlot {
+    --slot-width: clamp(64px, 5vh, 88px);
+  }
+  .cancelSlot {
+    --slot-width: clamp(56px, 4.4vh, 76px);
+  }
 }
 
 .button {
   composes: techButton from global;
   display: flex;
+  opacity: 0.9;
+  width: var(--slot-width);
+  height: var(--slot-height);
   font-size: clamp(18px, var(--fs-120vw), 28px);
   border-radius: 50%;
   align-items: center;
@@ -38,8 +44,9 @@
 .open {
   composes: techButton from global;
   display: flex;
-  width: var(--confirm-size);
-  height: 28px;
+  opacity: 0.9;
+  width: var(--slot-width);
+  height: var(--slot-height);
   border-radius: var(--fs-10);
   touch-action: manipulation;
   user-select: none;
@@ -54,13 +61,6 @@
 .open.pressed {
   background: linear-gradient(180deg, #0ea5e9, #0648b8);
   transform: none;
-}
-
-/* Em arco, como o polegar gira: B mais baixo e para dentro, L mais alto e para
-   fora. Lado a lado, um dedo só cobria os dois. */
-.confirm {
-  width: var(--confirm-size);
-  height: var(--confirm-size);
 }
 
 /* O golpe só vale por um instante: o anel dourado pulsa para chamar o dedo. */
@@ -82,59 +82,4 @@
   to {
     box-shadow: 0 0 var(--size-26) var(--gold-85);
   }
-}
-
-.cancel {
-  width: var(--cancel-size);
-  height: var(--cancel-size);
-  margin-top: calc(var(--confirm-size) * 0.75);
-}
-
-.row {
-  display: flex;
-  gap: var(--gap);
-  flex-direction: row;
-  align-items: flex-start;
-}
-
-.row button {
-  opacity: 0.9;
-}
-
-@media (orientation: portrait) {
-  /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
-  .actionsSlot {
-    --confirm-size: clamp(64px, 5vh, 88px);
-    --cancel-size: clamp(56px, 4.4vh, 76px);
-  }
-}
-
-.editing {
-  outline: 2px dashed rgba(255, 255, 255, 0.9);
-  outline-offset: 6px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.15);
-  cursor: grab;
-}
-
-.editing:active {
-  cursor: grabbing;
-}
-
-.editBadge {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.75);
-  color: white;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.editBlocker {
-  pointer-events: none;
 }

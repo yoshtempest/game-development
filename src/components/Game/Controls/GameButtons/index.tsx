@@ -12,9 +12,7 @@ import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
-import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
-import { getAnchorStyle } from "@/components/Game/Controls/anchorStyle";
-import { useDraggableControl } from "@/components/Game/Controls/useDraggableControl";
+import { ControlSlot } from "@/components/Game/Controls/ControlSlot";
 
 /** Toque curto de vibração ao apertar B/L: o dedo cobre o botão. */
 const TOUCH_FEEDBACK_MS = 10;
@@ -59,11 +57,6 @@ export function GameButtons() {
   const { isBattleNavOpen, toggleBattleNavbar } = useBattleNavbar();
   const { player } = usePlayer();
   const { flashing, trigger } = useUiButtonFlash();
-  const { layout, isEditing, setControlPosition } = useTouchControlsLayout();
-  const onMove = useCallback(
-    (pos: { x: number; y: number }) => setControlPosition("actions", pos),
-    [setControlPosition],
-  );
   const { loose } = useKeyHints();
   // O golpe do momento (contra-ataque, golpe aéreo) aparece no próprio L: num
   // botão à parte, o polegar largava o movimento para alcançá-lo.
@@ -75,7 +68,6 @@ export function GameButtons() {
       : null;
   const confirmRef = useRef<HTMLButtonElement | null>(null);
   const isSlidToConfirmRef = useRef(false);
-  const drag = useDraggableControl({ enabled: isEditing, onMove });
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -159,63 +151,54 @@ export function GameButtons() {
   }
 
   return (
-    <div
-      className={`${styles.actionsSlot} ${isEditing ? styles.editing : ""}`}
-      style={getAnchorStyle(layout.actions)}
-      onPointerDown={drag.onPointerDown}
-      onPointerMove={drag.onPointerMove}
-      onPointerUp={drag.onPointerUp}
-      onPointerCancel={drag.onPointerCancel}
-    >
-      {isEditing && <div className={styles.editBadge}>Mover</div>}
-      <div className={`${styles.gameButtons} ${isEditing ? styles.editBlocker : ""}`}>
-        <div className={styles.row}>
-          <button
-            className={`${styles.open} ${flashing.open ? styles.pressed : ""}`}
-            onPointerDown={handleOpen}
-          />
-        </div>
-        <div className={styles.row}>
-          <button
-            className={`${styles.button} ${styles.cancel} ${flashing.cancel ? styles.pressed : ""}`}
-            style={
-              highlightedControl === "cancel"
-                ? { border: "3px solid white" }
-                : undefined
-            }
-            onPointerDown={handleCancelDown}
-            onPointerMove={handleCancelMove}
-            onPointerUp={handleCancelUp}
-            onPointerCancel={handleCancelUp}
-          >
-            {loose("B")}
-          </button>
-
-          <button
-            ref={confirmRef}
-            className={`${styles.button} ${styles.confirm} ${comboSprite ? styles.combo : ""} ${flashing.confirm ? styles.pressed : ""}`}
-            style={
-              highlightedControl === "confirm"
-                ? { border: "3px solid white" }
-                : undefined
-            }
-            onPointerDown={handleConfirmDown}
-            onPointerUp={handleConfirmUp}
-            onPointerLeave={handleConfirmUp}
-          >
-            {comboSprite ? (
-              <img
-                className={styles.comboSprite}
-                src={comboSprite}
-                alt={combo?.label ?? ""}
-                draggable={false}
-              />
-            ) : (
-              loose("L")
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
+    <>
+      <ControlSlot id="open" className={styles.openSlot}>
+        <button
+          className={`${styles.open} ${flashing.open ? styles.pressed : ""}`}
+          onPointerDown={handleOpen}
+        />
+      </ControlSlot>
+      <ControlSlot id="cancel" className={styles.cancelSlot}>
+        <button
+          className={`${styles.button} ${flashing.cancel ? styles.pressed : ""}`}
+          style={
+            highlightedControl === "cancel"
+              ? { border: "3px solid white" }
+              : undefined
+          }
+          onPointerDown={handleCancelDown}
+          onPointerMove={handleCancelMove}
+          onPointerUp={handleCancelUp}
+          onPointerCancel={handleCancelUp}
+        >
+          {loose("B")}
+        </button>
+      </ControlSlot>
+      <ControlSlot id="confirm" className={styles.confirmSlot}>
+        <button
+          ref={confirmRef}
+          className={`${styles.button} ${comboSprite ? styles.combo : ""} ${flashing.confirm ? styles.pressed : ""}`}
+          style={
+            highlightedControl === "confirm"
+              ? { border: "3px solid white" }
+              : undefined
+          }
+          onPointerDown={handleConfirmDown}
+          onPointerUp={handleConfirmUp}
+          onPointerLeave={handleConfirmUp}
+        >
+          {comboSprite ? (
+            <img
+              className={styles.comboSprite}
+              src={comboSprite}
+              alt={combo?.label ?? ""}
+              draggable={false}
+            />
+          ) : (
+            loose("L")
+          )}
+        </button>
+      </ControlSlot>
+    </>
   );
 }
