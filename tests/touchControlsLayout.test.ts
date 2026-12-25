@@ -21,6 +21,7 @@ test("grupo que o jogador já tinha movido leva os três botões junto", () => {
   assert.deepEqual(layout.movement, { x: 20, y: 70 });
   assert.deepEqual(layout.confirm, { x: 84, y: 54 });
   assert.deepEqual(layout.cancel, { x: 75, y: 70 });
+  assert.deepEqual(layout.dash, { x: 66, y: 84 });
 });
 
 test("layout novo volta igual, e inverter duas vezes também", () => {

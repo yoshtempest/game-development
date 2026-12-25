@@ -4,12 +4,15 @@ export type TouchControlsSettings = {
   /** Multiplicador do tamanho dos botões. */
   buttonsScale: number;
   opacity: number;
+  /** Botão de dash na batalha, no lugar dos dois toques no direcional. */
+  dashButton: boolean;
 };
 
 export const DEFAULT_TOUCH_CONTROLS_SETTINGS: TouchControlsSettings = {
   movementScale: 1,
   buttonsScale: 1,
   opacity: 1,
+  dashButton: false,
 };
 
 export const CONTROL_SCALE_RANGE = { min: 0.8, max: 1.6 };
@@ -23,6 +26,10 @@ function readNumber(
 ): number {
   if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
   return Math.min(max, Math.max(min, value));
+}
+
+function readFlag(value: unknown, fallback: boolean): boolean {
+  return typeof value === "boolean" ? value : fallback;
 }
 
 export function parseTouchControlsSettings(
@@ -50,6 +57,7 @@ export function parseTouchControlsSettings(
         CONTROL_OPACITY_RANGE,
         defaults.opacity,
       ),
+      dashButton: readFlag(saved.dashButton, defaults.dashButton),
     };
   } catch {
     return defaults;

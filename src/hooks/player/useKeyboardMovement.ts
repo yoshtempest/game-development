@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
+import { isPlayerRestrained } from "@/gameRules/battle/playerStates";
 import { isMovementLocked } from "@/gameRules/movement/state";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { MOVEMENT_CONTROL_MODE_KEY } from "@/data/storageKeys";
@@ -144,8 +145,20 @@ export function useKeyboardMovement() {
     lastLeftPressRef,
     lastRightPressRef,
     lastDashTimeRef,
+    isLeftHeldRef,
+    isRightHeldRef,
   };
-  const { tryDashRef } = useDashDetection(dashRefs);
+  const { tryDashRef, dashNow, canDash } = useDashDetection(dashRefs);
+
+  /** Dash do botão: para onde o direcional aponta ou, parado, para a frente. */
+  function dashForward() {
+    if (isLocked || !isBattle || isPlayerRestrained(player)) return;
+    const isLeft =
+      isLeftHeldRef.current ||
+      (!isRightHeldRef.current && player.battleDirection === "left");
+    if (isLeft) dashNow("left", startMoveLeftRef);
+    else dashNow("right", startMoveRightRef);
+  }
 
   useEffect(() => {
 
@@ -221,5 +234,7 @@ export function useKeyboardMovement() {
     activeControls,
     press,
     release,
+    dashForward,
+    canDash: isBattle && canDash(),
   };
 }

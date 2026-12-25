@@ -26,3 +26,21 @@
   --slot-width: calc(var(--joystick-base) * var(--control-scale));
   --slot-height: var(--slot-width);
 }
+
+.dashSlot {
+  --slot-width: calc(52px * var(--control-scale));
+  --slot-height: var(--slot-width);
+}
+
+.dash {
+  composes: techButton from global;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--slot-width);
+  height: var(--slot-height);
+  padding: 0;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,3 +1,6 @@
+import { ChevronsRight } from "lucide-react";
+
+import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
 import { useKeyboardMovement } from "@/hooks/player/useKeyboardMovement";
 import { JoystickMovement } from "./Joystick";
 import { ButtonsMovement } from "./Buttons";
@@ -7,8 +10,9 @@ import { ControlSlot } from "@/components/Game/Controls/ControlSlot";
 import styles from "./styles.module.css";
 
 export function Movement() {
-  const { pressed, mode, setMode, activeControls, press, release } =
+  const { pressed, mode, setMode, activeControls, press, release, dashForward, canDash } =
     useKeyboardMovement();
+  const { settings, isEditing } = useTouchControlsLayout();
   const { face } = usePlayerActions();
   const { player } = usePlayerState();
   const isExplore = player.mode === "explore";
@@ -43,6 +47,19 @@ export function Movement() {
           />
         )}
       </ControlSlot>
+
+      {settings.dashButton && (canDash || isEditing) && (
+        <ControlSlot id="dash" className={styles.dashSlot}>
+          <button
+            type="button"
+            className={styles.dash}
+            aria-label="Dash"
+            onPointerDown={dashForward}
+          >
+            <ChevronsRight />
+          </button>
+        </ControlSlot>
+      )}
     </>
   );
 }

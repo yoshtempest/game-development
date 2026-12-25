@@ -31,6 +31,25 @@ function ControlSlider({ label, range, value, onChange }: SliderProps) {
   );
 }
 
+type ToggleProps = {
+  label: string;
+  isOn: boolean;
+  onChange: (isOn: boolean) => void;
+};
+
+function ControlToggle({ label, isOn, onChange }: ToggleProps) {
+  return (
+    <button
+      type="button"
+      className={styles.button}
+      aria-pressed={isOn}
+      onClick={() => onChange(!isOn)}
+    >
+      {label}: {isOn ? "ON" : "OFF"}
+    </button>
+  );
+}
+
 export function TouchControlsEditor() {
   const {
     settings,
@@ -78,6 +97,13 @@ export function TouchControlsEditor() {
             range={CONTROL_OPACITY_RANGE}
             value={settings.opacity}
             onChange={(opacity) => updateSettings({ opacity })}
+          />
+        </div>
+        <div className={styles.actions}>
+          <ControlToggle
+            label="Botão de dash"
+            isOn={settings.dashButton}
+            onChange={(dashButton) => updateSettings({ dashButton })}
           />
         </div>
         <div className={styles.actions}>

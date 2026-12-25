@@ -1,4 +1,9 @@
-export type TouchControlId = "movement" | "confirm" | "cancel" | "open";
+export type TouchControlId =
+  | "movement"
+  | "confirm"
+  | "cancel"
+  | "open"
+  | "dash";
 
 export type ControlPosition = {
   /** Percentual da largura da viewport (0-100), ponto âncora do controle. */
@@ -15,6 +20,7 @@ export const DEFAULT_TOUCH_CONTROLS_LAYOUT: TouchControlsLayout = {
   confirm: { x: 94, y: 44 },
   cancel: { x: 85, y: 60 },
   open: { x: 94, y: 28 },
+  dash: { x: 76, y: 74 },
 };
 
 /** Onde ficava o grupo único B/L/menu, antes de cada um ter a sua posição. */
@@ -37,6 +43,7 @@ export function mirrorTouchControlsLayout(
     confirm: mirror(layout.confirm),
     cancel: mirror(layout.cancel),
     open: mirror(layout.open),
+    dash: mirror(layout.dash),
   };
 }
 
@@ -58,7 +65,7 @@ export function parseTouchControlsLayout(raw: string | null): TouchControlsLayou
     const parsed = JSON.parse(raw) as SavedPositions;
     const legacy = readPosition(parsed.actions, LEGACY_ACTIONS_POSITION);
     // Quem já tinha movido o grupo encontra os três botões no mesmo lugar.
-    const read = (id: "confirm" | "cancel" | "open") => {
+    const read = (id: Exclude<TouchControlId, "movement">) => {
       const base = DEFAULT_TOUCH_CONTROLS_LAYOUT[id];
       return readPosition(parsed[id], {
         x: base.x + legacy.x - LEGACY_ACTIONS_POSITION.x,
@@ -73,6 +80,7 @@ export function parseTouchControlsLayout(raw: string | null): TouchControlsLayou
       confirm: read("confirm"),
       cancel: read("cancel"),
       open: read("open"),
+      dash: read("dash"),
     };
   } catch {
     return DEFAULT_TOUCH_CONTROLS_LAYOUT;

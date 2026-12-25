@@ -5,4 +5,6 @@ export type DashRefs = {
   lastLeftPressRef: React.RefObject<number>;
   lastRightPressRef: React.RefObject<number>;
   lastDashTimeRef: React.RefObject<number>;
+  isLeftHeldRef: React.RefObject<boolean>;
+  isRightHeldRef: React.RefObject<boolean>;
 };
