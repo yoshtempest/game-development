@@ -1,5 +1,11 @@
 export type JoystickDir = "up" | "down" | "left" | "right";
 
+/**
+ * Fração do curso em que o joystick ainda não responde. É proporcional porque
+ * um valor em pixels comia quase todo o curso nas telas pequenas.
+ */
+export const JOYSTICK_DEADZONE_RATIO = 0.25;
+
 export function getKeyboardOffset(
   pressed: Set<string>,
   maxRadius: number,

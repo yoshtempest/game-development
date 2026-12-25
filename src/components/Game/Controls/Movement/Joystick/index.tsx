@@ -3,6 +3,7 @@ import { useLatestRef } from "@/hooks/useLatestRef";
 import type { GameControlLayer } from "@/utils/types/player/controls";
 import { useCombatTutorial } from "@/contexts/Battle/CombatTutorialContext";
 import {
+  JOYSTICK_DEADZONE_RATIO,
   clampToRadius,
   getDirsFromOffset,
   getKeyboardOffset,
@@ -104,7 +105,11 @@ export function JoystickMovement({
 
     inner.style.transform = `translate(${clamped.x}px, ${clamped.y}px)`;
 
-    const newDir = getDirsFromOffset(clamped.x, clamped.y, 15);
+    const newDir = getDirsFromOffset(
+      clamped.x,
+      clamped.y,
+      maxRadius * JOYSTICK_DEADZONE_RATIO,
+    );
 
     activeDir.current.forEach((dir) => {
       if (!newDir.has(dir)) execute(dir, false);
