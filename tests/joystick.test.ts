@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   JOYSTICK_DEADZONE_RATIO,
   getDirsFromOffset,
+  type JoystickDir,
 } from "@/components/Game/Controls/Movement/Joystick/joystickMath";
 
 /** Curso do joystick (px) em telas de 667 a 1920 px de largura. */
@@ -14,7 +15,7 @@ test("meio curso já dá direção em qualquer tamanho de tela", () => {
     const dirs = getDirsFromOffset(
       radius / 2,
       0,
-      radius * JOYSTICK_DEADZONE_RATIO,
+      { deadzone: radius * JOYSTICK_DEADZONE_RATIO },
     );
     assert.deepEqual([...dirs], ["right"]);
   }
@@ -23,10 +24,35 @@ test("meio curso já dá direção em qualquer tamanho de tela", () => {
 test("dedo parado no centro não anda", () => {
   for (const radius of RADII) {
     const dirs = getDirsFromOffset(
-      radius * 0.2,
-      radius * 0.2,
-      radius * JOYSTICK_DEADZONE_RATIO,
+      radius * 0.15,
+      radius * 0.15,
+      { deadzone: radius * JOYSTICK_DEADZONE_RATIO },
     );
     assert.equal(dirs.size, 0);
   }
+});
+
+/** Direções com o dedo no fim do curso, no ângulo dado (0° = direita, 90° = baixo). */
+function dirsAt(degrees: number, active?: ReadonlySet<JoystickDir>) {
+  const rad = (degrees * Math.PI) / 180;
+  const dirs = getDirsFromOffset(Math.cos(rad) * 20, Math.sin(rad) * 20, {
+    deadzone: 5,
+    active,
+  });
+  return [...dirs].sort();
+}
+
+test("todo ângulo dá direção, e a diagonal tem o mesmo espaço das retas", () => {
+  let diagonals = 0;
+  for (let degrees = 0; degrees < 360; degrees++) {
+    const dirs = dirsAt(degrees);
+    assert.notEqual(dirs.length, 0, `${degrees}° sem direção`);
+    if (dirs.length === 2) diagonals++;
+  }
+  assert.ok(Math.abs(diagonals - 180) <= 4, `${diagonals}° de diagonal`);
+});
+
+test("tremer na borda de uma direção não a solta", () => {
+  assert.deepEqual(dirsAt(20), ["right"]);
+  assert.deepEqual(dirsAt(20, new Set(["right", "down"])), ["down", "right"]);
 });

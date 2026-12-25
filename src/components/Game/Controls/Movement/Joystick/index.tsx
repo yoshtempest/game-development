@@ -105,11 +105,10 @@ export function JoystickMovement({
 
     inner.style.transform = `translate(${clamped.x}px, ${clamped.y}px)`;
 
-    const newDir = getDirsFromOffset(
-      clamped.x,
-      clamped.y,
-      maxRadius * JOYSTICK_DEADZONE_RATIO,
-    );
+    const newDir = getDirsFromOffset(clamped.x, clamped.y, {
+      deadzone: maxRadius * JOYSTICK_DEADZONE_RATIO,
+      active: activeDir.current,
+    });
 
     activeDir.current.forEach((dir) => {
       if (!newDir.has(dir)) execute(dir, false);

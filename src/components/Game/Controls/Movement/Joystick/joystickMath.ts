@@ -35,15 +35,38 @@ export function clampToRadius(
   return { x: x * ratio, y: y * ratio };
 }
 
+/** Metade de um setor de 45°: cada direção, diagonal inclusa, tem o mesmo espaço. */
+const HALF_SECTOR_DEG = 22.5;
+/** Folga para sair de uma direção já ativa: o dedo tremendo na borda não alterna. */
+const HYSTERESIS_DEG = 6;
+
+type DirOptions = {
+  /** Distância do centro (px) abaixo da qual nada responde. */
+  deadzone: number;
+  /** Direções ativas agora, para a folga de saída. */
+  active?: ReadonlySet<JoystickDir>;
+};
+
+/**
+ * Traduz o deslocamento em direções pelo ângulo. Comparar cada eixo com um
+ * limite fixo deixava faixas mortas na diagonal com o dedo já no fim do curso.
+ */
 export function getDirsFromOffset(
   x: number,
   y: number,
-  deadzone: number,
+  { deadzone, active }: DirOptions,
 ): Set<JoystickDir> {
   const next = new Set<JoystickDir>();
-  if (y < -deadzone) next.add("up");
-  else if (y > deadzone) next.add("down");
-  if (x < -deadzone) next.add("left");
-  else if (x > deadzone) next.add("right");
+  if (Math.hypot(x, y) <= deadzone) return next;
+
+  const vertical: JoystickDir = y < 0 ? "up" : "down";
+  const horizontal: JoystickDir = x < 0 ? "left" : "right";
+  const slack = (dir: JoystickDir) => (active?.has(dir) ? HYSTERESIS_DEG : 0);
+
+  /** 0° = totalmente na horizontal; 90° = totalmente na vertical. */
+  const angle = (Math.atan2(Math.abs(y), Math.abs(x)) * 180) / Math.PI;
+
+  if (angle >= HALF_SECTOR_DEG - slack(vertical)) next.add(vertical);
+  if (angle <= 90 - HALF_SECTOR_DEG + slack(horizontal)) next.add(horizontal);
   return next;
 }
