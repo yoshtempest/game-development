@@ -94,11 +94,12 @@ export function getFurySpeed(furious: boolean): number {
 }
 
 /**
- * Intervalo mínimo entre dois golpes que entram. Na fúria fica um pouco abaixo
- * do ritmo de ataque dele; igual, o golpe mais rápido seria descartado.
+ * Intervalo mínimo entre dois golpes que entram. Fica um pouco abaixo do ritmo
+ * de ataque dele: igual, os dois relógios empatam e um golpe já anunciado pelo
+ * brilho seria descartado.
  */
 export function getNpcHitCooldown(furious: boolean): number {
-  return furious ? NPC_MELEE_COOLDOWN / FURY_SPEED - 40 : NPC_MELEE_COOLDOWN;
+  return NPC_MELEE_COOLDOWN / getFurySpeed(furious) - 40;
 }
 
 /** Interrompe o que ele preparava (parry, atordoamento, medo). */

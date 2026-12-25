@@ -12,10 +12,10 @@ export const MELEE_WINDUP_MS = 360;
 
 /**
  * Quanto o golpe alcança além do ponto em que foi preparado. O jogador anda
- * ~40 px na janela do parry: sem folga, tocar para longe tiraria do alcance em
+ * até ~50 px na janela do parry: sem folga, tocar para longe tiraria do alcance em
  * vez de aparar. Recuar desde o começo do aviso (~120 px) ainda escapa.
  */
-export const STRIKE_EXTRA_REACH = 60;
+export const STRIKE_EXTRA_REACH = 50;
 
 export type MeleeWindup = {
   /** ms que faltam para o golpe; 0 = não está preparando. */
