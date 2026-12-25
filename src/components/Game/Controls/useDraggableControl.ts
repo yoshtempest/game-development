@@ -1,4 +1,5 @@
 import { useCallback, useRef } from "react";
+import { getViewportSize, toGamePoint } from "@/utils/viewport";
 import type { ControlPosition } from "@/utils/touchControlsLayout";
 
 type Args = {
@@ -28,9 +29,12 @@ export function useDraggableControl({ enabled, onMove }: Args) {
     (e: React.PointerEvent<HTMLElement>) => {
       if (!enabled || !draggingRef.current) return;
       if (pointerIdRef.current !== e.pointerId) return;
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      onMove({ x, y });
+      const point = toGamePoint(e.clientX, e.clientY);
+      const viewport = getViewportSize();
+      onMove({
+        x: (point.x / viewport.width) * 100,
+        y: (point.y / viewport.height) * 100,
+      });
       e.preventDefault();
       e.stopPropagation();
     },

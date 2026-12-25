@@ -9,6 +9,7 @@ import {
   getKeyboardOffset,
   type JoystickDir,
 } from "./joystickMath";
+import { toGamePoint } from "@/utils/viewport";
 import { DpadArrows } from "./DpadArrows";
 
 type Dir = JoystickDir;
@@ -101,10 +102,17 @@ export function JoystickMovement({
     if (!el || !inner) return;
 
     const rect = el.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
+    const center = toGamePoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+    const finger = toGamePoint(clientX, clientY);
     const maxRadius = rect.width / 2 - inner.offsetWidth / 2;
-    const clamped = clampToRadius(clientX - centerX, clientY - centerY, maxRadius);
+    const clamped = clampToRadius(
+      finger.x - center.x,
+      finger.y - center.y,
+      maxRadius,
+    );
 
     inner.style.transform = `translate(${clamped.x}px, ${clamped.y}px)`;
 

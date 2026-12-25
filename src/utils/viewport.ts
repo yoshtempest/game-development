@@ -17,3 +17,16 @@ export function getViewportSize(): { width: number; height: number } {
   if (height > width) return { width: height, height: width };
   return { width, height };
 }
+
+/**
+ * Converte um ponto da tela (`clientX`/`clientY`) para o viewport virtual. Em
+ * portrait o conteúdo gira 90° no sentido horário, então a direita do jogo é o
+ * lado de baixo da tela; sem converter, empurrar para a direita virava "baixo".
+ */
+export function toGamePoint(
+  clientX: number,
+  clientY: number,
+): { x: number; y: number } {
+  if (!isPortraitViewport()) return { x: clientX, y: clientY };
+  return { x: clientY, y: window.innerWidth - clientX };
+}
