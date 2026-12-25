@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { getMachineGamaHead } from "@/gameRules/battle/characters/babidi/machineGamaHead";
 import { useBattleControls } from "@/hooks/battle/controls/useControls";
 import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/useBattleCombatActions";
@@ -66,6 +66,23 @@ export function useCombatControls({
     );
   };
 
+  // O contra-ataque termina em `idle`; com o botão ainda pressionado o jogador
+  // espera continuar defendendo. Não conta como aperto novo, então não dá parry.
+  const isBlockHeldRef = useRef(false);
+  const lastStateRef = useRef(player.state);
+  useEffect(() => {
+    const isCounterOver =
+      lastStateRef.current === "blockAttack" && player.state === "idle";
+    lastStateRef.current = player.state;
+    if (!isCounterOver || !isBlockHeldRef.current) return;
+    setPlayer((p) => (p.state === "idle" ? { ...p, state: "blocked" } : p));
+  }, [player.state, setPlayer]);
+
+  // Com a batalha travada os controles saem da pilha e o "soltar" se perde.
+  useEffect(() => {
+    if (battleLocked) isBlockHeldRef.current = false;
+  }, [battleLocked]);
+
   /** Quando o bloqueio foi solto; 0 depois que o contra-ataque o consome. */
   const blockReleasedAtRef = useRef(0);
   const isLateCounter = () =>
@@ -88,6 +105,7 @@ export function useCombatControls({
     },
     blockStart: () => {
       if (player.machineGamaControl) return;
+      isBlockHeldRef.current = true;
       if (freezeActionsUntilRef.current > Date.now()) return;
       if (player.state !== "blocked") {
         lastBlockPressRef.current = Date.now();
@@ -98,6 +116,7 @@ export function useCombatControls({
       });
     },
     blockEnd: () => {
+      isBlockHeldRef.current = false;
       if (player.state === "blocked") blockReleasedAtRef.current = Date.now();
       setPlayer((p) => {
         if (p.state !== "blocked") return p;
