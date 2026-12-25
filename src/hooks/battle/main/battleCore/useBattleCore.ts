@@ -718,7 +718,7 @@ export function useBattleCore({
     playerY: player.y,
     npcX: npc.x,
     npcY: npc.y,
-    npcTrait: npc.trait,
+    npcTrait: npc.heldTrait ?? npc.trait,
     isAlfa,
     playerState: player.state,
     npcLevel,

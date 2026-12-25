@@ -266,6 +266,7 @@ export function useNpcAiTick({
         commit(n, {
           ...n,
           trait: n.trait === "untouchable" ? n.trait : undefined,
+          heldTrait: undefined,
           direction: getNpcDirection(n.x, playerXRef.current),
         });
         return;
@@ -382,7 +383,10 @@ export function useNpcAiTick({
           ...n,
           direction: getNpcDirection(n.x, targetX),
           state: "idle",
-          trait: "strike",
+          trait: meleeWindupRef.current.isUnparryable
+            ? "unparryable"
+            : "strike",
+          heldTrait: n.heldTrait ?? n.trait,
         });
         return;
       }
@@ -534,6 +538,7 @@ export function useNpcAiTick({
         direction,
         hidden: result.hidden ?? n.hidden,
         trait: result.trait ?? (furious ? "fury" : undefined),
+        heldTrait: undefined,
         scale: result.scale,
         state: result.state ?? getNpcState(distanceX, forceIdleRef.current),
       };

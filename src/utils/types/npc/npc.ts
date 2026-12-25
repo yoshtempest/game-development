@@ -7,6 +7,7 @@ export type NPCDirection = "right" | "left";
  * - `untouchable`: fora de alcance, nenhum golpe entra (Rei Piu no trono).
  * - `windup`: preparando o golpe pesado (`gameRules/battle/npc/npcPressure`).
  * - `strike`: preparando o golpe comum (`gameRules/npc/meleeWindup`).
+ * - `unparryable`: preparando um golpe que o parry não para (agarrão).
  * - `guard`: guarda erguida, vai contra-atacar.
  * - `fury`: chefe com pouca vida, ataca mais rápido.
  */
@@ -15,6 +16,7 @@ export type NpcTrait =
   | "untouchable"
   | "windup"
   | "strike"
+  | "unparryable"
   | "guard"
   | "fury";
 
@@ -81,6 +83,8 @@ export type NPCBattleState = {
   direction: NPCDirection;
   /** Condição especial em vigor (ver `gameRules/battle/npc/npcGuard`). */
   trait?: NpcTrait;
+  /** Condição que continua valendo por baixo do aviso de golpe (`frenzy`). */
+  heldTrait?: NpcTrait;
   /** Aumento temporário do sprite, por cima da escala do NPC. Ausente = 1. */
   scale?: number;
   jumpLandingX?: number;

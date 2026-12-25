@@ -66,6 +66,7 @@ export class JhowsimarAttack extends NpcAttack {
       range: MELEE_RANGE,
       cooldown: NPC_MELEE_COOLDOWN,
       lastAttackRef,
+      isUnparryable: state.attackCount >= 3,
     });
 
     if (landed) {

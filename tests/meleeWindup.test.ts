@@ -82,3 +82,23 @@ test("investida prepara uma vez e sai mesmo com o alvo longe", () => {
   assert.equal(windUpTo(windup, false), true);
   assert.equal(windUpTo(windup, false), false);
 });
+
+test("agarrão não alcança além do ponto em que foi preparado", () => {
+  const windup = createMeleeWindup();
+  const grab = (playerX: number) =>
+    tryStrike({
+      windup,
+      npcX: 500,
+      npcY: 400,
+      playerX,
+      playerY: 400,
+      range: 40,
+      cooldown: 800,
+      lastAttackRef: { current: 0 },
+      isUnparryable: true,
+    });
+  grab(530);
+  assert.equal(windup.isUnparryable, true);
+  while (stepMeleeWindup(windup, 20));
+  assert.equal(grab(560), false);
+});

@@ -1,6 +1,6 @@
+import { tryStrike } from "@/gameRules/npc/meleeWindup";
 import { NpcAttack } from "@/services/npc/npcAttack";
 import { chasePlayer } from "@/gameRules/npc/movement";
-import { isNear } from "@/gameRules/npc/behavior";
 import {
   EIGHT_HUNDRED_MS,
   ONE_THOUSAND_MS,
@@ -19,6 +19,8 @@ const GRAB_DURATION = FOUR_THOUSAND_MS;
 const GRAB_GET_DURATION = ONE_THOUSAND_MS;
 const MELEE_COOLDOWN = EIGHT_HUNDRED_MS;
 const GRAB_COOLDOWN = TWO_THOUSAND_MS;
+/** Agarrão que errou: tempo até tentar o próximo. */
+const GRAB_RETRY_MS = 1200;
 
 // ── Edson, o alfa (#675) ──
 /** Tempo entre o fim de uma fúria e o próximo farejar. */
@@ -153,9 +155,19 @@ export class HungryDeathAttack extends NpcAttack {
     }
 
     const { x, state: runState } = chase(npc, targetX, targetY);
-    const inRange = isNear(npc.x, npc.y, targetX, targetY, MELEE_RANGE);
+    const grabbed = tryStrike({
+      windup: ctx.meleeWindup,
+      npcX: npc.x,
+      npcY: npc.y,
+      playerX: targetX,
+      playerY: targetY,
+      range: MELEE_RANGE,
+      cooldown: GRAB_RETRY_MS,
+      lastAttackRef: ctx.lastAttackRef,
+      isUnparryable: true,
+    });
 
-    if (inRange) {
+    if (grabbed) {
       state.grabPhase = "grabbing";
       state.grabStartTime = now;
       state.lastMeleeAttack = now;

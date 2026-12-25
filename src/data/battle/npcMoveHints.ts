@@ -7,6 +7,8 @@ import type { NpcTrait } from "@/utils/types/npc/npc";
 export const NPC_MOVE_HINTS: Partial<Record<NpcTrait, string>> = {
   strike:
     "Brilho dourado: vem golpe! Toque para longe do inimigo bem na hora e dê um parry. Recuar cedo também escapa.",
+  unparryable:
+    "Brilho roxo: este golpe não dá para aparar. Saia de perto!",
   windup:
     "Brilho vermelho crescendo: vem golpe pesado. Afaste-se, bloqueie ou dê um dash!",
   guard:

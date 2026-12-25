@@ -22,10 +22,12 @@ export type MeleeWindup = {
   leftMs: number;
   /** O preparo acabou neste tick: o golpe sai agora. */
   isReady: boolean;
+  /** Agarrão: o parry não o para, e o brilho muda de cor para avisar. */
+  isUnparryable: boolean;
 };
 
 export function createMeleeWindup(): MeleeWindup {
-  return { leftMs: 0, isReady: false };
+  return { leftMs: 0, isReady: false, isUnparryable: false };
 }
 
 /** Desarma o golpe (parry, atordoamento, medo, outro golpe por cima). */
@@ -53,6 +55,7 @@ type StrikeParams = {
   cooldown: number;
   lastAttackRef: { current: number };
   windupMs?: number;
+  isUnparryable?: boolean;
 };
 
 /**
@@ -70,21 +73,25 @@ export function tryStrike({
   cooldown,
   lastAttackRef,
   windupMs = MELEE_WINDUP_MS,
+  isUnparryable = false,
 }: StrikeParams): boolean {
   if (windup.isReady) {
     windup.isReady = false;
     registerAttack(lastAttackRef);
-    return isNear(npcX, npcY, playerX, playerY, range + STRIKE_EXTRA_REACH);
+    // A folga existe por causa do parry: sem ele, recuar basta para escapar.
+    const reach = windup.isUnparryable ? range : range + STRIKE_EXTRA_REACH;
+    return isNear(npcX, npcY, playerX, playerY, reach);
   }
   if (windup.leftMs > 0) return false;
   if (!isNear(npcX, npcY, playerX, playerY, range)) return false;
   if (!canAttack(lastAttackRef, Math.max(0, cooldown - windupMs))) return false;
   windup.leftMs = windupMs;
+  windup.isUnparryable = isUnparryable;
   return false;
 }
 
 /**
- * Golpe que se resolve sozinho depois de solto (investida, agarrão): prepara
+ * Golpe que se resolve sozinho depois de solto (investida): prepara
  * quando `wants` e devolve true no tick de soltar, sem medir o alcance.
  */
 export function windUpTo(windup: MeleeWindup, wants: boolean): boolean {
@@ -92,7 +99,10 @@ export function windUpTo(windup: MeleeWindup, wants: boolean): boolean {
     windup.isReady = false;
     return true;
   }
-  if (wants && windup.leftMs <= 0) windup.leftMs = MELEE_WINDUP_MS;
+  if (wants && windup.leftMs <= 0) {
+    windup.leftMs = MELEE_WINDUP_MS;
+    windup.isUnparryable = false;
+  }
   return false;
 }
 

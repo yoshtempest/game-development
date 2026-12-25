@@ -111,6 +111,18 @@
   animation: windupGrow 0.36s ease-in both;
 }
 
+/* Agarrão: roxo, para não se confundir com o golpe que dá para aparar. */
+.unparryableAura {
+  inset: -16% -26% -6%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(214, 120, 255, 0.85),
+    rgba(130, 20, 220, 0.45) 50%,
+    transparent 72%
+  );
+  animation: windupGrow 0.36s ease-in both;
+}
+
 /* Guarda erguida: anel frio, para não se confundir com o golpe. */
 .guardAura {
   background: radial-gradient(

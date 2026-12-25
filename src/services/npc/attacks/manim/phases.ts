@@ -293,5 +293,5 @@ export function runNuke(
     return { x: npc.x, y: npc.y, state: "default" };
   }
 
-  return { x: npc.x, y: npc.y, state: "nuke" };
+  return { x: npc.x, y: npc.y, state: "nuke", trait: "unparryable" };
 }
