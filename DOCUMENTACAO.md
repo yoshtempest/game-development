@@ -229,7 +229,7 @@ O escopo atual abrange:
 | RN51 | O nível do NPC acompanha o jogador só em dois casos: encontro aleatório nunca vem abaixo de 70% do nível do jogador, e chefe (ou acima) já derrotado volta com o maior entre o nível da história e 90% do nível do jogador. A primeira luta de cada chefe, o co-op, o treino e o PvP usam o nível fixo |
 | RN52 | Perder custa 5 de fome e 5% das moedas do personagem (no máximo 200), mostrados na tela de derrota. PvP e treino não cobram |
 | RN53 | Vencer sem levar golpe rende +50% de XP; com 3 parries ou mais, +25%. Só o maior vale, é do personagem (o pet recebe o XP normal) e tentar de novo zera a contagem |
-| RN55 | Na primeira vez que cada aviso do NPC aparece (golpe pesado, guarda, fúria), um toast de 7 s explica a cor e o que fazer (`data/battle/npcMoveHints.ts`). É do aparelho, não do slot |
+| RN55 | Na primeira vez que cada aviso do NPC aparece (golpe comum, golpe pesado, agarrão, guarda, fúria), um toast de 7 s explica a cor e o que fazer (`data/battle/npcMoveHints.ts`). É do aparelho, não do slot |
 | RN56 | A sala dos portais (`/portalroom/one`) é branca de propósito, sem piso nem minimapa. Tem 12 portais (`data/scene/portalWorlds.ts`), cada um com uma cor, um nível mínimo e um chefe; o círculo azul devolve o jogador à cena de onde veio. Os mundos ainda não têm mapa: o portal leva direto à batalha, e vencer volta para a sala |
 | RN57 | No Neimito o campo tem molas e pedras flutuantes. Três golpes derrubam uma pedra, e na fase 2 o pisão dele a refaz. A pedra pesada da fase 2 vale como parede até o fim da luta |
 | RN58 | A fusão Maria Maria (fase 2 das Irmãs Planetárias) é luta de sobrevivência: nada a fere, a barra de vida é o relógio de 1 minuto e, ao zerar, ela quebra e o jogador vence |
@@ -238,9 +238,10 @@ O escopo atual abrange:
 | RN61 | Conversar com o pet vale até 3 vezes por dia, e a escolha sobe ou desce a afinidade |
 | RN62 | A loja da Bocaina paga metade do valor do Mercantil pelos itens vendidos |
 | RN63 | A Instância do Ematron teleporta para onde a sombra estiver, inclusive no ar; de lá ele cai até o chão ou a plataforma embaixo |
-| RN64 | Atacar até 200 ms depois de soltar o bloqueio ainda é contra-ataque (0,7× e empurrão). Com o bloqueio ainda pressionado, o personagem volta a defender quando o contra-ataque termina, sem ganhar parry novo |
-| RN65 | Em aparelho de toque a janela de parry é de 90 ms, contra 50 ms no teclado; no PvP ela é de 50 ms para os dois. Segurar o ataque vira carga de energia após 250 ms no toque e 150 ms no teclado |
+| RN64 | Atacar até 200 ms depois de soltar o bloqueio ainda é contra-ataque (0,7× e empurrão). Com o bloqueio ainda pressionado, o personagem volta a defender quando o contra-ataque termina |
+| RN65 | Parry é tocar a direção contrária a quem ataca até 120 ms antes do golpe (150 ms no toque; 90 ms no PvP para os dois). Só vale toque novo: segurar o recuo é fuga. Cada direção arma uma tentativa a cada 500 ms, então martelar não ajuda, e atacar ou bloquear não apara. O parry zera o golpe e trava quem bateu por 0,8 s; nos últimos 50 ms (70 ms no toque) é perfeito: trava por 1,5 s e o próximo básico nesse tempo causa 1,5×. No PvP não há perfeito nem trava. Segurar o ataque vira carga de energia após 250 ms no toque e 150 ms no teclado |
 | RN66 | Na batalha o joystick exige 60% de inclinação e 35° para pular ou agachar; andar responde a partir de 25% do curso |
+| RN67 | Todo golpe comum de NPC é anunciado por um brilho dourado de 360 ms com o pé firme (200 ms no Homem Mais Forte); golpe com preparo ou pulo próprio acende o mesmo brilho no fim. O intervalo entre dois golpes não muda. O golpe alcança 50 px além de onde foi preparado: recuar cedo escapa, tocar na hora apara. Brilho roxo é golpe que o parry não para (agarrão), e recuar já basta |
 
 ### 3.4 Restrições de Hardware
 

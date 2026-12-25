@@ -208,6 +208,13 @@ Classes com constructor e backend injetado; nada de React.
   comuns a todos os NPCs. Roda no tick do `useNpcAI` **antes** do `execute`; NPC
   com defesa ou roteiro próprio entra em `SCRIPTED_NPCS`. O aviso visual é o
   `NpcTrait`. Golpe contra o jogador passa por `capHitDamage` (35% da vida).
+- **Parry e aviso do golpe**: todo golpe que aceita parry pergunta a
+  `readParry` (`hooks/battle/npc/readParry.ts`), que lê o toque para longe do
+  atacante; o que acontece no acerto mora no `onParry` do `useSystem`. Melee de
+  NPC passa por `tryStrike`/`tryMeleeAttack` com `ctx.meleeWindup`: o tick da IA
+  segura o NPC durante o preparo e só então o golpe sai. Preparo próprio (pulo,
+  investida) devolve `trait: getStrikeTrait(msQueFaltam)`; golpe sem parry usa
+  `isUnparryable`.
 - `services/combat/` — `CombatService` (instância default `combatService`): dano,
   crítico, elemento, sorte, cooldown. `character.ts` tem `BaseCharacter` +
   `BaseNPCProps`/`BasePlayerProps` (a fundação de entidades).
