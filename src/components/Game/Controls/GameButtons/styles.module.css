@@ -27,6 +27,7 @@
 
 .button {
   composes: techButton from global;
+  position: relative;
   display: flex;
   opacity: 0.9;
   width: var(--slot-width);
@@ -66,14 +67,21 @@
 /* O golpe só vale por um instante: o anel dourado pulsa para chamar o dedo. */
 .combo {
   border: 2px solid var(--gold);
-  background: radial-gradient(circle, #3b2a08 0%, #0a0f1d 75%);
+  background: radial-gradient(circle, #a87412 0%, #3b2a08 80%);
   box-shadow: 0 0 var(--size-16) var(--gold-50);
   animation: comboCall 0.7s ease-in-out infinite alternate;
 }
 
+/* A letra fica por cima: há golpe com arte escura, que some no botão. */
+.letter {
+  position: relative;
+}
+
 .comboSprite {
-  width: 80%;
-  height: 80%;
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
   object-fit: contain;
   pointer-events: none;
 }

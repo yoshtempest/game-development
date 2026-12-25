@@ -187,16 +187,15 @@ export function GameButtons() {
           onPointerUp={handleConfirmUp}
           onPointerLeave={handleConfirmUp}
         >
-          {comboSprite ? (
+          {comboSprite && (
             <img
               className={styles.comboSprite}
               src={comboSprite}
-              alt={combo?.label ?? ""}
+              alt=""
               draggable={false}
             />
-          ) : (
-            loose("L")
           )}
+          <span className={styles.letter}>{loose("L")}</span>
         </button>
       </ControlSlot>
     </>

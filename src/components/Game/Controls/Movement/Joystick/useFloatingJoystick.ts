@@ -4,6 +4,8 @@ import { useStableCallback } from "@/hooks/useStableCallback";
 import { getViewportSize, toGamePoint } from "@/utils/viewport";
 import { isInFloatingArea, isInteractiveTarget } from "./floatingArea";
 
+const FLOATING_OPACITY = 0.5;
+
 type Params = {
   enabled: boolean;
   side: "left" | "right";
@@ -46,6 +48,8 @@ export function useFloatingJoystick({
       rect.top + rect.height / 2,
     );
     joystick.style.translate = `${finger.x - rest.x}px ${finger.y - rest.y}px`;
+    // Longe da borda ele cai em cima da arena: deixa ver o que está embaixo.
+    joystick.style.opacity = String(FLOATING_OPACITY);
     pointerIdRef.current = e.pointerId;
     onStart();
   });
@@ -57,7 +61,11 @@ export function useFloatingJoystick({
   const handleUp = useStableCallback((e: PointerEvent) => {
     if (e.pointerId !== pointerIdRef.current) return;
     pointerIdRef.current = null;
-    if (joystickRef.current) joystickRef.current.style.translate = "";
+    const joystick = joystickRef.current;
+    if (joystick) {
+      joystick.style.translate = "";
+      joystick.style.opacity = "";
+    }
     onEnd();
   });
 
