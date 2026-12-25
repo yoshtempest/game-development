@@ -98,7 +98,10 @@ export function usePlayerMovementActions(
     () => battleRef.current.toggleCrouch(),
     [battleRef],
   );
-  const attack = useCallback(() => battleRef.current.attack(), [battleRef]);
+  const attack = useCallback(
+    (isLateCounter?: boolean) => battleRef.current.attack(isLateCounter),
+    [battleRef],
+  );
   const startAbility = useCallback(
     () => battleRef.current.startAbility(),
     [battleRef],

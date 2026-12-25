@@ -4,6 +4,7 @@ import { useBattleControls } from "@/hooks/battle/controls/useControls";
 import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/useBattleCombatActions";
 import { useSrGuaxinimBattle } from "@/hooks/battle/player/characters/srGuaxinim/battle/useSrGuaxinimBattle";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
+import { isCounterReady } from "@/gameRules/battle/counterWindow";
 import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGround";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 import type { RefObject } from "react";
@@ -65,18 +66,24 @@ export function useCombatControls({
     );
   };
 
+  /** Quando o bloqueio foi solto; 0 depois que o contra-ataque o consome. */
+  const blockReleasedAtRef = useRef(0);
+  const isLateCounter = () =>
+    isCounterReady(player, blockReleasedAtRef.current, Date.now());
+
   useBattleControls({
     // O debuff da passiva do babidi desabilita habilidades, mas NÃO o ataque básico.
     disabled: battleLocked,
     attack: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
       if (isGrabbedRef.current && grabFlippedRef.current) return;
-      if (isWalkingOnGround(player)) return;
+      const isCounter = isLateCounter();
+      if (isWalkingOnGround(player) && !isCounter) return;
       if (player.machineGamaControl) {
         fireMachineGama();
         return;
       }
-      attack();
+      attack(isCounter);
       oraPress();
     },
     blockStart: () => {
@@ -90,18 +97,23 @@ export function useCombatControls({
         return { ...p, state: "blocked" };
       });
     },
-    blockEnd: () =>
+    blockEnd: () => {
+      if (player.state === "blocked") blockReleasedAtRef.current = Date.now();
       setPlayer((p) => {
         if (p.state !== "blocked") return p;
         return { ...p, state: "idle" };
-      }),
+      });
+    },
+    isLateCounter,
     handlePlayerHit: () => {
       if (freezeActionsUntilRef.current > Date.now()) return;
-      if (isWalkingOnGround(player)) return;
+      const isCounter = isLateCounter();
+      if (isWalkingOnGround(player) && !isCounter) return;
       // O ataque do Machine Gama é só a rajada de `attack`: seguir daqui
       // soltaria junto o básico do Babidi, com o míssil saindo do portal.
       if (player.machineGamaControl) return;
-      handlePlayerHit();
+      handlePlayerHit(isCounter);
+      blockReleasedAtRef.current = 0;
     },
     playerState: player.state,
     onChargePress: canCharge

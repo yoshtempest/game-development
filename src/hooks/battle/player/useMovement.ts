@@ -30,6 +30,7 @@ import {
 import type { EmatronComboApi } from "@/hooks/battle/player/characters/ematron/useCombo";
 import type { BasicComboApi } from "@/hooks/battle/player/basicCombo/useBasicCombo";
 import { usesBasicCombo } from "@/gameRules/battle/basicCombo";
+import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGround";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 import { hasRequiredLevel } from "@/gameRules/player/abilityUnlock";
 import { useIsPvpBattle } from "@/hooks/battle/useIsPvpBattle";
@@ -308,9 +309,21 @@ export function useBattleMovement(
    * não avança a postura —, e o updater só grava o índice no player para o
    * sprite da postura.
    */
-  function attack() {
+  function attack(isLateCounter = false) {
     if (isActionFrozen()) return;
     if (lastAttackPressRef) lastAttackPressRef.current = Date.now();
+
+    // Contra-ataque logo após soltar o bloqueio: não é passo de combo nenhum.
+    if (isLateCounter) {
+      if (ematronCombo) ematronCombo.activeRef.current = false;
+      if (basicCombo) basicCombo.activeRef.current = false;
+      setPlayer((p) => {
+        if (isPlayerFrozen(p) || isPlayerParalyzed(p)) return p;
+        if (p.state !== "idle" && !isWalkingOnGround(p)) return p;
+        return { ...p, state: "blockAttack" };
+      });
+      return;
+    }
 
     let comboWindup: PlayerState | null = null;
 

@@ -3,6 +3,8 @@ export type Props = {
   blockStart: () => void;
   blockEnd: () => void;
   handlePlayerHit: () => void;
+  /** Ainda na folga após soltar o bloqueio: o confirm é contra-ataque. */
+  isLateCounter: () => boolean;
   disabled: boolean;
   playerState: PlayerState;
   onChargePress?: () => void;

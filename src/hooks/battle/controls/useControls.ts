@@ -20,6 +20,7 @@ export function useBattleControls({
   blockStart,
   blockEnd,
   handlePlayerHit,
+  isLateCounter,
   disabled,
   playerState,
   onChargePress,
@@ -33,6 +34,7 @@ export function useBattleControls({
   const blockStartRef = useLatestRef(blockStart);
   const blockEndRef = useLatestRef(blockEnd);
   const playerHitRef = useLatestRef(handlePlayerHit);
+  const isLateCounterRef = useLatestRef(isLateCounter);
   const chargePressRef = useLatestRef(onChargePress ?? (() => {}));
   const chargeReleaseRef = useLatestRef(onChargeRelease ?? (() => {}));
   const chargeCancelRef = useLatestRef(onChargeCancel ?? (() => {}));
@@ -54,7 +56,9 @@ export function useBattleControls({
     const controls = {
       onConfirm: () => {
         // Nos estados de combo o confirm vira ataque direto, nunca carga.
-        const isComboState = getComboAction(playerStateRef.current) !== null;
+        const isComboState =
+          getComboAction(playerStateRef.current) !== null ||
+          isLateCounterRef.current();
         if (hasCharge && !isComboState) {
           if (holdTimer || isHoldingCharge) return;
           holdTimer = setTimeout(() => {
@@ -136,5 +140,6 @@ export function useBattleControls({
     chargeReleaseRef,
     comboReleaseRef,
     playerHitRef,
+    isLateCounterRef,
   ]);
 }

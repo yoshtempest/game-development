@@ -201,7 +201,10 @@ export function usePlayerBattleActions({
     [player, npc.x, battle, onNpcPush, summons, hitSummon],
   );
 
-  const handlePlayerHit = useCallback(() => {
+  const handlePlayerHit = useCallback((isLateCounter = false) => {
+    // Contra-ataque: saindo do bloqueio ou logo depois de soltá-lo.
+    const isCounter = isLateCounter || player.state === "blocked";
+
     // Combo do ematron: o multiplicador vem do passo avançado no último press
     // (sinal síncrono setado pelo attack() no useBattleMovement). Usamos
     // bypassCooldown=true porque o pacing do combo é a janela de 300ms, não o
@@ -272,7 +275,7 @@ export function usePlayerBattleActions({
       return;
     }
 
-    if (player.state === "blocked") {
+    if (isCounter) {
       const areaTargets = targets.filter(
         (target) =>
           isPlayerInRange(
@@ -280,7 +283,7 @@ export function usePlayerBattleActions({
             player.y,
             target.x,
             target.y,
-            player.state,
+            "blocked",
             player.character,
             false,
             true,

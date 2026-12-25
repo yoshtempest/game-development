@@ -52,7 +52,8 @@ export type PlayerActionsContextType = {
   blockStart: () => void;
   blockEnd: () => void;
   toggleCrouch: () => void;
-  attack: () => void;
+  /** `isLateCounter`: contra-ataque logo após soltar o bloqueio. */
+  attack: (isLateCounter?: boolean) => void;
   startAbility: () => void;
   dash: (direction: "left" | "right") => void;
   setPlayerState: (state: PlayerState) => void;
