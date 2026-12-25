@@ -1,17 +1,20 @@
 /* Tamanho com piso em px: só em `vw` o curso ficava menor que a ponta do dedo
    em telas de celular. */
 :root {
-  --joystick-size: clamp(120px, 10vw, 160px);
+  --joystick-base: clamp(120px, 10vw, 160px);
 }
 
 @media (orientation: portrait) {
   /* Orientação forçada landscape: o eixo longo do viewport virtual é o `vh`. */
   :root {
-    --joystick-size: clamp(120px, 10vh, 160px);
+    --joystick-base: clamp(120px, 10vh, 160px);
   }
 }
 
 .dpad {
+  /* `--control-scale` vem do editor de controles. */
+  --joystick-size: calc(var(--joystick-base) * var(--control-scale, 1));
+
   position: relative;
   box-sizing: border-box;
   width: var(--joystick-size);

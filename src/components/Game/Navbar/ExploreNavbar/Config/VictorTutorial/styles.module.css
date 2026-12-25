@@ -54,6 +54,8 @@
 }
 
 .dpad {
+  /* Só um desenho dentro do card: não segue o tamanho do controle real. */
+  --joystick-base: calc(var(--size-128) * 0.8);
   left: 20%;
 }
 

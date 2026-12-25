@@ -36,6 +36,24 @@
   opacity: 0.9;
 }
 
+.sliders {
+  display: flex;
+  gap: 12px;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.slider input {
+  width: 100px;
+  /* O `.app` desliga os gestos do navegador; o controle precisa do dele. */
+  touch-action: none;
+}
+
 .actions {
   display: flex;
   gap: 8px;

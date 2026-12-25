@@ -1,8 +1,10 @@
 .movement {
-  display: grid;
+  /* As setas ocupam o mesmo espaço do joystick. */
+  --cell: calc(var(--joystick-base) * var(--control-scale, 1) * 0.36);
 
-  grid-template-columns: var(--size-46) var(--size-46) var(--size-46);
-  grid-template-rows: var(--size-46) var(--size-46) var(--size-46);
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell));
+  grid-template-rows: repeat(3, var(--cell));
 
   position: relative;
   align-self: center;
@@ -49,10 +51,6 @@
 
 @media (orientation: portrait) {
   /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
-  .movement {
-    grid-template-columns: 3.6vh 3.6vh 3.6vh;
-    grid-template-rows: 3.6vh 3.6vh 3.6vh;
-  }
   .movement button {
     border-radius: 1.2vh;
   }

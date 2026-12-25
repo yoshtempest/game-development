@@ -23,6 +23,6 @@
 }
 
 .movementSlot {
-  --slot-width: var(--joystick-size);
-  --slot-height: var(--joystick-size);
+  --slot-width: calc(var(--joystick-base) * var(--control-scale));
+  --slot-height: var(--slot-width);
 }

@@ -6,7 +6,15 @@ import {
   useMemo,
   useState,
 } from "react";
-import { TOUCH_CONTROLS_LAYOUT_KEY } from "@/data/storageKeys";
+import {
+  TOUCH_CONTROLS_LAYOUT_KEY,
+  TOUCH_CONTROLS_SETTINGS_KEY,
+} from "@/data/storageKeys";
+import {
+  DEFAULT_TOUCH_CONTROLS_SETTINGS,
+  parseTouchControlsSettings,
+  type TouchControlsSettings,
+} from "@/utils/touchControlsSettings";
 import {
   DEFAULT_TOUCH_CONTROLS_LAYOUT,
   clampControlPosition,
@@ -19,6 +27,8 @@ import {
 
 type TouchControlsLayoutContextValue = {
   layout: TouchControlsLayout;
+  settings: TouchControlsSettings;
+  updateSettings: (changes: Partial<TouchControlsSettings>) => void;
   isEditing: boolean;
   startEditing: () => void;
   stopEditing: () => void;
@@ -42,11 +52,26 @@ type Props = {
 
 export function TouchControlsLayoutProvider({ children }: Props) {
   const [layout, setLayout] = useState<TouchControlsLayout>(readLayout);
+  const [settings, setSettings] = useState<TouchControlsSettings>(() =>
+    parseTouchControlsSettings(
+      localStorage.getItem(TOUCH_CONTROLS_SETTINGS_KEY),
+    ),
+  );
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     localStorage.setItem(TOUCH_CONTROLS_LAYOUT_KEY, JSON.stringify(layout));
   }, [layout]);
+
+  useEffect(() => {
+    localStorage.setItem(TOUCH_CONTROLS_SETTINGS_KEY, JSON.stringify(settings));
+  }, [settings]);
+
+  const updateSettings = useCallback(
+    (changes: Partial<TouchControlsSettings>) =>
+      setSettings((prev) => ({ ...prev, ...changes })),
+    [],
+  );
 
   const startEditing = useCallback(() => {
     setIsEditing(true);
@@ -68,6 +93,7 @@ export function TouchControlsLayoutProvider({ children }: Props) {
 
   const resetLayout = useCallback(() => {
     setLayout(DEFAULT_TOUCH_CONTROLS_LAYOUT);
+    setSettings(DEFAULT_TOUCH_CONTROLS_SETTINGS);
   }, []);
 
   const mirrorLayout = useCallback(() => {
@@ -77,6 +103,8 @@ export function TouchControlsLayoutProvider({ children }: Props) {
   const value = useMemo(
     () => ({
       layout,
+      settings,
+      updateSettings,
       isEditing,
       startEditing,
       stopEditing,
@@ -84,7 +112,17 @@ export function TouchControlsLayoutProvider({ children }: Props) {
       resetLayout,
       mirrorLayout,
     }),
-    [layout, isEditing, startEditing, stopEditing, setControlPosition, resetLayout, mirrorLayout],
+    [
+      layout,
+      settings,
+      updateSettings,
+      isEditing,
+      startEditing,
+      stopEditing,
+      setControlPosition,
+      resetLayout,
+      mirrorLayout,
+    ],
   );
 
   return (

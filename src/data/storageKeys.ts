@@ -92,6 +92,8 @@ export const MAHORAGA_NOTIFIED_KEY = "mahoraga_event_notified_today";
 
 /** Posição dos controles touch na tela (global, fora do slot). */
 export const TOUCH_CONTROLS_LAYOUT_KEY = "touch_controls_layout";
+/** Tamanho, opacidade e opções dos controles touch (global, fora do slot). */
+export const TOUCH_CONTROLS_SETTINGS_KEY = "touch_controls_settings";
 /** Direcional escolhido: joystick ou setas (global, fora do slot). */
 export const MOVEMENT_CONTROL_MODE_KEY = "movement_control_mode";
 

@@ -1,27 +1,27 @@
 /* Piso em px: abaixo de ~48 px o polegar erra o botão. */
 .confirmSlot {
-  --slot-width: clamp(64px, 5vw, 88px);
+  --slot-width: calc(clamp(64px, 5vw, 88px) * var(--control-scale));
   --slot-height: var(--slot-width);
 }
 
 .cancelSlot {
-  --slot-width: clamp(56px, 4.4vw, 76px);
+  --slot-width: calc(clamp(56px, 4.4vw, 76px) * var(--control-scale));
   --slot-height: var(--slot-width);
 }
 
 .openSlot {
-  --slot-width: clamp(64px, 5vw, 88px);
-  --slot-height: 28px;
+  --slot-width: calc(clamp(64px, 5vw, 88px) * var(--control-scale));
+  --slot-height: calc(28px * var(--control-scale));
 }
 
 @media (orientation: portrait) {
   /* Orientação forçada landscape: só troca a unidade do eixo horizontal. */
   .confirmSlot,
   .openSlot {
-    --slot-width: clamp(64px, 5vh, 88px);
+    --slot-width: calc(clamp(64px, 5vh, 88px) * var(--control-scale));
   }
   .cancelSlot {
-    --slot-width: clamp(56px, 4.4vh, 76px);
+    --slot-width: calc(clamp(56px, 4.4vh, 76px) * var(--control-scale));
   }
 }
 

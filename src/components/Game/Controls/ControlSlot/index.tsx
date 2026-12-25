@@ -14,13 +14,15 @@ type Props = {
 
 /** Lugar de um controle na tela: posição salva e arraste no modo de edição. */
 export function ControlSlot({ id, className = "", children }: Props) {
-  const { layout, isEditing, setControlPosition } = useTouchControlsLayout();
+  const { layout, settings, isEditing, setControlPosition } = useTouchControlsLayout();
   const onMove = useCallback(
     (position: ControlPosition) => setControlPosition(id, position),
     [id, setControlPosition],
   );
   const drag = useDraggableControl({ enabled: isEditing, onMove });
   const position = layout[id];
+  const scale =
+    id === "movement" ? settings.movementScale : settings.buttonsScale;
 
   return (
     <div
@@ -29,6 +31,8 @@ export function ControlSlot({ id, className = "", children }: Props) {
         {
           "--anchor-x": `${position.x}%`,
           "--anchor-y": `${position.y}%`,
+          "--control-scale": scale,
+          opacity: settings.opacity,
         } as CSSProperties
       }
       onPointerDown={drag.onPointerDown}
