@@ -2,8 +2,6 @@
 
 ## Sprites
 
-- [ ] `/assets/npcs/enemies/manim/default.webp`
-- [ ] `/assets/npcs/enemies/manim/face.webp`
 - [ ] `/assets/npcs/enemies/manim/walk.webp`
 - [ ] `/assets/npcs/enemies/manim/run.webp` — modelo `manim/right.webp` (#292)
 - [ ] `/assets/npcs/enemies/manim/meleeAttack.webp` — modelo `manim/right.webp` (#292)

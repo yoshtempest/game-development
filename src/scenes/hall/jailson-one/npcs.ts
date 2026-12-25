@@ -9,5 +9,5 @@ import { createNpc } from "@/scenes/shared/factories";
  */
 export const jailsonOneNpcs = [
   createNpc(npcPath("/jailson/default.webp"), 9, 1),
-  createNpc(npcPath("/vigiaJoao/default.webp"), 16, 8),
+  createNpc(npcPath("/vigiaJoao/default.webp"), 14, 7),
 ];

@@ -23,7 +23,7 @@ export const PROFESSOR_ROOM_SOLIDS = [
   ...PROFESSOR_ROOM_CHAIRS,
 ];
 
-export const IZELANDIA_SPOT = { x: 8, y: 4 } as const;
+export const IZELANDIA_SPOT = { x: 7, y: 3 } as const;
 
 /** Canto livre do chão: o meio da cena padrão cairia em cima da mesa. */
 export const PROFESSOR_ROOM_SPAWN: ExplorePosition = {

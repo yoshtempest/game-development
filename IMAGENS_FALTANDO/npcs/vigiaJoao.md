@@ -1,13 +1,5 @@
 # Vigia João (`vigiaJoao`)
 
-## Sprites
-
-- [ ] `/assets/npcs/enemies/vigiaJoao/default.webp` — #333
-- [ ] `/assets/npcs/enemies/vigiaJoao/walk.webp` — #333
-- [ ] `/assets/npcs/enemies/vigiaJoao/meleeAttack.webp` — #333
-- [ ] `/assets/npcs/enemies/vigiaJoao/attack.webp` — #333
-- [ ] `/assets/npcs/enemies/vigiaJoao/face.webp` — rosto: HUD, carta e replay (#497)
-
 ## Reações e fim da luta
 
 - [ ] `/assets/npcs/enemies/vigiaJoao/pushed.webp` — empurrado; depois registre em `NPC_PUSHED_SPRITES`, `src/data/npc/pushedSprites.ts` (#244)
