@@ -238,6 +238,9 @@ O escopo atual abrange:
 | RN61 | Conversar com o pet vale até 3 vezes por dia, e a escolha sobe ou desce a afinidade |
 | RN62 | A loja da Bocaina paga metade do valor do Mercantil pelos itens vendidos |
 | RN63 | A Instância do Ematron teleporta para onde a sombra estiver, inclusive no ar; de lá ele cai até o chão ou a plataforma embaixo |
+| RN64 | Atacar até 200 ms depois de soltar o bloqueio ainda é contra-ataque (0,7× e empurrão). Com o bloqueio ainda pressionado, o personagem volta a defender quando o contra-ataque termina, sem ganhar parry novo |
+| RN65 | Em aparelho de toque a janela de parry é de 90 ms, contra 50 ms no teclado; no PvP ela é de 50 ms para os dois. Segurar o ataque vira carga de energia após 250 ms no toque e 150 ms no teclado |
+| RN66 | Na batalha o joystick exige 60% de inclinação e 35° para pular ou agachar; andar responde a partir de 25% do curso |
 
 ### 3.4 Restrições de Hardware
 

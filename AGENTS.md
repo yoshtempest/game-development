@@ -131,6 +131,11 @@ saves, config). `GameControlsContext` é uma **pilha** de layers: cada hook
 consumidor empilha via `useGameControlsLayer` e o topo da pilha captura o
 input (teclado + touch: `JoystickMovement` / `ButtonsMovement`).
 
+Cada controle touch fica num `ControlSlot` (posição, tamanho e opacidade do
+editor, `TouchControlsLayoutContext`). Tamanho tem piso em px, nunca só `vw`.
+Coordenada de toque passa por `toGamePoint` (`utils/viewport.ts`): em retrato a
+tela gira 90° e `clientX`/`clientY` crus trocam os eixos.
+
 ## Anatomia de uma cena
 
 `scenes/<loc>/<sceneId>/` — um arquivo por papel, todos default-ou-named
