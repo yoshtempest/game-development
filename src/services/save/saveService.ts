@@ -1,5 +1,6 @@
 import type { CharactersProgress } from "@/data/characters/defaultProgress";
 import type { InventoryItem } from "@/utils/types/player/inventory";
+import { getRouteToSave } from "@/gameRules/home/resumeRoute";
 import { storage } from "./storageService";
 import { slotManager, slotKeyFor, type SlotIndex } from "./slotManager";
 
@@ -87,7 +88,11 @@ export class SaveService {
     } catch {
       // backup é best-effort; não bloqueia o save
     }
-    const payload: SaveData = { ...data, savedAt: Date.now() };
+    const payload: SaveData = {
+      ...data,
+      lastRoute: getRouteToSave(data.lastRoute, this.loadGame()?.lastRoute),
+      savedAt: Date.now(),
+    };
     storage.saveCompressed(key, payload);
     notifySaveStatus("saved");
   }

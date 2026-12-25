@@ -28,7 +28,6 @@ type Props = {
   battleModalsProps: ComponentProps<typeof BattleModals>;
   abilitiesProps: ComponentProps<typeof BattleAbilities>;
   isTraining: boolean;
-  navigate: (n: number) => void;
   cutsceneOpen: boolean;
   cutsceneDialogue: CutsceneDialogue | null;
   yvelArsenalProps: ComponentProps<typeof YvelArsenal>;
@@ -58,7 +57,6 @@ export function BattleSceneOverlays({
   battleModalsProps,
   abilitiesProps,
   isTraining,
-  navigate,
   cutsceneOpen,
   cutsceneDialogue,
   yvelArsenalProps,
@@ -83,7 +81,7 @@ export function BattleSceneOverlays({
 
       <BattleAbilities {...abilitiesProps} />
 
-      {isTraining && <TrainingOverlay onLeave={() => navigate(-1)} />}
+      {isTraining && <TrainingOverlay />}
 
       {cutsceneOpen && cutsceneDialogue && (
         <Talking

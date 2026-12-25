@@ -1015,7 +1015,6 @@ export function BattleScene(props: Props) {
     battleModalsProps,
     abilitiesProps,
     isTraining: isTraining ?? false,
-    navigate,
     cutsceneOpen: tvCutsceneOpen,
     cutsceneDialogue: tvCutscene.dialogue
       ? {

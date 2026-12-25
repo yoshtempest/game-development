@@ -122,7 +122,10 @@
  * Card das telas do navbar. Posição e altura ficam no `.navbarContainerWrapper`,
  * que também desenha o botão Voltar abaixo; aqui só o visual do painel.
  */
-.containerOfNavbar {
+/* Sem peso (`:where`): as telas somam a própria classe a esta, e no build o CSS
+   delas pode carregar antes do global. Com peso igual, a coluna daqui vencia a
+   grade de 2 dos personagens no GitHub Pages, e só lá. */
+:where(.containerOfNavbar) {
   display: flex;
   position: relative;
   flex: 1;

@@ -11,6 +11,7 @@ import {
   saveGameToCloud,
   subscribeManualSave,
 } from "@/services/save/saveService";
+import { getRouteToSave } from "@/gameRules/home/resumeRoute";
 import { getActiveSlot } from "@/services/save/slotManager";
 import type { CharactersProgress } from "@/data/characters/defaultProgress";
 import type { InventoryItem } from "@/utils/types/player/inventory";
@@ -98,7 +99,7 @@ export function useGameSaveSync({
     const lastRoute =
       skipRoutes.has(currentPath) || currentPath.startsWith("/replay")
         ? (loadGame()?.lastRoute ?? "/jomasioEntrance")
-        : currentPath;
+        : getRouteToSave(currentPath, loadGame()?.lastRoute);
 
     const data = {
       lastRoute,

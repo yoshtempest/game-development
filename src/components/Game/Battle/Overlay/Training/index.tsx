@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import styles from "./styles.module.css";
 import { usePlayer } from "@/contexts/PlayerContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
@@ -18,8 +19,17 @@ const STATUS_LABELS: Record<NewPlayerStatus, string> = {
   freeze: "Congelamento",
 };
 
-export function TrainingOverlay({ onLeave }: { onLeave: () => void }) {
+export function TrainingOverlay() {
   const [elapsed, setElapsed] = useState(0);
+  const navigate = useNavigate();
+  const { key } = useLocation();
+
+  // Aberto direto no treino, não há tela anterior e voltar não faria nada: o
+  // router marca essa primeira entrada com a chave "default".
+  const onLeave = () => {
+    if (key === "default") void navigate("/home", { replace: true });
+    else void navigate(-1);
+  };
   const onLeaveRef = useLatestRef(onLeave);
 
   const { setPlayer } = usePlayer();

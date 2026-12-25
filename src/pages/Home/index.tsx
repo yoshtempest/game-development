@@ -24,6 +24,7 @@ import {
   getCurrentChapter,
   getHomeBackgroundForChapter,
 } from "@/gameRules/home/background";
+import { canResumeAt } from "@/gameRules/home/resumeRoute";
 import Online from "@/components/Game/Battle/Overlay/Online";
 
 function isJomasioEntranceRoute(route: string): boolean {
@@ -60,10 +61,7 @@ export default function Home() {
 
     if (
       save?.lastRoute &&
-      save.lastRoute !== "/home" &&
-      save.lastRoute !== "/combatTutorial" &&
-      !save.lastRoute.startsWith("/replay") &&
-      !save.lastRoute.includes("battle") &&
+      canResumeAt(save.lastRoute) &&
       !(startedChapterOne && isJomasioEntranceRoute(save.lastRoute))
     ) {
       void navigate(save.lastRoute);
