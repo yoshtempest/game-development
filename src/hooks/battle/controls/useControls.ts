@@ -2,6 +2,7 @@ import type { Props } from "./types";
 import { useEffect } from "react";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
+import { isTouchDevice } from "@/utils/inputDevice";
 import { getComboAction } from "@/data/battle/comboActions";
 
 /**
@@ -14,6 +15,11 @@ import { getComboAction } from "@/data/battle/comboActions";
  */
 
 const HOLD_DISCRIMINATOR = 150;
+/**
+ * O toque dura mais que a tecla: com 150 ms, um toque comum virava carga de
+ * energia e o ataque não saía.
+ */
+const TOUCH_HOLD_DISCRIMINATOR = 250;
 
 export function useBattleControls({
   attack,
@@ -50,6 +56,9 @@ export function useBattleControls({
     if (disabled) return;
 
     const hasCharge = hasChargeRef.current;
+    const holdMs = isTouchDevice()
+      ? TOUCH_HOLD_DISCRIMINATOR
+      : HOLD_DISCRIMINATOR;
     let holdTimer: ReturnType<typeof setTimeout> | null = null;
     let isHoldingCharge = false;
 
@@ -65,7 +74,7 @@ export function useBattleControls({
             chargePressRef.current();
             holdTimer = null;
             isHoldingCharge = true;
-          }, HOLD_DISCRIMINATOR);
+          }, holdMs);
         } else {
           attackRef.current();
           playerHitRef.current();

@@ -1,6 +1,6 @@
 /**
- * O aparelho é controlado por toque? Decide só o texto das instruções: os
- * controles aceitam teclado e toque ao mesmo tempo em qualquer aparelho.
+ * O aparelho é controlado por toque? Decide o texto das instruções e as folgas
+ * de tempo do dedo; os controles aceitam teclado e toque em qualquer aparelho.
  */
 export function isTouchDevice(): boolean {
   return window.matchMedia("(pointer: coarse)").matches;
