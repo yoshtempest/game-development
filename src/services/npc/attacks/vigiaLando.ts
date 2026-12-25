@@ -1,8 +1,9 @@
+import { getStrikeTrait, tryStrike } from "@/gameRules/npc/meleeWindup";
 import { NpcAttack } from "@/services/npc/npcAttack";
 import { NPC_MELEE_COOLDOWN } from "@/data/cooldowns";
 import { THREE_HUNDRED_MS } from "@/data/ms";
 import { chasePlayer } from "@/gameRules/npc/movement";
-import { canAttack, isNear } from "@/gameRules/npc/behavior";
+import { isNear } from "@/gameRules/npc/behavior";
 import { clampX } from "@/gameRules/movement/clampX";
 import type {
   BehaviorContext,
@@ -55,7 +56,12 @@ export class VigiaLandoAttack extends NpcAttack {
 
     if (state.dashPhase === "windUp") {
       if (elapsed < WIND_UP_DURATION) {
-        return { x: npc.x, y: npc.y, state: "startDash" };
+        return {
+          x: npc.x,
+          y: npc.y,
+          state: "startDash",
+          trait: getStrikeTrait(WIND_UP_DURATION - elapsed),
+        };
       }
       const direction = targetX >= npc.x ? 1 : -1;
       state.dashPhase = "dashing";
@@ -105,8 +111,18 @@ export class VigiaLandoAttack extends NpcAttack {
     const { x } = chasePlayer(npc, targetX, targetY, 1, MELEE_RANGE);
     const inRange = isNear(npc.x, npc.y, targetX, targetY, MELEE_RANGE);
 
-    if (inRange && canAttack(lastAttackRef, NPC_MELEE_COOLDOWN)) {
-      lastAttackRef.current = now;
+    const landed = tryStrike({
+      windup: ctx.meleeWindup,
+      npcX: npc.x,
+      npcY: npc.y,
+      playerX: targetX,
+      playerY: targetY,
+      range: MELEE_RANGE,
+      cooldown: NPC_MELEE_COOLDOWN,
+      lastAttackRef,
+    });
+
+    if (landed) {
       onMeleeHit();
       return { x: npc.x, y: npc.y, state: "meleeAttack" };
     }

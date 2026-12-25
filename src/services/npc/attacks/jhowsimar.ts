@@ -1,7 +1,8 @@
+import { tryStrike } from "@/gameRules/npc/meleeWindup";
 import { NpcAttack } from "@/services/npc/npcAttack";
 import { NPC_MELEE_COOLDOWN } from "@/data/cooldowns";
 import { chasePlayer } from "@/gameRules/npc/movement";
-import { canAttack, isNear } from "@/gameRules/npc/behavior";
+import { isNear } from "@/gameRules/npc/behavior";
 import { ONE_THOUSAND_MS, THREE_HUNDRED_MS } from "@/data/ms";
 import type {
   BehaviorContext,
@@ -56,11 +57,19 @@ export class JhowsimarAttack extends NpcAttack {
 
     const { x } = chasePlayer(npc, targetX, targetY, 1, MELEE_RANGE);
     const inRange = isNear(npc.x, npc.y, targetX, targetY, MELEE_RANGE);
-    const readyToAttack = canAttack(lastAttackRef, NPC_MELEE_COOLDOWN);
+    const landed = tryStrike({
+      windup: ctx.meleeWindup,
+      npcX: npc.x,
+      npcY: npc.y,
+      playerX: targetX,
+      playerY: targetY,
+      range: MELEE_RANGE,
+      cooldown: NPC_MELEE_COOLDOWN,
+      lastAttackRef,
+    });
 
-    if (inRange && readyToAttack) {
+    if (landed) {
       if (state.attackCount >= 3) {
-        lastAttackRef.current = now;
         state.grabPhase = "get";
         state.startTime = now;
         playSound?.("jhowsimarJooj");
@@ -70,7 +79,6 @@ export class JhowsimarAttack extends NpcAttack {
 
       onMeleeHit();
       state.attackCount++;
-      lastAttackRef.current = now;
       return { x: npc.x, y: npc.y, state: "meleeAttack" as const };
     }
 

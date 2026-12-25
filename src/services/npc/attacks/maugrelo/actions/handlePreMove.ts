@@ -27,5 +27,10 @@ export function handlePreMove(
     }
   }
 
-  return { x: npcX, y: npcY, state: "preMove" as const };
+  return {
+    x: npcX,
+    y: npcY,
+    state: "preMove" as const,
+    trait: ai.currentAction === "slap" ? "strike" : undefined,
+  };
 }

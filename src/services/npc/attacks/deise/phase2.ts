@@ -1,3 +1,4 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { BATTLE_LIMITS } from "@/gameRules/movement/constants";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { isNear } from "@/gameRules/npc/behavior";
@@ -20,6 +21,7 @@ type Phase2Result = {
   y: number;
   state?: "idle" | "walk";
   direction?: "left" | "right";
+  trait?: "strike";
 };
 
 function dashDirectionTo(playerX: number, npcX: number): "left" | "right" {
@@ -80,7 +82,12 @@ export function deisePhase2(ctx: BehaviorContext, ai: DeiseAI): Phase2Result {
       ai.lastDashDamage = now;
       playSound?.("whooshWind");
     }
-    return { x: npc.x, y: npc.y, state: "idle" };
+    return {
+      x: npc.x,
+      y: npc.y,
+      state: "idle",
+      trait: getStrikeTrait(DASH_WIND_UP_MS - (now - ai.dashStart)),
+    };
   }
 
   // ── dashing: cruza a arena em DASH_DURATION_MS até a ponta oposta ──

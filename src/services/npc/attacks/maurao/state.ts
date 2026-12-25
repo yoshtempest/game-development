@@ -1,3 +1,4 @@
+import { MELEE_WINDUP_MS } from "@/gameRules/npc/meleeWindup";
 import {
   ONE_HUNDRED_FIFTY_MS,
   TWO_HUNDRED_MS,
@@ -33,7 +34,7 @@ export const MELEE_RANGE = 50;
 export const DASH_RANGE = 60;
 export const DASH_DURATION = FOUR_HUNDRED_MS;
 export const DASH_EXTRA = 120;
-export const WIND_UP_DURATION = TWO_HUNDRED_MS;
+export const WIND_UP_DURATION = MELEE_WINDUP_MS;
 export const POST_DASH_IDLE = TWO_HUNDRED_FIFTY_MS;
 
 export const THROW_RANGE = 120;

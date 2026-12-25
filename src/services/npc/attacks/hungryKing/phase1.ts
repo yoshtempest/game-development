@@ -1,7 +1,11 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { NPC_MELEE_COOLDOWN, JUMP_COOLDOWN } from "@/data/cooldowns";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { tryMeleeAttack } from "@/gameRules/npc/attack";
-import type { BehaviorContext } from "@/utils/types/npc/npcBehavior";
+import type {
+  BehaviorContext,
+  BehaviorResult,
+} from "@/utils/types/npc/npcBehavior";
 import type { NPCBattleState } from "@/utils/types/npc/npc";
 import type { HungryKingAI } from "./state";
 import {
@@ -15,8 +19,6 @@ import {
 } from "./state";
 import { BATTLE_SPAWN } from "@/gameRules/battle/spawnPoints";
 
-type Phase1Result = { x: number; y: number; state?: NPCBattleState["state"] };
-
 function getJumpState(elapsed: number): NPCBattleState["state"] {
   if (elapsed < JUMP_RISE_MS) return "jumping";
   if (elapsed < JUMP_RISE_MS + JUMP_FLIGHT_MS) return "inJump";
@@ -26,7 +28,7 @@ function getJumpState(elapsed: number): NPCBattleState["state"] {
 export function hungryKingPhase1(
   ctx: BehaviorContext,
   ai: HungryKingAI,
-): Phase1Result {
+): BehaviorResult {
   const { npc, targetX, targetY, lastAttackRef, onMeleeHit } = ctx;
   const now = Date.now();
   const distance = Math.hypot(npc.x - targetX, npc.y - targetY);
@@ -84,7 +86,12 @@ export function hungryKingPhase1(
       ctx.playSound?.("smash");
     }
     ai.lastSpriteState = spriteState;
-    return { x: newX, y: BATTLE_SPAWN.npc.y - height, state: spriteState };
+    return {
+      x: newX,
+      y: BATTLE_SPAWN.npc.y - height,
+      state: spriteState,
+      trait: getStrikeTrait(JUMP_DURATION - elapsed),
+    };
   }
 
   // ── landing ──────────────────────────────────────

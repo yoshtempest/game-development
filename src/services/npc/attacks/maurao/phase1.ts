@@ -88,7 +88,12 @@ export function mauraoPhase1(
       ai.dashHitDone = false;
     }
 
-    return { x: npc.x, y: npc.y, state: "startDash" as const };
+    return {
+      x: npc.x,
+      y: npc.y,
+      state: "startDash" as const,
+      trait: "strike",
+    };
   }
 
   if (ai.dashState === "dashing") {
@@ -139,7 +144,12 @@ export function mauraoPhase1(
     ai.dashState = "windUp";
     ai.dashStart = now;
     ai.lastMeleeAttack = now;
-    return { x: npc.x, y: npc.y, state: "startDash" as const };
+    return {
+      x: npc.x,
+      y: npc.y,
+      state: "startDash" as const,
+      trait: "strike",
+    };
   }
 
   // --- DEFAULT: CHASE ---

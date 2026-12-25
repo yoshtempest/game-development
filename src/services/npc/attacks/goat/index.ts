@@ -1,3 +1,4 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { NpcAttack } from "@/services/npc/npcAttack";
 import { NPC_MELEE_COOLDOWN } from "@/data/cooldowns";
 import { chasePlayer } from "@/gameRules/npc/movement";
@@ -109,7 +110,12 @@ export class GoatAttack extends NpcAttack {
       const spriteState = getJumpState(elapsed);
 
       ai.lastSpriteState = spriteState;
-      return { x: newX, y: BATTLE_SPAWN.npc.y - height, state: spriteState };
+      return {
+        x: newX,
+        y: BATTLE_SPAWN.npc.y - height,
+        state: spriteState,
+        trait: getStrikeTrait(JUMP_DURATION - elapsed),
+      };
     }
 
     ai.jumpState = "jumpAttack";

@@ -1,3 +1,4 @@
+import { MELEE_WINDUP_MS, windUpTo } from "@/gameRules/npc/meleeWindup";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { isNear } from "@/gameRules/npc/behavior";
 import { createPullProjectile } from "@/gameRules/npc/projectile/directionalProjectile";
@@ -94,10 +95,12 @@ export function handlePhase1(
     return { x: newX, y: state.phase1BaseY, state: "meleeAttack" as const };
   }
 
-  if (
+  // Prepara só no chão: no pulinho ele ficaria parado no ar.
+  const canDash =
     distanceX <= DASH_RANGE &&
-    now - state.lastMeleeAttack >= NPC_MELEE_COOLDOWN
-  ) {
+    state.phase1HopState === "ground" &&
+    now - state.lastMeleeAttack >= NPC_MELEE_COOLDOWN - MELEE_WINDUP_MS;
+  if (windUpTo(ctx.meleeWindup, canDash)) {
     state.phase1DashState = "dashing";
     state.phase1DashStart = now;
     state.phase1DashStartX = npc.x;

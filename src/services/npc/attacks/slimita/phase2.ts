@@ -1,3 +1,4 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { getDistance } from "@/gameRules/npc/behavior";
 import {
@@ -90,6 +91,7 @@ export function handlePhase2(
         x: newX,
         y: newY,
         state: "jumping" as const,
+        trait: getStrikeTrait(duration - elapsed),
       };
     }
 

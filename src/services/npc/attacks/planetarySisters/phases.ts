@@ -1,3 +1,4 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { NPC_MELEE_COOLDOWN } from "@/data/cooldowns";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { tryMeleeAttack } from "@/gameRules/npc/attack";
@@ -188,6 +189,7 @@ export function tickSistersJump(
       x: newX,
       y: BATTLE_SPAWN.npc.y - height,
       state: jumpSpriteState(elapsed),
+      trait: getStrikeTrait(JUMP_DURATION_MS - elapsed),
     };
   }
 
@@ -220,7 +222,13 @@ export function tickSistersSlam(
 
   if (ai.action === "slamWindUp") {
     if (elapsed < SLAM_WIND_UP_MS) {
-      return { x: npc.x, y: npc.y, state: "preAttack", direction };
+      return {
+        x: npc.x,
+        y: npc.y,
+        state: "preAttack",
+        direction,
+        trait: getStrikeTrait(SLAM_WIND_UP_MS - elapsed),
+      };
     }
     ai.action = "slamImpact";
     ai.actionStart = now;

@@ -1,3 +1,4 @@
+import { MELEE_WINDUP_MS } from "@/gameRules/npc/meleeWindup";
 import {
   FIFTY_MS,
   ONE_HUNDRED_MS,
@@ -17,7 +18,7 @@ import {
 /** Tempo que o papel grudado fica mostrando explosion.webp antes de sumir (fade-out). */
 export const STUCK_EXPLOSION_DISAPPEAR_MS = 300;
 
-export const PRE_MOVE_DURATION = THREE_HUNDRED_MS;
+export const PRE_MOVE_DURATION = MELEE_WINDUP_MS;
 
 export const THROW_ACTIVE_DURATION = TWO_HUNDRED_MS;
 

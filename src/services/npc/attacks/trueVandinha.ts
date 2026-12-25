@@ -1,7 +1,8 @@
+import { MELEE_WINDUP_MS, STRIKE_EXTRA_REACH } from "@/gameRules/npc/meleeWindup";
 import { NpcAttack } from "@/services/npc/npcAttack";
 import { chasePlayer } from "@/gameRules/npc/movement";
 import { clampX } from "@/gameRules/movement/clampX";
-import { TWO_HUNDRED_MS, FOUR_HUNDRED_MS, SIX_HUNDRED_MS } from "@/data/ms";
+import { FOUR_HUNDRED_MS, SIX_HUNDRED_MS } from "@/data/ms";
 import type {
   BehaviorContext,
   BehaviorResult,
@@ -108,12 +109,12 @@ export class TrueVandinhaAttack extends NpcAttack {
     if (ai.attackState) {
       const elapsed = now - ai.attackStart;
       if (ai.attackState === "prePunch") {
-        if (elapsed < TWO_HUNDRED_MS) {
-          return { x: npc.x, y: npc.y, state: "prePunch" };
+        if (elapsed < MELEE_WINDUP_MS) {
+          return { x: npc.x, y: npc.y, state: "prePunch", trait: "strike" };
         }
         ai.attackState = "punch";
         ai.attackStart = now;
-        if (!ai.hitDelivered) {
+        if (!ai.hitDelivered && distance <= MELEE_RANGE + STRIKE_EXTRA_REACH) {
           ai.hitDelivered = true;
           onMeleeHit?.(1);
         }
@@ -128,12 +129,12 @@ export class TrueVandinhaAttack extends NpcAttack {
         return { x: npc.x, y: npc.y, state: "default" };
       }
       if (ai.attackState === "preKick") {
-        if (elapsed < TWO_HUNDRED_MS) {
-          return { x: npc.x, y: npc.y, state: "preKick" };
+        if (elapsed < MELEE_WINDUP_MS) {
+          return { x: npc.x, y: npc.y, state: "preKick", trait: "strike" };
         }
         ai.attackState = "kick";
         ai.attackStart = now;
-        if (!ai.hitDelivered) {
+        if (!ai.hitDelivered && distance <= MELEE_RANGE + STRIKE_EXTRA_REACH) {
           ai.hitDelivered = true;
           onMeleeHit?.(1);
           onPushPlayer?.(npc.x);

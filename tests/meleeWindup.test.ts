@@ -6,7 +6,9 @@ import {
   cancelMeleeWindup,
   createMeleeWindup,
   stepMeleeWindup,
+  getStrikeTrait,
   tryStrike,
+  windUpTo,
 } from "@/gameRules/npc/meleeWindup";
 
 const setup = () => {
@@ -64,4 +66,19 @@ test("longe não prepara, e o preparo pode ser desarmado", () => {
   cancelMeleeWindup(windup);
   wait();
   assert.equal(windup.isReady, false);
+});
+
+test("golpe com preparo próprio só brilha no fim dele", () => {
+  assert.equal(getStrikeTrait(MELEE_WINDUP_MS + 1), undefined);
+  assert.equal(getStrikeTrait(MELEE_WINDUP_MS), "strike");
+});
+
+test("investida prepara uma vez e sai mesmo com o alvo longe", () => {
+  const windup = createMeleeWindup();
+  assert.equal(windUpTo(windup, false), false);
+  assert.equal(windup.leftMs, 0);
+  assert.equal(windUpTo(windup, true), false);
+  while (stepMeleeWindup(windup, 20));
+  assert.equal(windUpTo(windup, false), true);
+  assert.equal(windUpTo(windup, false), false);
 });

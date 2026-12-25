@@ -1,3 +1,4 @@
+import { getStrikeTrait } from "@/gameRules/npc/meleeWindup";
 import { clampX } from "@/services/npc/attacks/hungryDog/clampX";
 import type {
   BehaviorContext,
@@ -39,5 +40,11 @@ export function handleEmerge(
     return { x, y: ai.emergeBaseY, state: "run", hidden: false };
   }
 
-  return { x, y, state: "jumping", hidden: false };
+  return {
+    x,
+    y,
+    state: "jumping",
+    hidden: false,
+    trait: getStrikeTrait(EMERGE_LEAP_MS - elapsed),
+  };
 }

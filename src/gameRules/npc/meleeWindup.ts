@@ -82,3 +82,24 @@ export function tryStrike({
   windup.leftMs = windupMs;
   return false;
 }
+
+/**
+ * Golpe que se resolve sozinho depois de solto (investida, agarrão): prepara
+ * quando `wants` e devolve true no tick de soltar, sem medir o alcance.
+ */
+export function windUpTo(windup: MeleeWindup, wants: boolean): boolean {
+  if (windup.isReady) {
+    windup.isReady = false;
+    return true;
+  }
+  if (wants && windup.leftMs <= 0) windup.leftMs = MELEE_WINDUP_MS;
+  return false;
+}
+
+/**
+ * O mesmo brilho para golpe com preparo ou pulo próprio: acende só no fim, para
+ * que "brilho cheio" queira dizer "agora" em qualquer inimigo.
+ */
+export function getStrikeTrait(msLeft: number): "strike" | undefined {
+  return msLeft <= MELEE_WINDUP_MS ? "strike" : undefined;
+}
