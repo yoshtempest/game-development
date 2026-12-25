@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  PARRY_REARM_MS,
   PARRY_WINDOW_MS,
   createParryTaps,
   getParryTapAge,
@@ -28,4 +29,15 @@ test("colado no atacante, ou sem saber de onde veio, os dois lados valem", () =>
   registerParryTap(taps, "left", 1000);
   assert.equal(getParryTapAge(taps, 500, 495, 1030), 30);
   assert.equal(getParryTapAge(taps, 500, undefined, 1030), 30);
+});
+
+test("martelar a direção não abre janela nova; a outra direção segue livre", () => {
+  const taps = createParryTaps();
+  registerParryTap(taps, "right", 1000);
+  registerParryTap(taps, "right", 1000 + PARRY_REARM_MS - 1);
+  assert.equal(taps.right, 1000);
+  registerParryTap(taps, "left", 1100);
+  assert.equal(taps.left, 1100);
+  registerParryTap(taps, "right", 1000 + PARRY_REARM_MS);
+  assert.equal(taps.right, 1000 + PARRY_REARM_MS);
 });

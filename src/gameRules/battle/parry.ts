@@ -18,9 +18,16 @@ export function getParryWindowMs(isTouch: boolean, isPvp: boolean): number {
   return isTouch && !isPvp ? TOUCH_PARRY_WINDOW_MS : PARRY_WINDOW_MS;
 }
 
+/**
+ * Cada direção arma uma tentativa por vez: tocar de novo antes disso não abre
+ * outra janela. É o que impede martelar o direcional e aparar por acaso. A
+ * trava é por direção para que se aproximar não gaste a tentativa de recuar.
+ */
+export const PARRY_REARM_MS = 500;
+
 type Side = "left" | "right";
 
-/** Instante do último toque em cada direção. */
+/** Instante do último toque que valeu em cada direção. */
 export type ParryTaps = Record<Side, number>;
 
 export function createParryTaps(): ParryTaps {
@@ -32,6 +39,7 @@ export function registerParryTap(
   side: Side,
   now: number,
 ): void {
+  if (now - taps[side] < PARRY_REARM_MS) return;
   taps[side] = now;
 }
 
