@@ -304,7 +304,14 @@ export function useNpcBattle({
         playerMaxHp,
       );
 
+      // Aparado, o golpe acaba aqui: nem sangramento, nem a trava curta de
+      // acerto por cima da pausa e do atordoamento do parry.
+      const parried =
+        readParry({ taps: parryTapsRef?.current, playerX, attackerX: npcX }) !==
+        null;
       applyNpcDamage(scaledDmg, tx, ty, dmgType);
+      if (parried) return;
+
       onDamageTakenRef?.current?.(scaledDmg);
       onHalfHeal?.();
       timeRef.current = applyHitstop(timeRef.current, 50);
@@ -351,6 +358,7 @@ export function useNpcBattle({
       npcMaxHpRef,
       tenacityReductionRef,
       petBlindRef,
+      parryTapsRef,
     ],
   );
 
