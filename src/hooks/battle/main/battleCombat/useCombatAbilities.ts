@@ -3,6 +3,7 @@ import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIn
 import { useBattleDamage } from "@/hooks/battle/main/battleDamage/useBattleDamage";
 import { useKartDomain } from "@/hooks/battle/player/characters/srGuaxinim/kartDomain/useKartDomain";
 import { useAirBubble } from "@/hooks/battle/player/characters/srGuaxinim/airBubble/useAirBubble";
+import { useStrayCat } from "@/hooks/battle/player/characters/srGuaxinim/strayCat/useStrayCat";
 import { useEmatronForms } from "@/hooks/battle/player/characters/ematron/forms/useEmatronForms";
 import { useEmatronKi } from "@/hooks/battle/player/characters/ematron/forms/useEmatronKi";
 import { getFormDamage } from "@/gameRules/battle/characters/ematron/forms";
@@ -25,6 +26,7 @@ type Params = {
   props: BattleCombatProps;
   onAbilityUsed: (times?: number) => void;
   cloneDisabledRef: RefObject<boolean>;
+  isKillerQueenBusy: boolean;
   handleAbilityAreaHit: ReturnType<
     typeof useBattleDamage
   >["handleAbilityAreaHit"];
@@ -42,6 +44,7 @@ export function useCombatAbilities({
   props,
   onAbilityUsed,
   cloneDisabledRef,
+  isKillerQueenBusy,
   handleAbilityAreaHit,
   onUtilityAbilityUsed,
   handleGenkiDamaExplode,
@@ -101,6 +104,7 @@ export function useCombatAbilities({
   };
   const bombKart = useBombKart(srGuaxinimBombProps);
   const airBubble = useAirBubble(srGuaxinimBombProps);
+  const strayCat = useStrayCat({ ...srGuaxinimBombProps, isKillerQueenBusy });
 
   // Expansão de Domínio do srGuaxinim: carrinhos-bomba dos dois lados.
   const kartDomain = useKartDomain({
@@ -354,6 +358,7 @@ export function useCombatAbilities({
     laricell,
     bombKart,
     airBubble,
+    strayCat,
     ematronForms,
     bankai,
   };

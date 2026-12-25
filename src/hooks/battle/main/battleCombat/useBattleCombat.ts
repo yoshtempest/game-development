@@ -626,6 +626,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     laricell,
     bombKart,
     airBubble,
+    strayCat,
     ematronForms,
     bankai,
   } = useCombatAbilities({
@@ -633,6 +634,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     props,
     onAbilityUsed,
     cloneDisabledRef,
+    isKillerQueenBusy: killerQueen.active,
     handleAbilityAreaHit,
     onUtilityAbilityUsed,
     handleGenkiDamaExplode,
@@ -889,6 +891,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     laricell,
     bombKart,
     airBubble,
+    strayCat,
     ematronForms,
     kartDomain,
     activeAbilityUsable: activeAbilityRemaining <= 0,

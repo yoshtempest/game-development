@@ -16,6 +16,7 @@ import { SamuelWeaponEffects } from "./Samurion/WeaponSkillEffects";
 import { EscanorSun } from "./Samurion/EscanorSun";
 import { YraEffects } from "./Yra";
 import { AirBubble } from "./srGuaxinim/AirBubble";
+import { StrayCat } from "./srGuaxinim/StrayCat";
 import { BombKart } from "./srGuaxinim/BombKart";
 import { KartDomainConstants } from "@/data/characters/srGuaxinim/kartDomain";
 import type { BattleEntitiesProps } from "./types";
@@ -48,6 +49,7 @@ export function BattleCharacterEffects({
   granReyCeroEffect = null,
   bombKartVisual = null,
   airBubbleVisual = null,
+  strayCatVisual = null,
   domainKarts = [],
   babidiMachineGama = null,
   yvelThrownWeapon = null,
@@ -140,6 +142,13 @@ export function BattleCharacterEffects({
       {airBubbleVisual && (
         <AirBubble
           bubble={airBubbleVisual}
+          battleScaleX={battleScaleX}
+          battleScaleY={battleScaleY}
+        />
+      )}
+      {strayCatVisual && (
+        <StrayCat
+          cast={strayCatVisual}
           battleScaleX={battleScaleX}
           battleScaleY={battleScaleY}
         />

@@ -71,6 +71,7 @@ type SceneSlice = Pick<
   | "laricell"
   | "bombKart"
   | "airBubble"
+  | "strayCat"
   | "ematronForms"
   | "activeAbilityUsable"
   | "activeAbilityRemaining"

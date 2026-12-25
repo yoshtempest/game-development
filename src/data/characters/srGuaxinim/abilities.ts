@@ -6,6 +6,7 @@ import {
 import { DOMAIN_EXPANSIONS } from "@/data/characters/domainExpansions";
 import { AirBubbleConstants } from "./airBubble";
 import { BombKartConstants } from "./bombKart";
+import { StrayCatConstants } from "./strayCat";
 
 export const SR_GUAXINIM_ACTIVE_ABILITIES: ActiveAbility[] = [
   killerQueenAbility(),
@@ -20,6 +21,12 @@ export const SR_GUAXINIM_ACTIVE_ABILITIES: ActiveAbility[] = [
     name: "Bolha Explosiva",
     description: `Solta uma bolha de ar que flutua devagar até o inimigo mais próximo e explode ao encostar, causando ${AirBubbleConstants.DAMAGE_MULTIPLIER}x o ataque básico em área. Aperte de novo para estourar na hora. Cooldown de ${AirBubbleConstants.COOLDOWN_MS / 1000}s.`,
     cooldownMs: AirBubbleConstants.COOLDOWN_MS,
+  }),
+  createActiveAbility({
+    id: "strayCat",
+    name: "Stray Cat",
+    description: `A Killer Queen solta ${StrayCatConstants.BUBBLES} bolhas da barriga, que vão até os inimigos e explodem ao encostar. Cada uma causa ${StrayCatConstants.DAMAGE_MULTIPLIER}x o ataque básico em área. Cooldown de ${StrayCatConstants.COOLDOWN_MS / 1000}s.`,
+    cooldownMs: StrayCatConstants.COOLDOWN_MS,
   }),
   createActiveAbility({
     id: "kartDomain",

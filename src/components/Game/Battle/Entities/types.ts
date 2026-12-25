@@ -13,6 +13,7 @@ import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { CoffinState } from "@/hooks/battle/summon/coffinAnimation/types";
 import type { EmatronForms } from "@/gameRules/battle/characters/ematron/forms";
 import type { AirBubbleVisual } from "@/gameRules/battle/characters/srGuaxinim/airBubble";
+import type { StrayCatCast } from "@/gameRules/battle/characters/srGuaxinim/strayCat";
 import type { KillerQueenOverlay } from "@/utils/types/character/srGuaxinim";
 import type { ExtraPunchVisual } from "@/utils/types/character/srGuaxinim";
 import type { BattleLootBag } from "@/utils/types/battle/loot";
@@ -168,6 +169,8 @@ export type Props = {
   /** Carrinho-bomba do SrGuaxinim (andando ou explodindo). */
   bombKartVisual?: BombKartVisual | null;
   airBubbleVisual?: AirBubbleVisual | null;
+  /** Bolhas da Stray Cat do SrGuaxinim. */
+  strayCatVisual?: StrayCatCast | null;
   ematronForms?: EmatronForms;
   /** Carrinhos da Expansão de Domínio do srGuaxinim. */
   domainKarts?: readonly DomainKart[];

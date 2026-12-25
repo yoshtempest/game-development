@@ -65,6 +65,7 @@ type Deps = {
   laricellVisual: EntitiesProps["laricellVisual"];
   bombKartVisual: EntitiesProps["bombKartVisual"];
   airBubbleVisual: EntitiesProps["airBubbleVisual"];
+  strayCatVisual: EntitiesProps["strayCatVisual"];
   ematronForms: EntitiesProps["ematronForms"];
   domainKarts: EntitiesProps["domainKarts"];
   mageVisual: EntitiesProps["mageVisual"];
@@ -150,6 +151,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     laricellVisual,
     bombKartVisual,
     airBubbleVisual,
+    strayCatVisual,
     ematronForms,
     domainKarts,
     mageVisual,
@@ -232,6 +234,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       laricellVisual: laricellVisual,
       bombKartVisual,
       airBubbleVisual,
+      strayCatVisual,
       ematronForms,
       domainKarts,
       mageVisual,
@@ -311,6 +314,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       laricellVisual,
       bombKartVisual,
       airBubbleVisual,
+      strayCatVisual,
       ematronForms,
       domainKarts,
       mageVisual,

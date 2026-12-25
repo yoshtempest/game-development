@@ -1,9 +1,10 @@
 import { AirBubbleButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/AirBubble";
 import { BombKartButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/BombKart";
 import { KillerQueenButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/KillerQueen";
+import { StrayCatButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/StrayCat";
 import type { AbilityGroupProps } from "./types";
 
-/** Botões da Killer Queen, do carrinho-bomba e da bolha explosiva do Sr. Guaxinim. */
+/** Botões da Killer Queen, do carrinho-bomba, da bolha e da Stray Cat do Sr. Guaxinim. */
 export function SrGuaxinimGroup({
   scene,
   abilitySlotsRef,
@@ -17,12 +18,14 @@ export function SrGuaxinimGroup({
     activeAbilityRemaining,
     bombKart,
     airBubble,
+    strayCat,
   } = scene;
   if (player.character !== "srGuaxinim") return null;
 
   const killerQueenUnlocked = !isLocked("killerQueen");
   const bombKartUnlocked = !isLocked("bombKart");
   const airBubbleUnlocked = !isLocked("airBubble");
+  const strayCatUnlocked = !isLocked("strayCat");
 
   if (killerQueenUnlocked) {
     abilitySlotsRef.current.push({
@@ -51,6 +54,15 @@ export function SrGuaxinimGroup({
       remaining: airBubble.remaining,
     });
   }
+  if (strayCatUnlocked) {
+    abilitySlotsRef.current.push({
+      click: strayCat.press,
+      disabled: controlsDisabled || !strayCat.usable,
+      hold: false,
+      abilityId: "strayCat",
+      remaining: strayCat.remaining,
+    });
+  }
 
   return (
     <>
@@ -77,6 +89,14 @@ export function SrGuaxinimGroup({
           isFloating={airBubble.bubble?.phase === "floating"}
           disabled={controlsDisabled || !airBubble.usable}
           onClick={airBubble.press}
+        />
+      )}
+      {strayCatUnlocked && (
+        <StrayCatButton
+          ready={strayCat.remaining <= 0}
+          remaining={strayCat.remaining}
+          disabled={controlsDisabled || !strayCat.usable}
+          onClick={strayCat.press}
         />
       )}
     </>

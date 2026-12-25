@@ -7,10 +7,16 @@ import styles from "./styles.module.css";
 
 type Props = BattleEntityPositioning & {
   bubble: AirBubbleVisual;
+  explosionRadius?: number;
 };
 
 /** Bolha explosiva do SrGuaxinim: flutuando ou estourando. */
-export function AirBubble({ bubble, battleScaleX, battleScaleY }: Props) {
+export function AirBubble({
+  bubble,
+  explosionRadius = AirBubbleConstants.EXPLOSION_RADIUS_PX,
+  battleScaleX,
+  battleScaleY,
+}: Props) {
   const position = {
     left: bubble.x * battleScaleX,
     top: bubble.y * battleScaleY,
@@ -24,7 +30,7 @@ export function AirBubble({ bubble, battleScaleX, battleScaleY }: Props) {
         alt=""
         style={{
           ...position,
-          width: AirBubbleConstants.EXPLOSION_RADIUS_PX * 2 * battleScaleX,
+          width: explosionRadius * 2 * battleScaleX,
           animationDuration: `${AirBubbleConstants.EXPLOSION_MS}ms`,
         }}
       />
