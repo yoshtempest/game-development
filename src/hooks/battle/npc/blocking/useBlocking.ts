@@ -72,10 +72,8 @@ export function handleNpcBlocking({
       playerY - 40,
       PARRY_TEXT[parry],
     );
-    timeRef.current = applyHitstop(timeRef.current, 80, now);
     npcStaggerRef.current = now + staggerMs;
     npcCooldown.current = false;
-    onFullBlock?.();
     onBlockRef?.current?.(getShieldSide(attackerX, playerX));
     setTimeout(() => (npcCooldown.current = true), staggerMs);
     return true;

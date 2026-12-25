@@ -10,7 +10,7 @@ export const NPC_MOVE_HINTS: Partial<Record<NpcTrait, string>> = {
   unparryable:
     "Brilho roxo: este golpe não dá para aparar. Saia de perto!",
   windup:
-    "Brilho vermelho crescendo: vem golpe pesado. Afaste-se, bloqueie ou dê um dash!",
+    "Brilho vermelho crescendo: vem golpe pesado. Afaste-se, bloqueie, dê um dash ou apare tocando para longe na hora!",
   guard:
     "Anel azul: ele se protegeu e vai revidar. Pare de bater ou quebre a guarda com um golpe forte!",
   fury: "Brilho laranja: com pouca vida, o chefe ataca mais rápido!",

@@ -46,6 +46,16 @@ export const PARRY_STAGGER_MS: Record<ParryGrade, number> = {
   perfect: 1500,
 };
 
+/** Pausa de impacto do acerto. */
+export const PARRY_HITSTOP_MS: Record<ParryGrade, number> = {
+  parry: 80,
+  perfect: 140,
+};
+
+/** Câmera lenta do perfeito, depois da pausa: o mundo, não o jogador. */
+export const PERFECT_SLOW_MS = 450;
+export const PERFECT_SLOW_SPEED = 0.35;
+
 /** Tipo do aviso que sobe da cabeça do jogador. */
 export const PARRY_TEXT = {
   parry: "parry",

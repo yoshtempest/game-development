@@ -133,6 +133,38 @@
   font-size: var(--fs-32);
 }
 
+/* Faísca do parry: um estalo atrás do texto, sem camada própria na cena. */
+.parry::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em 0 0 -2.5em;
+  z-index: -1;
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 100% 3px no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 3px 100% no-repeat,
+    radial-gradient(circle, currentcolor, transparent 45%);
+  animation: parrySpark 0.28s ease-out both;
+}
+
+:global(:root[data-reduced-effects="on"]) .parry::before {
+  content: none;
+}
+
+@keyframes parrySpark {
+  from {
+    opacity: 1;
+    transform: rotate(45deg) scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(80deg) scale(1.3);
+  }
+}
+
 .reflect {
   color: var(--ability-vastolord-deep);
   text-shadow:

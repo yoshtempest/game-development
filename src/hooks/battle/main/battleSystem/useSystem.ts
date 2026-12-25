@@ -1,4 +1,17 @@
-import { PARRY_STAGGER_MS, type ParryGrade } from "@/gameRules/battle/parry";
+import {
+  PARRY_HITSTOP_MS,
+  PARRY_STAGGER_MS,
+  PERFECT_SLOW_MS,
+  PERFECT_SLOW_SPEED,
+  type ParryGrade,
+} from "@/gameRules/battle/parry";
+import {
+  applyHitstop,
+  applyTime,
+  slowWorldSpec,
+} from "@/gameRules/battle/time";
+import { useSoundEffects } from "@/contexts/SoundEffectsContext";
+import { logPlay } from "@/utils/replay/audioEventLog";
 import { createBattleFeats } from "@/gameRules/battle/skillBonus";
 import { useState, useCallback, useRef, useMemo } from "react";
 import { battleBehaviors } from "@/gameRules/battle/behaviors/player";
@@ -77,6 +90,8 @@ import { getFixedNpcHp } from "@/gameRules/battle/npc/npcGuard";
 
 /** Dano por tick do sangramento no NPC quando quem aplicou não define outro. */
 const NPC_BLEED_BASE_TICK = 2;
+
+const PARRY_SOUND: SoundId = "swordDeflected";
 
 export function useBattleSystem(props: BattleSystemProps) {
   const {
@@ -444,11 +459,23 @@ export function useBattleSystem(props: BattleSystemProps) {
    */
   const { setDelicia } = playerBattle;
   const featsRef = useRef(createBattleFeats());
+  const { playSound } = useSoundEffects();
   const onParry = useCallback(
     (grade: ParryGrade, attackerX?: number) => {
       featsRef.current.parries += 1;
+      playSound(PARRY_SOUND);
+      logPlay(PARRY_SOUND);
+      navigator.vibrate?.(grade === "perfect" ? [30, 30, 60] : 30);
+      timeRef.current = applyHitstop(timeRef.current, PARRY_HITSTOP_MS[grade]);
       if (grade === "perfect") {
         riposteUntilRef.current = Date.now() + PARRY_STAGGER_MS.perfect;
+        timeRef.current = applyTime(
+          timeRef.current,
+          slowWorldSpec("perfectParry", PERFECT_SLOW_MS, {
+            speed: PERFECT_SLOW_SPEED,
+            cooldown: 1,
+          }),
+        );
       }
       setDelicia((d) => gainSpecial(d, HITS_TO_SPECIAL));
       if (attackerX === undefined) return;
@@ -459,7 +486,7 @@ export function useBattleSystem(props: BattleSystemProps) {
         battleDirection: attackerX > p.x ? "right" : "left",
       }));
     },
-    [setDelicia, HITS_TO_SPECIAL, setPlayer],
+    [setDelicia, HITS_TO_SPECIAL, setPlayer, playSound, timeRef],
   );
 
   const { damagePlayerHp, damagePlayer } = useExternalDamage({
