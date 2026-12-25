@@ -160,6 +160,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     natsukiPunchRef,
     specialIntroLockRef,
     basicCombo,
+    parryTapsRef,
   );
   const battleRef = useRef(battle);
   battleRef.current = battle;

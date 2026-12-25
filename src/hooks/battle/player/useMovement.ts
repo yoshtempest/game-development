@@ -12,6 +12,7 @@ import {
   isPlayerAttackHolding,
 } from "@/gameRules/movement/battle";
 
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import { canJump } from "@/gameRules/movement/state";
 import { isHorizontallyBlocked } from "@/gameRules/battle/obstacles";
 import { DASH_DURATION, DASH_INTERVAL } from "@/gameRules/movement/constants";
@@ -76,6 +77,7 @@ export function useBattleMovement(
   natsukiPunchRef?: RefObject<boolean>,
   specialIntroLockRef?: RefObject<boolean>,
   basicCombo?: BasicComboApi,
+  parryTapsRef?: RefObject<ParryTaps>,
 ) {
   const isPvp = useIsPvpBattle();
   const leftIntervalRef = useRef<GameIntervalId | null>(null);
@@ -163,6 +165,7 @@ export function useBattleMovement(
 
     intervalRef.current = setGameInterval(() => {
       if (isActionFrozen()) return;
+      if ((parryTapsRef?.current.plantedUntil ?? 0) > Date.now()) return;
       setPlayer((p) => {
         if (isPlayerAttackHolding(p)) return p;
         const moved = stepFn(p);

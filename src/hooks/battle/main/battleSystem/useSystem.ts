@@ -1,5 +1,6 @@
 import {
   PARRY_HITSTOP_MS,
+  PARRY_PLANT_MS,
   PARRY_STAGGER_MS,
   PERFECT_SLOW_MS,
   PERFECT_SLOW_SPEED,
@@ -10,6 +11,7 @@ import {
   applyTime,
   slowWorldSpec,
 } from "@/gameRules/battle/time";
+import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGround";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { logPlay } from "@/utils/replay/audioEventLog";
 import { createBattleFeats } from "@/gameRules/battle/skillBonus";
@@ -481,12 +483,17 @@ export function useBattleSystem(props: BattleSystemProps) {
       if (attackerX === undefined) return;
       // O toque para longe vira o personagem de costas: sem desvirar, o
       // revide do parry sairia para o lado errado.
+      if (parryTapsRef) {
+        parryTapsRef.current.plantedUntil = Date.now() + PARRY_PLANT_MS;
+      }
       setPlayer((p) => ({
         ...p,
         battleDirection: attackerX > p.x ? "right" : "left",
+        // Andando ele não ataca: parado, o revide sai na hora.
+        state: isWalkingOnGround(p) ? "idle" : p.state,
       }));
     },
-    [setDelicia, HITS_TO_SPECIAL, setPlayer, playSound, timeRef],
+    [setDelicia, HITS_TO_SPECIAL, setPlayer, playSound, timeRef, parryTapsRef],
   );
 
   const { damagePlayerHp, damagePlayer } = useExternalDamage({

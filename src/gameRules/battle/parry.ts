@@ -80,11 +80,20 @@ export function getParryGrade(
 
 type Side = "left" | "right";
 
+/**
+ * Depois do parry o jogador firma o pé: o dedo ainda está no recuo, e sem isso
+ * o passo seguinte o viraria de costas bem na hora do revide.
+ */
+export const PARRY_PLANT_MS = 250;
+
 /** Instante do último toque que valeu em cada direção. */
-export type ParryTaps = Record<Side, number>;
+export type ParryTaps = Record<Side, number> & {
+  /** Até quando o recuo ainda pressionado não anda. */
+  plantedUntil: number;
+};
 
 export function createParryTaps(): ParryTaps {
-  return { left: 0, right: 0 };
+  return { left: 0, right: 0, plantedUntil: 0 };
 }
 
 export function registerParryTap(
