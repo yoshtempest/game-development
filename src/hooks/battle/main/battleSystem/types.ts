@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { RaparigaCatId } from "@/data/characters/pets/petSkills";
@@ -32,7 +33,7 @@ export type BattleSystemProps = {
   registerHitRef: React.RefObject<(damage: number) => void>;
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
+  parryTapsRef?: React.RefObject<ParryTaps>;
   npcPhaseRef: React.RefObject<number>;
   onBeforeNpcHitRef?: React.RefObject<OnBeforeNpcHit>;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;

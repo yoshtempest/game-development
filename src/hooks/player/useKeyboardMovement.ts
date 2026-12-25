@@ -3,6 +3,8 @@ import { usePlayer } from "@/contexts/PlayerContext";
 import { useNavbar } from "@/contexts/Navbar/NavbarContext";
 import { useGameControls } from "@/contexts/GameControlsContext";
 import { isPlayerRestrained } from "@/gameRules/battle/playerStates";
+import { registerParryTap } from "@/gameRules/battle/parry";
+import { isPlayerFrozen } from "@/gameRules/battle/status/statusEffects";
 import { isMovementLocked } from "@/gameRules/movement/state";
 import { useCharacterProgress } from "@/contexts/Progress/CharacterProgressContext";
 import { MOVEMENT_CONTROL_MODE_KEY } from "@/data/storageKeys";
@@ -43,6 +45,7 @@ export function useKeyboardMovement() {
     startMoveRightExplore,
     stopMoveRightExplore,
     dash,
+    parryTapsRef,
   } = usePlayer();
 
   const { isNavOpen } = useNavbar();
@@ -216,6 +219,10 @@ export function useKeyboardMovement() {
       stopMoveLeftExploreRef,
       startMoveRightExploreRef,
       stopMoveRightExploreRef,
+      onBattleTap: (side) => {
+        if (isPlayerFrozen(playerRef.current)) return;
+        registerParryTap(parryTapsRef.current, side, Date.now());
+      },
       tryDashRef,
     });
 

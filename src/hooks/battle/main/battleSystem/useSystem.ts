@@ -98,7 +98,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     registerHitRef,
     setPlayer,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     npcPhaseRef,
     onBeforeNpcHitRef,
     onBlockRef,
@@ -439,10 +439,20 @@ export function useBattleSystem(props: BattleSystemProps) {
    */
   const { setDelicia } = playerBattle;
   const featsRef = useRef(createBattleFeats());
-  const onParry = useCallback(() => {
-    featsRef.current.parries += 1;
-    setDelicia((d) => gainSpecial(d, HITS_TO_SPECIAL));
-  }, [setDelicia, HITS_TO_SPECIAL]);
+  const onParry = useCallback(
+    (attackerX?: number) => {
+      featsRef.current.parries += 1;
+      setDelicia((d) => gainSpecial(d, HITS_TO_SPECIAL));
+      if (attackerX === undefined) return;
+      // O toque para longe vira o personagem de costas: sem desvirar, o
+      // revide do parry sairia para o lado errado.
+      setPlayer((p) => ({
+        ...p,
+        battleDirection: attackerX > p.x ? "right" : "left",
+      }));
+    },
+    [setDelicia, HITS_TO_SPECIAL, setPlayer],
+  );
 
   const { damagePlayerHp, damagePlayer } = useExternalDamage({
     playerX,
@@ -464,7 +474,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     onBlockRef,
     oneHitShieldRef,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onParry,
     onDamageTaken: () => {
       featsRef.current.hitsTaken += 1;
@@ -553,7 +563,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     blockGauge,
     setBlockGauge,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onBlockRef,
     titleEnemyMissChance: titleBonus.enemyMissChance,
     onDamageTakenRef,

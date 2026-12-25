@@ -1,3 +1,4 @@
+import { createParryTaps } from "@/gameRules/battle/parry";
 import {
   useState,
   useEffect,
@@ -127,7 +128,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const battleCollisionRef = useBattleCollisionRef();
   const lastBlockPressRef = useRef(0);
-  const lastAttackPressRef = useRef(0);
+  const parryTapsRef = useRef(createParryTaps());
   const freezeActionsUntilRef = useRef(0);
   const specialIntroLockRef = useRef(false);
   const playerModeRef = useRef<PlayerMode>(player.mode);
@@ -148,7 +149,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     lastBlockPressRef,
     playerModeRef,
     freezeActionsUntilRef,
-    lastAttackPressRef,
     honoredRiseStartRef,
     honoredRiseStartYRef,
     honoredFallRef,
@@ -297,7 +297,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       chooseClass,
 
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       battleTenacityRef,
       freezeActionsUntilRef,
       specialIntroLockRef,
@@ -362,7 +362,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       setBlockedTiles,
       chooseClass,
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       battleTenacityRef,
       freezeActionsUntilRef,
       specialIntroLockRef,

@@ -97,7 +97,7 @@ export function createActionsValue(
     chooseClass: value.chooseClass,
 
     lastBlockPressRef: value.lastBlockPressRef,
-    lastAttackPressRef: value.lastAttackPressRef,
+    parryTapsRef: value.parryTapsRef,
     battleTenacityRef: value.battleTenacityRef,
     freezeActionsUntilRef: value.freezeActionsUntilRef,
     specialIntroLockRef: value.specialIntroLockRef,

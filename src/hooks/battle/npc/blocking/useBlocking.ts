@@ -9,8 +9,7 @@ import {
   ONE_THOUSAND_FIVE_HUNDRED_MS,
   THREE_HUNDRED_MS,
 } from "@/data/ms";
-import { timeSinceParryInput } from "@/hooks/battle/npc/timeSinceParryInput";
-import { isParryPress } from "@/hooks/battle/npc/isParryPress";
+import { isParryTap } from "@/hooks/battle/npc/isParryTap";
 import { applyGuardBreak } from "@/hooks/battle/npc/apply/applyGuardBreak";
 import { applyDesperateBlock } from "@/hooks/battle/npc/apply/applyDesperateBlock";
 import { applyHitstop } from "@/gameRules/battle/time";
@@ -56,17 +55,16 @@ export function handleNpcBlocking({
   npcStaggerRef,
   npcCooldown,
   lastBlockPressRef,
-  lastAttackPressRef,
+  parryTapsRef,
   onFullBlock,
   onBlockRef,
   onParry,
   onDamageBlocked,
 }: HandleBlockingParams): boolean {
   const now = Date.now();
-  const sincePress = timeSinceParryInput(lastBlockPressRef, lastAttackPressRef);
 
-  if (isParryPress(lastBlockPressRef, lastAttackPressRef)) {
-    onParry?.();
+  if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX })) {
+    onParry?.(attackerX);
     spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");
     timeRef.current = applyHitstop(timeRef.current, 80, now);
     npcStaggerRef.current = now + PARRY_STAGGER_MS;
@@ -119,7 +117,8 @@ export function handleNpcBlocking({
     return true;
   }
 
-  const recentBlock = sincePress < 300;
+  // Só o bloqueio atrasado: atacar perto do golpe não pode atordoar ninguém.
+  const recentBlock = now - lastBlockPressRef.current < 300;
 
   if (recentBlock) {
     applyDesperateBlock(

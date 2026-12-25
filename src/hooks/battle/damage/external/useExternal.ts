@@ -1,7 +1,7 @@
 import type { Props } from "./types";
 import { useCallback } from "react";
 import { useLatestRef } from "@/hooks/useLatestRef";
-import { isParryPress, isPvpParryPress } from "@/hooks/battle/npc/isParryPress";
+import { isParryTap } from "@/hooks/battle/npc/isParryTap";
 import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { combatService } from "@/services/combat";
 import { getShieldSide } from "@/gameRules/battle/characters/babidi/babidiShield";
@@ -23,8 +23,7 @@ export function useExternalDamage({
   spawnDamageRef,
   onBlockRef,
   oneHitShieldRef,
-  lastBlockPressRef,
-  lastAttackPressRef,
+  parryTapsRef,
   onParry,
   onDamageTaken,
   surviveLethalHitRef,
@@ -131,9 +130,14 @@ export function useExternalDamage({
         attackerX === undefined ? undefined : getShieldSide(attackerX, playerX);
 
       // Só o duelo manda dano verdadeiro.
-      const isParry = uncapped ? isPvpParryPress : isParryPress;
-      if (isParry(lastBlockPressRef, lastAttackPressRef)) {
-        onParry?.();
+      const isParry = isParryTap({
+        taps: parryTapsRef?.current,
+        playerX,
+        attackerX,
+        isPvp: uncapped,
+      });
+      if (isParry) {
+        onParry?.(attackerX);
         onBlockRef?.current?.(shieldSide);
         spawnDamageRef.current?.(0, playerX, playerY - 40, "parry");
         return;
@@ -185,8 +189,7 @@ export function useExternalDamage({
       spawnDamageRef,
       onBlockRef,
       onParry,
-      lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       lethalProtectionRef,
     ],
   );

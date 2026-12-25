@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import { createContext } from "react";
 
 import {
@@ -71,7 +72,7 @@ export type PlayerActionsContextType = {
   chooseClass: (cls: PlayerClass) => void;
 
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef: React.RefObject<number>;
+  parryTapsRef: React.RefObject<ParryTaps>;
   battleTenacityRef: React.RefObject<number>;
   freezeActionsUntilRef: React.RefObject<number>;
   /**

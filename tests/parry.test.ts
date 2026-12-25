@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  PARRY_WINDOW_MS,
+  createParryTaps,
+  getParryTapAge,
+  getParryWindowMs,
+  registerParryTap,
+} from "@/gameRules/battle/parry";
+
+test("o toque ganha janela maior só contra NPC", () => {
+  assert.ok(getParryWindowMs(true, false) > PARRY_WINDOW_MS);
+  assert.equal(getParryWindowMs(true, true), getParryWindowMs(false, true));
+});
+
+test("só o toque para longe de quem ataca conta", () => {
+  const taps = createParryTaps();
+  registerParryTap(taps, "right", 1000);
+  // Atacante à esquerda: direita é para longe.
+  assert.equal(getParryTapAge(taps, 500, 460, 1030), 30);
+  // Atacante à direita: direita é ir para cima dele.
+  assert.equal(getParryTapAge(taps, 500, 540, 1030), 1030);
+});
+
+test("colado no atacante, ou sem saber de onde veio, os dois lados valem", () => {
+  const taps = createParryTaps();
+  registerParryTap(taps, "left", 1000);
+  assert.equal(getParryTapAge(taps, 500, 495, 1030), 30);
+  assert.equal(getParryTapAge(taps, 500, undefined, 1030), 30);
+});

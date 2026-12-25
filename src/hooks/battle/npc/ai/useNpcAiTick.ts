@@ -4,7 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 import type { Props } from "./types";
 import { useEffect } from "react";
 import { getNpcAttack } from "@/services/npc";
-import { isParryPress } from "@/hooks/battle/npc/isParryPress";
+import { isParryTap } from "@/hooks/battle/npc/isParryTap";
 import {
   getNpcDirection,
   getNpcState,
@@ -128,8 +128,7 @@ export function useNpcAiTick({
     npcMaxHpRef,
     npcPhaseRef,
     hasMinionsRef,
-    lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
   } = props;
   const {
     playerXRef,
@@ -413,7 +412,11 @@ export function useNpcAiTick({
         onPushPlayer: handlePushPlayer,
         onRamPushPlayer: handleRamPushPlayer,
         isPlayerParrying: () =>
-          isParryPress(lastBlockPressRef, lastAttackPressRef),
+          isParryTap({
+            taps: parryTapsRef?.current,
+            playerX: playerXRef.current,
+            attackerX: n.x,
+          }),
         onGroundPaperHit: handleGroundPaperHit,
         onPaperExplode: onPaperExplodeRef.current,
         onArmorBuff: onArmorBuffRef.current,
@@ -546,8 +549,7 @@ export function useNpcAiTick({
     isAlfaRef,
     hasMinionsRef,
     onSummonFromRightRef,
-    lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onPaperExplodeRef,
     onArmorBuffRef,
     playerXRef,

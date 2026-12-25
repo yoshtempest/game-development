@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import type { DamageKind } from "@/utils/types/battle/damageKind";
 import type { NewPlayerStatus } from "@/gameRules/battle/status/statusEffects";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
@@ -64,7 +65,7 @@ export type Props = {
   onPushPlayer?: (npcX: number) => void;
   onRamPushPlayer?: (direction: "left" | "right", toX: number) => void;
   lastBlockPressRef?: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
+  parryTapsRef?: React.RefObject<ParryTaps>;
   onGroundPaperHit?: () => void;
   onPaperExplode?: () => void;
   onArmorBuff?: (x: number, y: number) => void;

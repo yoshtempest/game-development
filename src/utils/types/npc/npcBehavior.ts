@@ -57,7 +57,7 @@ export type BehaviorContext = {
   onPushPlayer?: (npcX: number) => void;
   /** Empurra o jogador para `toX` (sem tween) na direção informada. */
   onRamPushPlayer?: (direction: "left" | "right", toX: number) => void;
-  /** true quando o jogador tocou block/attack nos últimos 0-50ms (janela de parry). */
+  /** true quando o jogador acabou de tocar para longe do NPC (janela de parry). */
   isPlayerParrying?: () => boolean;
   onGroundPaperHit?: () => void;
   onPaperExplode?: () => void;

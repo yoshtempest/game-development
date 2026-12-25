@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import type { PetBlind } from "@/gameRules/battle/petSkill/blind";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
@@ -40,13 +41,13 @@ export type Props = {
   blockGauge: number;
   setBlockGauge: React.Dispatch<React.SetStateAction<number>>;
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
+  parryTapsRef?: React.RefObject<ParryTaps>;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
   titleEnemyMissChance?: number;
   onDamageTakenRef?: React.RefObject<(amount: number) => void>;
   onDodgeRef?: React.RefObject<() => void>;
   onHalfHeal?: () => void;
-  onParry?: () => void;
+  onParry?: (attackerX?: number) => void;
 
   npcType: string;
   npcHp: number;

@@ -119,7 +119,7 @@ export function useBattleCore({
     playerClass,
     setPlayerState,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     battleTenacityRef,
     freezeActionsUntilRef,
     forcePunchRef,
@@ -468,7 +468,7 @@ export function useBattleCore({
         return { ...p, x, battleDirection: direction };
       }),
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onGroundPaperHit: () => battle.npcThrowHit(2),
     onPaperExplode: () => {},
     onArmorBuff: (x: number, y: number) => {
@@ -741,7 +741,7 @@ export function useBattleCore({
     registerHitRef: refs.registerHitRef,
     setPlayer,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     npcPhaseRef,
     machineGamaShieldRef,
     onMachineGamaHit: (hp) => machineGamaHitRef.current(hp),

@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import { isFacingTarget } from "@/gameRules/battle/direction";
 import { blocksOmnidirectionally } from "@/gameRules/battle/characters/babidi/babidiShield";
 import { handleNpcBlocking } from "./blocking/useBlocking";
@@ -24,10 +25,10 @@ export function checkBlocked(params: {
   npcStaggerRef: React.RefObject<number>;
   npcCooldown: React.RefObject<boolean>;
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
+  parryTapsRef?: React.RefObject<ParryTaps>;
   onFullBlock?: () => void;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
-  onParry?: () => void;
+  onParry?: (attackerX?: number) => void;
   onDamageBlocked?: (blockedDamage: number) => void;
 }): boolean {
   const {
@@ -48,7 +49,7 @@ export function checkBlocked(params: {
     npcStaggerRef,
     npcCooldown,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onFullBlock,
     onBlockRef,
     onParry,
@@ -77,7 +78,7 @@ export function checkBlocked(params: {
     npcStaggerRef,
     npcCooldown,
     lastBlockPressRef,
-    lastAttackPressRef,
+    parryTapsRef,
     onFullBlock,
     onBlockRef,
     onParry,

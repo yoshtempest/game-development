@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
 
@@ -17,9 +18,9 @@ export type HandleBlockingParams = {
   npcStaggerRef: React.RefObject<number>;
   npcCooldown: React.RefObject<boolean>;
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
+  parryTapsRef?: React.RefObject<ParryTaps>;
   onFullBlock?: () => void;
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
-  onParry?: () => void;
+  onParry?: (attackerX?: number) => void;
   onDamageBlocked?: (blockedDamage: number) => void;
 };

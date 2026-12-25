@@ -5,7 +5,7 @@ import { capHitDamage } from "@/gameRules/battle/damage/hitCap";
 import { getNpcStats } from "@/gameRules/npc/npcStats";
 
 import { handleNpcBlocking } from "@/hooks/battle/npc/blocking/useBlocking";
-import { isParryPress } from "@/hooks/battle/npc/isParryPress";
+import { isParryTap } from "@/hooks/battle/npc/isParryTap";
 import { useSoundEffects } from "@/contexts/SoundEffectsContext";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import { logPlay } from "@/utils/replay/audioEventLog";
@@ -56,7 +56,7 @@ export function useNpcBattle({
   blockGauge,
   setBlockGauge,
   lastBlockPressRef,
-  lastAttackPressRef,
+  parryTapsRef,
   onBlockRef,
   titleEnemyMissChance = 0,
   onDamageTakenRef,
@@ -191,7 +191,7 @@ export function useNpcBattle({
         npcStaggerRef,
         npcCooldown,
         lastBlockPressRef,
-        lastAttackPressRef,
+        parryTapsRef,
         onFullBlock,
         onBlockRef,
         onParry,
@@ -220,7 +220,7 @@ export function useNpcBattle({
       npcStaggerRef,
       npcCooldown,
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       onFullBlock,
       onBlockRef,
       onParry,
@@ -407,9 +407,10 @@ export function useNpcBattle({
         npcStaggerRef,
         npcCooldown,
         lastBlockPressRef,
-        lastAttackPressRef,
+        parryTapsRef,
         onFullBlock,
         onBlockRef,
+        onParry,
       });
       if (blocked) return;
 
@@ -461,9 +462,10 @@ export function useNpcBattle({
       blockGauge,
       setBlockGauge,
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       damagePlayerWithReflect,
       onFullBlock,
+      onParry,
       onHalfHeal,
       npcType,
       npcPhase,
@@ -482,7 +484,7 @@ export function useNpcBattle({
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
-      if (isParryPress(lastBlockPressRef, lastAttackPressRef)) {
+      if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
         const parried = handleNpcBlocking({
           dmg,
           isBlocking: false,
@@ -498,7 +500,7 @@ export function useNpcBattle({
           npcStaggerRef,
           npcCooldown,
           lastBlockPressRef,
-          lastAttackPressRef,
+          parryTapsRef,
           onFullBlock,
           onBlockRef,
           onParry,
@@ -527,7 +529,7 @@ export function useNpcBattle({
         npcStaggerRef,
         npcCooldown,
         lastBlockPressRef,
-        lastAttackPressRef,
+        parryTapsRef,
         onFullBlock,
         onBlockRef,
         onParry,
@@ -549,7 +551,7 @@ export function useNpcBattle({
       npcStaggerRef,
       npcCooldown,
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       onFullBlock,
       onBlockRef,
       onParry,
@@ -619,7 +621,7 @@ export function useNpcBattle({
       if (isEnding.current) return;
       if (ALL_PREDICATES.isInvulnerable(player.state)) return;
 
-      if (isParryPress(lastBlockPressRef, lastAttackPressRef)) {
+      if (isParryTap({ taps: parryTapsRef?.current, playerX, attackerX: npcX })) {
         handleNpcBlocking({
           dmg,
           isBlocking: false,
@@ -635,7 +637,7 @@ export function useNpcBattle({
           npcStaggerRef,
           npcCooldown,
           lastBlockPressRef,
-          lastAttackPressRef,
+          parryTapsRef,
           onFullBlock,
           onBlockRef,
           onParry,
@@ -664,7 +666,7 @@ export function useNpcBattle({
       npcStaggerRef,
       npcCooldown,
       lastBlockPressRef,
-      lastAttackPressRef,
+      parryTapsRef,
       onFullBlock,
       onBlockRef,
       onParry,

@@ -65,7 +65,6 @@ export function useBattleMovement(
   lastBlockPressRef: React.RefObject<number>,
   playerModeRef?: RefObject<PlayerMode>,
   freezeActionsUntilRef?: React.RefObject<number>,
-  lastAttackPressRef?: React.RefObject<number>,
   honoredRiseStartRef?: RefObject<number>,
   honoredRiseStartYRef?: RefObject<number>,
   honoredFallRef?: RefObject<boolean>,
@@ -311,7 +310,6 @@ export function useBattleMovement(
    */
   function attack(isLateCounter = false) {
     if (isActionFrozen()) return;
-    if (lastAttackPressRef) lastAttackPressRef.current = Date.now();
 
     // Contra-ataque logo após soltar o bloqueio: não é passo de combo nenhum.
     if (isLateCounter) {

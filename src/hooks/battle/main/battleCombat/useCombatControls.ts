@@ -67,7 +67,7 @@ export function useCombatControls({
   };
 
   // O contra-ataque termina em `idle`; com o botão ainda pressionado o jogador
-  // espera continuar defendendo. Não conta como aperto novo, então não dá parry.
+  // espera continuar defendendo.
   const isBlockHeldRef = useRef(false);
   const lastStateRef = useRef(player.state);
   useEffect(() => {

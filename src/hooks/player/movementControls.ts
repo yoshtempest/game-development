@@ -36,6 +36,8 @@ export type MovementControlDeps = {
   stopMoveLeftExploreRef: MoveRef;
   startMoveRightExploreRef: MoveRef;
   stopMoveRightExploreRef: MoveRef;
+  /** Toque novo (não a repetição da tecla) numa direção, em batalha. */
+  onBattleTap: (side: "left" | "right") => void;
   tryDashRef: Ref<
     (
       dir: "left" | "right",
@@ -75,6 +77,7 @@ export function createMovementControls(deps: MovementControlDeps): {
     stopMoveLeftExploreRef,
     startMoveRightExploreRef,
     stopMoveRightExploreRef,
+    onBattleTap,
     tryDashRef,
   } = deps;
 
@@ -124,7 +127,12 @@ export function createMovementControls(deps: MovementControlDeps): {
 
     onLeft: () => {
       if (isLockedRef.current) return;
-      if (isGrabbed()) return;
+      if (isBattleRef.current && !isLeftHeldRef.current) onBattleTap("left");
+      if (isGrabbed()) {
+        // Agarrado não anda, mas a repetição da tecla não vira toque novo.
+        isLeftHeldRef.current = true;
+        return;
+      }
       if (isLeftHeldRef.current) {
         if (isBattleRef.current) startMoveLeftRef.current();
         // Explore: não move imediatamente no repeat do keydown.
@@ -146,7 +154,12 @@ export function createMovementControls(deps: MovementControlDeps): {
 
     onRight: () => {
       if (isLockedRef.current) return;
-      if (isGrabbed()) return;
+      if (isBattleRef.current && !isRightHeldRef.current) onBattleTap("right");
+      if (isGrabbed()) {
+        // Agarrado não anda, mas a repetição da tecla não vira toque novo.
+        isRightHeldRef.current = true;
+        return;
+      }
       if (isRightHeldRef.current) {
         if (isBattleRef.current) startMoveRightRef.current();
         // Explore: não move imediatamente no repeat do keydown.

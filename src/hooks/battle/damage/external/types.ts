@@ -1,3 +1,4 @@
+import type { ParryTaps } from "@/gameRules/battle/parry";
 import type { DamageArmor } from "@/utils/types/battle/damageKind";
 import type { SpawnDamageFn } from "@/utils/types/battle/spawnDamageFn";
 import type { BabidiShieldSide } from "@/utils/types/character/babidi";
@@ -21,8 +22,8 @@ export type Props = {
   /** Armadura de Berserker (#385): true quando segurou o dano para depois. */
   absorbDamageRef?: React.RefObject<(damage: number) => boolean>;
   lastBlockPressRef: React.RefObject<number>;
-  lastAttackPressRef?: React.RefObject<number>;
-  onParry?: () => void;
+  parryTapsRef?: React.RefObject<ParryTaps>;
+  onParry?: (attackerX?: number) => void;
   onDamageTaken?: () => void;
   /** Passiva O Abençoado: se retornar true, o golpe letal reduz a vida a 1. */
   surviveLethalHitRef?: React.RefObject<() => boolean>;
