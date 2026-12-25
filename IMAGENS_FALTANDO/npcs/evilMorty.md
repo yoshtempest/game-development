@@ -1,10 +1,5 @@
 # Evil Morty (`evilMorty`)
 
-## Sprites
-
-- [ ] `/assets/npcs/enemies/evilMorty/default.webp` — boneco parado
-- [ ] `/assets/npcs/enemies/evilMorty/face.webp` — rosto: HUD, carta e replay (#497)
-
 ## Fase 1
 
 - [ ] `/assets/npcs/enemies/evilMorty/phase1/idle.webp` — fase 1, modelo `deise/phase2/` (#225)

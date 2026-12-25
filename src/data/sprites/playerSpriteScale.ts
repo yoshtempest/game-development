@@ -10,6 +10,8 @@
  */
 export const PLAYER_SPRITE_SCALE: Record<string, number> = {
   "player/marshadow/movement/movingRight": 1.3,
+  "player/camyKaze/inFight/jump/jump": 0.8,
+  "player/camyKaze/inFight/jump/falling": 0.8,
   "player/marshadow/movement/up": 1.1,
   "player/marshadow/inFight/default/idle/idle3": 1.3,
   "player/natsuki/expressions/defeat": 0.5,
