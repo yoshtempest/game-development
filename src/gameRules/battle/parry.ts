@@ -1,5 +1,3 @@
-import { FIFTY_MS } from "@/data/ms";
-
 /**
  * Parry: tocar a direção **contrária** a quem ataca, bem na hora do golpe.
  *
@@ -7,15 +5,21 @@ import { FIFTY_MS } from "@/data/ms";
  * então quem apenas foge não apara sem querer.
  */
 
-/** Tempo máximo entre o toque e o golpe. */
-export const PARRY_WINDOW_MS = FIFTY_MS;
+/**
+ * Tempo máximo entre o toque e o golpe. Pode ser generoso: o comando é
+ * intencional e martelar não ajuda (`PARRY_REARM_MS`).
+ */
+export const PARRY_WINDOW_MS = 120;
 
 /** No toque a janela é maior: o dedo não tem o relevo nem o curso da tecla. */
-export const TOUCH_PARRY_WINDOW_MS = 90;
+export const TOUCH_PARRY_WINDOW_MS = 150;
 
 /** No duelo a janela é a mesma para os dois, seja qual for o aparelho. */
+export const PVP_PARRY_WINDOW_MS = 90;
+
 export function getParryWindowMs(isTouch: boolean, isPvp: boolean): number {
-  return isTouch && !isPvp ? TOUCH_PARRY_WINDOW_MS : PARRY_WINDOW_MS;
+  if (isPvp) return PVP_PARRY_WINDOW_MS;
+  return isTouch ? TOUCH_PARRY_WINDOW_MS : PARRY_WINDOW_MS;
 }
 
 /**
