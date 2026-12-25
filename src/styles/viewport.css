@@ -81,37 +81,6 @@
     height: 30vw;
   }
 
-  /* dpad — lados trocados */
-  .dpad {
-    width: 8vh;
-    height: 8vh;
-  }
-
-  .inner {
-    width: 3vh;
-    height: 3vh;
-  }
-
-  .dpadArrow {
-    border-width: 0.8vh;
-  }
-
-  .dpadArrowUp {
-    top: 0.5vh;
-  }
-
-  .dpadArrowDown {
-    bottom: 0.5vh;
-  }
-
-  .dpadArrowLeft {
-    left: 0.5vh;
-  }
-
-  .dpadArrowRight {
-    right: 0.5vh;
-  }
-
   /* HUD */
   .hudImage {
     width: 12vw;

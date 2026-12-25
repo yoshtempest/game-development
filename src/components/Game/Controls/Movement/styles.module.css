@@ -24,6 +24,11 @@
 
 .movementSlot {
   position: fixed;
+  /* A âncora salva é o centro; perto da borda o controle encosta nela em vez
+     de sair da tela. */
+  --edge: calc(var(--joystick-size) / 2 + 8px);
+  left: clamp(var(--edge), var(--anchor-x), calc(100% - var(--edge)));
+  top: clamp(var(--edge), var(--anchor-y), calc(100% - var(--edge)));
   transform: translate(-50%, -50%);
   z-index: 9999999999999999;
   touch-action: none;

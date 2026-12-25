@@ -5,6 +5,7 @@ import { ButtonsMovement } from "./Buttons";
 import { usePlayerActions, usePlayerState } from "@/contexts/PlayerContext";
 import { useTouchControlsLayout } from "@/contexts/TouchControlsLayoutContext";
 import { useDraggableControl } from "@/components/Game/Controls/useDraggableControl";
+import { getAnchorStyle } from "@/components/Game/Controls/anchorStyle";
 
 import styles from "./styles.module.css";
 
@@ -35,7 +36,7 @@ export function Movement() {
 
       <div
         className={`${styles.movementSlot} ${isEditing ? styles.editing : ""}`}
-        style={{ left: `${layout.movement.x}%`, top: `${layout.movement.y}%` }}
+        style={getAnchorStyle(layout.movement)}
         onPointerDown={drag.onPointerDown}
         onPointerMove={drag.onPointerMove}
         onPointerUp={drag.onPointerUp}
