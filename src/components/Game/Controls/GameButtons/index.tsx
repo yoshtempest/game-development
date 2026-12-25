@@ -62,6 +62,8 @@ export function GameButtons() {
     [setControlPosition],
   );
   const { loose } = useKeyHints();
+  const confirmRef = useRef<HTMLButtonElement | null>(null);
+  const isSlidToConfirmRef = useRef(false);
   const drag = useDraggableControl({ enabled: isEditing, onMove });
 
   useEffect(() => {
@@ -109,13 +111,39 @@ export function GameButtons() {
     activeControls?.onConfirmRelease?.();
   }
 
-  function handleCancelDown() {
+  function handleCancelDown(e: React.PointerEvent<HTMLButtonElement>) {
+    // Preso ao B, o dedo pode sair dele sem largar o bloqueio.
+    e.currentTarget.setPointerCapture(e.pointerId);
     navigator.vibrate?.(TOUCH_FEEDBACK_MS);
     activeControls?.onCancel?.();
     trigger("cancel");
   }
 
+  /**
+   * Deslizar de B até L contra-ataca com um polegar só, ainda bloqueando.
+   * Só na batalha: num menu, o mesmo gesto cancelaria e confirmaria.
+   */
+  function handleCancelMove(e: React.PointerEvent<HTMLButtonElement>) {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    if (player.mode !== "battle") return;
+    const rect = confirmRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const isOverConfirm =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    if (isOverConfirm === isSlidToConfirmRef.current) return;
+    isSlidToConfirmRef.current = isOverConfirm;
+    if (isOverConfirm) handleConfirmDown();
+    else handleConfirmUp();
+  }
+
   function handleCancelUp() {
+    if (isSlidToConfirmRef.current) {
+      isSlidToConfirmRef.current = false;
+      handleConfirmUp();
+    }
     activeControls?.onCancelRelease?.();
   }
 
@@ -145,13 +173,15 @@ export function GameButtons() {
                 : undefined
             }
             onPointerDown={handleCancelDown}
+            onPointerMove={handleCancelMove}
             onPointerUp={handleCancelUp}
-            onPointerLeave={handleCancelUp}
+            onPointerCancel={handleCancelUp}
           >
             {loose("B")}
           </button>
 
           <button
+            ref={confirmRef}
             className={`${styles.button} ${styles.confirm} ${flashing.confirm ? styles.pressed : ""}`}
             style={
               highlightedControl === "confirm"
