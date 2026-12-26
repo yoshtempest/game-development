@@ -36,6 +36,13 @@ export function hasAlfaArt(npcType: string): boolean {
   return NPCS_WITH_ALFA_ART.has(npcType);
 }
 
+const JHOWSIMAR_BATTLE_SPRITES: ReadonlySet<string> = new Set([
+  "walk",
+  "meleeAttack",
+  "get",
+  "throw",
+]);
+
 export function getSpritePath(
   npcType: string,
   state: string,
@@ -45,6 +52,14 @@ export function getSpritePath(
   if (isAlfa && hasAlfaArt(npcType)) {
     const sprite = ALFA_SPRITE_STATES[state] ?? "idle";
     return npcPath(`/${npcType}/alfa/${sprite}.webp`);
+  }
+
+  // `jhowsimar/default.webp` é o sprite de exploração dele sentado na mesa da
+  // cantina e não existe `idle.webp`; sem isto, todo estado sem arte própria
+  // (idle no preparo do golpe, guarda, block) caía no fallback `default.webp`.
+  if (npcType === "jhowsimar") {
+    const battleState = JHOWSIMAR_BATTLE_SPRITES.has(state) ? state : "walk";
+    return npcPath(`/jhowsimar/${battleState}.webp`);
   }
 
   if (npcType === "deise") {

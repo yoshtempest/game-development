@@ -368,7 +368,7 @@ export function useNpcAiTick({
         commit(n, {
           ...n,
           direction: getNpcDirection(n.x, targetX),
-          state: "idle",
+          state: pressureStep.strike ? "meleeAttack" : "idle",
           trait: MOVE_TRAITS[pressureStep.holding],
         });
         return;

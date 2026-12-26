@@ -75,6 +75,7 @@ export type NpcAiState = {
     attackCount: number;
     grabPhase: "get" | "throw" | null;
     startTime: number;
+    meleeUntil: number;
   };
   vigiaJoao?: {
     hitCount: number;
