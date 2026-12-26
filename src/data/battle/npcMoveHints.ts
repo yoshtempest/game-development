@@ -1,6 +1,26 @@
 import type { NpcTrait } from "@/utils/types/npc/npc";
 
 /**
+ * Explosão de luz nos ataques dos NPCs (`strike`, `windup`, `unparryable`).
+ * Guardada desligada por enquanto; trocar para `true` religa as auras e dicas.
+ */
+export const ENABLE_NPC_ATTACK_LIGHT_BURST = false;
+
+const ATTACK_LIGHT_TRAITS: ReadonlySet<NpcTrait> = new Set([
+  "strike",
+  "windup",
+  "unparryable",
+]);
+
+export function isNpcAttackLightHidden(trait: NpcTrait | undefined): boolean {
+  return (
+    !ENABLE_NPC_ATTACK_LIGHT_BURST &&
+    trait !== undefined &&
+    ATTACK_LIGHT_TRAITS.has(trait)
+  );
+}
+
+/**
  * Explicação dos avisos do NPC, mostrada uma vez cada. Fala do que o jogador vê
  * (a cor em volta do inimigo) e do que fazer: a regra em si fica nos números.
  */

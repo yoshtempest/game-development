@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 
 import { useToast } from "@/contexts/ToastContext";
-import { NPC_MOVE_HINTS } from "@/data/battle/npcMoveHints";
+import {
+  isNpcAttackLightHidden,
+  NPC_MOVE_HINTS,
+} from "@/data/battle/npcMoveHints";
 import { NPC_MOVE_HINTS_KEY } from "@/data/storageKeys";
 import type { NpcTrait } from "@/utils/types/npc/npc";
 
@@ -20,6 +23,7 @@ export function useNpcMoveHints(trait: NpcTrait | undefined, icon: string) {
   const { showToast } = useToast();
 
   useEffect(() => {
+    if (isNpcAttackLightHidden(trait)) return;
     const text = trait && NPC_MOVE_HINTS[trait];
     if (!text) return;
     const seen = loadSeen();
