@@ -132,8 +132,8 @@ export function useBattleSprite({
       outroExpression,
     });
 
-  // Sequência idle do personagem (e forma):1 frame = parado, >1 = animado.
-  const idleFrames = getIdleFrames(character, form);
+  // Sequência idle do personagem (e forma/arma): 1 frame = parado, >1 = animado.
+  const idleFrames = getIdleFrames(character, form, weapon);
 
   // O `divergentFist/` só tem `idle.webp` (sem idle2/idle3): animar a sequência
   // do personagem ali geraria 404 a cada ciclo. No sprite normal a animação

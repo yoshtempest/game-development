@@ -1,4 +1,5 @@
 import { TWO_THOUSAND_MS } from "@/data/ms";
+import { getSamuelIdleFrames } from "@/data/characters/samurion/battleSprites";
 import type { MarshadowBattleForm } from "@/utils/paths/characters/marshadow/types";
 
 /**
@@ -52,7 +53,12 @@ const IDLE_FRAMES_BY_FORM: Partial<
 export function getIdleFrames(
   character: CharacterId,
   form?: MarshadowBattleForm,
+  weapon?: string,
 ): readonly string[] {
+  if (character === "samurion") {
+    const samuelFrames = getSamuelIdleFrames(weapon);
+    if (samuelFrames) return samuelFrames;
+  }
   if (form) {
     return (
       IDLE_FRAMES_BY_FORM[form] ??

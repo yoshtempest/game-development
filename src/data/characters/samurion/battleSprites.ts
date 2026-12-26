@@ -146,6 +146,25 @@ function isSamuelSpriteSet(
   return weapon != null && weapon in SAMUEL_BATTLE_SPRITES;
 }
 
+const SAMUEL_IDLE_FRAMES: Partial<
+  Record<SamuelSpriteSetId, readonly string[]>
+> = {
+  // O conjunto da Diane tem o ciclo idle1 → idle2 → idle3 na pasta `idle/`.
+  dianeHammer: ["idle1", "idle2", "idle3"],
+};
+
+/** Sequência idle da arma do Samuel, ou null quando a arte não tem variações. */
+export function getSamuelIdleFrames(
+  weapon?: string,
+): readonly string[] | null {
+  const base =
+    weapon && isSamuelSummonPose(weapon)
+      ? weapon.slice(0, -SUMMON_SUFFIX.length)
+      : weapon;
+  const set = isSamuelSpriteSet(base) ? base : DEFAULT_SAMUEL_WEAPON;
+  return SAMUEL_IDLE_FRAMES[set] ?? null;
+}
+
 /** Arquivo (sem extensão) da pose do Samuel com a arma na mão. */
 export function getSamuelBattleSprite(
   state: PlayerState,
