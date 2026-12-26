@@ -7,4 +7,5 @@ export const REPLAY_PROJECTILE_SPRITES: Record<string, string> = {
   missile: playerProjectilePath("/missile.webp"),
   babidiBomb: playerProjectilePath("/babidiBomb.webp"),
   explosion: npcPathProjectile("/explosion.webp"),
+  bigExplosion: npcPathProjectile("/bigExplosion.webp"),
 };

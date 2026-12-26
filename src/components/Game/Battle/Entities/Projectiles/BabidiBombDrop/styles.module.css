@@ -24,9 +24,9 @@
   position: absolute;
   z-index: 16;
   width: var(--explosion-size);
-  height: var(--explosion-size);
-  transform: translate(-50%, -50%);
-  animation: explosionFade 0.2s linear both;
+  height: auto;
+  transform: translate(-50%, -100%);
+  animation: explosionRiseFade 100ms ease-out both;
 }
 
 @keyframes portalSpawn {
@@ -49,13 +49,21 @@
   }
 }
 
-@keyframes explosionFade {
-  from {
-    transform: translate(-50%, -50%) scale(0.7);
+@keyframes explosionRiseFade {
+  0% {
+    clip-path: inset(100% 0 0 0);
     opacity: 1;
   }
-  to {
-    transform: translate(-50%, -50%) scale(1.15);
+  30% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  90% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
     opacity: 0;
   }
 }

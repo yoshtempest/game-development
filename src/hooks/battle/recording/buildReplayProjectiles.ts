@@ -124,7 +124,7 @@ function fromBombDrop(bomb: BabidiBombDropVisual): ReplayProjectile[] {
   }
   if (bomb.phase === "exploding") {
     const w = BabidiBombDropConstants.EXPLOSION_SIZE;
-    return [{ s: "explosion", x, y: bomb.targetY, w, a: "center" }];
+    return [{ s: "bigExplosion", x, y: bomb.targetY, w, a: "center" }];
   }
   return [];
 }

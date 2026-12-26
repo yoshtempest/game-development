@@ -76,7 +76,7 @@ export function dimensionalPortalAbility(): ActiveAbility {
   return createActiveAbility({
     id: "dimensionalPortal",
     name: "Energia Dimensional",
-    description: `Abre um portal aéreo sobre o inimigo principal e derruba uma bomba que explode no alvo. Custa ${BabidiBombDropConstants.COST_RATIO * 100}% da energia máxima e tem ${BabidiBombDropConstants.COOLDOWN_MS / 1000}s de recarga.`,
+    description: `Abre um portal aéreo sobre o inimigo principal e derruba uma bomba que explode no alvo, causando ${BabidiBombDropConstants.DAMAGE_MULTIPLIER}x o dano básico. Custa ${BabidiBombDropConstants.COST_RATIO * 100}% da energia máxima e tem ${BabidiBombDropConstants.COOLDOWN_MS / 1000}s de recarga.`,
     cooldownMs: BabidiBombDropConstants.COOLDOWN_MS,
     damageType: "magical",
   });

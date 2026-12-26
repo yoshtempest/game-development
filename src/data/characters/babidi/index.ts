@@ -9,6 +9,7 @@ import {
   THREE_THOUSAND_MS,
   TWO_HUNDRED_MS,
   TWO_HUNDRED_TWENTY_MS,
+  ONE_THOUSAND_MS,
 } from "@/data/ms";
 
 /**
@@ -134,17 +135,19 @@ export const BabidiBombDropConstants = {
   /** Duração da queda da bomba até o alvo. */
   FALL_MS: FIVE_HUNDRED_MS,
   /** Duração da explosão no alvo. */
-  EXPLOSION_MS: TWO_HUNDRED_MS,
+  EXPLOSION_MS: ONE_THOUSAND_MS,
   /** Altura lógica do portal acima dos pés do inimigo principal. */
-  PORTAL_HEIGHT: 200,
+  PORTAL_HEIGHT: TWO_HUNDRED_MS,
   /** Passo do tick da queda/explosão. */
   TICK_MS: ONE_HUNDRED_MS,
   /** Largura renderizada da bomba. */
   BOMB_SIZE: 70,
   /** Largura renderizada do portal aéreo. */
   PORTAL_SIZE: 90,
-  /** Largura renderizada da explosão. */
-  EXPLOSION_SIZE: 64,
+  /** Largura renderizada da explosão (`bigExplosion.webp`). */
+  EXPLOSION_SIZE: 480,
+  /** Dano da explosão como múltiplo do ataque básico. */
+  DAMAGE_MULTIPLIER: 3,
 } as const;
 
 /**

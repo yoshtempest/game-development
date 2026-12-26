@@ -5,7 +5,10 @@ import { useNatsukiSpheres } from "@/hooks/battle/player/characters/natsuki/sphe
 import { useBabidiDomainExpansion } from "@/hooks/battle/player/characters/babidi/domainExpansion/useBabidiDomainExpansion";
 import { useBabidiBombDrop } from "@/hooks/battle/player/characters/babidi/bombDrop/useBombDrop";
 import { useBabidiToxicForm } from "@/hooks/battle/player/characters/babidi/toxicForm/useToxicForm";
-import { BabidiToxicFormConstants } from "@/data/characters/babidi";
+import {
+  BabidiBombDropConstants,
+  BabidiToxicFormConstants,
+} from "@/data/characters/babidi";
 import { getAbilityDamageType } from "@/data/characters/abilities";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
 import type { RefObject } from "react";
@@ -131,7 +134,7 @@ export function useCombatRangedAbilities({
     playSound,
     onHit: () => {
       battle.playerHit(
-        1,
+        BabidiBombDropConstants.DAMAGE_MULTIPLIER,
         true,
         true,
         getAbilityDamageType("dimensionalPortal"),

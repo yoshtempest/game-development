@@ -14,7 +14,7 @@ export type Props = {
   disabledRef: RefObject<boolean>;
   battleEndedRef: RefObject<boolean>;
   playSound: PlaySound;
-  /** Dano da explosão: `specialHit` mágico de 1x, sem cobrar a carga de novo. */
+  /** Dano da explosão: `specialHit` mágico de `DAMAGE_MULTIPLIER`x, sem cobrar a carga de novo. */
   onHit: () => void;
   /** Consumo contabilizado (carga da Expansão de Domínio). */
   onUsed: () => void;

@@ -18,7 +18,7 @@ import { useEagerState } from "@/hooks/useEagerState";
  * "Energia Dimensional" do babidi: pose `upAttack`, portal aéreo sobre o
  * inimigo principal, bomba caindo e explosão. A sequência é conduzida por
  * timers (300ms de pose, 200ms de portal, 500ms de queda e 200ms de explosão);
- * o dano é um special mágico de 1x no alvo principal.
+ * o dano é um special mágico de `DAMAGE_MULTIPLIER`x no alvo principal.
  */
 export function useBabidiBombDrop({
   player,

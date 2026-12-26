@@ -71,7 +71,7 @@ export function BabidiBombDrop({ visual, battleScaleX, battleScaleY }: Props) {
           loading="lazy"
           decoding="async"
           className={styles.explosion}
-          src={npcPathProjectile("/explosion.webp")}
+          src={npcPathProjectile("/bigExplosion.webp")}
           alt=""
           style={{
             ...sizes,
