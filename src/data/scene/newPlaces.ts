@@ -1,9 +1,7 @@
-import { sceneBackgrounds } from "@/data/scene/background";
 import {
   BARRAGEM_ROUTES,
   BOCAINA_ROUTE,
   PORTAL_ROOM_ROUTES,
-  PROFESSOR_ROOM_ROUTES,
 } from "@/scenes/shared/routes";
 
 /**
@@ -29,14 +27,6 @@ export type NewPlace = {
 };
 
 export const NEW_PLACES: readonly NewPlace[] = [
-  // ── Escola ──
-  {
-    path: PROFESSOR_ROOM_ROUTES.ONE,
-    name: "Sala dos Professores",
-    issues: [417],
-    background: sceneBackgrounds.ProfessorsRoom,
-  },
-
   // ── Bocaina ──
   {
     path: BOCAINA_ROUTE,

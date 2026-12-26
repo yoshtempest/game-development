@@ -79,9 +79,13 @@ const routeSceneMap: Record<string, SceneInfo> = {
     label: "Cafeteria",
     image: jomasioPath("/cafeteria.webp"),
   },
+  "/professorRoom": {
+    label: "Sala dos Professores",
+    image: jomasioPath("/professorsRoom.svg"),
+  },
   "/professorsRoom": {
     label: "Sala dos Professores",
-    image: jomasioPath("/professorsRoom.webp"),
+    image: jomasioPath("/professorsRoom.svg"),
   },
   "/timButscher": {
     label: "Tim Butscher",

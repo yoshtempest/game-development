@@ -5,7 +5,7 @@ import {
   HALL_ROUTES,
   PROFESSOR_ROOM_ROUTES,
 } from "@/scenes/shared/routes";
-import { hasAnyQuest, hasFlag, hasQuest } from "@/scenes/shared/helpers";
+import { hasAnyQuest, hasFlag } from "@/scenes/shared/helpers";
 
 export const jailsonOneTiles = [
   createConditionalTile(
@@ -37,17 +37,9 @@ export const jailsonOneTiles = [
       return HALL_ROUTES.ONE;
     },
   ),
-  createConditionalTile(
-    15,
-    8,
-    (_player, quests, flags) => {
-      if (!hasQuest(quests, "x1_manim")) return null;
-      if (!hasFlag(flags, "vigiaJoao")) return GUARD_BATTLE_ROUTES.JOAO;
-      return PROFESSOR_ROOM_ROUTES.ONE;
-    },
-    {
-      blockedMessage:
-        "Sala dos professores, entrada bloqueada a alunos sem autorização.",
-    },
+  createConditionalTile(15, 8, (_player, _quests, flags) =>
+    hasFlag(flags, "vigiaJoao")
+      ? PROFESSOR_ROOM_ROUTES.ONE
+      : GUARD_BATTLE_ROUTES.JOAO,
   ),
 ];

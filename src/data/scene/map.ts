@@ -35,6 +35,11 @@ export const SCENE_MAP: (MapCell | null)[][] = [
       image: sceneBackgrounds.HallJailson,
       label: "Corredor Direita",
     },
+    {
+      routes: ["/professorRoom"],
+      image: sceneBackgrounds.ProfessorsRoom,
+      label: "Sala dos Professores",
+    },
   ],
   [
     {

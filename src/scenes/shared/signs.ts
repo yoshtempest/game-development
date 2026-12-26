@@ -34,6 +34,8 @@ export const SCENE_NAMES: Record<string, string> = {
   "director/one": "Diretoria",
   "director/two": "Diretoria - Sala do Diretor",
 
+  "professorRoom/one": "Sala dos Professores",
+
   "footballcourt/one": "Quadra de Futebol",
   "footballcourt/two": "Quadra - Vestuários",
 

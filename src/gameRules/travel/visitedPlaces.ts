@@ -17,7 +17,10 @@ export function findTravelPlace(route: string): TravelPlace | undefined {
   return TRAVEL_PLACES.find(({ id, routes }) =>
     isNewPlace
       ? id === route
-      : routes.some((own) => path === own || path.startsWith(`${own}/`)),
+      : routes.some((own) => {
+          const normalized = own.toLowerCase();
+          return path === normalized || path.startsWith(`${normalized}/`);
+        }),
   );
 }
 

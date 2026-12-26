@@ -36,7 +36,12 @@ export const SCENE_ADJACENCY: Record<string, string[]> = {
   ],
   "/hall/center-front": ["/hall/thirdclass", "/hall/center-one"],
   "/hall/left-one": ["/hall/afterpcroom-one", "/hall/one", "/hall/center-one"],
-  "/hall/jailson-one": ["/hall/afterpcroom-one", "/hall/one"],
+  "/hall/jailson-one": [
+    "/hall/afterpcroom-one",
+    "/hall/one",
+    "/professorRoom/one",
+  ],
+  "/professorRoom/one": ["/hall/jailson-one"],
   "/hall/jailson-two": ["/hall/afterpcroom-one"],
   "/hall/hell": ["/hall/center-one", "/hellroom/one", "/hall/pandemony"],
   "/hall/pandemony": ["/hall/hell"],

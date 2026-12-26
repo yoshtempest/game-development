@@ -8,6 +8,7 @@ import { HELLROOM_SCENES } from "@/scenes/hellroom";
 import { JOMASIO_ENTRANCE_SCENES } from "@/scenes/jomasioEntrance";
 import { LIBRARY_SCENES } from "@/scenes/library";
 import { PCROOM_SCENES } from "@/scenes/pcroom";
+import { PROFESSOR_ROOM_SCENES } from "@/scenes/professorRoom";
 import { getNpcDisplayName } from "@/data/npc/displayNames";
 import {
   RICK_PRIME_DEFAULT_SCENE_PATH,
@@ -42,6 +43,7 @@ const SCENE_GROUPS: SceneGroup[] = [
   { routePrefix: "/jomasioEntrance", scenes: JOMASIO_ENTRANCE_SCENES },
   { routePrefix: "/library", scenes: LIBRARY_SCENES },
   { routePrefix: "/pcroom", scenes: PCROOM_SCENES },
+  { routePrefix: "/professorRoom", scenes: PROFESSOR_ROOM_SCENES },
 ];
 
 function titleFromId(value: string): string {

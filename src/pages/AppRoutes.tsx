@@ -25,6 +25,7 @@ const ChapterPage = lazyLoad(() => import("@/pages/Chapter"));
 const FirstCutscenePage = lazyLoad(() => import("@/pages/FirstCutscene"));
 
 const CantinaPage = lazyLoad(() => import("@/pages/Cantina"));
+const ProfessorRoomPage = lazyLoad(() => import("@/pages/ProfessorRoom"));
 
 const DirectorPage = lazyLoad(() => import("@/pages/Director"));
 
@@ -64,6 +65,7 @@ const nonBattlePages = [
   ChapterPage,
   FirstCutscenePage,
   CantinaPage,
+  ProfessorRoomPage,
   HallPage,
   PcRoomPage,
   LibraryPage,
@@ -144,6 +146,11 @@ export function AppRoutes() {
               <Route index element={<Navigate to="/cantina/one" />} />
               <Route path=":id" element={<CantinaPage />} />
               <Route path="battle" element={<BattlePage />} />
+            </Route>
+
+            <Route path="professorRoom">
+              <Route index element={<Navigate to="/professorRoom/one" />} />
+              <Route path=":id" element={<ProfessorRoomPage />} />
             </Route>
 
             <Route path="footballcourt">
