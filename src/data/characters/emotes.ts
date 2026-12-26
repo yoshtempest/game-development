@@ -8,7 +8,7 @@ import type { CharacterId } from "@/data/characters/list";
  * sem esses arquivos renderizaria imagem quebrada (404).
  */
 export const EMOTE_CHARACTERS: ReadonlySet<CharacterId> = new Set<CharacterId>(
-  ["natsuki", "marshadow"],
+  ["natsuki", "marshadow", "samurion"],
 );
 
 /**
@@ -16,7 +16,7 @@ export const EMOTE_CHARACTERS: ReadonlySet<CharacterId> = new Set<CharacterId>(
  * na batalha (issue #645); incluir alguém aqui exige o arquivo na pasta.
  */
 export const SITTING_CHARACTERS: ReadonlySet<CharacterId> =
-  new Set<CharacterId>(["babidi", "marshadow", "srGuaxinim"]);
+  new Set<CharacterId>(["babidi", "marshadow", "srGuaxinim", "natsuki"]);
 
 /** Indica se o personagem pode sentar durante a batalha. */
 export function canSitInBattle(character: CharacterId): boolean {
