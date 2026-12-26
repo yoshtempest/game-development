@@ -1,0 +1,16 @@
+/* Espelha o sprite durante a espera (duração acompanha WAITING_MOTION: 4s).
+   `step-end` troca de lado na hora, sem interpolar a escala. */
+.waitingFlip {
+  animation: waitingFlip 4s step-end infinite;
+}
+
+@keyframes waitingFlip {
+  from
+  {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(-1);
+  }
+}

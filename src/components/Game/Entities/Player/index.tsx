@@ -15,12 +15,18 @@ import { ProfessionBadge } from "@/components/Game/ProfessionBadge";
 import { motion } from "motion/react";
 import type { Props } from "./types";
 
-/** Espera (issue #663): olha para os dois lados e dá dois pulinhos impacientes. */
+import styles from "./styles.module.css";
+
+/**
+ * Espera (issue #663): olha para os dois lados e dá dois pulinhos impacientes.
+ * O espelhamento em X fica no CSS (`styles.waitingFlip`) para a troca de lado
+ * ser instantânea; aqui ficam só os pulinhos e a leve rotação.
+ */
 const WAITING_MOTION = {
   x: 0,
   y: [0, 0, 0, 0, -5, 0, -5, 0, 0],
   rotate: [0, 0, 0, 0, -2, 0, 2, 0, 0],
-  scaleX: [1, 1, -1, -1, -1, -1, 1, 1, 1],
+  scaleX: 1,
   scaleY: [1, 1, 1, 1, 1.03, 0.97, 1.03, 0.97, 1],
 };
 
@@ -158,42 +164,47 @@ export const Player = memo(function Player({
             transform: `scaleX(${verticalFlip})`,
           }}
         >
-          <motion.img
-            src={src}
-            onError={handleSpriteError}
-            animate={
-              moving
-                ? {
-                    x: 0,
-                    y: 0,
-                    rotate: 0,
-                    scaleX: 1,
-                    scaleY: 1,
-                  }
-                : isWaiting
-                  ? WAITING_MOTION
+          <div
+            className={isWaiting ? styles.waitingFlip : undefined}
+            style={{ position: "absolute", inset: 0 }}
+          >
+            <motion.img
+              src={src}
+              onError={handleSpriteError}
+              animate={
+                moving
+                  ? {
+                      x: 0,
+                      y: 0,
+                      rotate: 0,
+                      scaleX: 1,
+                      scaleY: 1,
+                    }
+                  : isWaiting
+                    ? WAITING_MOTION
+                    : {
+                        y: [0, 1, 0],
+                        x: [0, 1, 0],
+                        rotate: [0, 0.5, 0, -0.5, 0],
+                        scaleX: 1,
+                        scaleY: [1, 1.005, 1],
+                      }
+              }
+              transition={
+                moving
+                  ? {
+                      duration: 0.15,
+                      ease: "easeOut",
+                    }
                   : {
-                    y: [0, 1, 0],
-                    x: [0, 1, 0],
-                    rotate: [0, 0.5, 0, -0.5, 0],
-                    scaleX: 1,
-                    scaleY: [1, 1.005, 1],
-                  }
-            }
-            transition={
-              moving
-                ? {
-                    duration: 0.15,
-                    ease: "easeOut",
-                  }
-                : {
-                    duration: isWaiting ? 4 : 5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }
-            }
-            style={{ width: "100%", height: "100%", objectFit: "contain" }}
-          />
+                      duration: isWaiting ? 4 : 5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+              }
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
+          </div>
         </div>
         {remoteName == null ? (
           <>
