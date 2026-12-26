@@ -14,6 +14,13 @@ type Props = {
   battleScaleY: number;
 };
 
+/** Quadros da explosão rápida dos carrinhos-bomba (`littleExplosion`). */
+const EXPLOSION_FRAMES = [
+  { file: "one.webp", className: "frameOne" },
+  { file: "two.webp", className: "frameTwo" },
+  { file: "three.webp", className: "frameThree" },
+] as const;
+
 /** Carrinho-bomba do SrGuaxinim: o kart andando, piscando e a explosão. */
 export function BombKart({
   kart,
@@ -25,16 +32,26 @@ export function BombKart({
 
   if (kart.phase === "exploding") {
     return (
-      <img
+      <div
         className={styles.explosion}
-        src={npcPathProjectile("/explosion.webp")}
-        alt=""
         style={{
           ...position,
           width: explosionRadius * 2 * battleScaleX,
-          animationDuration: `${BombKartConstants.EXPLOSION_MS}ms`,
         }}
-      />
+      >
+        {EXPLOSION_FRAMES.map((frame) => (
+          <img
+            key={frame.file}
+            className={styles[frame.className]}
+            src={npcPathProjectile(`/littleExplosion/${frame.file}`)}
+            alt=""
+            decoding="async"
+            style={{
+              animationDuration: `${BombKartConstants.EXPLOSION_MS}ms`,
+            }}
+          />
+        ))}
+      </div>
     );
   }
 

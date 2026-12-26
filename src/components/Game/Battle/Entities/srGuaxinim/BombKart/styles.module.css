@@ -10,19 +10,54 @@
 }
 
 .explosion {
-  transform: translate(-50%, -70%);
-  animation: kartExplosion ease-out both;
+  aspect-ratio: 143 / 100;
+  transform: translate(-50%, -100%);
 }
 
-@keyframes kartExplosion {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -70%) scale(0.4);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -70%) scale(1.1);
-  }
+.explosion img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.frameOne,
+.frameTwo,
+.frameThree {
+  animation-duration: 400ms;
+  animation-timing-function: step-end;
+  animation-fill-mode: both;
+}
+
+.frameOne {
+  animation-name: explosionFrameOne;
+}
+
+.frameTwo {
+  animation-name: explosionFrameTwo;
+}
+
+.frameThree {
+  animation-name: explosionFrameThree;
+}
+
+@keyframes explosionFrameOne {
+  0% { opacity: 1; }
+  33.333% { opacity: 0; }
+}
+
+@keyframes explosionFrameTwo {
+  0%, 33.333% { opacity: 0; }
+  33.334%, 66.666% { opacity: 1; }
+  66.667%, 100% { opacity: 0; }
+}
+
+@keyframes explosionFrameThree {
+  0%, 66.666% { opacity: 0; }
+  66.667%, 99% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* O mesmo pisca dos papéis do Maugrelo, mais rápido porque o pavio é curto. */
