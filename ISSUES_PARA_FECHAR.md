@@ -33,9 +33,7 @@ Situação em 2026-12-24. Comparei o texto de cada issue aberta citada aqui com 
 | [#417](https://github.com/yoshtempest/game-development/issues/417) | Sala dos prof | A aula da Izelândia faz o personagem dormir e recupera o sono. | `ee425759e` |
 | [#418](https://github.com/yoshtempest/game-development/issues/418) | Sistema de afinidade | Conversas com escolha, 3 por dia, que sobem ou descem a afinidade. | `14072aac4` |
 | [#444](https://github.com/yoshtempest/game-development/issues/444) | Mahoraga em Shibuya | O Megumi vende o pergaminho por 1000 kwanzas, e o Mahoraga aparece em Shibuya. | `9da4b7169` |
-| [#457](https://github.com/yoshtempest/game-development/issues/457) | Rick tóxico npc lendário | Missão da cápsula entupida, que leva ao Pântano Tóxico. | `571d3a9f6` |
 | [#458](https://github.com/yoshtempest/game-development/issues/458) | Batalha com Rick tóxico | Bichos que cruzam o mapa, laser do Morty e expansão de domínio. | `62658708a` |
-| [#521](https://github.com/yoshtempest/game-development/issues/521) | SrGuaxinim, habilidades | Bolha explosiva: apertar de novo estoura. | `ae4bc2717` |
 
 ## Olhe antes de fechar (4)
 
@@ -43,9 +41,7 @@ O pedido principal está pronto, mas resta uma dúvida que só você resolve.
 
 | Issue | Título | O que foi feito | O que conferir |
 |---|---|---|---|
-| [#536](https://github.com/yoshtempest/game-development/issues/536) | Plano de refatoração para o useBattleCombat | O `useBattleCombat` caiu de 2053 para 945 linhas, dividido em 9 ganchos, sem trocar a ordem (`771b0a8e3`). | Se 945 linhas já bastam para você. |
 | [#546](https://github.com/yoshtempest/game-development/issues/546) | Melhorias na interface | Troca de teclas, tamanho do texto, contraste, reduzir efeitos e resposta ao toque (`2357f392b`, `fda4c67ee`). | A organização dos menus e da HUD é questão de gosto. |
-| [#751](https://github.com/yoshtempest/game-development/issues/751) | Yra poderá utilizar habilidades diferentes com base na sequência de selos. | A sequência de selos decide a magia (`data/characters/yra/seals.ts`). | A issue não tem descrição: veja se os combos são os que você queria. |
 | [#292](https://github.com/yoshtempest/game-development/issues/292) | Manim battle | Átomo, chutes, poções, cálculos, "tá bom?" e as bombas de 1 minuto (`4507cf2f2`). | Não achei a silhueta do jogador no fim, e falta a imagem da poção. |
 
 ## Ainda não feche (9)
