@@ -11,6 +11,12 @@
 - [ ] `/assets/npcs/ally/tim/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/ally/tim/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/ally/tim/idle.webp` — parado em batalha (preparo/guarda); hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/ally/tim/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/ally/tim/meleeAttack.webp` — golpe corpo a corpo / contra-ataque em batalha; hoje cai em `default.webp` ou `walk.webp`
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)

@@ -11,6 +11,13 @@
 - [ ] `/assets/npcs/enemies/theBlackKnight/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/enemies/theBlackKnight/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/enemies/theBlackKnight/idle.webp` — parado em batalha (preparo/guarda); hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/theBlackKnight/walk.webp` — andando em batalha; hoje cai em `default.webp`
+- [ ] `/assets/npcs/enemies/theBlackKnight/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/theBlackKnight/meleeAttack.webp` — golpe corpo a corpo / contra-ataque em batalha; hoje cai em `default.webp` ou `walk.webp`
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)

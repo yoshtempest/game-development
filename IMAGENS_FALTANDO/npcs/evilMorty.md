@@ -50,6 +50,25 @@
 - [ ] `/assets/npcs/enemies/evilMorty/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/enemies/evilMorty/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/enemies/evilMorty/idle.webp` — parado em batalha (preparo/guarda); hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/evilMorty/walk.webp` — andando em batalha; hoje cai em `default.webp`
+- [ ] `/assets/npcs/enemies/evilMorty/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/evilMorty/meleeAttack.webp` — golpe corpo a corpo / contra-ataque em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/evilMorty/phase1/walk.webp` — fase 1 (`walk`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase1/meleeAttack.webp` — fase 1 (`meleeAttack`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase1/pitch.webp` — transição da fase 1; hoje redirecionado para `idle.webp` em `getSpritePath`
+- [ ] `/assets/npcs/enemies/evilMorty/phase1/pushed.webp` — fase 1 (`pushed`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase2/walk.webp` — fase 2 (`walk`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase2/meleeAttack.webp` — fase 2 (`meleeAttack`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase2/pitch.webp` — transição da fase 2; hoje redirecionado para `idle.webp` em `getSpritePath`
+- [ ] `/assets/npcs/enemies/evilMorty/phase2/pushed.webp` — fase 2 (`pushed`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase3/walk.webp` — fase 3 (`walk`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase3/meleeAttack.webp` — fase 3 (`meleeAttack`); hoje cai no fallback
+- [ ] `/assets/npcs/enemies/evilMorty/phase3/pitch.webp` — transição da fase 3; hoje redirecionado para `idle.webp` em `getSpritePath`
+- [ ] `/assets/npcs/enemies/evilMorty/phase3/pushed.webp` — fase 3 (`pushed`); hoje cai no fallback
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)

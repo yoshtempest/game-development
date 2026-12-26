@@ -254,6 +254,14 @@ Quadrados, ~256 × 256, fundo transparente.
 
 - [ ] `/assets/navbar/sitting.webp` — ícone do menu Animações / opção Sentar (#52)
 
+## Retratos de diálogo (com fallback no código)
+
+- [ ] `/assets/npcs/cats/schrodinger/default.webp` — retrato de diálogo (`SPEAKERS.gatoSchrodinger`); hoje cai no boneco padrão
+- [ ] `/assets/npcs/cats/pussInBoots/default.webp` — retrato de diálogo (`SPEAKERS.gatoDeBotas`); hoje cai no boneco padrão
+- [ ] `/assets/npcs/cats/garfield/default.webp` — retrato de diálogo (`SPEAKERS.garfield`); hoje cai no boneco padrão
+- [ ] `/assets/npcs/cats/tom/default.webp` — retrato de diálogo (`SPEAKERS.tom`); hoje cai no boneco padrão
+- [ ] `/assets/npcs/cats/meowth/default.webp` — retrato de diálogo (`SPEAKERS.meowth`); hoje cai no boneco padrão
+
 ## Interface e efeitos
 
 - [ ] Animação de desbloqueio de pet, imagem com flash (#480)

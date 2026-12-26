@@ -20,6 +20,16 @@
 - [ ] `/assets/npcs/pets/leviathan/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/pets/leviathan/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/pets/leviathan/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/pets/leviathan/meleeAttack.webp` — golpe corpo a corpo / contra-ataque em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/pets/leviathan/default-1.webp` — estágio 1★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/leviathan/default-2.webp` — estágio 2★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/leviathan/default-3.webp` — estágio 3★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/leviathan/default-4.webp` — estágio 4★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/leviathan/default-5.webp` — estágio 5★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)

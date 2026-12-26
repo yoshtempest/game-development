@@ -22,6 +22,17 @@
 - [ ] `/assets/npcs/pets/lupita/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/pets/lupita/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/pets/lupita/idle.webp` — parado em batalha (preparo/guarda); hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/pets/lupita/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/pets/lupita/meleeAttack.webp` — golpe corpo a corpo / contra-ataque em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/pets/lupita/default-1.webp` — estágio 1★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/lupita/default-2.webp` — estágio 2★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/lupita/default-3.webp` — estágio 3★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/lupita/default-4.webp` — estágio 4★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+- [ ] `/assets/npcs/pets/lupita/default-5.webp` — estágio 5★ no menu de pets (`petImagePath`); hoje cai em `default.webp`
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)

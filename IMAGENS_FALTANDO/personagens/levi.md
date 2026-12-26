@@ -61,6 +61,46 @@ Para cada magia são duas imagens, com fundo transparente e desenhadas **viradas
 
 Opcional: uma pose de conjurar. Hoje a magia usa `/assets/player/levi/inFight/attacks/attack.webp`.
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/player/levi/default.webp` — sprite padrão/fallback do personagem
+- [ ] `/assets/player/levi/faceFront.webp` — rosto frontal (#280)
+- [ ] `/assets/player/levi/expressions/angry.webp` — expressão de diálogo (`angry`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/angryFront.webp` — expressão de diálogo (`angryFront`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/crossArms.webp` — expressão de diálogo (`crossArms`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/desperate.webp` — expressão de diálogo (`desperate`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/disgust.webp` — expressão de diálogo (`disgust`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/good.webp` — expressão de diálogo (`good`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/happy.webp` — expressão de diálogo (`happy`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/hungry.webp` — expressão de diálogo (`hungry`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/ops.webp` — expressão de diálogo (`ops`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/victory.webp` — expressão de vitória no fim da luta; hoje cai no sprite normal em `useBattleSprite`
+- [ ] `/assets/player/levi/expressions/defeat.webp` — expressão de derrota no fim da luta; hoje cai no sprite normal em `useBattleSprite`
+- [ ] `/assets/player/levi/expressions/rascal.webp` — expressão de diálogo (`rascal`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/special.webp` — expressão de diálogo (`special`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/talking.webp` — expressão de diálogo (`talking`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/why.webp` — expressão de diálogo (`why`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/expressions/x1.webp` — expressão de diálogo (`x1`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/levi/movement/waiting.webp` — esperando parado; hoje usa animação CSS `WAITING_MOTION` sobre o sprite parado (#663)
+- [ ] `/assets/player/levi/movement/withMount/up.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/movement/withMount/down.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/movement/withMount/right.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/levi/inFight/energy/one.webp` — quadro 1 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
+- [ ] `/assets/player/levi/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
+- [ ] `/assets/player/levi/inFight/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — batalha
+- [ ] `/assets/player/levi/inFight/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — batalha
+- [ ] `/assets/player/levi/inFight/jump/jump.webp` — pulando em batalha — batalha
+- [ ] `/assets/player/levi/inFight/jump/preJump.webp` — preparo do pulo em batalha; hoje cai em `jump.webp` — batalha
+- [ ] `/assets/player/levi/inFight/jump/falling.webp` — caindo em batalha — batalha
+- [ ] `/assets/player/levi/inFight/attacks/crit.webp` — golpe crítico em batalha — batalha
+- [ ] `/assets/player/levi/inFight/attacks/fallingAttack.webp` — ataque caindo no ar em batalha; hoje cai em fallback — batalha
+- [ ] `/assets/player/levi/inFight/stun.webp` — atordoado em batalha — batalha
+- [ ] `/assets/player/levi/inFight/fallen.webp` — caído em batalha — batalha
+- [ ] `/assets/player/levi/inFight/charging.webp` — carregando energia em batalha — batalha
+
 ## Pedidas em issues
 
 - [ ] Dano: caindo, caído, levantando, soco na barriga e as outras poses listadas na issue (#464)

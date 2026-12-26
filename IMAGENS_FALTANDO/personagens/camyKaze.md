@@ -55,6 +55,47 @@ Para cada magia são duas imagens, com fundo transparente e desenhadas **viradas
 
 Opcional: uma pose de conjurar. Hoje a magia usa `/assets/player/camyKaze/inFight/attacks/attack.webp`.
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/player/camyKaze/default.webp` — sprite padrão/fallback do personagem
+- [ ] `/assets/player/camyKaze/faceFront.webp` — rosto frontal (#280)
+- [ ] `/assets/player/camyKaze/expressions/angry.webp` — expressão de diálogo (`angry`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/angryFront.webp` — expressão de diálogo (`angryFront`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/desperate.webp` — expressão de diálogo (`desperate`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/disgust.webp` — expressão de diálogo (`disgust`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/good.webp` — expressão de diálogo (`good`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/happy.webp` — expressão de diálogo (`happy`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/hungry.webp` — expressão de diálogo (`hungry`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/ops.webp` — expressão de diálogo (`ops`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/victory.webp` — expressão de vitória no fim da luta; hoje cai no sprite normal em `useBattleSprite`
+- [ ] `/assets/player/camyKaze/expressions/defeat.webp` — expressão de derrota no fim da luta; hoje cai no sprite normal em `useBattleSprite`
+- [ ] `/assets/player/camyKaze/expressions/rascal.webp` — expressão de diálogo (`rascal`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/special.webp` — expressão de diálogo (`special`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/talking.webp` — expressão de diálogo (`talking`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/why.webp` — expressão de diálogo (`why`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/expressions/x1.webp` — expressão de diálogo (`x1`); hoje cai em `default.webp` no `Talking`
+- [ ] `/assets/player/camyKaze/movement/waiting.webp` — esperando parado; hoje usa animação CSS `WAITING_MOTION` sobre o sprite parado (#663)
+- [ ] `/assets/player/camyKaze/movement/withMount/up.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/movement/withMount/down.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/movement/withMount/right.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
+- [ ] `/assets/player/camyKaze/inFight/energy/one.webp` — quadro 1 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
+- [ ] `/assets/player/camyKaze/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
+- [ ] `/assets/player/camyKaze/inFight/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — batalha
+- [ ] `/assets/player/camyKaze/inFight/movement/preRun.webp` — início da corrida em batalha; hoje cai em `run.webp` — batalha
+- [ ] `/assets/player/camyKaze/inFight/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — batalha
+- [ ] `/assets/player/camyKaze/inFight/jump/preJump.webp` — preparo do pulo em batalha; hoje cai em `jump.webp` — batalha
+- [ ] `/assets/player/camyKaze/inFight/attacks/preAttack.webp` — preparo do golpe básico em batalha — batalha
+- [ ] `/assets/player/camyKaze/inFight/attacks/crit.webp` — golpe crítico em batalha — batalha
+- [ ] `/assets/player/camyKaze/inFight/attacks/blockAttack.webp` — ataque após bloqueio em batalha; hoje cai em fallback — batalha
+- [ ] `/assets/player/camyKaze/inFight/attacks/fallingAttack.webp` — ataque caindo no ar em batalha; hoje cai em fallback — batalha
+- [ ] `/assets/player/camyKaze/inFight/blocked.webp` — bloqueando em batalha — batalha
+- [ ] `/assets/player/camyKaze/inFight/stun.webp` — atordoado em batalha — batalha
+- [ ] `/assets/player/camyKaze/inFight/fallen.webp` — caído em batalha — batalha
+- [ ] `/assets/player/camyKaze/inFight/charging.webp` — carregando energia em batalha — batalha
+
 ## Pedidas em issues
 
 - [ ] Dano: caindo, caído, levantando, soco na barriga e as outras poses listadas na issue (#464)

@@ -36,6 +36,15 @@
 - [ ] `/assets/npcs/enemies/planetarySisters/victory.webp` — venceu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 - [ ] `/assets/npcs/enemies/planetarySisters/defeat.webp` — perdeu; depois registre em `src/data/npc/outroSprites.ts` (#450)
 
+## Sprites faltando (com tratamento/fallback no código)
+
+- [ ] `/assets/npcs/enemies/planetarySisters/block.webp` — bloqueando em batalha; hoje cai em `default.webp` ou `walk.webp`
+- [ ] `/assets/npcs/enemies/planetarySisters/kick.webp` — estado `kick` emitido pelo ataque; hoje cai no fallback `default.webp`/`walk.webp`
+- [ ] `/assets/npcs/enemies/planetarySisters/phase2/walk.webp` — andando na fase 2; hoje cai no fallback
+- [ ] `/assets/npcs/enemies/planetarySisters/phase2/block.webp` — bloqueando na fase 2; hoje cai no fallback
+- [ ] `/assets/npcs/enemies/planetarySisters/phase2/pitch.webp` — transição para a fase 2 (`pitch`); hoje redirecionado para `phase2/idle.webp` em `getSpritePath`
+- [ ] `/assets/npcs/enemies/planetarySisters/phase2/pushed.webp` — empurrado na fase 2 (#244)
+
 ## Pedidas em issues
 
 - [ ] Imagens das habilidades dele (#291)
