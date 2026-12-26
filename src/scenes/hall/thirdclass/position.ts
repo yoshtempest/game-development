@@ -1,6 +1,12 @@
+import { GUARD_BATTLE_ROUTES } from "@/scenes/shared/routes";
+
 export function getThirdClassInitialPosition(
   lastPage?: LastPage,
 ): ExplorePosition {
+  if (lastPage === GUARD_BATTLE_ROUTES.JOAQUIM) {
+    return { x: 10, y: 3, direction: "up" };
+  }
+
   if (lastPage?.startsWith("/library")) {
     return { x: 10, y: 3, direction: "down" };
   }

@@ -1,6 +1,7 @@
 import type { BattleConfig } from "./types";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { backgroundAudioPath } from "@/utils/paths";
+import { GUARD_BATTLE_ROUTES, HALL_ROUTES } from "@/scenes/shared/routes";
 import {
   ROCKY_FIELD_MAP,
 } from "@/data/battle/maps";
@@ -87,7 +88,9 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     npcType: "vigiaJoao",
     onVictory: ({ setFlag, navigate }) => {
       setFlag("vigiaJoao");
-      void navigate(-1);
+      void navigate(HALL_ROUTES.JAILSON_ONE, {
+        state: { from: GUARD_BATTLE_ROUTES.JOAO },
+      });
     },
     victoryDescription: "Você derrotou 'João, o Vigia da Sala dos Professores'",
     background: sceneBackgrounds.JailsonHallBattle,

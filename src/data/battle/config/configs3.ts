@@ -2,6 +2,11 @@ import type { BattleConfig } from "./types";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { backgroundAudioPath } from "@/utils/paths";
 import {
+  GUARD_BATTLE_ROUTES,
+  HALL_ROUTES,
+  LIBRARY_ROUTES,
+} from "@/scenes/shared/routes";
+import {
   TWIN_PLATFORMS_MAP,
 } from "@/data/battle/maps";
 
@@ -13,7 +18,9 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     npcType: "vigiaJoaquim",
     onVictory: ({ setFlag, navigate }) => {
       setFlag("vigiaJoaquim");
-      void navigate(-1);
+      void navigate(HALL_ROUTES.THIRD_CLASS, {
+        state: { from: GUARD_BATTLE_ROUTES.JOAQUIM },
+      });
     },
     victoryDescription: "Você derrotou 'Joaquim, o Vigia da Biblioteca'",
     background: sceneBackgrounds.LibraryBattle,
@@ -23,7 +30,9 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     npcType: "vigiaLando",
     onVictory: ({ setFlag, navigate }) => {
       setFlag("vigiaLando");
-      void navigate(-1);
+      void navigate(LIBRARY_ROUTES.THREE, {
+        state: { from: GUARD_BATTLE_ROUTES.LANDO },
+      });
     },
     victoryDescription: "Você derrotou 'Landô, o Vigia da Passagem Secreta'",
     background: sceneBackgrounds.LibraryBattle,

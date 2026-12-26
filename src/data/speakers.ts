@@ -11,6 +11,13 @@ export const SPEAKERS = {
   victor: { name: "Victor", base: "/victor", pose: "sitting" },
   juju: { name: "Juju", base: "/juju", pose: "right" },
   jhowSimar: { name: "Jhow Simar", base: "/jhowsimar", pose: "right" },
+  vigiaJoao: { name: "Vigia João", base: "/vigiaJoao", pose: "default" },
+  vigiaJoaquim: {
+    name: "Vigia Joaquim",
+    base: "/vigiaJoaquim",
+    pose: "default",
+  },
+  vigiaLando: { name: "Vigia Landô", base: "/vigiaLando", pose: "default" },
   jeso: { name: "Jeso", base: "/jeso", pose: "default" },
   brotherOne: { name: "???", base: "/brothers", pose: "one" },
   brotherTwo: { name: "???", base: "/brothers", pose: "two" },

@@ -2,6 +2,7 @@ import { itemPath, chestPath } from "@/utils/paths";
 import { useCallback, useMemo, useState } from "react";
 
 import { SceneBase } from "@/components/Game/Scenes/Base";
+import { GuardEncounterOverlay } from "@/components/Game/Scenes/GuardEncounterOverlay";
 import { LIBRARY_SCENES } from "@/scenes/library";
 import { createLibrary } from "@/interactions/library";
 
@@ -14,6 +15,7 @@ import { useNavigate, useLocation } from "react-router";
 import { sceneBackgrounds } from "@/data/scene/background";
 import { LIBRARY_RETURN_KEY } from "@/data/storageKeys";
 
+import { useGuardEncounter } from "@/hooks/scene/guardEncounter/useGuardEncounter";
 import { useLibraryPassageCutscene } from "@/hooks/scene/libraryPassage/useLibraryPassageCutscene";
 import { useRandomEncounter } from "@/hooks/scene/randomEncounter/useRandomEncounter";
 
@@ -26,6 +28,8 @@ type Props = {
 export function LibraryScene({ sceneId }: Props) {
   const baseScene = LIBRARY_SCENES[sceneId];
   const cutscene = useLibraryPassageCutscene(sceneId === "one");
+  const guardEncounter = useGuardEncounter(`/library/${sceneId}`);
+  const { applyToScene, handleExit: handleGuardExit } = guardEncounter;
   const navigate = useNavigate();
   const location = useLocation();
   const { addItem } = useInventory();
@@ -76,12 +80,25 @@ export function LibraryScene({ sceneId }: Props) {
     locationId: "library",
   });
 
-  if (!baseScene) {
+  // Mesmo `id`: a cena não remonta quando a cutscene começa ou termina.
+  const sceneWithCutscene = useMemo(
+    () => (cutscene && baseScene ? { ...baseScene, npcs: cutscene.npcs } : baseScene),
+    [cutscene, baseScene],
+  );
+  const scene = useMemo(
+    () => applyToScene(sceneWithCutscene),
+    [applyToScene, sceneWithCutscene],
+  );
+
+  const handleExit = useCallback(
+    ({ player }: { player: { gridX: number; gridY: number } }) =>
+      handleGuardExit(player),
+    [handleGuardExit],
+  );
+
+  if (!scene) {
     return <div>Scene não encontrada</div>;
   }
-
-  // Mesmo `id`: a cena não remonta quando a cutscene começa ou termina.
-  const scene = cutscene ? { ...baseScene, npcs: cutscene.npcs } : baseScene;
 
   return (
     <>
@@ -94,6 +111,7 @@ export function LibraryScene({ sceneId }: Props) {
         }
         cameraTargetOverride={cutscene?.camera}
         interactions={interactions}
+        handleExit={handleExit}
         itemPickupTiles={[
           {
             x: 15,
@@ -120,6 +138,8 @@ export function LibraryScene({ sceneId }: Props) {
           onNext={cutscene.next}
         />
       )}
+
+      <GuardEncounterOverlay encounter={guardEncounter} />
 
       {popup && <Talking name="Sistema" message={popup} />}
     </>

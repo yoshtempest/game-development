@@ -31,8 +31,9 @@ test("sala dos professores: mapa, NPCs, cadeiras e saída são alcançáveis", (
   }
 
   assert.ok(professorRoomOneTiles.length > 0);
+  const dummyPlayer: ExplorePosition = { x: spawn.x, y: spawn.y, direction: "up" };
   for (const tile of professorRoomOneTiles) {
-    assert.equal(tile.route, HALL_ROUTES.JAILSON_ONE);
+    assert.equal(tile.getRoute(dummyPlayer, [], []), HALL_ROUTES.JAILSON_ONE);
     assert.ok(
       seen.has(`${tile.x},${tile.y}`),
       `saída ${tile.x},${tile.y} fora de alcance`,

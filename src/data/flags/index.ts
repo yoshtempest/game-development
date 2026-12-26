@@ -1,8 +1,11 @@
 export const FLAGS = {
   jhowsimar: { id: "jhowsimar" },
   vigiaJoao: { id: "vigiaJoao" },
+  vigiaJoaoLeft: { id: "vigiaJoaoLeft" },
   vigiaJoaquim: { id: "vigiaJoaquim" },
+  vigiaJoaquimLeft: { id: "vigiaJoaquimLeft" },
   vigiaLando: { id: "vigiaLando" },
+  vigiaLandoLeft: { id: "vigiaLandoLeft" },
   hungryDeath: { id: "hungryDeath" },
   vandinhaFragment: { id: "vandinhaFragment" },
   deise: { id: "deise" },
