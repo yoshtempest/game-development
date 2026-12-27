@@ -22,6 +22,8 @@ export const SPAWN_X_OFFSET = 55;
 export const BEHIND_X_OFFSET = 45;
 /** Cooldown do botão da Killer Queen (o antigo cooldown do special). */
 export const KILLER_QUEEN_COOLDOWN_MS = TWENTY_THOUSAND_MS;
+/** Custo da Killer Queen em Energia espiritual. */
+export const KILLER_QUEEN_ENERGY_COST = 30;
 
 export const DEFAULT_OVERLAY: KillerQueenOverlay = {
   active: false,

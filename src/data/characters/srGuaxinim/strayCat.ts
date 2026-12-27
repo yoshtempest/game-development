@@ -1,6 +1,8 @@
 /** Stray Cat: bolhas que saem da barriga da Killer Queen. Px da arena. */
 export const StrayCatConstants = {
   COOLDOWN_MS: 16_000,
+  /** Custo em Energia espiritual. */
+  ENERGY_COST: 25,
   TICK_MS: 20,
   BUBBLES: 3,
   FIRST_BUBBLE_MS: 120,

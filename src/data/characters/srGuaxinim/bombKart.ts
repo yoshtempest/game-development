@@ -1,6 +1,8 @@
 /** Carrinho-bomba do SrGuaxinim (#722). Distâncias em px da arena. */
 export const BombKartConstants = {
   COOLDOWN_MS: 12_000,
+  /** Custo em Energia espiritual. */
+  ENERGY_COST: 20,
   TICK_MS: 20,
   SPEED_PX: 12,
   /** Distância à frente do SrGuaxinim em que o carrinho aparece. */

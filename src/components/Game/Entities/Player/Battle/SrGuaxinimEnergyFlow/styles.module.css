@@ -1,0 +1,89 @@
+.root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Quadros ao lado do corpo: a borda interna fica junto ao personagem e a
+   animação se expande para fora, na direção em que ele olha. */
+.frames {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+}
+
+.right .frames {
+  left: 62%;
+}
+
+.left .frames {
+  right: 62%;
+}
+
+.frame {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  animation: sideEnergyPulse 0.9s ease-in-out infinite alternate;
+}
+
+.right .frame {
+  left: 0;
+  transform-origin: left bottom;
+}
+
+.left .frame {
+  right: 0;
+  transform-origin: right bottom;
+}
+
+.extra {
+  position: absolute;
+  height: 30%;
+  width: auto;
+  max-width: none;
+  translate: -50% -50%;
+}
+
+.extraIn {
+  animation: extraIn 180ms ease-out both;
+}
+
+.extraOut {
+  animation: extraOut 280ms ease-in forwards;
+}
+
+@keyframes sideEnergyPulse {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.08;
+  }
+}
+
+@keyframes extraIn {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes extraOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.9;
+  }
+}

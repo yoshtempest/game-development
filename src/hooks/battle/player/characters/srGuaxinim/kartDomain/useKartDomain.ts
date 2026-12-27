@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import { useStableCallback } from "@/hooks/useStableCallback";
 import {
@@ -18,6 +19,8 @@ import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
 type Props = {
   player: Player;
   npc: { x: number };
+  /** Pool de Energia espiritual usado para pagar a habilidade. */
+  battleManaRef: RefObject<BattleManaApi | null>;
   isPausedRef: RefObject<boolean>;
   freezeActionsUntilRef: RefObject<number>;
   disabledRef: RefObject<boolean>;
@@ -49,6 +52,7 @@ type Props = {
 export function useKartDomain({
   player,
   npc,
+  battleManaRef,
   isPausedRef,
   freezeActionsUntilRef,
   disabledRef,
@@ -74,7 +78,10 @@ export function useKartDomain({
     disabledRef,
     isPausedRef,
     battleEndedRef,
-    extraCanUse: () => charges >= chargesMax && !runningRef.current,
+    extraCanUse: () =>
+      charges >= chargesMax &&
+      !runningRef.current &&
+      (battleManaRef.current?.playerMana ?? 0) >= C.ENERGY_COST,
   });
 
   function updateKarts(next: readonly DomainKart[]) {
@@ -127,6 +134,7 @@ export function useKartDomain({
 
   const press = useStableCallback(() => {
     if (!usableRef.current || runningRef.current) return;
+    if (!battleManaRef.current?.consumeMana(C.ENERGY_COST)) return;
     runningRef.current = true;
     ageRef.current = 0;
     setDelicia(0);

@@ -1,3 +1,4 @@
+import { KartDomainConstants } from "@/data/characters/srGuaxinim/kartDomain";
 import type { DomainExpansionDefinition } from "../domainExpansions";
 
 export const domainExpansions1 = {
@@ -32,8 +33,7 @@ export const domainExpansions1 = {
   },
   srGuaxinim: {
     name: "Abismo Carmesim",
-    description:
-      "A arena perde as cores e carrinhos-bomba surgem sem parar dos dois lados, correm até o inimigo principal, piscam e explodem em área.",
+    description: `A arena perde as cores e carrinhos-bomba surgem sem parar dos dois lados, correm até o inimigo principal, piscam e explodem em área. Custa ${KartDomainConstants.ENERGY_COST} de Energia espiritual.`,
     accent: "#ef4444",
     kind: "kartSwarm",
     hasBackgroundArt: true,

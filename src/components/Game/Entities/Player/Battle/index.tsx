@@ -219,6 +219,7 @@ export function PlayerBattle(props: PlayerBattleProps) {
           sprite={sprite}
           character={character}
           state={state}
+          direction={direction}
           activeStatuses={activeStatuses}
           babidiShieldSides={babidiShieldSides}
           onBabidiShieldEnd={onBabidiShieldEnd}

@@ -1,11 +1,14 @@
 import type { RefObject } from "react";
 
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
 import type { BombKartVisual } from "@/gameRules/battle/characters/srGuaxinim/kartDomain";
 
 export type Props = {
   player: Player;
   npc: { x: number; y: number };
   summons: readonly { x: number; y: number; hp: number }[];
+  /** Pool de Energia espiritual usado para pagar a habilidade. */
+  battleManaRef: RefObject<BattleManaApi | null>;
   isPausedRef: RefObject<boolean>;
   cooldownReduction: number;
   playSound: (sound: SoundId) => void;

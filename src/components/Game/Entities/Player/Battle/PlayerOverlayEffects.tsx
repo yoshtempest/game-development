@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { NameTag } from "@/components/Game/Entities/NameTag";
 import { HealAura } from "@/components/Game/HealAura";
 import { LevelUpParticles } from "@/components/Game/LevelUpParticles";
-import { getEnergyFrames } from "@/data/sprites/energyFrames";
+import { getEnergyFrames, getEnergyExtras, hasSideEnergyFrames } from "@/data/sprites/energyFrames";
 import { ALL_PREDICATES } from "@/gameRules/battle/playerStates";
 
 import { AtomicHalo } from "./AtomicHalo";
@@ -11,6 +11,7 @@ import { BabidiShield } from "./BabidiShield";
 import { ChargingKiEffect } from "./ChargingKiEffect";
 import { EnergyFlow } from "./EnergyFlow";
 import { HealEffect } from "./HealEffect";
+import { SrGuaxinimEnergyFlow } from "./SrGuaxinimEnergyFlow";
 import { StatusOverlay } from "./StatusOverlay";
 import { WeaponSwitchLightning } from "./WeaponSwitchLightning";
 import type { getPlayerDimensions } from "./utils/getPlayerDimensions";
@@ -22,6 +23,7 @@ type Props = {
   sprite: ReactNode;
   character: PlayerBattleProps["character"];
   state: PlayerBattleProps["state"];
+  direction: PlayerBattleProps["direction"];
   activeStatuses: NonNullable<PlayerBattleProps["activeStatuses"]>;
   babidiShieldSides: NonNullable<PlayerBattleProps["babidiShieldSides"]>;
   onBabidiShieldEnd: PlayerBattleProps["onBabidiShieldEnd"];
@@ -39,6 +41,7 @@ export function PlayerOverlayEffects({
   sprite,
   character,
   state,
+  direction,
   activeStatuses,
   babidiShieldSides,
   onBabidiShieldEnd,
@@ -49,6 +52,7 @@ export function PlayerOverlayEffects({
   weapon,
 }: Props) {
   const energyFrames = getEnergyFrames(character);
+  const energyExtras = getEnergyExtras(character);
 
   return (
     <>
@@ -61,9 +65,16 @@ export function PlayerOverlayEffects({
 
       {sprite}
 
-      {state === "charging" && energyFrames.length > 0 && (
-        <EnergyFlow frames={energyFrames} />
-      )}
+      {state === "charging" && energyFrames.length > 0 &&
+        (hasSideEnergyFrames(character) ? (
+          <SrGuaxinimEnergyFlow
+            frames={energyFrames}
+            extras={energyExtras}
+            direction={direction}
+          />
+        ) : (
+          <EnergyFlow frames={energyFrames} />
+        ))}
 
       {character === "natsuki" && ALL_PREDICATES.isHeal(state) && (
         <HealEffect strong={state === "heal2"} />

@@ -3,6 +3,8 @@ import { ONE_THOUSAND_MS, TWO_THOUSAND_MS } from "@/data/ms";
 /** Expansão de Domínio do SrGuaxinim. Distâncias em px da arena. */
 export const KartDomainConstants = {
   TICK_MS: 30,
+  /** Custo em Energia espiritual. */
+  ENERGY_COST: 50,
   /** Fundo piscando com o `expansion.webp`. Mesma duração de `.flash` no CSS. */
   BLINK_MS: ONE_THOUSAND_MS,
   /** Quando o `expansion.webp` sai de cena e o fundo fica em tons de cinza. */

@@ -92,6 +92,7 @@ export function useCombatAbilities({
     player,
     npc,
     summons,
+    battleManaRef,
     isPausedRef,
     cooldownReduction: battle.char.stats.cooldownReduction,
     playSound,
@@ -108,6 +109,7 @@ export function useCombatAbilities({
   const kartDomain = useKartDomain({
     player,
     npc,
+    battleManaRef,
     isPausedRef,
     freezeActionsUntilRef,
     disabledRef: cloneDisabledRef,

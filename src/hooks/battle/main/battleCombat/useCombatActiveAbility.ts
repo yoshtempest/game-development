@@ -3,7 +3,10 @@ import { useSpecialIntro } from "@/hooks/battle/modals/specialIntro/useSpecialIn
 import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/useBattleCombatActions";
 import { gainAbilityCharge } from "@/gameRules/battle/special";
 import { applyCooldownReduction } from "@/gameRules/battle/cooldownReduction";
-import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
+import {
+  KILLER_QUEEN_COOLDOWN_MS,
+  KILLER_QUEEN_ENERGY_COST,
+} from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS } from "@/data/characters/laricell/laricell";
 import {
   ABILITY_COOLDOWN_TICK_MS,
@@ -38,7 +41,7 @@ export function useCombatActiveAbility({
     player,
     battle,
   } = core;
-  const { isPausedRef } = props;
+  const { isPausedRef, battleManaRef } = props;
 
   // ── Habilidades ativas do SrGuaxinim e da Laricell ──────────────────────────
   // Cada uma tem o próprio botão e cooldown e reaproveita o pipeline genérico
@@ -76,6 +79,13 @@ export function useCombatActiveAbility({
           : null;
     if (!activate) return;
 
+    // A Killer Queen paga a Energia espiritual do SrGuaxinim; a Explosão de
+    // Stacks da Laricell continua sem custo de mana.
+    const energyCost =
+      player.character === "srGuaxinim" ? KILLER_QUEEN_ENERGY_COST : 0;
+    const mana = battleManaRef.current;
+    if (energyCost > 0 && (!mana || mana.playerMana < energyCost)) return;
+
     // `startSpecialIntro` devolve false só quando já existe um intro em
     // andamento (nesse caso o onActivate nunca roda): o cooldown não arma,
     // senão a habilidade sumiria junto com o cooldown pago.
@@ -85,6 +95,7 @@ export function useCombatActiveAbility({
       player.character === "srGuaxinim" ? "bitesTheDust" : undefined;
     const started = startSpecialIntro(player.character, activate, introAbility);
     if (!started) return;
+    if (energyCost > 0) battleManaRef.current?.consumeMana(energyCost);
     const cooldownMs = applyCooldownReduction(
       player.character === "srGuaxinim"
         ? KILLER_QUEEN_COOLDOWN_MS
@@ -96,6 +107,7 @@ export function useCombatActiveAbility({
     // Habilidade ativa usada: a barra da Expansão de Domínio rende +5.
     battle.setDelicia((d) => gainAbilityCharge(d, battle.hitsToSpecial));
   }, [
+    battleManaRef,
     freezeActionsUntilRef,
     isGrabbedRef,
     grabFlippedRef,

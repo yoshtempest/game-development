@@ -1,5 +1,8 @@
 import type { ActiveAbility } from "@/utils/types/player/abilities";
-import { KILLER_QUEEN_COOLDOWN_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
+import {
+  KILLER_QUEEN_COOLDOWN_MS,
+  KILLER_QUEEN_ENERGY_COST,
+} from "@/data/characters/srGuaxinim/srGuaxinim";
 import { STACK_EXPLOSION_COOLDOWN_MS, LaricellBiteConstants, LaricellIceWallConstants, LaricellSmokeConstants, LaricellVampireConstants } from "@/data/characters/laricell/laricell";
 
 import { createActiveAbility } from "../base";
@@ -14,7 +17,8 @@ export function killerQueenAbility(): ActiveAbility {
   return createActiveAbility({
     id: "killerQueen",
     name: "Killer Queen",
-    description: `Invoca a Killer Queen, que marca cada inimigo e projétil destrutível com uma bomba e detona todos em área — o tempo não para e você pode se mover enquanto ela trabalha. Cooldown de ${KILLER_QUEEN_COOLDOWN_MS / 1000}s.`,
+    description: `Invoca a Killer Queen, que marca cada inimigo e projétil destrutível com uma bomba e detona todos em área — o tempo não para e você pode se mover enquanto ela trabalha. Custa ${KILLER_QUEEN_ENERGY_COST} de Energia espiritual. Cooldown de ${KILLER_QUEEN_COOLDOWN_MS / 1000}s.`,
+    cost: KILLER_QUEEN_ENERGY_COST,
     cooldownMs: KILLER_QUEEN_COOLDOWN_MS,
   });
 }

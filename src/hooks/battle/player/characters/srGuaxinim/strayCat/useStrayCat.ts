@@ -24,6 +24,7 @@ export function useStrayCat({
   player,
   npc,
   summons,
+  battleManaRef,
   isPausedRef,
   cooldownReduction,
   playSound,
@@ -48,7 +49,9 @@ export function useStrayCat({
     disabledRef,
     isPausedRef,
     battleEndedRef,
-    extraCanUse: () => !isKillerQueenBusy,
+    extraCanUse: () =>
+      !isKillerQueenBusy &&
+      (battleManaRef.current?.playerMana ?? 0) >= StrayCatConstants.ENERGY_COST,
   });
 
   const areaHitRef = useLatestRef(areaHit);
@@ -66,12 +69,18 @@ export function useStrayCat({
 
   const press = useCallback(() => {
     if (!usableRef.current || castRef.current || !isReady()) return;
+    if (
+      !battleManaRef.current?.consumeMana(StrayCatConstants.ENERGY_COST)
+    ) {
+      return;
+    }
     update({ ageMs: 0, bubbles: [] });
     playSoundRef.current("blink");
     onUsed();
     arm(StrayCatConstants.COOLDOWN_MS);
   }, [
     arm,
+    battleManaRef,
     isReady,
     onUsed,
     playSoundRef,

@@ -72,7 +72,8 @@ export function hasManaBar(character: CharacterId): boolean {
 /**
  * Nome do recurso que as habilidades do personagem consomem. O marshadow não
  * tem mana: paga com o reiryoku da barra de fluxo (`useEnergy`), e o menu de
- * habilidades precisa chamar o custo pelo nome certo.
+ * habilidades precisa chamar o custo pelo nome certo. O SrGuaxinim usa o mesmo
+ * pool de mana, mas o chama de Energia espiritual.
  */
 export function getEnergyName(character: CharacterId): string {
   if (character === "marshadow") return "Reiryoku";
@@ -80,5 +81,6 @@ export function getEnergyName(character: CharacterId): string {
   if (character === "ematron") return "Ki";
   if (character === "babidi") return "Energia Dimensional";
   if (character === "samurion") return "Stamina";
+  if (character === "srGuaxinim") return "Energia espiritual";
   return "Mana";
 }

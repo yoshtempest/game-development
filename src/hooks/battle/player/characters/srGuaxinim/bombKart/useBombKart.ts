@@ -21,6 +21,7 @@ export function useBombKart({
   player,
   npc,
   summons,
+  battleManaRef,
   isPausedRef,
   cooldownReduction,
   playSound,
@@ -44,10 +45,17 @@ export function useBombKart({
     disabledRef,
     isPausedRef,
     battleEndedRef,
+    extraCanUse: () =>
+      (battleManaRef.current?.playerMana ?? 0) >= BombKartConstants.ENERGY_COST,
   });
 
   const press = useCallback(() => {
     if (!usableRef.current || !isReady() || kartRef.current) return;
+    if (
+      !battleManaRef.current?.consumeMana(BombKartConstants.ENERGY_COST)
+    ) {
+      return;
+    }
     const facing = player.battleDirection === "left" ? "left" : "right";
     const dir = facing === "left" ? -1 : 1;
     const spawned: BombKartVisual = {
@@ -62,6 +70,7 @@ export function useBombKart({
     arm(BombKartConstants.COOLDOWN_MS);
   }, [
     arm,
+    battleManaRef,
     isReady,
     onUsed,
     player.battleDirection,

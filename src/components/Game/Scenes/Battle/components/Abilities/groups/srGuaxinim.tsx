@@ -1,6 +1,7 @@
 import { BombKartButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/BombKart";
 import { KillerQueenButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/KillerQueen";
 import { StrayCatButton } from "@/components/Game/Battle/Buttons/SrGuaxinim/StrayCat";
+import { KILLER_QUEEN_ENERGY_COST } from "@/data/characters/srGuaxinim/srGuaxinim";
 import type { AbilityGroupProps } from "./types";
 
 /** Botões da Killer Queen, do carrinho-bomba e da Stray Cat do Sr. Guaxinim. */
@@ -9,6 +10,7 @@ export function SrGuaxinimGroup({
   abilitySlotsRef,
   controlsDisabled,
   isLocked,
+  battleMana,
 }: AbilityGroupProps) {
   const {
     player,
@@ -24,10 +26,18 @@ export function SrGuaxinimGroup({
   const bombKartUnlocked = !isLocked("bombKart");
   const strayCatUnlocked = !isLocked("strayCat");
 
+  // A Killer Queen não passa por `useSkillGuard`, então o bloqueio por falta de
+  // Energia espiritual precisa vir daqui para o botão ficar desabilitado e o
+  // atalho/toque mostrar o motivo em vez de falhar em silêncio.
+  const killerQueenDisabled =
+    controlsDisabled ||
+    (battleMana != null &&
+      battleMana.playerMana < KILLER_QUEEN_ENERGY_COST);
+
   if (killerQueenUnlocked) {
     abilitySlotsRef.current.push({
       click: activeAbilityPress,
-      disabled: controlsDisabled || !activeAbilityUsable,
+      disabled: killerQueenDisabled || !activeAbilityUsable,
       hold: false,
       abilityId: "killerQueen",
       remaining: activeAbilityRemaining,
@@ -58,7 +68,7 @@ export function SrGuaxinimGroup({
         <KillerQueenButton
           ready={activeAbilityUsable}
           remaining={activeAbilityRemaining}
-          disabled={controlsDisabled}
+          disabled={killerQueenDisabled}
           onClick={activeAbilityPress}
         />
       )}

@@ -1,7 +1,11 @@
 import { playerPath } from "@/utils/paths";
+import { ONE_THOUSAND_MS } from "@/data/ms";
 
 /** Tempo de cada quadro da energia em volta do personagem. */
 export const ENERGY_FRAME_MS = 180;
+
+/** Intervalo em que um extra (onomatopeia) aparece ao redor de quem carrega. */
+export const ENERGY_EXTRA_INTERVAL_MS = ONE_THOUSAND_MS;
 
 /**
  * Quadros de `inFight/energy/` por personagem (#739), na ordem da animação.
@@ -25,6 +29,17 @@ const ENERGY_POSES: Partial<Record<CharacterId, string>> = {
   srGuaxinim: "habilities/chargeEnergy/charge",
 };
 
+/**
+ * Layout próprio da carga: `side` põe os quadros ao lado do personagem, na
+ * direção em que ele olha, em vez de envolvê-lo; `extras` são onomatopeias de
+ * `inFight/energy/extras/` que aparecem uma por vez ao redor dele.
+ */
+const ENERGY_LAYOUTS: Partial<
+  Record<CharacterId, { side: boolean; extras: readonly string[] }>
+> = {
+  srGuaxinim: { side: true, extras: ["one", "two", "three", "four"] },
+};
+
 /** Sprite do personagem carregando; `null` segue a pose padrão do estado. */
 export function getEnergyPose(character: CharacterId): string | null {
   const pose = ENERGY_POSES[character];
@@ -40,5 +55,17 @@ export function hasEnergyFrames(character: CharacterId): boolean {
 export function getEnergyFrames(character: CharacterId): string[] {
   return (ENERGY_FRAMES[character] ?? []).map((frame) =>
     playerPath(`/${character}/inFight/energy/${frame}.webp`),
+  );
+}
+
+/** Os quadros ficam ao lado (na direção) em vez de envolvendo o personagem. */
+export function hasSideEnergyFrames(character: CharacterId): boolean {
+  return ENERGY_LAYOUTS[character]?.side === true;
+}
+
+/** Caminhos das onomatopeias que aparecem ao redor durante a carga. */
+export function getEnergyExtras(character: CharacterId): string[] {
+  return (ENERGY_LAYOUTS[character]?.extras ?? []).map((extra) =>
+    playerPath(`/${character}/inFight/energy/extras/${extra}.webp`),
   );
 }
