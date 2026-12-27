@@ -57,8 +57,6 @@
 - [ ] `/assets/player/babidi/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/babidi/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/babidi/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
-- [ ] `/assets/player/babidi/inFight/energy/one.webp` — quadro 1 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
-- [ ] `/assets/player/babidi/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
 - [ ] `/assets/player/babidi/inFight/withGun/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — modo pistola (`withGun`)
 - [ ] `/assets/player/babidi/inFight/withGun/movement/preRun.webp` — início da corrida em batalha; hoje cai em `run.webp` — modo pistola (`withGun`)
 - [ ] `/assets/player/babidi/inFight/withGun/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — modo pistola (`withGun`)
