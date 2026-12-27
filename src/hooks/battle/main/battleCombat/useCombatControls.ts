@@ -4,6 +4,7 @@ import { useBattleControls } from "@/hooks/battle/controls/useControls";
 import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/useBattleCombatActions";
 import { useSrGuaxinimBattle } from "@/hooks/battle/player/characters/srGuaxinim/battle/useSrGuaxinimBattle";
 import { BabidiDomainConstants } from "@/data/characters/babidi";
+import { SR_GUAXINIM_CHARGE_HOLD_MS } from "@/data/characters/srGuaxinim/srGuaxinim";
 import { isCounterReady } from "@/gameRules/battle/counterWindow";
 import { isWalkingOnGround } from "@/gameRules/battle/playerStates/isWalkingOnGround";
 import type { BattleCombatProps } from "@/hooks/battle/main/battleCore/types";
@@ -51,6 +52,7 @@ export function useCombatControls({
     setPlayer,
   } = core;
   const { PLAYER_SIZE } = props;
+  const isSrGuaxinim = player.character === "srGuaxinim";
 
   // Ataque do Machine Gama: rajada que sai da cabeça dele, sem portal (#705).
   const machineGamaAttackReadyAtRef = useRef(0);
@@ -138,12 +140,19 @@ export function useCombatControls({
     onChargePress: canCharge
       ? () => {
           if (freezeActionsUntilRef.current > Date.now()) return;
-          charge.startCharge();
+          // O SrGuaxinim segurava a pose de ataque (ORA) antes da carga: ao
+          // começar a carregar, solta essa pose para o estado `charging` valer.
+          const started = charge.startCharge();
+          if (started && player.character === "srGuaxinim") oraRelease();
         }
       : undefined,
     onChargeRelease: canCharge ? () => charge.cancelCharge() : undefined,
     onChargeCancel: canCharge ? () => charge.cancelCharge() : undefined,
     onComboRelease: oraRelease,
+    chargeAfterAttack: isSrGuaxinim,
+    chargeHoldMs: isSrGuaxinim
+      ? SR_GUAXINIM_CHARGE_HOLD_MS
+      : undefined,
   });
 
   return {};

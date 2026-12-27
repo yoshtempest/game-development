@@ -33,6 +33,8 @@ export function useBattleControls({
   onChargeRelease,
   onChargeCancel,
   onComboRelease,
+  chargeAfterAttack = false,
+  chargeHoldMs,
 }: Props) {
   const { pushControls } = useGameControls();
 
@@ -56,9 +58,9 @@ export function useBattleControls({
     if (disabled) return;
 
     const hasCharge = hasChargeRef.current;
-    const holdMs = isTouchDevice()
-      ? TOUCH_HOLD_DISCRIMINATOR
-      : HOLD_DISCRIMINATOR;
+    const holdMs =
+      chargeHoldMs ??
+      (isTouchDevice() ? TOUCH_HOLD_DISCRIMINATOR : HOLD_DISCRIMINATOR);
     let holdTimer: ReturnType<typeof setTimeout> | null = null;
     let isHoldingCharge = false;
 
@@ -70,6 +72,12 @@ export function useBattleControls({
           isLateCounterRef.current();
         if (hasCharge && !isComboState) {
           if (holdTimer || isHoldingCharge) return;
+          // SrGuaxinim: o ataque sai já no press; segurar por mais de
+          // `chargeHoldMs` troca o ORA pela carga de energia.
+          if (chargeAfterAttack) {
+            attackRef.current();
+            playerHitRef.current();
+          }
           holdTimer = setTimeout(() => {
             chargePressRef.current();
             holdTimer = null;
@@ -86,12 +94,17 @@ export function useBattleControls({
             if (holdTimer) {
               clearTimeout(holdTimer);
               holdTimer = null;
-              attackRef.current();
-              playerHitRef.current();
+              if (chargeAfterAttack) {
+                comboReleaseRef.current();
+              } else {
+                attackRef.current();
+                playerHitRef.current();
+              }
               return;
             }
             isHoldingCharge = false;
             chargeReleaseRef.current();
+            if (chargeAfterAttack) comboReleaseRef.current();
           }
         : () => {
             comboReleaseRef.current();
@@ -137,6 +150,8 @@ export function useBattleControls({
       remove();
     };
   }, [
+    chargeAfterAttack,
+    chargeHoldMs,
     disabled,
     hasChargeRef,
     playerStateRef,

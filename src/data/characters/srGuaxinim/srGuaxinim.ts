@@ -11,6 +11,8 @@ import type { KillerQueenOverlay } from "@/utils/types/character/srGuaxinim";
 export const PUNCH_LIFETIME_MS = FIVE_HUNDRED_MS;
 export const PUNCH_SPAWN_INTERVAL_MS = THIRTY_MS;
 export const PUNCH_FINALIZE_MS = THREE_HUNDRED_MS;
+/** Tempo segurando o ataque até o SrGuaxinim sair do ORA e começar a carregar energia. */
+export const SR_GUAXINIM_CHARGE_HOLD_MS = FIVE_HUNDRED_MS;
 export const PUNCH_MOVE_TICK_MS = SIXTEEN_MS;
 export const PUNCH_MOVE_FACTOR = 0.22;
 export const PUNCH_TARGET_JITTER = 60;

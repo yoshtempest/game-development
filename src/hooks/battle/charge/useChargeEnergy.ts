@@ -40,17 +40,18 @@ export function useChargeEnergy({
 
   const isHoldingRef = useRef(false);
 
-  function startCharge() {
-    if (isEnding.current) return;
-    if (!playerCooldown.current) return;
-    if (isHoldingRef.current) return;
-    if (isPlayerFrozen(player) || isPlayerParalyzed(player)) return;
+  function startCharge(): boolean {
+    if (isEnding.current) return false;
+    if (!playerCooldown.current) return false;
+    if (isHoldingRef.current) return false;
+    if (isPlayerFrozen(player) || isPlayerParalyzed(player)) return false;
 
     isHoldingRef.current = true;
     particlesHook.start();
     playSound(chargeSound, true);
     logPlay(chargeSound, true);
     setPlayerState("charging");
+    return true;
   }
 
   function cancelCharge() {

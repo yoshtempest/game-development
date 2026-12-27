@@ -549,10 +549,10 @@ export function useBattleCombat(props: BattleCombatProps) {
   // O gatilho de O Abençoado (definido lá em cima) cancela a intro pendente.
   cancelSpecialIntroRef.current = cancelSpecialIntro;
 
-  // Carregar energia vale para todos desde o nível 1 (#737). O SrGuaxinim fica
-  // de fora porque segurar o ataque dele já é o ORA ORA.
-  const canCharge =
-    player.character !== "srGuaxinim" && !player.machineGamaControl;
+  // Carregar energia vale para todos desde o nível 1 (#737). O SrGuaxinim
+  // também entra: o press já dispara o ORA e, se o botão continuar segurado
+  // por mais de 500ms, ele solta a pose de ataque e passa a carregar.
+  const canCharge = !player.machineGamaControl;
 
   const battleLocked =
     isPausedRef.current ||
