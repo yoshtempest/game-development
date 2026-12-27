@@ -9,7 +9,7 @@ import {
   getDomainExpansionForm,
 } from "@/data/characters/domainExpansions";
 import { getSamuelDomainArt } from "@/utils/paths/characters/samurion/samuelDomainArt";
-import { playerAbilityBackgroundPath } from "@/utils/paths";
+import { playerAbilityBackgroundPath, playerAbilityPath } from "@/utils/paths";
 import { Fragment, useRef } from "react";
 import { useAbilityShortcuts } from "@/hooks/battle/useAbilityShortcuts";
 import { useAbilityFeedback } from "@/hooks/battle/useAbilityFeedback";
@@ -92,10 +92,14 @@ export function BattleAbilities({
     player.character,
     getDomainExpansionForm(vastolordActive, scene.samuelWeapon),
   );
+  // O botão do SrGuaxinim usa a mesma arte que o preenchimento do domínio
+  // (`expansion.webp`); ele não tem o `background.webp` de intro dos demais.
   const domainBackground =
     getSamuelDomainArt(domainConfig.kind) ??
     (domainConfig.hasBackgroundArt
-      ? playerAbilityBackgroundPath(player.character, "domainExpansion")
+      ? player.character === "srGuaxinim"
+        ? playerAbilityPath(player.character, "domainExpansion", "expansion.webp")
+        : playerAbilityBackgroundPath(player.character, "domainExpansion")
       : undefined);
 
   const notifyUnavailable = useAbilityFeedback();
