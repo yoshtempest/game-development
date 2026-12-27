@@ -1,4 +1,5 @@
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import { playerPathSrGuaxinimHabilities } from "@/utils/paths";
 
 type Props = {
   ready: boolean;
@@ -21,6 +22,9 @@ export function StrayCatButton({
       abilityId="strayCat"
       label="STRAY CAT"
       accent={STRAY_CAT_ACCENT}
+      background={playerPathSrGuaxinimHabilities(
+        "strayCat/strayCat.webp",
+      )}
       ready={ready}
       remaining={remaining}
       disabled={disabled}

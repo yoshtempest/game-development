@@ -1,9 +1,16 @@
 import type { BattleEntityPositioning } from "@/components/Game/Battle/Entities/types";
 import { StrayCatConstants } from "@/data/characters/srGuaxinim/strayCat";
 import type { StrayCatCast } from "@/gameRules/battle/characters/srGuaxinim/strayCat";
-import { npcPathProjectile } from "@/utils/paths";
+import {
+  npcPathProjectile,
+  playerPathSrGuaxinimHabilities,
+} from "@/utils/paths";
 
 import styles from "./styles.module.css";
+
+const STRAY_CAT_BUBBLE_SRC = playerPathSrGuaxinimHabilities(
+  "strayCat/strayCat.webp",
+);
 
 type Props = BattleEntityPositioning & {
   cast: StrayCatCast;
@@ -17,7 +24,15 @@ export function StrayCat({ cast, battleScaleX, battleScaleY }: Props) {
       top: bubble.y * battleScaleY,
     };
     if (bubble.phase === "floating") {
-      return <div key={bubble.id} className={styles.bubble} style={position} />;
+      return (
+        <img
+          key={bubble.id}
+          className={styles.bubble}
+          src={STRAY_CAT_BUBBLE_SRC}
+          alt=""
+          style={position}
+        />
+      );
     }
     return (
       <img

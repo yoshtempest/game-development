@@ -34,8 +34,6 @@
 - [ ] `/assets/player/srGuaxinim/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/srGuaxinim/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/srGuaxinim/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
-- [ ] `/assets/player/srGuaxinim/inFight/energy/one.webp` — quadro 1 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
-- [ ] `/assets/player/srGuaxinim/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
 - [ ] `/assets/player/srGuaxinim/inFight/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — batalha
 - [ ] `/assets/player/srGuaxinim/inFight/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — batalha
 - [ ] `/assets/player/srGuaxinim/inFight/jump/preJump.webp` — preparo do pulo em batalha; hoje cai em `jump.webp` — batalha

@@ -9,14 +9,7 @@
 .bubble {
   width: 58px;
   height: 58px;
-  border-radius: 50%;
-  border: 2px solid #ffffffb0;
-  background:
-    radial-gradient(circle at 32% 28%, #ffffffe6 0 7%, #0000 9%),
-    radial-gradient(circle at 50% 50%, #0000 45%, #ff9ee066 75%, #8fe9ffaa);
-  box-shadow:
-    0 0 16px #ff9ee0aa,
-    inset 0 0 14px #ffffff80;
+  object-fit: contain;
   animation: bubbleWobble 700ms ease-in-out infinite alternate;
 }
 
