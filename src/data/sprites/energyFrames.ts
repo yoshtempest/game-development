@@ -19,6 +19,7 @@ const ENERGY_FRAMES: Partial<Record<CharacterId, readonly string[]>> = {
   marshadow: ["one", "two"],
   camyKaze: ["one", "two"],
   srGuaxinim: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+  babidi: ["one", "two"],
 };
 
 /** Pose de quem tem uma arte própria para carregar energia, em `inFight/`. */
@@ -27,6 +28,7 @@ const ENERGY_POSES: Partial<Record<CharacterId, string>> = {
   natsuki: "habilities/Setup/one",
   camyKaze: "attacks/attack",
   srGuaxinim: "habilities/chargeEnergy/charge",
+  babidi: "withMissile/attacks/attack"
 };
 
 /**
