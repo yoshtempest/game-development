@@ -12,12 +12,17 @@ export const ENERGY_FRAME_MS = 180;
 const ENERGY_FRAMES: Partial<Record<CharacterId, readonly string[]>> = {
   yra: ["one", "two"],
   natsuki: ["one"],
+  marshadow: ["one", "two"],
+  camyKaze: ["one", "two"],
+  srGuaxinim: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
 };
 
 /** Pose de quem tem uma arte própria para carregar energia, em `inFight/`. */
 const ENERGY_POSES: Partial<Record<CharacterId, string>> = {
   yra: "habilities/stamps/canalizating",
-  natsuki: "habilities/Setup/one"
+  natsuki: "habilities/Setup/one",
+  camyKaze: "attacks/attack",
+  srGuaxinim: "habilities/chargeEnergy/charge",
 };
 
 /** Sprite do personagem carregando; `null` segue a pose padrão do estado. */

@@ -25,26 +25,17 @@ Para cada magia são duas imagens, com fundo transparente e desenhadas **viradas
 
 | Elemento | Magia | `<id>` | Proporção da arte de arena |
 | --- | --- | --- | --- |
-| Nenhum | Míssil Arcano | `arcaneMissile` | 1:1 |
-| Pyrus | Bola de Fogo | `fireball` | 1:1 |
-| Pyrus | Ruptura de Fogo | `fireRupture` | 2:1 (brota do chão) |
-| Pyrus | Flecha de Fogo | `fireArrow` | 1:1 |
-| Pyrus | Espinhos de Fogo | `fireSpikes` | 2:1 (brota do chão) |
 | Aquos | Bolha de Água | `waterBubble` | 1:1 |
 | Aquos | Tsunami | `mageTsunami` | 1:1 |
 | Aquos | Jato d'Água | `waterJet` | 1:1 |
 | Raikou | Eletrizar | `electrify` | 1:1 (clarão em volta do mago) |
 | Raikou | Disparos Elétricos | `electricShots` | 1:1 |
-| Raikou | Trovão | `thunder` | 1:3 (raio do teto ao chão) |
 | Darkus | Prisão Sombria | `darkHands` | 5:6 (envolve o inimigo) |
-| Darkus | Shadow Ball | `shadowBall` | 1:1 |
 | Darkus | Necromancia | `necromancy` | 1:1 (clarão em volta do mago) |
 | Darkus | Capturar Alma | `captureSoul` | 1:1 (clarão em volta do mago) |
 | Subterra | Arremesso de Pedras | `rockThrow` | 1:1 |
-| Subterra | Esfera de Pedra | `stonePrison` | 5:6 (envolve o inimigo) |
 | Subterra | Espinhos de Pedra | `stoneSpikes` | 2:1 (brota do chão) |
 | Subterra | Armadura de Pedra | `stoneArmor` | 1:1 (clarão em volta do mago) |
-| Subterra | Muralha | `stoneWall` | 1:3 |
 | Ventus | Passos Rápidos | `swiftSteps` | 1:1 (clarão em volta do mago) |
 | Ventus | Empurrão | `gust` | 1:1 (clarão em volta do mago) |
 | Ventus | Tornado | `mageTornado` | 1:1 |

@@ -38,8 +38,6 @@
 - [ ] `/assets/player/marshadow/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/marshadow/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/marshadow/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
-- [ ] `/assets/player/marshadow/inFight/energy/one.webp` — quadro 1 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
-- [ ] `/assets/player/marshadow/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
 - [ ] `/assets/player/marshadow/inFight/default/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — forma padrão (`default`)
 - [ ] `/assets/player/marshadow/inFight/default/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — forma padrão (`default`)
 - [ ] `/assets/player/marshadow/inFight/default/jump/preJump.webp` — preparo do pulo em batalha; hoje cai em `jump.webp` — forma padrão (`default`)
