@@ -20,6 +20,7 @@ const ENERGY_FRAMES: Partial<Record<CharacterId, readonly string[]>> = {
   camyKaze: ["one", "two"],
   srGuaxinim: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
   babidi: ["one", "two"],
+  laricell: ["one", "two"],
 };
 
 /** Pose de quem tem uma arte própria para carregar energia, em `inFight/`. */
