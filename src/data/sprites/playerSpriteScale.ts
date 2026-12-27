@@ -15,6 +15,7 @@ export const PLAYER_SPRITE_SCALE: Record<string, number> = {
   "player/marshadow/movement/up": 1.1,
   "player/marshadow/inFight/default/idle/idle3": 1.3,
   "player/natsuki/expressions/defeat": 0.5,
+  "player/natsuki/movement/sitting": 0.8,
   "player/ematron/movement/movingDown": 0.9,
   "player/ematron/movement/movingUp": 0.9,
 };
