@@ -27,7 +27,7 @@
   width: var(--size-32);
   position: absolute;
   bottom: 0;
-  margin-bottom: var(--size-51);
+  margin-bottom: -1vw;
   left: 0;
   margin-left: -1vw;
 }
