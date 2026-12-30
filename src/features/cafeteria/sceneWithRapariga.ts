@@ -18,6 +18,14 @@ export function buildSceneWithRapariga(
     ...scene,
     npcs: [
       ...(scene.npcs ?? []),
+      ...encounter.adoptionCats.map((cat) => ({
+        id: cat.id,
+        src: cat.src,
+        gridX: cat.gridX,
+        gridY: cat.gridY,
+        flipX: cat.flipX,
+        size: 1.2,
+      })),
       {
         id: "rapariga-encounter",
         src: encounter.raparigaSprite,

@@ -19,6 +19,7 @@ type StartDialogueParams = {
   ) => { id: string } | null | undefined;
   addDrop: (character: CharacterId, id: "pet_rapariga") => void;
   leaveRapariga: () => void;
+  onAdoptionStart?: () => void;
 };
 
 /**
@@ -59,6 +60,7 @@ export function startRaparigaEncounterDialogue({
   getEquippedInfo,
   addDrop,
   leaveRapariga,
+  onAdoptionStart,
 }: StartDialogueParams): void {
   clearStateTimer();
   setRaparigaState("talking");
@@ -83,6 +85,7 @@ export function startRaparigaEncounterDialogue({
       leaveRapariga();
       return;
     }
+    onAdoptionStart?.();
     dialogueSystem.start(raparigaAdoptionCutscene, () => {
       addDrop(character, "pet_rapariga");
       leaveRapariga();

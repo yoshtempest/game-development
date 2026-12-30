@@ -1,5 +1,42 @@
-import type { RouteStep } from "./types";
+import type { AdoptionCat, RouteStep } from "./types";
 import { npcPath } from "@/utils/paths";
+
+export const ADOPTION_CAT_STEPS = 4;
+
+const ADOPTION_CAT_CONFIGS = [
+  { id: "schrodinger", startDx: -4, startDy: -2, endDx: -1.6, endDy: -0.9 },
+  { id: "boots", startDx: 4, startDy: -2, endDx: 1.6, endDy: -0.9 },
+  { id: "garfield", startDx: -4, startDy: 2, endDx: -1.6, endDy: 1 },
+  { id: "tom", startDx: 4, startDy: 2, endDx: 1.6, endDy: 1 },
+  { id: "meowth", startDx: 0, startDy: 3.5, endDx: 0, endDy: 1.5 },
+] as const;
+
+function clampGrid(val: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, val));
+}
+
+/** Posição dos gatos na etapa `step` (0..ADOPTION_CAT_STEPS) da animação de adoção. */
+export function buildAdoptionCatsAtStep(
+  center: Point,
+  step: number,
+): AdoptionCat[] {
+  const t = Math.max(0, Math.min(1, step / ADOPTION_CAT_STEPS));
+  return ADOPTION_CAT_CONFIGS.map((cat) => {
+    const startX = clampGrid(center.x + cat.startDx, 0.5, 16);
+    const startY = clampGrid(center.y + cat.startDy, 1.5, 11.5);
+    const endX = clampGrid(center.x + cat.endDx, 1, 15.5);
+    const endY = clampGrid(center.y + cat.endDy, 2, 11);
+    const gridX = startX + (endX - startX) * t;
+    const gridY = startY + (endY - startY) * t;
+    return {
+      id: `rapariga-cat-${cat.id}`,
+      src: npcPath(`/rapariga/cats/${cat.id}.webp`),
+      gridX,
+      gridY,
+      flipX: endX < startX,
+    };
+  });
+}
 
 export const FOOD_PLATE_SPOIL_MS = 60_000; // 1 minuto
 export const RAPARIGA_CHECK_INTERVAL_MS = 2_000; // 5 segundos

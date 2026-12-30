@@ -1,4 +1,5 @@
 import type {
+  AdoptionCat,
   RouteStep,
   FoodPlateEncounterReturn,
   RaparigaState,
@@ -17,10 +18,12 @@ import { npcPath } from "@/utils/paths";
 import type { DialogueSystem } from "@/utils/types/sceneHooks";
 
 import {
+  ADOPTION_CAT_STEPS,
   FOOD_PLATE_SPOIL_MS,
   RAPARIGA_CHECK_INTERVAL_MS,
   RAPARIGA_EAT_DURATION_MS,
   STEP_MS,
+  buildAdoptionCatsAtStep,
   buildRaparigaRoute,
   buildLeaveRoute,
   getRaparigaWalkSprite,
@@ -50,6 +53,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   const [raparigaSprite, setRaparigaSprite] = useState("");
   const [raparigaFacing, setRaparigaFacing] = useState<"left" | "right" | "up" | "down">("down");
   const [raparigaFlipX, setRaparigaFlipX] = useState(false);
+  const [adoptionCats, setAdoptionCats] = useState<AdoptionCat[]>([]);
   const [showChoiceBox, setShowChoiceBox] = useState(false);
   const [cameraTarget, setCameraTarget] = useState<{ x: number; y: number } | null>(null);
   const [blockMovement, setBlockMovement] = useState(false);
@@ -64,6 +68,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
   const checkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const catsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const plateLocationRef = useRef<{ locationId: string; x: number; y: number } | null>(null);
   const isProcessingRef = useRef(false);
@@ -76,10 +81,30 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
 
   const walkRouteRef = useRef<() => void>(() => {});
 
+  const startAdoptionCatsAnimation = useCallback(() => {
+    if (catsTimerRef.current) clearTimeout(catsTimerRef.current);
+    const center = {
+      x: raparigaPosRef.current.gridX,
+      y: raparigaPosRef.current.gridY,
+    };
+    let step = 0;
+    const tick = () => {
+      setAdoptionCats(buildAdoptionCatsAtStep(center, step));
+      if (step < ADOPTION_CAT_STEPS) {
+        step += 1;
+        catsTimerRef.current = setTimeout(tick, STEP_MS);
+      } else {
+        catsTimerRef.current = null;
+      }
+    };
+    tick();
+  }, []);
+
   const walkLeaveRoute = useCallback(() => {
     if (stepIndexRef.current >= routeRef.current.length) {
       // Saiu da tela
       setRaparigaState("idle");
+      setAdoptionCats([]);
       isProcessingRef.current = false;
       return;
     }
@@ -90,6 +115,13 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     setRaparigaPos({ gridX: step.gridX, gridY: step.gridY });
     setRaparigaSprite(npcPath("/rapariga/follow/movingRight.webp"));
     setRaparigaFacing("left");
+    setAdoptionCats((prev) =>
+      prev.map((cat) => ({
+        ...cat,
+        gridX: cat.gridX - 1,
+        flipX: true,
+      })),
+    );
 
     stepIndexRef.current++;
     moveTimerRef.current = setTimeout(walkLeaveRoute, step.ms);
@@ -253,9 +285,16 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
         getEquippedInfo,
         addDrop,
         leaveRapariga: () => leaveRaparigaRef.current(),
+        onAdoptionStart: startAdoptionCatsAnimation,
       });
     },
-    [addDrop, isOwned, getEquippedInfo, player.character],
+    [
+      addDrop,
+      isOwned,
+      getEquippedInfo,
+      player.character,
+      startAdoptionCatsAnimation,
+    ],
   );
 
   const handleChoice = useCallback(
@@ -297,11 +336,13 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     const checkTimer = checkTimerRef.current;
     const stateTimer = stateTimerRef.current;
     const moveTimer = moveTimerRef.current;
+    const catsTimer = catsTimerRef.current;
 
     return () => {
       if (checkTimer) clearInterval(checkTimer);
       if (stateTimer) clearTimeout(stateTimer);
       if (moveTimer) clearTimeout(moveTimer);
+      if (catsTimer) clearTimeout(catsTimer);
     };
   }, []);
 
@@ -311,6 +352,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     raparigaSprite,
     raparigaFacing,
     raparigaFlipX,
+    adoptionCats,
     showChoiceBox,
     handleChoice,
     startRaparigaDialogue,
