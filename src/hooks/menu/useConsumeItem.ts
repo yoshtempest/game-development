@@ -126,7 +126,7 @@ export function useConsumeItem() {
     }
 
     const audio = sfx(
-      foodAmount ? "/player/eating.mp3" : "/player/drinkingPotion.mp3",
+      foodAmount ? "/player/useItem/eating.mp3" : "/player/useItem/drinkingPotion.mp3",
     );
     audio.volume = 0.6 * (sfxVolumeRef.current / 100);
     audio.play().catch(() => {});

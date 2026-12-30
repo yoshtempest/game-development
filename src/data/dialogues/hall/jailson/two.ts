@@ -15,7 +15,7 @@ export const hallJailsonTwoDialogue = defineDialogue([
     who: "protagonista",
     message: "Como assim caralho?",
     expression: "rascal",
-    soundSrc: soundEffectPath("player/howYouSaid.mp3"),
+    soundSrc: soundEffectPath("dialogue/howYouSaid.mp3"),
   },
   [
     "slimita",

@@ -13,7 +13,7 @@ export const hallJailsonFourDialogue = defineDialogue([
     who: "protagonista",
     message: "Como assim caralho?",
     expression: "rascal",
-    soundSrc: soundEffectPath("player/inWhatSense.mp3"),
+    soundSrc: soundEffectPath("dialogue/inWhatSense.mp3"),
   },
   ["jailson", "Relaxar ué"],
   ["protagonista", "Onde tá o suco de laranja?", "crossArms"],

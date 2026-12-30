@@ -8,7 +8,7 @@ export const cantinaJesoDialogue = defineDialogue([
     who: "protagonista",
     message: "Tô cagado de fome",
     expression: "hungry",
-    soundSrc: soundEffectPath("player/imFuckingStarving.mp3"),
+    soundSrc: soundEffectPath("dialogue/imFuckingStarving.mp3"),
   },
   [
     "jeso",

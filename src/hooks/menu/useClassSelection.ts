@@ -36,7 +36,7 @@ export function useClassSelection(isActive: boolean, onConfirm?: () => void) {
     const selected = getSelected(CLASSES, index);
     if (selected === "amostradinho") {
       const audio = new Audio(
-        soundEffectPath("player/ifClassIsAmostradinho.mp3"),
+        soundEffectPath("dialogue/ifClassIsAmostradinho.mp3"),
       );
       audio.play().catch(() => {});
     }
