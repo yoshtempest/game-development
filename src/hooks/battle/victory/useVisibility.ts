@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { useSoundEffects } from "@/contexts/SoundEffectsContext";
+import { useEffect, useState } from "react";
 
 export function useVictoryVisibility(isOpen: boolean, skipDelay = false) {
-  const { playSound } = useSoundEffects();
-
-  const hasPlayedRef = useRef(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -24,17 +20,6 @@ export function useVictoryVisibility(isOpen: boolean, skipDelay = false) {
 
     return () => clearTimeout(timeout);
   }, [isOpen, skipDelay]);
-
-  useEffect(() => {
-    if (isVisible && !hasPlayedRef.current) {
-      hasPlayedRef.current = true;
-      playSound("win");
-    }
-
-    if (!isOpen) {
-      hasPlayedRef.current = false;
-    }
-  }, [isVisible, isOpen, playSound]);
 
   return isVisible;
 }
