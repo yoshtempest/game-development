@@ -17,7 +17,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou Deise, a Lich imortal",
     background: sceneBackgrounds.CafeteriaBattle,
-    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+    audioSrc: backgroundAudioPath("battle/DarkSouls.m4a"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/AbyssWatchers.webm"),
     introAudioSrc: "/battle/onePunch.mp3",
   },
   cantina: {
@@ -28,7 +29,7 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Jhow Simar, o Vigia'",
     background: sceneBackgrounds.CantinaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/GtaSanAndreasTheme.m4a"),
     map: ROCKY_FIELD_MAP,
   },
   hellroom: {
@@ -40,9 +41,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     victoryDescription:
       "Você derrotou Maugrelo, mas ele parece ter gostado de apanhar?",
     background: sceneBackgrounds.HellRoomBattle,
-    audioSrc: backgroundAudioPath(
-      "/battle/GuiltyGear/MaysThemeBlueWaterSky.mp3",
-    ),
+    audioSrc: backgroundAudioPath("battle/PhoenixWrightCornered.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/IlVentoDOro.mp3"),
   },
   brodiclass: {
     npcType: "srGuaxinim",
@@ -54,7 +54,7 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     victoryDescription:
       "Você derrotou Sr.Guaxinim e se livrou momentaneamente da fúria de Baal.",
     background: sceneBackgrounds.BrodiClassBattle,
-    audioSrc: backgroundAudioPath("/battle/SpiderDance.m4a"),
+    audioSrc: backgroundAudioPath("battle/AsgoreVouDirigir.mp3"),
   },
   footballCourt: {
     npcType: "neimito",
@@ -64,7 +64,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Neimito, o mestre do calor'",
     background: sceneBackgrounds.FootballCourtBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/SuperMarioStrikers.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/DbsUltimateBattleBr.mp3"),
   },
   hallJailson: {
     npcType: "slimita",
@@ -74,7 +75,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou Slimita, a Paquera de Jailson",
     background: sceneBackgrounds.JailsonHallBattle,
-    audioSrc: backgroundAudioPath("/battle/SpiderDance.m4a"),
+    audioSrc: backgroundAudioPath("battle/SpiderDance.m4a"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/BleachTreachery.mp3"),
   },
   hallCenter: {
     npcType: "planetarySisters",
@@ -85,7 +87,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     victoryDescription:
       "Você derrotou as Irmãs Planetárias e agora pode passar",
     background: sceneBackgrounds.HallCenterBattle,
-    audioSrc: backgroundAudioPath("/battle/KickBack.mp3"),
+    audioSrc: backgroundAudioPath("battle/KickBack.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/DbsUltimateBattleBr.mp3"),
   },
   hallPandemony: {
     npcType: "maurao",
@@ -95,7 +98,8 @@ export const battleConfigs1: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você salvou Maurão da loucura",
     background: sceneBackgrounds.HallCenterBattle,
-    audioSrc: backgroundAudioPath("/battle/KickBack.mp3"),
+    audioSrc: backgroundAudioPath("battle/HalloweenMetal.m4a"),
+    phase2AudioSrc: backgroundAudioPath("battle/EdgeOfChainsaw.mp3"),
     introAudioSrc: "/battle/onePunchGuitar.mp3",
   },
 };

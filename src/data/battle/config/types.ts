@@ -13,6 +13,8 @@ export type BattleConfig = {
   victoryDescription: string;
   background: string;
   audioSrc: string;
+  /** Trilha alternativa que entra quando o chefe chega na fase 2 (ou acima). */
+  phase2AudioSrc?: string;
   introAudioSrc?: string;
   /**
    * Pedras/plataformas da arena (`data/battle/maps.ts`). Ausente = arena

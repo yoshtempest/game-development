@@ -7,8 +7,9 @@ import { footballCourtTwoTiles } from "./tiles";
 export const twoScene: SceneConfig = {
   id: "two",
   map: footballCourtTwo,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.inazumaEleven },
   initialPosition: getCantinaTwoInitialPosition,
   tiles: footballCourtTwoTiles,
+  scaleFix: 1.5,
   plates: footballCourtPlates,
 };

@@ -3,6 +3,7 @@ import {
   BOCAINA_ROUTE,
   PORTAL_ROOM_ROUTES,
 } from "@/scenes/shared/routes";
+import { backgroundAudioPath } from "@/utils/paths";
 
 /**
  * Lugar pedido numa issue que ainda não tem mapa próprio. Vira uma página
@@ -24,6 +25,8 @@ export type NewPlace = {
   /** Não se entra andando: outra coisa no lugar de fora leva até aqui. */
   hasNoDoor?: boolean;
   background?: string;
+  /** Trilha de fundo própria do lugar. Ausente = `MUSICS.default`. */
+  audioSrc?: string;
 };
 
 export const NEW_PLACES: readonly NewPlace[] = [
@@ -33,82 +36,132 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Bocaina",
     issues: [445, 55, 760],
     entrance: BARRAGEM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("explore/StardewPelicanTown.m4a"),
   },
-  { path: "/bocaina/loja", name: "Loja", issues: [144], parent: "/bocaina" },
+  {
+    path: "/bocaina/loja",
+    name: "Loja",
+    issues: [144],
+    parent: "/bocaina",
+    audioSrc: backgroundAudioPath("explore/WiiShopChannel.m4a"),
+  },
   {
     path: "/bocaina/skins",
     name: "Loja de Skins",
     issues: [82],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("explore/UndertaleShop.m4a"),
   },
   {
     path: "/bocaina/pescador",
     name: "Loja do Jax",
     issues: [138],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("explore/ZeldaShop.m4a"),
   },
-  { path: "/bocaina/dojo", name: "Dojô", issues: [83], parent: "/bocaina" },
+  {
+    path: "/bocaina/dojo",
+    name: "Dojô",
+    issues: [83],
+    parent: "/bocaina",
+    audioSrc: backgroundAudioPath("battle/SuperMarioStrikers.mp3"),
+  },
   {
     path: "/bocaina/masmorra",
     name: "Masmorra",
     issues: [83],
     parent: "/bocaina/dojo",
+    audioSrc: backgroundAudioPath("worlds/CastlevaniaVampireKiller.mp3"),
   },
   {
     path: "/bocaina/almanax",
     name: "Almanax",
     issues: [79],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("NoEnemies.mp3"),
   },
   {
     path: "/bocaina/casa-do-baal",
     name: "Casa do Baal",
     issues: [73, 68],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("Hell.mp3"),
   },
-  { path: "/bocaina/casa", name: "Sua Casa", issues: [90], parent: "/bocaina" },
+  {
+    path: "/bocaina/casa",
+    name: "Sua Casa",
+    issues: [90],
+    parent: "/bocaina",
+    audioSrc: backgroundAudioPath("NoEnemies.mp3"),
+  },
   {
     path: "/bocaina/casa-do-denis",
     name: "Casa do Denis",
     issues: [300],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("NoEnemies.mp3"),
   },
   {
     path: "/bocaina/prefeitura",
     name: "Prefeitura",
     issues: [309],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("explore/Persona5BeneathTheMask.m4a"),
   },
   {
     path: "/bocaina/porao",
     name: "Porão da Prefeitura",
     issues: [309],
     parent: "/bocaina/prefeitura",
+    audioSrc: backgroundAudioPath("worlds/JojoKiraTheme.m4a"),
   },
   {
     path: "/bocaina/reator",
     name: "Reator",
     issues: [168],
     parent: "/bocaina",
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
 
   // ── Outras regiões ──
-  { path: "/lagoa-do-canto", name: "Lagoa do Canto", issues: [502] },
-  { path: "/grovila", name: "Grovila", issues: [470] },
+  {
+    path: "/lagoa-do-canto",
+    name: "Lagoa do Canto",
+    issues: [502],
+    audioSrc: backgroundAudioPath("explore/ZoraDomain.m4a"),
+  },
+  {
+    path: "/grovila",
+    name: "Grovila",
+    issues: [470],
+    audioSrc: backgroundAudioPath("battle/GtaSanAndreasTheme.m4a"),
+  },
   {
     path: "/grovila/bunker",
     name: "Bunker do Kim-Jon-Panda",
     issues: [470],
     parent: "/grovila",
+    audioSrc: backgroundAudioPath("battle/GtaSanAndreasTheme.m4a"),
   },
   {
     path: "/shibuya",
     name: "Shibuya",
     issues: [443, 444],
     parent: BOCAINA_ROUTE,
+    audioSrc: backgroundAudioPath("worlds/JjkSpecialz.webm"),
   },
-  { path: "/casa-do-hawk", name: "Casa na Mãe do Hawk", issues: [452] },
-  { path: "/tanque-dos-cravos", name: "Tanque dos Cravos", issues: [758] },
+  {
+    path: "/casa-do-hawk",
+    name: "Casa na Mãe do Hawk",
+    issues: [452],
+    audioSrc: backgroundAudioPath("worlds/NanatsuPerfectTime.mp3"),
+  },
+  {
+    path: "/tanque-dos-cravos",
+    name: "Tanque dos Cravos",
+    issues: [758],
+    audioSrc: backgroundAudioPath("worlds/SkyrimDragonborn.mp3"),
+  },
 
   // ── Mundos ──
   // Atrás dos portais do Doofus Rick (`data/scene/portalWorlds.ts`).
@@ -117,78 +170,91 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Jibaro",
     issues: [221, 327],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("battle/kyrie-death-note.mp3"),
   },
   {
     path: "/mundo/dracula",
     name: "Dracula",
     issues: [445],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/CastlevaniaDraculaCastle.m4a"),
   },
   {
     path: "/mundo/jujutsu",
     name: "Jujutsu",
     issues: [221],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/JjkDelirious.webm"),
   },
   {
     path: "/mundo/nanatsu",
     name: "Nanatsu no Taizai",
     issues: [221],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/NanatsuPerfectTime.mp3"),
   },
   {
     path: "/mundo/harry-potter",
     name: "Harry Potter",
     issues: [445],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/HarryPotterHedwigsTheme.webm"),
   },
   {
     path: "/mundo/dragon",
     name: "Draconicum Domain",
     issues: [221, 260],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/SkyrimDragonborn.mp3"),
   },
   {
     path: "/mundo/jojo",
     name: "Jojo",
     issues: [221],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/JojoPillarMen.m4a"),
   },
   {
     path: "/mundo/bleach",
     name: "Bleach",
     issues: [221, 224],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("battle/phase2/BleachTreachery.mp3"),
   },
   {
     path: "/mundo/dragon-ball",
     name: "Dragon Ball",
     issues: [221],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/DbzSsj3Theme.mp3"),
   },
   {
     path: "/mundo/fate",
     name: "Fate",
     issues: [221, 226],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/FateEmiyaTheme.m4a"),
   },
   {
     path: "/mundo/sobrenatural",
     name: "Supernatural",
     issues: [221],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("worlds/SupernaturalWaywardSon.m4a"),
   },
   {
     path: "/mundo/transcendente",
     name: "Plano transcendente",
     issues: [445],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("battle/LifeForce.mp3"),
   },
   {
     path: "/mundo/rick-and-morty",
     name: "Cidadela",
     issues: [221, 222, 457],
     entrance: PORTAL_ROOM_ROUTES.ONE,
+    audioSrc: backgroundAudioPath("battle/EvilMortyEpic.m4a"),
   },
 
   // ── Dentro da Cidadela ──
@@ -197,18 +263,21 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Corredor das Cápsulas",
     issues: [457],
     parent: "/mundo/rick-and-morty",
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
   {
     path: "/mundo/gabinete-do-evil-morty",
     name: "Gabinete da Cidadela",
     issues: [222],
     parent: "/mundo/rick-and-morty",
+    audioSrc: backgroundAudioPath("battle/EvilMortyEpic.m4a"),
   },
   {
     path: "/mundo/janela-do-tempo",
     name: "Janela do Tempo",
     issues: [222],
     parent: "/mundo/rick-and-morty",
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
   {
     path: "/mundo/mente-do-gato",
@@ -216,6 +285,7 @@ export const NEW_PLACES: readonly NewPlace[] = [
     issues: [222],
     parent: "/mundo/rick-and-morty",
     hasNoDoor: true,
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
   {
     path: "/mundo/toxico",
@@ -223,6 +293,7 @@ export const NEW_PLACES: readonly NewPlace[] = [
     issues: [457],
     parent: "/mundo/capsulas",
     hasNoDoor: true,
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
 ];
 

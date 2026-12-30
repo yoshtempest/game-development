@@ -104,6 +104,7 @@ export function LibraryScene({ sceneId }: Props) {
     <>
       <SceneBase
         scene={scene}
+        audioOverride={guardEncounter.audioOverride}
         background={
           cutscene?.open
             ? sceneBackgrounds.LibraryPassageOpened

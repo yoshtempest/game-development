@@ -9,7 +9,7 @@ export const oneScene: SceneConfig = {
   map: library,
   scaleFix: 1.4,
   background: sceneBackgrounds.Library,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.beneathTheMask },
   initialPosition: getLibraryOneInitialPosition,
   tiles: libraryOneTiles,
   tombstoneLocationId: "library",

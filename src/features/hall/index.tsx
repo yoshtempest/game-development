@@ -69,6 +69,7 @@ export function HallScene({ sceneId }: Props) {
     <>
       <SceneBase
         scene={scene}
+        audioOverride={guardEncounter.audioOverride}
         background={scene.background}
         popup={popup}
         setPopup={setPopup}

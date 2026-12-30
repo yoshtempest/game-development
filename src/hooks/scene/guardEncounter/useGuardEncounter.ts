@@ -14,6 +14,7 @@ import {
   type GuardConfig,
   type GuardId,
 } from "@/data/scene/guards";
+import { backgroundAudioPath } from "@/utils/paths";
 import { applyGuardToScene } from "./applyGuardToScene";
 
 type WarningState = {
@@ -45,6 +46,8 @@ export type GuardEncounterResult = {
     options: readonly string[];
     onSelect: (index: number) => void;
   } | null;
+  /** Trilha tensa enquanto o vigia aborda o jogador antes da escolha. */
+  audioOverride: AudioConfig | undefined;
 };
 
 /**
@@ -248,6 +251,14 @@ export function useGuardEncounter(sceneRoute: string): GuardEncounterResult {
     [activeWarning?.phase, onSelectChoice],
   );
 
+  const audioOverride = useMemo<AudioConfig | undefined>(
+    () =>
+      activeWarning
+        ? { src: backgroundAudioPath("battle/whenTalkingPreBattle.m4a") }
+        : undefined,
+    [activeWarning],
+  );
+
   return {
     guard,
     applyToScene,
@@ -255,5 +266,6 @@ export function useGuardEncounter(sceneRoute: string): GuardEncounterResult {
     activeLine,
     onNextLine,
     choice,
+    audioOverride,
   };
 }

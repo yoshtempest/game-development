@@ -24,7 +24,7 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Joaquim, o Vigia da Biblioteca'",
     background: sceneBackgrounds.LibraryBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/MgsEncounter.m4a"),
   },
   vigiaLando: {
     npcType: "vigiaLando",
@@ -36,7 +36,7 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Landô, o Vigia da Passagem Secreta'",
     background: sceneBackgrounds.LibraryBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/MgsEncounter.m4a"),
   },
   hungryDog: {
     npcType: "hungryDog",
@@ -45,7 +45,7 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um cão morto de fome!",
     background: sceneBackgrounds.FootballCourtBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/PokemonOmega.mp3"),
   },
   piupiu: {
     npcType: "piupiu",
@@ -54,7 +54,9 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um Pinto!",
     background: sceneBackgrounds.CafeteriaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath(
+      "battle/GuiltyGear/MaysThemeBlueWaterSky.mp3",
+    ),
   },
   rice: {
     npcType: "rice",
@@ -63,7 +65,7 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um Bolinho de arroz!",
     background: sceneBackgrounds.CafeteriaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/StreetFighter5KenTheme.m4a"),
     map: TWIN_PLATFORMS_MAP,
   },
   manim: {
@@ -74,7 +76,8 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou Manim, tá bom?",
     background: sceneBackgrounds.HallCenterBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/BreakingBadRemix.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/BleachTreachery.mp3"),
   },
   technoblade: {
     npcType: "technoblade",
@@ -83,7 +86,7 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou o rei",
     background: sceneBackgrounds.CantinaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/PigstepRemix.m4a"),
     map: TWIN_PLATFORMS_MAP,
   },
   vandinha: {
@@ -93,6 +96,6 @@ export const battleConfigs3: Record<string, BattleConfig> = {
     },
     background: sceneBackgrounds.PcRoomBattle,
     victoryDescription: "Você derrotou um fragmento de Vandinha",
-    audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
+    audioSrc: backgroundAudioPath("battle/Jojo.m4a"),
   },
 };

@@ -548,8 +548,13 @@ export function BattleScene(props: Props) {
 
   const { isBattleNavOpen } = useBattleNavbar();
 
+  const activeAudioSrc =
+    props.phase2AudioSrc && (battle.npcPhase ?? 1) >= 2
+      ? props.phase2AudioSrc
+      : props.audioSrc;
+
   useBattleAudio({
-    src: props.audioSrc,
+    src: activeAudioSrc,
     showIntro,
     showVictory,
     showDefeat,

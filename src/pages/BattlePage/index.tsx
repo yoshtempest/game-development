@@ -99,6 +99,7 @@ export default function BattlePage() {
         victoryDescription={config.victoryDescription}
         background={background}
         audioSrc={config.audioSrc}
+        phase2AudioSrc={config.phase2AudioSrc}
         introAudioSrc={config.introAudioSrc}
         map={config.map}
         airborne={config.airborne}

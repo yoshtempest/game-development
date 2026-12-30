@@ -1,8 +1,10 @@
 import styles from "./styles.module.css";
-import { playerPath } from "@/utils/paths";
+import { backgroundAudioPath, playerPath } from "@/utils/paths";
 import { getNpcDisplayName } from "@/data/npc";
 import { useVictoryVisibility } from "@/hooks/battle/victory/useVisibility";
 import { useVictoryKeyboard } from "@/hooks/battle/victory/useKeyboard";
+import { useGameAudio } from "@/hooks/game/useGameAudio";
+import { useLatestRef } from "@/hooks/useLatestRef";
 import { EquipmentDrops } from "@/components/Game/Battle/Drops/Equipment";
 import { ItemDrops } from "@/components/Game/Battle/Drops/Item";
 import { ChestDrops } from "@/components/Game/Battle/Drops/Chest";
@@ -10,9 +12,16 @@ import { TitleProgresses } from "@/components/Game/Battle/TitleProgresses";
 import { formatDuration } from "@/utils/formatDuration";
 import { ActivePotionDisplay } from "@/components/Game/Battle/ActivePotionDisplay";
 import { saveReplay } from "@/data/replays";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Props } from "./types";
 
+const GTA_VICTORY_ENEMIES = new Set([
+  "jhowsimar",
+  "vigiaJoao",
+  "vigiaJoaquim",
+  "vigiaLando",
+  "denis",
+]);
 
 export function VictoryModal({
   isOpen,
@@ -33,6 +42,25 @@ export function VictoryModal({
   const scrollRef = useRef<HTMLDivElement>(null);
   useVictoryKeyboard(isVisible, onContinue, scrollRef);
   const [replaySaved, setReplaySaved] = useState(false);
+
+  const victoryAudioSrc = GTA_VICTORY_ENEMIES.has(enemyType)
+    ? backgroundAudioPath("victory/GtaMissionPassed.m4a")
+    : backgroundAudioPath("victory/Ff7VictoryFanfare.m4a");
+  const victoryAudio = useGameAudio({
+    src: victoryAudioSrc,
+    loop: false,
+    volume: 0.55,
+  });
+  const victoryAudioRef = useLatestRef(victoryAudio);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const audio = victoryAudioRef.current;
+    void audio.play();
+    return () => {
+      audio.stop();
+    };
+  }, [isVisible, victoryAudioSrc, victoryAudioRef]);
 
   const handleSaveReplay = () => {
     if (!getReplayData) return;

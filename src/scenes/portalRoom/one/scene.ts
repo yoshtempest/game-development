@@ -18,7 +18,7 @@ export const oneScene: SceneConfig = {
   id: "one",
   map: blockPortals(portalRoom),
   scaleFix: 1.4,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.zoraDomain },
   initialPosition: portalRoomInitialPosition,
   hideMiniMap: true,
 };

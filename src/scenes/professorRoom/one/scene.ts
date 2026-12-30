@@ -11,7 +11,7 @@ export const oneScene: SceneConfig = {
   map: professorRoom,
   scaleFix: 2,
   npcs: professorRoomOneNpcs,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.beneathTheMask },
   initialPosition: getProfessorRoomOneInitialPosition,
   tiles: professorRoomOneTiles,
 };

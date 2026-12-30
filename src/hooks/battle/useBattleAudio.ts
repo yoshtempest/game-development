@@ -52,6 +52,7 @@ export function useBattleAudio({
       stopAll();
     }
   }, [
+    src,
     showIntro,
     showVictory,
     showDefeat,

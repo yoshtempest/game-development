@@ -11,6 +11,6 @@ export const oneScene: SceneConfig = {
   map: blocked,
   scaleFix: 1.6,
   events: directorEvents,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.beneathTheMask },
   npcs: directorNpcs,
 };

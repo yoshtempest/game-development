@@ -4,66 +4,66 @@ Catálogo de sugestões criativas de músicas e efeitos sonoros (incluindo refer
 
 ---
 
-## 1. Aproveitar as 15 músicas que já estão no projeto (sem uso!)
+## 1. Aproveitar as 15 músicas que já estão no projeto (CONCLUÍDO!)
 
-O repositório já tem **15 faixas** em `public/assets/songs/background/` que hoje ficam de fora do build porque nenhuma batalha ou cena aponta para elas. Dá para ligar várias delas imediatamente:
+Todas as **15 faixas** anteriores em `public/assets/songs/background/` agora estão ligadas em batalhas, cenas de exploração e na abordagem pré-luta dos Vigias:
 
-| Arquivo já existente em `public/assets/songs/background/` | Sugestão de onde usar |
+| Arquivo em `public/assets/songs/background/` | Onde está sendo usado |
 |---|---|
-| `battle/AsgoreVouDirigir.mp3` | **Motoqueiro Fantasma (`spiritMotocycler`)** ou **Sr. Guaxinim (Kart)** |
-| `battle/Tekken7.mp3` | **Duelo PvP**, **O homem mais forte abaixo dos céus** ou **Yang Kai** |
-| `battle/PokemonOmega.mp3` | **Masmorra** ou monstros de **Bocaina** e **Lagoa** |
-| `battle/OnePieceRemix.m4a` | **Leviathan**, **Moby Dick** ou **Fischer** |
-| `battle/kyrie-death-note.mp3` | **Evil Morty**, **Rick Prime** ou **Ains** |
-| `battle/abyssEkko.mp3` | **Doofus Jerry**, **Rick Tóxico** ou **Cidadela** |
-| `battle/Power.mp3` | **Manim**, **Technoblade** ou **Vigias** |
-| `battle/LifeForce.mp3` | **Ouroboros**, **O devorador de mundos** ou **Plano Transcendente** |
-| `battle/breakbot.mp3` | **Modo Treino**, **Jhowsimar** ou **Vigias** |
-| `battle/GuiltyGear/HolyOrders.mp3` | **O cavaleiro negro** ou **Baal** |
-| `battle/GuiltyGear/KeepYourselfAlive.mp3` | **Tim** ou **Muy Macho** |
-| `battle/GuiltyGear/NoMercy.mp3` | **O criador do caos** ou **Mahoraga** |
-| `battle/GuiltyGear/Noontide.mp3` | **A obra-prima** ou **Rei Dragão** |
-| `NoEnemies.mp3` | **Sala dos Professores**, **Biblioteca** ou **Sua Casa** (clima calmo) |
-| `battle/whenTalkingPreBattle.m4a` | Conversas tensas pré-luta (ex.: abordagem dos **Vigias** antes da escolha) |
+| `battle/AsgoreVouDirigir.mp3` | **Sr. Guaxinim** (`brodiclass`) |
+| `battle/Tekken7.mp3` | **Duelo PvP** (`/battle/pvp`) |
+| `battle/PokemonOmega.mp3` | **Bode**, **Cão morto de fome** e **Baiano (Masmorra)** |
+| `battle/OnePieceRemix.m4a` | **Peixe morto de fome (`hungryFish`)** |
+| `battle/kyrie-death-note.mp3` | **Mundo de Jibaro** (exploração + chefe **Ains**) |
+| `battle/abyssEkko.mp3` | **Doofus Jerry**, **Reator** e salas da **Cidadela** (`/mundo/capsulas`, `/mundo/janela-do-tempo`, `/mundo/mente-do-gato`, `/mundo/toxico`) |
+| `battle/Power.mp3` | **Denis (`director`)** e **Rei dos Mortos de Fome (`pcroomThree`)** |
+| `battle/LifeForce.mp3` | **Plano Transcendente** (exploração) e **Outro Eu (`otherSelf` fase 2)** |
+| `battle/breakbot.mp3` | **Modo Treino** (`/training`) |
+| `battle/GuiltyGear/HolyOrders.mp3` | **Fragmento de Vandinha (`pcroomTwo`)** |
+| `battle/GuiltyGear/KeepYourselfAlive.mp3` | **Muy Macho (Masmorra)** |
+| `battle/GuiltyGear/NoMercy.mp3` | **Morto de Fome (`pcroomOne`)** e **Lupita (Masmorra)** |
+| `battle/GuiltyGear/Noontide.mp3` | **Duque (Masmorra)** |
+| `NoEnemies.mp3` | **Entrada do Jomásio**, **Sua Casa**, **Casa do Denis** e **Almanax** |
+| `battle/whenTalkingPreBattle.m4a` | Abordagem pré-luta dos **Vigias** (`useGuardEncounter`) |
 
 ---
 
-## 2. Músicas novas sugeridas (por chefe, cenário e mundo)
+## 2. Músicas novas sugeridas (por chefe, cenário e mundo) (CONCLUÍDO!)
 
 ### Chefes marcantes e fases 2
-- [ ] **Evil Morty** — *Blonde Redhead — For the Damaged Coda* (entrada/derrota/vitória) + versão épica/orquestral para a luta
-- [ ] **Manim (professor de química)** — *Breaking Bad Theme (Remix)* ou *Undertale — Megalovania*
-- [ ] **Vigias (`vigiaJoao`, `vigiaJoaquim`, `vigiaLando`, `jhowsimar`)** — *Metal Gear Solid — Encounter!* ou *GTA San Andreas Theme*
-- [ ] **Baal** — *DOOM Eternal — The Only Thing They Fear Is You* ou *Devil May Cry 5 — Bury the Light*
-- [ ] **Mahoraga** — *Jujutsu Kaisen — Thunderclap* / *Malevolent Shrine*
-- [ ] **Maurão** — *Halloween Theme (Metal Remix)* ou *Chainsaw Man — Edge of Chainsaw*
-- [ ] **Maugrelo** — *Phoenix Wright — Cornered* ou *JoJo — Il Vento d'Oro*
-- [ ] **Technoblade** — *Minecraft — Pigstep (Epic Remix)*
-- [ ] **Leviathan / Moby Dick** — *Subnautica — Abandon Ship* ou *Shadow of the Colossus — The Opened Way*
-- [ ] **Rick Tóxico / Doofus Jerry / Rick Prime** — *Rick and Morty Theme (Metal Remix)*
-- [ ] **Ouroboros / Chefe final** — *Elden Ring — Final Battle (Radagon)* ou *Final Fantasy VII — One-Winged Angel*
-- [ ] **Troca para Fase 2 de chefes** — acelerar a música ou trocar para tema de clímax (*Bleach — Treachery*, *DBZ — Ultimate Battle*, *Dark Souls III — Abyss Watchers Phase 2*)
+- [x] **Evil Morty** — `battle/EvilMortyEpic.m4a` (exploração da Cidadela/Gabinete + Fase 1) + `battle/RickAndMortyMetal.mp3` (Fase 2+)
+- [x] **Manim (professor de química)** — `battle/BreakingBadRemix.mp3` (+ Fase 2 `battle/phase2/BleachTreachery.mp3`)
+- [x] **Vigias (`vigiaJoao`, `vigiaJoaquim`, `vigiaLando`, `jhowsimar`)** — `battle/MgsEncounter.m4a` (Vigias) e `battle/GtaSanAndreasTheme.m4a` (Jhow Simar / Cantina)
+- [x] **Baal** — `battle/TheOnlyThingTheyFearIsYou.mp3` (Fase 1) + `battle/BuryTheLight.webm` (Fase 2)
+- [x] **Mahoraga** — `battle/JjkThunderclap.webm` (Fase 1) + `battle/MalevolentShrine.webm` (Fase 2)
+- [x] **Maurão** — `battle/HalloweenMetal.m4a` (Fase 1) + `battle/EdgeOfChainsaw.mp3` (Fase 2)
+- [x] **Maugrelo** — `battle/PhoenixWrightCornered.mp3` (Fase 1) + `battle/IlVentoDOro.mp3` (Fase 2)
+- [x] **Technoblade** — `battle/PigstepRemix.m4a`
+- [x] **Leviathan** — `battle/AbandonShip.mp3` (Fase 1) + `battle/TheOpenedWay.mp3` (Fase 2)
+- [x] **Rick Tóxico / Doofus Jerry / Rick Prime** — `battle/RickAndMortyMetal.mp3` (Rick Tóxico / Rick Prime) e `battle/abyssEkko.mp3` (Doofus Jerry)
+- [x] **Ouroboros / Chefe final** — `battle/EldenRingFinalBattle.mp3`
+- [x] **Troca para Fase 2 de chefes** — `phase2AudioSrc` com `battle/phase2/BleachTreachery.mp3`, `battle/phase2/DbsUltimateBattleBr.mp3` e `battle/phase2/AbyssWatchers.webm`
 
 ### Mundos dos Portais (`/mundo/*`)
-- [ ] **Bleach** — *Number One* / *Clavar La Espada*
-- [ ] **Dragon Ball** — *Ultimate Battle (Ultra Instinct)* / *SSJ3 Theme*
-- [ ] **Jujutsu** — *Specialz* / *Delirious*
-- [ ] **JoJo** — *Stardust Crusaders* / *Pillar Men Theme (Awaken)* / *Killer Queen (Kira's Theme)*
-- [ ] **Nanatsu no Taizai** — *Perfect Time* / *Escanor Theme*
-- [ ] **Fate** — *Emiya Theme (Unlimited Blade Works)*
-- [ ] **Draconicum Domain** — *Skyrim — Dragonborn (Dovahkiin)*
-- [ ] **Dracula** — *Castlevania — Bloody Tears* / *Vampire Killer*
-- [ ] **Harry Potter** — *Hedwig's Theme (Trap/Orchestral Remix)*
-- [ ] **Supernatural** — *Kansas — Carry On Wayward Son*
-- [ ] **Cidadela** — *For the Damaged Coda* / tema sci-fi sombrio de Rick and Morty
+- [x] **Bleach** — `battle/phase2/BleachTreachery.mp3` (exploração) / `worlds/BleachClavarLaEspada.m4a` (batalha)
+- [x] **Dragon Ball** — `worlds/DbzSsj3Theme.mp3` (exploração) / `worlds/DbsUltimateBattleInst.m4a` (batalha)
+- [x] **Jujutsu** — `worlds/JjkDelirious.webm` (exploração) / `worlds/JjkSpecialz.webm` (Shibuya + batalha)
+- [x] **JoJo** — `worlds/JojoPillarMen.m4a` (exploração) / `worlds/JojoStardustCrusaders.mp3` (batalha) / `worlds/JojoKiraTheme.m4a` (Passagem Secreta, Porão e Verdadeira Vandinha)
+- [x] **Nanatsu no Taizai** — `worlds/NanatsuPerfectTime.mp3` (exploração) / `worlds/NanatsuEscanorTheme.mp3` (batalha)
+- [x] **Fate** — `worlds/FateEmiyaTheme.m4a` (exploração e batalha)
+- [x] **Draconicum Domain** — `worlds/SkyrimDragonborn.mp3` (exploração, Tanque dos Cravos e batalha)
+- [x] **Dracula** — `worlds/CastlevaniaDraculaCastle.m4a` (exploração) / `worlds/CastlevaniaBloodyTears.m4a` (batalha) / `worlds/CastlevaniaVampireKiller.mp3` (Masmorra)
+- [x] **Harry Potter** — `worlds/HarryPotterHedwigsTheme.webm` (exploração e batalha)
+- [x] **Supernatural** — `worlds/SupernaturalWaywardSon.m4a` (exploração e batalha)
+- [x] **Cidadela** — `battle/EvilMortyEpic.m4a` (Praça e Gabinete) / `battle/abyssEkko.mp3` (Cápsulas, Janela do Tempo, Mente do Gato, Pântano Tóxico)
 
 ### Exploração, lojas e atividades
-- [ ] **Lojas (Bocaina, Jax, Skins, Encantador)** — *Wii Shop Channel Theme*, *Undertale — Shop* ou *Zelda — Shop Theme*
-- [ ] **Pesca (Barragem / Lagoa do Canto)** — *Stardew Valley — Pelican Town* ou *Zelda OoT — Zora's Domain*
-- [ ] **Sala dos Professores / Biblioteca** — *Persona 5 — Beneath the Mask* ou *Undertale — Quiet Water*
-- [ ] **Quadra de Futebol** — *Inazuma Eleven* / *Super Mario Strikers*
-- [ ] **Masmorra** — *Hollow Knight — Mantis Lords* ou *Castlevania*
-- [ ] **Tela de Vitória (pós-batalha / highlight)** — *Final Fantasy — Victory Fanfare* ou *GTA San Andreas — Mission Passed*
+- [x] **Lojas (Bocaina, Jax, Skins, Encantador)** — `explore/WiiShopChannel.m4a`, `explore/UndertaleShop.m4a`, `explore/ZeldaShop.m4a`
+- [x] **Pesca (Barragem / Lagoa do Canto)** — `explore/StardewPelicanTown.m4a` e `explore/ZoraDomain.m4a`
+- [x] **Sala dos Professores / Biblioteca / Diretoria** — `explore/Persona5BeneathTheMask.m4a`
+- [x] **Quadra de Futebol** — `explore/InazumaElevenOp1.mp3` (exploração) / `battle/SuperMarioStrikers.mp3` (Neimito e Dojô)
+- [x] **Masmorra** — `worlds/CastlevaniaVampireKiller.mp3` (exploração) / `battle/MantisLords.m4a` + Guilty Gear / Pokémon (celas)
+- [x] **Tela de Vitória (pós-batalha)** — `victory/Ff7VictoryFanfare.m4a` e `victory/GtaMissionPassed.m4a`
 
 ---
 

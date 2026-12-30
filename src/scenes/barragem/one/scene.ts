@@ -16,6 +16,6 @@ export const oneScene: SceneConfig = {
     row.map((tile, x) => (SOLID.has(`${x},${y}`) ? 1 : tile)),
   ),
   scaleFix: 1.4,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.pelicanTown },
   initialPosition: barragemInitialPosition,
 };

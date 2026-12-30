@@ -8,5 +8,5 @@ export const twoScene: SceneConfig = {
   map: director,
   heightMap: directorLevels,
   scaleFix: 1.6,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.beneathTheMask },
 };

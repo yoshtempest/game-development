@@ -10,6 +10,7 @@ export type Props = {
   className?: string;
   background?: string;
   audioSrc: string;
+  phase2AudioSrc?: string;
   introAudioSrc?: string;
   onVictory?: () => void;
   map?: BattleMapConfig;

@@ -14,7 +14,7 @@ export const oneScene: SceneConfig = {
   map: applyRocksToMap(jomasioEntrance, jomasioEntranceRocks),
   heightMap: buildRockHeightMap(jomasioEntrance, jomasioEntranceRocks),
   scaleFix: 1.4,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.noEnemies },
   initialPosition: getJomasioEntranceInitialPosition,
   tiles: jomasioEntranceTiles,
   plates: jomasioEntrancePlates,

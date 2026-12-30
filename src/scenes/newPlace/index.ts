@@ -53,7 +53,7 @@ export function createNewPlaceScene(
         )
       : openMap,
     scaleFix: 1.4,
-    audio: { src: MUSICS.default },
+    audio: { src: place.audioSrc ?? MUSICS.default },
     initialPosition: spawn,
     hideMiniMap: true,
     tiles: [

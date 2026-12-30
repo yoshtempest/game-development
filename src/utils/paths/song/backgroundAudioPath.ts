@@ -1,5 +1,6 @@
 import { asset } from "@/utils/paths/asset";
 
 export function backgroundAudioPath(path: string) {
-  return asset(`/assets/songs/background/${path}`);
+  const normalized = path.replace(/^\/+/, "");
+  return asset(`/assets/songs/background/${normalized}`);
 }

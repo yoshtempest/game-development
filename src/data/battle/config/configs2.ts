@@ -18,7 +18,7 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um morto de fome!",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/GuiltyGear/NoMercy.mp3"),
   },
   pcroomTwo: {
     npcType: "vandinhaFragment",
@@ -28,7 +28,7 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um fragmento de Vandinha",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/GuiltyGear/HolyOrders.mp3"),
   },
   /**
    * Denis (#301) ateia fogo na papelada da diretoria: a arena queima a batalha
@@ -42,7 +42,8 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você apagou o fogo e o Denis, mané como sempre",
     background: sceneBackgrounds.DirectorBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/Power.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/AbyssWatchers.webm"),
   },
   pcroomThree: {
     npcType: "hungryKing",
@@ -54,7 +55,8 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     victoryDescription:
       "Você salvou Samurion de seu próprio culto de mortos de fome",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/Power.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/DbsUltimateBattleBr.mp3"),
   },
   goat: {
     npcType: "goat",
@@ -63,7 +65,7 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou um bode!",
     background: sceneBackgrounds.CantinaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/PokemonOmega.mp3"),
   },
   hungry: {
     npcType: "hungryDeath",
@@ -72,7 +74,7 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Jhow Simar, o Vigia'",
     background: sceneBackgrounds.LibraryBattle,
-    audioSrc: backgroundAudioPath("/battle/OriginalConcept.mp3"),
+    audioSrc: backgroundAudioPath("battle/OriginalConcept.mp3"),
   },
   jhowsimar: {
     npcType: "jhowsimar",
@@ -81,7 +83,7 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'Jhow Simar, o Vigia'",
     background: sceneBackgrounds.CantinaBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/GtaSanAndreasTheme.m4a"),
     map: ROCKY_FIELD_MAP,
   },
   vigiaJoao: {
@@ -94,6 +96,6 @@ export const battleConfigs2: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou 'João, o Vigia da Sala dos Professores'",
     background: sceneBackgrounds.JailsonHallBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/MgsEncounter.m4a"),
   },
 };

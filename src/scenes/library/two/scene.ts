@@ -9,7 +9,7 @@ export const twoScene: SceneConfig = {
   map: libraryTwo,
   background: sceneBackgrounds.LibraryPassageOpened,
   scaleFix: 1.4,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.beneathTheMask },
   initialPosition: getCantinaTwoInitialPosition,
   tiles: cantinaTwoTiles,
 };

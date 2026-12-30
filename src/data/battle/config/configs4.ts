@@ -13,14 +13,14 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Modo Treino",
     background: sceneBackgrounds.CombatTutorial,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/breakbot.mp3"),
   },
   pvp: {
     npcType: "dummy",
     redirectTo: "/jomasioentrance/one",
     victoryDescription: "Duelo PvP",
     background: sceneBackgrounds.CombatTutorial,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/Tekken7.mp3"),
   },
   rickToxico: {
     npcType: "rickToxico",
@@ -30,7 +30,7 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou o Rick Tóxico",
     background: sceneBackgrounds.ToxicSwampBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/RickAndMortyMetal.mp3"),
   },
   mahoraga: {
     npcType: "mahoraga",
@@ -40,7 +40,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     victoryDescription:
       "Você exorcizou o Mahoraga antes que a roda girasse de novo",
     background: sceneBackgrounds.CafeteriaBattle,
-    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+    audioSrc: backgroundAudioPath("battle/JjkThunderclap.webm"),
+    phase2AudioSrc: backgroundAudioPath("battle/MalevolentShrine.webm"),
   },
   baal: {
     npcType: "baal",
@@ -49,7 +50,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você apagou as velas do Baal",
     background: sceneBackgrounds.HellRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+    audioSrc: backgroundAudioPath("battle/TheOnlyThingTheyFearIsYou.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/BuryTheLight.webm"),
   },
   trueVandinha: {
     npcType: "trueVandinha",
@@ -58,7 +60,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você encontrou a Verdadeira Vandinha",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
+    audioSrc: backgroundAudioPath("worlds/JojoKiraTheme.m4a"),
+    phase2AudioSrc: backgroundAudioPath("battle/phase2/BleachTreachery.mp3"),
   },
   evilMorty: {
     npcType: "evilMorty",
@@ -68,7 +71,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou o Evil Morty",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/Jojo.m4a"),
+    audioSrc: backgroundAudioPath("battle/EvilMortyEpic.m4a"),
+    phase2AudioSrc: backgroundAudioPath("battle/RickAndMortyMetal.mp3"),
   },
   doofusJerry: {
     npcType: "doofusJerry",
@@ -78,7 +82,7 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou o Doofus Jerry",
     background: sceneBackgrounds.PcRoomBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/abyssEkko.mp3"),
   },
   hungryFish: {
     npcType: "hungryFish",
@@ -87,7 +91,7 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "O peixe voltou para a água, sem o jantar",
     background: sceneBackgrounds.FootballCourtBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/OnePieceRemix.m4a"),
   },
   leviathan: {
     npcType: "leviathan",
@@ -96,7 +100,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Você derrotou o Leviathan",
     background: sceneBackgrounds.FootballCourtBattle,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/AbandonShip.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/TheOpenedWay.mp3"),
   },
   otherSelf: {
     npcType: "otherSelf",
@@ -105,7 +110,8 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Só sobrou 1 de vocês 2",
     background: sceneBackgrounds.HallCenterBattle,
-    audioSrc: backgroundAudioPath("/battle/DarkSouls.m4a"),
+    audioSrc: backgroundAudioPath("battle/BuryTheLight.webm"),
+    phase2AudioSrc: backgroundAudioPath("battle/LifeForce.mp3"),
   },
   rickPrime: {
     npcType: "rickPrime",
@@ -114,6 +120,7 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     },
     victoryDescription: "Rick Prime perdeu a paciência... e a luta.",
     background: sceneBackgrounds.CombatTutorial,
-    audioSrc: backgroundAudioPath("/battle/StreetFighter5KenTheme.m4a"),
+    audioSrc: backgroundAudioPath("battle/RickAndMortyMetal.mp3"),
+    phase2AudioSrc: backgroundAudioPath("battle/EvilMortyEpic.m4a"),
   },
 };

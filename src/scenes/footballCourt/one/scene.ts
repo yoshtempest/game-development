@@ -14,9 +14,10 @@ export const oneScene: SceneConfig = {
   events: footballCourtOneEvents,
   npcs: footballCourtOneNpcs,
   dialogueData: getFootballCourtOneDialogue,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.inazumaEleven },
   initialPosition: getFootballCourtOneInitialPosition,
   tiles: footballCourtOneTiles,
+  scaleFix: 1.5,
   plates: footballCourtPlates,
   tombstoneLocationId: FOOTBALLCOURT_DOG_LOCATION_ID,
 };

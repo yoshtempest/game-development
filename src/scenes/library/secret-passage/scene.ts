@@ -11,7 +11,7 @@ export const secretPassageScene: SceneConfig = {
   initialPosition: getSecretPassageInitialPosition,
   scaleFix: 1.4,
   map: librarySecretPassage,
-  audio: { src: MUSICS.default },
+  audio: { src: MUSICS.jojoKiraTheme },
   tiles: secretPassageTiles,
   npcs: secretPassageNpcs,
 };
