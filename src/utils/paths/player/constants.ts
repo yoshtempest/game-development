@@ -142,6 +142,6 @@ export const NATSUKI_SPHERE_SETUP_SPRITES: Partial<
 > = {
   sphereCast: "one",
   sphereMove: "two",
-  blueSphereControl: "two",
+  blueSphereControl: "four",
   sphereFire: "three",
 };

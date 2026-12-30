@@ -15,7 +15,7 @@ export const ENERGY_EXTRA_INTERVAL_MS = ONE_THOUSAND_MS;
  */
 const ENERGY_FRAMES: Partial<Record<CharacterId, readonly string[]>> = {
   yra: ["one", "two"],
-  natsuki: ["one"],
+  natsuki: ["one", "two", "three", "four", "five"],
   marshadow: ["one", "two"],
   camyKaze: ["one", "two"],
   srGuaxinim: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],

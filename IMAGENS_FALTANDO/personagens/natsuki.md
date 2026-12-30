@@ -28,7 +28,6 @@
 - [ ] `/assets/player/natsuki/movement/withMount/movingUp.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/natsuki/movement/withMount/movingDown.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
 - [ ] `/assets/player/natsuki/movement/withMount/movingRight.webp` — montado na exploração; hoje cai no sprite a pé via `missingMountSrc` (#475)
-- [ ] `/assets/player/natsuki/inFight/energy/two.webp` — quadro 2 de energia carregando (`ENERGY_FRAMES`); hoje usa partículas CSS (#739)
 - [ ] `/assets/player/natsuki/inFight/movement/preWalk.webp` — início da caminhada em batalha; hoje cai em `walk.webp` — batalha
 - [ ] `/assets/player/natsuki/inFight/movement/preRun.webp` — início da corrida em batalha; hoje cai em `run.webp` — batalha
 - [ ] `/assets/player/natsuki/inFight/movement/dash.webp` — dash em batalha; hoje reutiliza `run.webp` em `resolveBattleSprite` — batalha
