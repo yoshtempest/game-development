@@ -491,7 +491,7 @@ export function useBattleCore({
     },
     onStuckPaperExplode: () => {
       battle.npcUnblockableHit(2);
-      playSound("explosion");
+      playSound("explosion", false, 0.3);
     },
     onApplyDebuff: (status: NewPlayerStatus) => {
       setPlayer((p) => applyPlayerStatus(p, status));

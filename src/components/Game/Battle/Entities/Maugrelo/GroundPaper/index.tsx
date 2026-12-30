@@ -46,7 +46,7 @@ export function GroundPaper({
         !explodedPaperIdsRef.current.has(gp.id)
       ) {
         explodedPaperIdsRef.current.add(gp.id);
-        playSound("explosion");
+        playSound("explosion", false, 0.3);
       }
     }
     const renderedPaperIds = new Set(papers.map((gp) => gp.id));
