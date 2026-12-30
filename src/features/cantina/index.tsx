@@ -62,12 +62,17 @@ export function CantinaScene({ sceneId }: Props) {
               ...npc,
               interaction: (dialogueSystem: DialogueSystem) => {
                 if (isReady) {
-                  const foods = giveFood();
-                  for (const id of foods) {
-                    // NPC Jeso entrega comida: usa npcGiveItem para mostrar toast com imagem do Jeso
-                    npcGiveItem(id as ItemId, "Jeso", "npc/jeso/right.webp");
-                  }
-                  dialogueSystem.start(cantinaJesoDialogue);
+                  dialogueSystem.start(cantinaJesoDialogue, () => {
+                    const foods = giveFood();
+                    for (const id of foods) {
+                      // NPC Jeso entrega comida no fim do diálogo com toast e retrato do Jeso
+                      npcGiveItem(
+                        id as ItemId,
+                        "Jeso",
+                        npcPath("/jeso/default.webp"),
+                      );
+                    }
+                  });
                 } else {
                   dialogueSystem.start(cantinaJesoTwoDialogue);
                 }
