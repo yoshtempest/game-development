@@ -4,7 +4,7 @@ Sons de sistema, interface, diálogos, itens e trilhas de fundo que o código re
 
 ## Referenciados no código, mas faltando no disco
 
-- [ ] `/assets/songs/soundEffects/player/receiveOrUnlock/petUnlocked.mp3` — som de desbloqueio de pet (`createSounds().petUnlocked`, #480)
+- [x] `/assets/songs/soundEffects/player/receiveOrUnlock/petUnlocked.mp3` — som de desbloqueio de pet (`createSounds().petUnlocked`, #480, #914)
 - [ ] `/assets/songs/soundEffects/player/chargingAttack.mp3` — registrado em `createSounds().chargingAttack` (`src/utils/soundEffects.ts`); hoje só existe `chargeAttack.mp3`
 
 ## Músicas de exploração reaproveitando `LavenderTown.m4a` (`MUSICS.default`)

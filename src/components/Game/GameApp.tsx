@@ -170,7 +170,6 @@ export function GameApp() {
           <MahoragaEventNotifier />
           <StatusToasts />
           <SaveIndicator />
-          <PetUnlockModal />
           <ToastStack />
           {isOpen && (
             <Suspense fallback={null}>
@@ -185,6 +184,7 @@ export function GameApp() {
         </>
       )}
       {/* Também no admin, que testa as cartas de desbloqueio. */}
+      <PetUnlockModal />
       <CharacterUnlockModal />
     </div>
   );

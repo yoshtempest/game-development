@@ -96,6 +96,9 @@ export function SoundEffectsProvider({ children }: { children: ReactNode }) {
       pausedByPauseRef.current.delete(audio);
 
       try {
+        if (audio.error) {
+          audio.load();
+        }
         audio.pause();
         audio.currentTime = 0;
         audio.loop = loop ?? false;
