@@ -6,8 +6,6 @@
 
 ## Batalha
 
-- [ ] `/assets/player/marshadow/inFight/vastolordForm/idle/idle2.webp` — emote, modelo `natsuki/inFight/idle/idle2.webp`, 602×458 (#383)
-- [ ] `/assets/player/marshadow/inFight/vastolordForm/idle/idle3.webp` — emote, modelo `natsuki/inFight/idle/idle2.webp`, 602×458 (#383)
 - [ ] `/assets/player/marshadow/inFight/default/attacks/attack1.webp` — golpe 1 do combo básico, modelo `attack.webp` (#376, #380)
 - [ ] `/assets/player/marshadow/inFight/default/attacks/attack2.webp` — golpe 2 do combo básico, modelo `attack.webp` (#376, #380)
 - [ ] `/assets/player/marshadow/inFight/default/attacks/attack3.webp` — golpe 3 do combo básico, modelo `attack.webp` (#376, #380)
