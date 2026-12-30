@@ -34,6 +34,7 @@ export type Props = {
   divergentFistRef: RefObject<boolean>;
   setDivergentFistActive: React.Dispatch<React.SetStateAction<boolean>>;
   forcePunchRef: RefObject<boolean>;
+  freezeActionsUntilRef: RefObject<number>;
   clearSummons: () => void;
   clearAllies: () => void;
   clearCoffins: () => void;

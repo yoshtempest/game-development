@@ -357,12 +357,18 @@ export function useBattleScene(props: BattleSceneProps) {
   // `Math.max` para nunca encurtar um freeze já ativo (ex.: os 4s da
   // transformação vastolord começam antes do foco da câmera).
   useEffect(() => {
-    if (!cameraFocus.isFrozen) return;
+    if (!cameraFocus.isFrozen || showVictory || showDefeat) return;
     freezeActionsUntilRef.current = Math.max(
       freezeActionsUntilRef.current,
       Date.now() + cameraFocusMs,
     );
-  }, [cameraFocus.isFrozen, freezeActionsUntilRef, cameraFocusMs]);
+  }, [
+    cameraFocus.isFrozen,
+    showVictory,
+    showDefeat,
+    freezeActionsUntilRef,
+    cameraFocusMs,
+  ]);
 
   const isPaused =
     showVictory ||
@@ -876,6 +882,7 @@ export function useBattleScene(props: BattleSceneProps) {
     divergentFistRef,
     setDivergentFistActive,
     forcePunchRef,
+    freezeActionsUntilRef,
     clearSummons,
     clearAllies,
     clearCoffins,

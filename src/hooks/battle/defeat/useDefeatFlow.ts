@@ -35,6 +35,7 @@ export function useDefeatFlow({
   divergentFistRef,
   setDivergentFistActive,
   forcePunchRef,
+  freezeActionsUntilRef,
   clearSummons,
   clearAllies,
   clearCoffins,
@@ -110,6 +111,7 @@ export function useDefeatFlow({
     divergentFistRef.current = false;
     setDivergentFistActive(false);
     forcePunchRef.current = false;
+    freezeActionsUntilRef.current = 0;
     clearSummons();
     clearAllies();
     clearCoffins();
@@ -155,6 +157,7 @@ export function useDefeatFlow({
     divergentFistRef,
     setDivergentFistActive,
     forcePunchRef,
+    freezeActionsUntilRef,
     clearSummons,
     clearAllies,
     clearCoffins,
