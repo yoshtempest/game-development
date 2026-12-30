@@ -3,7 +3,7 @@ import { npcPath } from "@/utils/paths";
 
 export const FOOD_PLATE_SPOIL_MS = 60_000; // 1 minuto
 export const RAPARIGA_CHECK_INTERVAL_MS = 2_000; // 5 segundos
-export const RAPARIGA_SPAWN_CHANCE = 0.05; // 5%
+export const RAPARIGA_SPAWN_CHANCE = 1; // 5%
 export const RAPARIGA_EAT_DURATION_MS = 60_000; // 1 minuto
 export const STEP_MS = 300; // Igual ao Janderson
 export const TURN_MS = 300;
@@ -39,10 +39,10 @@ export function buildRaparigaRoute(start: Point, plate: Point): RouteStep[] {
     // Movimento horizontal primeiro
     if (dx > 0) {
       route.push({ gridX: start.x, gridY: start.y, ms: TURN_MS, facing: "right", flipX: true });
-      pushLine(start.x, start.y, plate.x, "x", "right", true);
+      pushLine(start.x, start.y, plate.x, "x", "right", false);
     } else {
       route.push({ gridX: start.x, gridY: start.y, ms: TURN_MS, facing: "left", flipX: false });
-      pushLine(start.x, start.y, plate.x, "x", "left", false);
+      pushLine(start.x, start.y, plate.x, "x", "left", true);
     }
     // Depois vertical
     if (dy > 0) {
@@ -89,12 +89,12 @@ export function getRaparigaWalkSprite(
   isMoving: boolean,
 ): string {
   const spriteBase =
-    facing === "right" || facing === "left"
+    facing === "left" || facing === "right"
       ? isMoving
-        ? "movingLeft"
-        : "left"
+        ? "movingRight"
+        : "right"
       : isMoving
         ? "movingUp"
         : "up";
-  return npcPath(`/rapariga/${spriteBase}.webp`);
+  return npcPath(`/rapariga/follow/${spriteBase}.webp`);
 }

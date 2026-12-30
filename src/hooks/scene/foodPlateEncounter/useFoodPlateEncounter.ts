@@ -88,7 +88,7 @@ export function useFoodPlateEncounter(): FoodPlateEncounterReturn {
     if (!step) return;
 
     setRaparigaPos({ gridX: step.gridX, gridY: step.gridY });
-    setRaparigaSprite(npcPath("/rapariga/movingLeft.webp"));
+    setRaparigaSprite(npcPath("/rapariga/follow/movingRight.webp"));
     setRaparigaFacing("left");
 
     stepIndexRef.current++;
