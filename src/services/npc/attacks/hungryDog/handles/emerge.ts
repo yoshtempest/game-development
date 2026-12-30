@@ -29,6 +29,7 @@ export function handleEmerge(
     const parrying = ctx.isPlayerParrying?.() ?? false;
 
     if (!parrying) {
+      ctx.onMeleeHit(3, "physical", true);
       ctx.onDragPlayer?.(x, y);
     }
 
