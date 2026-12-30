@@ -2,7 +2,7 @@
 
 Caminhos relativos a `public/`.
 
-- **Vozes de fim de luta (`victory.mp3` e `defeat.mp3`)**: lidos por `useBattleOutroNpcSound` (`src/hooks/battle/modals/useOutroSound.ts`, #216) em `/assets/songs/soundEffects/npc/<npcType>/victory.mp3` e `defeat.mp3`. Hoje **nenhum NPC** possui esses dois arquivos (o outro do NPC toca em silêncio).
+- **Vozes de fim de luta (`victory.mp3` e `defeat.mp3`)**: lidos por `useBattleOutroNpcSound` (`src/hooks/battle/modals/useOutroSound.ts`, #216) em `/assets/songs/soundEffects/npc/<npcType>/victory.mp3` e `defeat.mp3`. **Apenas NPCs Alfas ou de classe `epic`/`boss`/`legendary`/`supreme` possuem `battleOutro`** (#915); NPCs comuns/raros sem versão Alfa não precisam de `victory.mp3` nem `defeat.mp3`.
 - **Ataques de NPC**: apenas 16 dos ~60 NPCs chamam `playSound` nos ataques (e vários reutilizam `whooshWind`, `boom`, `slap` ou `explosion`). Todos os demais lutam em silêncio no melee e caem no `whooshWind` genérico (`RANGED_ATTACK_CUE_SOUND`) ao disparar projéteis.
 
 ---
@@ -11,10 +11,10 @@ Caminhos relativos a `public/`.
 
 | NPC (`id`) | Já tem em `soundEffects/npc/` | Faltando |
 |---|---|---|
-| Jhowsimar (`jhowsimar`) | `getTheLapada.mp3`, `goHere.mp3`, `throw.mp3` | `victory.mp3`, `defeat.mp3`, som de tapa/melee próprio |
-| Morto de Fome (`hungryDeath`) | `bite.mp3`, `giveMeAPlate.mp3` | `victory.mp3`, `defeat.mp3`, som de rugido/corrida do Alfa |
+| Jhowsimar (`jhowsimar`) | `getTheLapada.mp3`, `goHere.mp3`, `throw.mp3` | som de tapa/melee próprio |
+| Morto de Fome (`hungryDeath`, tem Alfa) | `bite.mp3`, `giveMeAPlate.mp3` | `victory.mp3` (Alfa), `defeat.mp3` (Alfa), som de rugido/corrida do Alfa |
 | Rei Faminto (`hungryKing`) | `hulk.mp3`, `smash.mp3`, `summon.mp3` | `victory.mp3`, `defeat.mp3`, som de transição de fase |
-| Bode (`goat`) | `jump.mp3` | `victory.mp3`, `defeat.mp3`, som de cabeçada/berro |
+| Bode (`goat`, tem Alfa) | `jump.mp3` | `victory.mp3` (Alfa), `defeat.mp3` (Alfa), som de cabeçada/berro |
 | Slimita (`slimita`) | `boom.mp3`, `jump.mp3` | `victory.mp3`, `defeat.mp3`, som de ataque melee e projétil |
 | Fragmento de Vandinha (`vandinhaFragment`) | `breakDish.mp3`, `punch.mp3` | `victory.mp3`, `defeat.mp3` |
 | Maurão (`maurao`) | `knifeAttack.mp3`, `knifeCut.mp3` | `victory.mp3`, `defeat.mp3`, som do giro (fase 2) e dash |
@@ -24,14 +24,14 @@ Caminhos relativos a `public/`.
 
 ## NPCs de batalha sem nenhum arquivo próprio em `soundEffects/npc/<id>/`
 
-Para **cada NPC** abaixo faltam `/assets/songs/soundEffects/npc/<id>/victory.mp3`, `/assets/songs/soundEffects/npc/<id>/defeat.mp3` e efeitos sonoros próprios de ataque:
+`victory.mp3` e `defeat.mp3` só são listados abaixo para NPCs com `battleOutro` (Alfas, épicos ou chefes/superiores).
 
 ### Jomásio
-- [ ] `vigiaJoao` — Vigia João (`victory.mp3`, `defeat.mp3`, som de empurrão/cassetete — hoje empresta `slap` do Maugrelo)
-- [ ] `vigiaJoaquim` — Vigia Joaquim (`victory.mp3`, `defeat.mp3`, som de "shhh!" do silêncio da biblioteca)
-- [ ] `vigiaLando` — Vigia Landô (`victory.mp3`, `defeat.mp3`, som de investida/dash)
-- [ ] `piupiu` — Piupiu (`victory.mp3`, `defeat.mp3`, som de bicada/ovo/trono)
-- [ ] `rice` — Rice (`victory.mp3`, `defeat.mp3`, som de pulo/golpe)
+- [ ] `vigiaJoao` — Vigia João (som de empurrão/cassetete — hoje empresta `slap` do Maugrelo)
+- [ ] `vigiaJoaquim` — Vigia Joaquim (som de "shhh!" do silêncio da biblioteca)
+- [ ] `vigiaLando` — Vigia Landô (som de investida/dash)
+- [ ] `piupiu` — Piupiu (som de bicada/ovo/trono)
+- [ ] `rice` — Rice (som de pulo/golpe)
 - [ ] `deise` — Deise (`victory.mp3`, `defeat.mp3`, som de invocação e dash da fase 2 — hoje empresta `impact`/`whooshWind`)
 - [ ] `necromancer` — Necromante (`victory.mp3`, `defeat.mp3`, som de magia necromântica e invocação)
 - [ ] `denis` — Denis (`victory.mp3`, `defeat.mp3`, som de disparo de chumbo e explosão)
@@ -44,7 +44,7 @@ Para **cada NPC** abaixo faltam `/assets/songs/soundEffects/npc/<id>/victory.mp3
 - [ ] `dummy` — Boneco de Treino (opcional: som de pancada em madeira/saco de pancada ao apanhar)
 
 ### Bocaina e Masmorra
-- [ ] `hungryDog` — Cachorro Faminto (`victory.mp3`, `defeat.mp3`, latido, cavar/sair do chão e cuspe do Alfa)
+- [ ] `hungryDog` — Cachorro Faminto (`victory.mp3` Alfa, `defeat.mp3` Alfa, latido, cavar/sair do chão e cuspe do Alfa)
 - [ ] `lupita` — Lupita (`victory.mp3`, `defeat.mp3`, som de ataque)
 - [ ] `duque` — Cachorro de Natsuki / Duque (`victory.mp3`, `defeat.mp3`, latido/mordida)
 - [ ] `baiano` — Baiano (`victory.mp3`, `defeat.mp3`, som de ataque)
@@ -53,17 +53,17 @@ Para **cada NPC** abaixo faltam `/assets/songs/soundEffects/npc/<id>/victory.mp3
 - [ ] `muyMacho` — Muy Macho (`victory.mp3`, `defeat.mp3`, som de impacto pesado)
 
 ### Lagos, Cachoeiras e Barragem
-- [ ] `hungryFish` — Peixe Faminto (`victory.mp3`, `defeat.mp3`, splash/mordida)
-- [ ] `hungryCow` — Vaca Faminta (`victory.mp3`, `defeat.mp3`, mugido/investida)
-- [ ] `hungryPig` — Porco Faminto (`victory.mp3`, `defeat.mp3`, grunhido/investida)
-- [ ] `fischer` — Fischer (`victory.mp3`, `defeat.mp3`, golpe de vara/anzol)
+- [ ] `hungryFish` — Peixe Faminto (splash/mordida)
+- [ ] `hungryCow` — Vaca Faminta (mugido/investida)
+- [ ] `hungryPig` — Porco Faminto (grunhido/investida)
+- [ ] `fischer` — Fischer (golpe de vara/anzol)
 - [ ] `leviathan` — Leviathan (`victory.mp3`, `defeat.mp3`, rugido abissal e tsunami)
-- [ ] `crocodile` — Crocodilo (`victory.mp3`, `defeat.mp3`, mordida)
+- [ ] `crocodile` — Crocodilo (mordida)
 - [ ] `elitCrocodile` — Crocodilo de Elite (`victory.mp3`, `defeat.mp3`, mordida pesada)
 - [ ] `mobyDick` — Moby Dick (`victory.mp3`, `defeat.mp3`, canto de baleia e splash gigante)
-- [ ] `figurantOfBaalCult` — Figurante do Culto de Baal (`victory.mp3`, `defeat.mp3`)
-- [ ] `figurantOfMobyDickCult` — Figurante do Culto de Moby Dick (`victory.mp3`, `defeat.mp3`)
-- [ ] `figurantOfDragonKingCult` — Figurante do Culto do Rei Dragão (`victory.mp3`, `defeat.mp3`)
+- [ ] `figurantOfBaalCult` — Figurante do Culto de Baal (som de ataque)
+- [ ] `figurantOfMobyDickCult` — Figurante do Culto de Moby Dick (som de ataque)
+- [ ] `figurantOfDragonKingCult` — Figurante do Culto do Rei Dragão (som de ataque)
 - [ ] `baal` — Baal (`victory.mp3`, `defeat.mp3`, som de ataque demoníaco)
 - [ ] `madame` — Madame (`victory.mp3`, `defeat.mp3`, som de aranha/teia)
 - [ ] `ains` — Ains (`victory.mp3`, `defeat.mp3`, magia de Overlord)
