@@ -47,17 +47,30 @@ export function LibraryScene({ sceneId }: Props) {
     [navigate, location.pathname],
   );
 
+  const isSecretPassage = sceneId === "secret-passage";
+
   const interactions = useMemo(
     () =>
-      createLibrary({
-        addItem,
-        setPopup,
-        quests,
-        navigate: navigateFrom,
-        packageDeps: { gotKey: gotPackage, setFlag },
-        chestDeps: { gotKey: gotChest, setFlag },
-      }),
-    [addItem, gotPackage, gotChest, quests, navigateFrom, setPopup, setFlag],
+      isSecretPassage
+        ? undefined
+        : createLibrary({
+            addItem,
+            setPopup,
+            quests,
+            navigate: navigateFrom,
+            packageDeps: { gotKey: gotPackage, setFlag },
+            chestDeps: { gotKey: gotChest, setFlag },
+          }),
+    [
+      isSecretPassage,
+      addItem,
+      gotPackage,
+      gotChest,
+      quests,
+      navigateFrom,
+      setPopup,
+      setFlag,
+    ],
   );
 
   useRandomEncounter({
@@ -113,20 +126,24 @@ export function LibraryScene({ sceneId }: Props) {
         cameraTargetOverride={cutscene?.camera}
         interactions={interactions}
         handleExit={handleExit}
-        itemPickupTiles={[
-          {
-            x: 15,
-            y: 9,
-            visible: !gotPackage,
-            image: itemPath("package_01.webp"),
-          },
-          {
-            x: 3,
-            y: 5,
-            visible: !gotChest,
-            image: chestPath("rare.webp"),
-          },
-        ]}
+        itemPickupTiles={
+          isSecretPassage
+            ? undefined
+            : [
+                {
+                  x: 15,
+                  y: 9,
+                  visible: !gotPackage,
+                  image: itemPath("package_01.webp"),
+                },
+                {
+                  x: 3,
+                  y: 5,
+                  visible: !gotChest,
+                  image: chestPath("rare.webp"),
+                },
+              ]
+        }
         popup={popup}
         setPopup={setPopup}
       />
