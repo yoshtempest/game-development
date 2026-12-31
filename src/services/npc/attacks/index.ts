@@ -61,6 +61,7 @@ import { OtherSelfAttack } from "./otherSelf";
 import { DoofusJerryAttack } from "./doofusJerry";
 import { RickToxicoAttack } from "./rickToxico";
 import { EvilMortyAttack } from "./evilMorty";
+import { SukunaAttack } from "./sukuna";
 
 /**
  * Registry de ataques por NPC. `satisfies Record<NpcType, NpcAttack>` faz
@@ -160,6 +161,7 @@ export const npcAttacks = {
 
   /* Conselho dos vilões */
   rickPrime: new RickPrimeAttack("rickPrime"),
+  sukuna: new SukunaAttack("sukuna"),
 } satisfies Record<NpcType, NpcAttack>;
 
 /**

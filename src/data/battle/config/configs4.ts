@@ -123,4 +123,16 @@ export const battleConfigs4: Record<string, BattleConfig> = {
     audioSrc: backgroundAudioPath("battle/RickAndMortyMetal.mp3"),
     phase2AudioSrc: backgroundAudioPath("battle/EvilMortyEpic.m4a"),
   },
+  shibuyaSukuna: {
+    npcType: "sukuna",
+    onVictory: ({ navigate, setFlag }) => {
+      setFlag("natsukiUnlocked");
+      void navigate(-1);
+    },
+    victoryDescription:
+      "Você subjugou Sukuna (20 Dedos) na luta de domínio e desbloqueou Natsuki!",
+    background: sceneBackgrounds.CafeteriaBattle,
+    audioSrc: backgroundAudioPath("worlds/JjkSpecialz.webm"),
+    phase2AudioSrc: backgroundAudioPath("battle/MalevolentShrine.webm"),
+  },
 };

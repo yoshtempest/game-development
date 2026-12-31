@@ -72,6 +72,7 @@ export const NPC_STATUS_MULTIPLIERS: Partial<
    * Decisão para revisar: valores iniciais sem playtest.
    */
   mahoraga: { damage: 0.8, physicalArmor: 1.8, magicalArmor: 1.8, hp: 2 },
+  sukuna: { damage: 1.15, physicalArmor: 1, magicalArmor: 1.1, hp: 1.2 },
 };
 
 export function getNpcStatusMultipliers(npcType: string): NpcStatusMultipliers {

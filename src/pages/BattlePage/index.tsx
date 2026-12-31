@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLocation } from "react-router";
 import { useNavigate } from "react-router";
 import { BattleScene } from "@/components/Game/Scenes/Battle";
@@ -8,6 +8,8 @@ import { BattleNavbar } from "@/components/Game/Navbar/BattleNavbar";
 import { useBattleNavbar } from "@/contexts/Battle/BattleNavbarContext";
 import { useFlags } from "@/contexts/FlagContext";
 import { useOnline } from "@/contexts/OnlineContext";
+import { usePlayer } from "@/contexts/PlayerContext";
+import type { CharacterId } from "@/data/characters/list";
 import { parsePvpBestOf } from "@/hooks/battle/pvp/usePvpMatch";
 import type { PvpSide } from "@/hooks/battle/coop/types";
 import {
@@ -34,6 +36,7 @@ export default function BattlePage() {
   const key = ROUTE_TO_BATTLE_KEY[pathname];
   const config = key ? BATTLE_CONFIGS[key] : undefined;
   const { setFlag } = useFlags();
+  const { player, setCharacter } = usePlayer();
   const navigate = useNavigate();
   const online = useOnline();
   const training = key === "training";
@@ -63,6 +66,28 @@ export default function BattlePage() {
   const pvpBestOf = parsePvpBestOf(pvpState?.pvpBestOf);
   const pvpFriendly = isPvp && pvpState?.pvpFriendly === true;
   const npcLevel = (location.state as { npcLevel?: number } | null)?.npcLevel;
+  const guestCharacter = (
+    location.state as { guestCharacter?: CharacterId } | null
+  )?.guestCharacter;
+  const forcedPlayerLevel = (
+    location.state as { guestLevel?: number } | null
+  )?.guestLevel;
+
+  // Luta roteirizada com personagem emprestado (ex.: Natsuki Nv.50 vs Sukuna, #933):
+  // troca o personagem só durante a batalha e restaura o original ao sair.
+  const previousCharacterRef = useRef<CharacterId | null>(null);
+  useEffect(() => {
+    if (!guestCharacter || player.character === guestCharacter) return;
+    previousCharacterRef.current = player.character;
+    setCharacter(guestCharacter);
+    return () => {
+      if (previousCharacterRef.current) {
+        setCharacter(previousCharacterRef.current);
+        previousCharacterRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guestCharacter]);
   const background =
     (originRoute ? getBattleBackgroundFromRoute(originRoute) : "") ||
     config?.background;
@@ -94,6 +119,7 @@ export default function BattlePage() {
         pvpSide={pvpSide}
         pvpBestOf={pvpBestOf}
         npcLevel={npcLevel}
+        forcedPlayerLevel={forcedPlayerLevel}
         redirectTo={config.redirectTo}
         onVictory={handleVictory}
         victoryDescription={config.victoryDescription}

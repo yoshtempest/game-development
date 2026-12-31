@@ -7,8 +7,11 @@ import { FRIENDLY_PVP_LEVEL } from "@/gameRules/battle/friendlyPvp";
 export function getBattlePlayerLevel(
   pvpFriendly: boolean,
   progressLevel: number | undefined,
+  forcedPlayerLevel?: number,
 ): number {
-  return pvpFriendly ? FRIENDLY_PVP_LEVEL : (progressLevel ?? 1);
+  if (pvpFriendly) return FRIENDLY_PVP_LEVEL;
+  if (forcedPlayerLevel != null) return forcedPlayerLevel;
+  return progressLevel ?? 1;
 }
 
 /** Lista de summons-companheiros iniciais (NPC secundários da batalha). */

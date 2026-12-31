@@ -63,6 +63,7 @@ export const NPC_CLASSES = {
   rickToxico: "legendary",
   /* Shibuya (evento diário) */
   mahoraga: "boss",
+  sukuna: "boss" /* Sukuna 20 dedos — missão de desbloqueio do Natsuki (#933) */,
 
   /* Multiverso */
   otherSelf: "boss" /* cópia do personagem do jogador (issue #669) */,

@@ -120,6 +120,7 @@ export const NPC_TYPINGS = {
   crows: ["Darkus", "Psychicus"],
   flyingCloud: ["Ventus", "Electricus"],
   mahoraga: ["Darkus", "Normalis"],
+  sukuna: ["Darkus", "Pyrus"],
   wonderOfYou: ["Darkus", "Psychicus"],
 } as const satisfies Partial<
   Record<NpcType | PetElementKey, readonly ElementType[]>

@@ -63,6 +63,7 @@ export function BattleScene(props: Props) {
     pvpOpponentId,
     pvpSide = "left",
     pvpFriendly = false,
+    forcedPlayerLevel,
   } = props;
 
   // A cutscene da TrueVandinha fornece o `dialogueOpen` que o `useBattleScene`
@@ -695,6 +696,7 @@ export function BattleScene(props: Props) {
           ? npc.ai?.hungryDog?.specialGauge
           : undefined,
       pvpFriendly,
+      forcedPlayerLevel,
     }),
     [
       hudOpponent,
@@ -711,6 +713,7 @@ export function BattleScene(props: Props) {
       drikaAbilities.souls,
       drikaAbilities.chargingSouls,
       pvpFriendly,
+      forcedPlayerLevel,
       npc,
     ],
   );

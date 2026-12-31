@@ -80,6 +80,7 @@ export type BattleSystemProps = {
   isPvp?: boolean;
   /** Luta amistosa: força os stats do jogador para o molde de NV.100. */
   pvpFriendly?: boolean;
+  forcedPlayerLevel?: number;
   weapon?: YvelWeapon;
   /** Arma do grimório do Samuel: só a espada do Guts enche a fúria. */
   samuelWeapon?: SamuelWeapon;

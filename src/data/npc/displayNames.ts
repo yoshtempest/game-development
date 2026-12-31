@@ -61,6 +61,7 @@ const NPC_DISPLAY_NAMES: Record<NpcType, string> = {
   doofusJerry: "Doofus Jerry",
   rickPrime: "Rick Prime",
   mahoraga: "Mahoraga, o General Divino",
+  sukuna: "Sukuna (20 Dedos)",
 };
 
 /**

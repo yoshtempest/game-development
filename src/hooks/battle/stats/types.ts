@@ -13,4 +13,6 @@ export type Props = {
    * o "NV.100" existe só durante a batalha.
    */
   friendlyLevel100?: boolean;
+  /** Nível temporário usado em lutas roteirizadas (ex.: Natsuki Nv.50 vs Sukuna, #933). */
+  forcedLevel?: number;
 };

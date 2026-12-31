@@ -17,4 +17,6 @@ export type BattleSceneProps = {
   coop?: BattleCoop;
   /** Luta amistosa: placa e habilidades tratam o nível como 100. */
   pvpFriendly?: boolean;
+  /** Nível temporário do jogador em lutas roteirizadas (ex.: Natsuki Nv.50, #933). */
+  forcedPlayerLevel?: number;
 };

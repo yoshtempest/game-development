@@ -146,6 +146,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcOverride = null,
     isPvp = false,
     pvpFriendly = false,
+    forcedPlayerLevel,
     weapon,
     samuelWeapon,
     berserkerMultiplierRef,
@@ -169,6 +170,7 @@ export function useBattleSystem(props: BattleSystemProps) {
     npcStatMultiplier,
     npcArmorBonus,
     friendlyLevel100: pvpFriendly,
+    forcedLevel: forcedPlayerLevel,
   });
   const {
     player,

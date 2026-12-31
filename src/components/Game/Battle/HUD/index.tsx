@@ -31,6 +31,7 @@ export function BattleHUD({
   opponent = null,
   partner = null,
   pvpFriendly = false,
+  forcedPlayerLevel,
 }: BattleHudProps) {
   const { player } = usePlayer();
   const { progress } = useCharacterProgress();
@@ -38,7 +39,9 @@ export function BattleHUD({
 
   // const characterColor = CHARACTERS.find((c) => c.image === player.character);
   const savedLevel = progress[player.character]?.level ?? 1;
-  const effectiveLevel = pvpFriendly ? FRIENDLY_PVP_LEVEL : savedLevel;
+  const effectiveLevel = pvpFriendly
+    ? FRIENDLY_PVP_LEVEL
+    : (forcedPlayerLevel ?? savedLevel);
   const playerRank = `${srcRank(getRank(effectiveLevel))}`;
   const playerLevel = effectiveLevel;
 

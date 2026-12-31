@@ -42,6 +42,7 @@ export function useBattleStats({
   npcStatMultiplier = 1,
   npcArmorBonus = 0,
   friendlyLevel100 = false,
+  forcedLevel,
 }: Props) {
   const { player, playerClass } = usePlayer();
   const { progress } = useCharacterProgress();
@@ -52,8 +53,13 @@ export function useBattleStats({
   // fome do save para a arena. Equipamento/título seguem valendo (são parte
   // da build), mas a base de stats é idêntica para os dois lados.
   const baseChar = useMemo(
-    () => getBaseCharForBattle(friendlyLevel100, progress[player.character]),
-    [friendlyLevel100, player.character, progress],
+    () =>
+      getBaseCharForBattle(
+        friendlyLevel100,
+        progress[player.character],
+        forcedLevel,
+      ),
+    [friendlyLevel100, forcedLevel, player.character, progress],
   );
 
   const equipment = useMemo(

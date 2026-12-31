@@ -64,6 +64,7 @@ export function useBattleScene(props: BattleSceneProps) {
   dialogueOpen = false,
   coop,
   pvpFriendly = false,
+  forcedPlayerLevel,
 } = props;
   const navigate = useNavigate();
   const location = useLocation();
@@ -74,7 +75,8 @@ export function useBattleScene(props: BattleSceneProps) {
     isAlfa,
     playerCount,
     pvpFriendly,
-    fixedNpcLevel: training || coop?.pvp,
+    forcedPlayerLevel,
+    fixedNpcLevel: training || coop?.pvp || forcedPlayerLevel != null,
   });
 
   const {
@@ -594,6 +596,7 @@ export function useBattleScene(props: BattleSceneProps) {
     divergentFistRef,
     setDivergentFistActive,
     coop,
+    forcedPlayerLevel,
   });
 
   combatRef.current = combat;

@@ -13,6 +13,7 @@ export type BattleCombatProps = {
   npcType: string;
   isAlfa: boolean;
   training: boolean;
+  forcedPlayerLevel?: number;
   obstacles?: BattleObstacle[];
   PLAYER_SIZE: number;
   lootActiveRef: RefObject<boolean>;

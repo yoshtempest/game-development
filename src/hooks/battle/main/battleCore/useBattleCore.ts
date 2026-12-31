@@ -773,12 +773,16 @@ export function useBattleCore({
     isPausedRef,
     // Luta amistosa: o HP salvo pertence à build normal (nível/outro maxHp),
     // então começar com ele deixaria um lado em desvantagem antes do round.
-    savedPlayerHP: coop?.pvpFriendly ? null : savedPlayerHPRef.current,
+    savedPlayerHP:
+      coop?.pvpFriendly || props.forcedPlayerLevel != null
+        ? null
+        : savedPlayerHPRef.current,
     npcStatMultiplier,
     npcArmorBonus,
     npcOverride: coop?.pvp ? coop.pvpOpponent : null,
     isPvp: coop?.pvp ?? false,
     pvpFriendly: coop?.pvpFriendly ?? false,
+    forcedPlayerLevel: props.forcedPlayerLevel,
     weapon: yvelWeapon,
     samuelWeapon,
     berserkerMultiplierRef,

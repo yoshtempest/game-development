@@ -41,6 +41,8 @@ type Props = {
   playerCount?: number;
   /** Luta amistosa: nível efetivo fixo em 100 para gates de habilidade. */
   pvpFriendly?: boolean;
+  /** Nível temporário do jogador em lutas roteirizadas (ex.: Natsuki Nv.50, #933). */
+  forcedPlayerLevel?: number;
   /** Treino e duelo: o nível do NPC não acompanha o jogador. */
   fixedNpcLevel?: boolean;
 };
@@ -51,6 +53,7 @@ export function useBattleStageSetup({
   isAlfa,
   playerCount = 1,
   pvpFriendly = false,
+  forcedPlayerLevel,
   fixedNpcLevel = false,
 }: Props) {
   const {
@@ -92,7 +95,11 @@ export function useBattleStageSetup({
     setBattleHP,
     setBattleMana,
   } = useCharacterProgress();
-  const playerLevel = getBattlePlayerLevel(pvpFriendly, progress[player.character]?.level);
+  const playerLevel = getBattlePlayerLevel(
+    pvpFriendly,
+    progress[player.character]?.level,
+    forcedPlayerLevel,
+  );
   const { getPetProgress } = usePetProgress();
   const { getEquippedInfo } = useEquipment();
   const { showHighlight: showHighlightEnabled } = useSettings();

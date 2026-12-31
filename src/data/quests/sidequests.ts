@@ -49,4 +49,16 @@ export const SIDE_QUESTS = createQuests({
     progress: 0,
     completed: false,
   },
+  unlock_natsuki: {
+    name: "Luta de Domínio em Shibuya",
+    image: npcPath("/megumi/default.webp"),
+    description:
+      "Enfrente Sukuna (20 dedos) em Shibuya usando Natsuki no nível 50 na primeira luta de domínio do jogo para desbloquear Natsuki.",
+    rewardsType: "xp",
+    rewards: 250,
+    type: "sidequest",
+    counter: 1,
+    progress: 0,
+    completed: false,
+  },
 } as const);

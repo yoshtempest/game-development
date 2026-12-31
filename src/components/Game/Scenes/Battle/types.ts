@@ -36,4 +36,6 @@ export type Props = {
   pvpBestOf?: PvpBestOf;
   /** Luta amistosa: ambos no nível 100 e com habilidades liberadas. */
   pvpFriendly?: boolean;
+  /** Nível temporário do jogador em lutas roteirizadas (ex.: Natsuki Nv.50, #933). */
+  forcedPlayerLevel?: number;
 };

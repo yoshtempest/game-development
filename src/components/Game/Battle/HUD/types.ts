@@ -66,4 +66,6 @@ export type BattleHudProps = {
   partner?: BattleHudPartner | null;
   /** Luta amistosa: o painel do jogador mostra Nv.100 em vez do nível do save. */
   pvpFriendly?: boolean;
+  /** Nível temporário do jogador em lutas roteirizadas (ex.: Natsuki Nv.50, #933). */
+  forcedPlayerLevel?: number;
 };

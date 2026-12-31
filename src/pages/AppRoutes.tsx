@@ -212,6 +212,7 @@ export function AppRoutes() {
             <Route path="battle/dungeon/:npcType" element={<BattlePage />} />
             <Route path="battle/world/:worldId" element={<BattlePage />} />
             <Route path="battle/rickprime" element={<BattlePage />} />
+            <Route path="battle/sukuna" element={<BattlePage />} />
 
             <Route
               path="/battle/tester/:npcId"

@@ -56,6 +56,7 @@ export const ROUTE_TO_BATTLE_KEY: Record<string, string> = {
   "/training": "training",
   "/battle/pvp": "pvp",
   "/battle/rickprime": "rickPrime",
+  "/battle/sukuna": "shibuyaSukuna",
   "/battle/eu": "otherSelf",
   "/battle/hungryfish": "hungryFish",
   "/battle/leviathan": "leviathan",
