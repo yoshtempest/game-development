@@ -19,7 +19,11 @@ export function finishHit(
 ) {
   params.spawnDamageRef.current?.(damage, params.npcX, params.npcY, dmgType);
   params.registerHitRef.current?.(damage);
-  params.onDamageDealtRef?.current?.(damage, params.damageKind);
+  params.onDamageDealtRef?.current?.(
+    damage,
+    params.damageKind,
+    dmgType === "crit",
+  );
   onActionRef?.current?.();
   params.timeRef.current = applyHitstop(params.timeRef.current, hitstop);
 

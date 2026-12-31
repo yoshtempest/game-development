@@ -207,6 +207,7 @@ export function BattleScene(props: Props) {
     samuelWeaponSkills,
     escanorDomain,
     drikaArm,
+    drikaAbilities,
     sigiloPhase,
     sigiloOpen,
     pentagramVisible,
@@ -628,6 +629,7 @@ export function BattleScene(props: Props) {
     bombKartVisual: bombKart.kart,
     strayCatVisual: strayCat.cast,
     ematronForms: ematronForms.forms,
+    drikaVisuals: drikaAbilities.visuals,
     domainKarts: kartDomain.karts,
     mageVisual: mageSpells.visual,
     yraVisual: yraSeals.visual,
@@ -678,6 +680,13 @@ export function BattleScene(props: Props) {
       isAlfa,
       playerForm: vastolordActive ? ("vastolordForm" as const) : undefined,
       berserker: samuelWeapon === "gutsSword" ? battle.berserker : undefined,
+      drikaSouls:
+        player.character === "drika"
+          ? {
+              souls: drikaAbilities.souls,
+              chargingSouls: drikaAbilities.chargingSouls,
+            }
+          : undefined,
       machineGamaShield: babidiMachineGamaShield,
       machineGamaShieldMax:
         battle.playerMaxHp * BabidiDomainConstants.MACHINE_GAMA_HP_MULTIPLIER,
@@ -698,6 +707,9 @@ export function BattleScene(props: Props) {
       vastolordActive,
       babidiMachineGamaShield,
       samuelWeapon,
+      player.character,
+      drikaAbilities.souls,
+      drikaAbilities.chargingSouls,
       pvpFriendly,
       npc,
     ],

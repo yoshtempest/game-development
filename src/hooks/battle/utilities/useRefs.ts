@@ -58,7 +58,9 @@ export function useBattleRefs() {
   const onBlockRef = useRef<(side?: BabidiShieldSide) => void>(() => {});
   const onDamageTakenRef = useRef<(amount: number) => void>(() => {});
   const onDodgeRef = useRef<() => void>(() => {});
-  const onDamageDealtRef = useRef<(amount: number) => void>(() => {});
+  const onDamageDealtRef = useRef<
+    (amount: number, kind?: DamageKind, isCrit?: boolean) => void
+  >(() => {});
   const onAttackRef = useRef<() => void>(() => {});
   const onSpecialRef = useRef<() => void>(() => {});
 

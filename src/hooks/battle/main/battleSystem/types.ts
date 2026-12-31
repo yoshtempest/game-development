@@ -39,7 +39,9 @@ export type BattleSystemProps = {
   onBlockRef?: React.RefObject<(side?: BabidiShieldSide) => void>;
   onDamageTakenRef?: React.RefObject<(amount: number) => void>;
   onDodgeRef?: React.RefObject<() => void>;
-  onDamageDealtRef?: React.RefObject<(amount: number) => void>;
+  onDamageDealtRef?: React.RefObject<
+    (amount: number, kind?: DamageKind, isCrit?: boolean) => void
+  >;
   onAttackRef?: React.RefObject<() => void>;
   onSpecialRef?: React.RefObject<() => void>;
   onKokusenRef?: React.RefObject<() => void>;

@@ -1,0 +1,31 @@
+.soulsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.soulIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.empty {
+  filter: grayscale(1) brightness(0.65);
+  opacity: 0.45;
+}
+
+.filled {
+  filter: drop-shadow(0 0 5px rgba(155, 225, 255, 0.9));
+  opacity: 1;
+}
+
+.charging {
+  filter: drop-shadow(0 0 9px rgba(255, 110, 220, 1)) brightness(1.3);
+  transform: scale(1.18);
+}

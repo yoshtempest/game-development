@@ -1,0 +1,38 @@
+.spinScythe {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 12;
+  object-fit: contain;
+}
+
+.bloodPool {
+  position: absolute;
+  transform: translate(-50%, -15%);
+  pointer-events: none;
+  z-index: 4;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.divineBullet {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 12;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 240, 150, 0.95));
+}
+
+.swordsPrison {
+  position: absolute;
+  transform: translate(-50%, -65%);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.lightSword {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255, 235, 160, 0.9));
+}

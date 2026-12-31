@@ -3,11 +3,15 @@ import { HealthBar } from "@/components/Game/Battle/HUD/HealthBar";
 import { Deliciometro } from "@/components/Game/Battle/HUD/Deliciometro";
 import { BlockGauge } from "@/components/Game/Battle/HUD/BlockGauge";
 import { EnergyBar } from "@/components/Game/Battle/HUD/EnergyBar";
+import { DrikaSoulsHud } from "@/components/Game/Battle/HUD/DrikaSouls";
 import { ElementBadges } from "@/components/Game/Battle/HUD/ElementBadges";
 import { ONE_THOUSAND_MS } from "@/data/ms";
 import { playerPath } from "@/utils/paths";
 import type { ElementType } from "@/utils/types/battle/element";
-import type { BerserkerHud } from "@/components/Game/Battle/HUD/types";
+import type {
+  BerserkerHud,
+  DrikaSoulsHudState,
+} from "@/components/Game/Battle/HUD/types";
 import {
   BERSERKER_ARMOR_DURATION_MS,
   BERSERKER_FURY_MAX,
@@ -31,6 +35,7 @@ type Props = {
   maxHp: number;
   shield: number;
   berserker?: BerserkerHud;
+  drikaSouls?: DrikaSoulsHudState;
   machineGamaShield?: number;
   machineGamaShieldMax?: number;
   delicia: number;
@@ -53,6 +58,7 @@ export function PlayerHUDPanel({
   maxHp,
   shield,
   berserker,
+  drikaSouls,
   machineGamaShield = 0,
   machineGamaShieldMax = 0,
   delicia,
@@ -123,6 +129,12 @@ export function PlayerHUDPanel({
               </div>
             )}
             {energy != null && <EnergyBar label="REIRYOKU" value={energy} />}
+            {character === "drika" && drikaSouls && (
+              <DrikaSoulsHud
+                souls={drikaSouls.souls}
+                chargingSouls={drikaSouls.chargingSouls}
+              />
+            )}
             {hasManaBar(character) && mana != null && maxMana != null && (
               <EnergyBar
                 // O rótulo sai da mesma fonte que o menu de Status

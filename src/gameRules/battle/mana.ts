@@ -66,7 +66,7 @@ export function getMaxMana(character: CharacterId, spirit: number): number {
  * lugar do mana — e esta barra não deve aparecer em duelos a seu lado.
  */
 export function hasManaBar(character: CharacterId): boolean {
-  return character !== "marshadow";
+  return character !== "marshadow" && character !== "drika";
 }
 
 /**
@@ -82,5 +82,6 @@ export function getEnergyName(character: CharacterId): string {
   if (character === "babidi") return "Energia Dimensional";
   if (character === "samurion") return "Stamina";
   if (character === "srGuaxinim") return "Energia espiritual";
+  if (character === "drika") return "Almas";
   return "Mana";
 }

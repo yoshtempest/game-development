@@ -66,6 +66,7 @@ type Deps = {
   bombKartVisual: EntitiesProps["bombKartVisual"];
   strayCatVisual: EntitiesProps["strayCatVisual"];
   ematronForms: EntitiesProps["ematronForms"];
+  drikaVisuals?: EntitiesProps["drikaVisuals"];
   domainKarts: EntitiesProps["domainKarts"];
   mageVisual: EntitiesProps["mageVisual"];
   yraVisual: EntitiesProps["yraVisual"];
@@ -151,6 +152,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
     bombKartVisual,
     strayCatVisual,
     ematronForms,
+    drikaVisuals,
     domainKarts,
     mageVisual,
     yraVisual,
@@ -233,6 +235,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       bombKartVisual,
       strayCatVisual,
       ematronForms,
+      drikaVisuals,
       domainKarts,
       mageVisual,
       yraVisual,
@@ -312,6 +315,7 @@ export function useBattleEntitiesProps(deps: Deps): EntitiesProps {
       bombKartVisual,
       strayCatVisual,
       ematronForms,
+      drikaVisuals,
       domainKarts,
       mageVisual,
       yraVisual,

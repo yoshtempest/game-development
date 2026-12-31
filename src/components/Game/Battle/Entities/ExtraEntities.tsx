@@ -4,6 +4,7 @@ import { SpecialProjectile } from "./Projectiles/SpecialProjectile";
 import { NatsukiSphere } from "./Projectiles/NatsukiSphere";
 import { KillerQueen } from "./srGuaxinim/KillerQueen";
 import { ExtraPunch } from "./srGuaxinim/ExtraPunch";
+import { DrikaEffects } from "./Drika";
 import type { BattleEntitiesProps } from "./types";
 
 type Props = BattleEntitiesProps & {
@@ -30,6 +31,7 @@ export function BattleExtraEntities({
   npcClass = "common",
   lootBags = [],
   sphere = null,
+  drikaVisuals = null,
 }: Props) {
   return (
     <>
@@ -77,6 +79,12 @@ export function BattleExtraEntities({
 
       <NatsukiSphere
         sphere={sphere ?? null}
+        battleScaleX={battleScaleX}
+        battleScaleY={battleScaleY}
+      />
+
+      <DrikaEffects
+        visuals={drikaVisuals}
         battleScaleX={battleScaleX}
         battleScaleY={battleScaleY}
       />

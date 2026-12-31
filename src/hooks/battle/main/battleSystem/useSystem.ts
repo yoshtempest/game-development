@@ -221,12 +221,12 @@ export function useBattleSystem(props: BattleSystemProps) {
     [isMahoraga, baseNpcArmor, mahoragaAdaptation],
   );
   const adaptiveOnDamageDealtRef = useLatestRef(
-    (amount: number, kind?: DamageKind) => {
+    (amount: number, kind?: DamageKind, isCrit?: boolean) => {
       if (isMahoraga && kind) {
         setMahoragaAdaptation((prev) => registerMahoragaHit(prev, kind));
       }
       if (amount > 0) berserker.onHitDealt();
-      onDamageDealtRef?.current?.(amount);
+      onDamageDealtRef?.current?.(amount, kind, isCrit);
     },
   );
   const npcElementTypes = npcOverride

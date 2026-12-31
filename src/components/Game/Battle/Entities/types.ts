@@ -12,6 +12,7 @@ import type {
 import type { PetState } from "@/hooks/battle/player/pets/pet/types";
 import type { CoffinState } from "@/hooks/battle/summon/coffinAnimation/types";
 import type { EmatronForms } from "@/gameRules/battle/characters/ematron/forms";
+import type { DrikaVisuals } from "@/hooks/battle/player/characters/drika/useDrikaAbilities";
 import type { StrayCatCast } from "@/gameRules/battle/characters/srGuaxinim/strayCat";
 import type { KillerQueenOverlay } from "@/utils/types/character/srGuaxinim";
 import type { ExtraPunchVisual } from "@/utils/types/character/srGuaxinim";
@@ -170,6 +171,7 @@ export type Props = {
   /** Bolhas da Stray Cat do SrGuaxinim. */
   strayCatVisual?: StrayCatCast | null;
   ematronForms?: EmatronForms;
+  drikaVisuals?: DrikaVisuals | null;
   /** Carrinhos da Expansão de Domínio do srGuaxinim. */
   domainKarts?: readonly DomainKart[];
   /** Magias da Camy Kaze e do Levi em cena. */

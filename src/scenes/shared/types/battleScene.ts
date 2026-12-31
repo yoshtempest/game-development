@@ -30,6 +30,7 @@ import type { YvelFallingWeaponsApi } from "@/hooks/battle/player/characters/yve
 import type { YvelThrowApi } from "@/hooks/battle/player/characters/yvel/throwWeapon/types";
 import type { UnlimitedBladeWorksApi } from "@/hooks/battle/player/characters/yvel/useUnlimitedBladeWorks";
 import type { CameraFocus } from "@/hooks/battle/effects/cameraSequence/useCameraSequence";
+import type { DrikaAbilitiesApi } from "@/hooks/battle/player/characters/drika/useDrikaAbilities";
 import type { CharacterId } from "@/data/characters/list";
 
 import type { CharactersProgress } from "@/data/characters/defaultProgress";
@@ -150,6 +151,7 @@ export type BattleSceneApi = {
   /** Domínio do samurion com o machado do Escanor. */
   escanorDomain: EscanorDomainApi;
   drikaArm?: string;
+  drikaAbilities: DrikaAbilitiesApi;
   sigiloPhase?: string;
   sigiloOpen?: boolean;
   pentagramVisible?: boolean;

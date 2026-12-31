@@ -29,14 +29,17 @@ export function SpecialIntro({
 }: Props) {
   if (!active || !character) return null;
 
-  const backgroundSrc = ability
-    ? playerAbilityBackgroundPath(
-        character,
-        ability,
-        form ?? undefined,
-        backgroundFile ?? undefined,
-      )
-    : playerPath(`/${character}/specialBackground.webp`);
+  const backgroundSrc =
+    character === "drika" && backgroundFile === "backgroundOfReforcedEnergy.webp"
+      ? playerPath("/drika/inFight/backgroundOfReforcedEnergy.webp")
+      : ability
+        ? playerAbilityBackgroundPath(
+            character,
+            ability,
+            form ?? undefined,
+            backgroundFile ?? undefined,
+          )
+        : playerPath(`/${character}/specialBackground.webp`);
 
   return (
     <AbilityOverlay

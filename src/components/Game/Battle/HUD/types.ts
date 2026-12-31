@@ -40,8 +40,15 @@ export type BerserkerHud = {
   remainingMs: number;
 };
 
+/** Almas da Drika no HUD (0..5) e quantas estão sendo carregadas no hold. */
+export type DrikaSoulsHudState = {
+  souls: number;
+  chargingSouls: number;
+};
+
 export type BattleHudProps = {
   berserker?: BerserkerHud;
+  drikaSouls?: DrikaSoulsHudState;
   battle: BattleHUDState;
   npcType?: string;
   npcLevel?: number;

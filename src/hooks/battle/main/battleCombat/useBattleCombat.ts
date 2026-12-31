@@ -10,6 +10,7 @@ import { useBattleEntities } from "@/hooks/battle/main/battleEntities/useBattleE
 import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/useBattleCombatActions";
 import { usePhaseTransition } from "@/hooks/battle/death/phaseTransition/usePhaseTransition";
 import { useSigilo } from "@/hooks/battle/player/characters/drika/useSigilo";
+import { useDrikaAbilities } from "@/hooks/battle/player/characters/drika/useDrikaAbilities";
 import { useBattleSync } from "@/hooks/battle/sync/useSync";
 import { useStatusDots } from "@/hooks/battle/effects/statusDots/useStatusDots";
 import { useTrainingEffects } from "@/hooks/battle/effects/useTrainingEffects";
@@ -804,9 +805,39 @@ export function useBattleCombat(props: BattleCombatProps) {
       domainConfig.kind as keyof typeof domainExpansionAbilities
     ];
 
+  const drikaAbilities = useDrikaAbilities({
+    enabled: player.character === "drika",
+    arm: drikaArm,
+    player,
+    npc,
+    summons,
+    playerMaxHp: battle.playerMaxHp,
+    setPlayerHP: battle.setPlayerHP,
+    freezeActionsUntilRef,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    npcRootedUntilRef,
+    rootedSummonsUntilRef,
+    playSound,
+    startSpecialIntro,
+    areaHit: handleAbilityAreaHit,
+    onUsed: onAbilityUsed,
+  });
+
+  // Drika: cada hit acertado rola chance de alma (20%/50% crit, ou 2%/20% na ThrowScythe),
+  // cura na Bala Divina e, com a faca, derruba uma poça de sangue no chão (#921-#926).
+  if (player.character === "drika") {
+    const prevOnDamageDealt = refs.onDamageDealtRef.current;
+    refs.onDamageDealtRef.current = (amount, kind, isCrit) => {
+      prevOnDamageDealt?.(amount, kind, isCrit);
+      drikaAbilities.onBasicHit(amount, isCrit === true, npc.x, npc.y);
+    };
+  }
+
   return {
     ...natsukiSpheres,
     petSkillVisual,
+    drikaAbilities,
     babidiBombDrop: bombDrop.visual,
     babidiBombDropPress: bombDrop.press,
     babidiBombDropUsable: bombDrop.usable,
@@ -826,7 +857,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     grimoirePress: handleGrimoire,
     grimoireRemaining,
     drikaArm,
-    sigiloPhase,
+    sigiloPhase: drikaAbilities.throwingScythe ? "throwScythe" : sigiloPhase,
     sigiloOpen,
     pentagramVisible,
     selectedArmIcon,

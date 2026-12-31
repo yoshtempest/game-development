@@ -28,7 +28,9 @@ export type BaseHitParams = {
   >;
   registerHitRef: React.RefObject<(damage: number) => void>;
   timeRef: React.RefObject<TimeEffect[]>;
-  onDamageDealtRef?: React.RefObject<(amount: number, kind?: DamageKind) => void>;
+  onDamageDealtRef?: React.RefObject<
+    (amount: number, kind?: DamageKind, isCrit?: boolean) => void
+  >;
   onAttackRef?: React.RefObject<() => void>;
   onSpecialRef?: React.RefObject<() => void>;
   onKokusenRef?: React.RefObject<() => void>;
