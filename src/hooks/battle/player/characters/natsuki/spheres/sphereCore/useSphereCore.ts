@@ -309,7 +309,13 @@ export function useSphereCore({
         phaseStartRef.current = Date.now();
         publish(createSphereFrame(variant, p));
         setPlayerState(variant === "purple" ? "purpleJunction" : "sphereCast");
-        playSoundRef.current("hollowPurple");
+        playSoundRef.current(
+          variant === "purple"
+            ? "hollowPurple"
+            : variant === "blue"
+              ? "natsukiBlue"
+              : "natsukiRed",
+        );
       };
 
       // O intro abre o background (blue|red|purple) em slow-motion e chama

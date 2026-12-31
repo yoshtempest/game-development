@@ -62,6 +62,8 @@ export function createSounds() {
     blink: sfx("blink.mp3"),
     explosion: sfx("explosion.mp3"),
     hollowPurple: natsukiSoundPath("hollowPurple.mp3"),
+    natsukiBlue: natsukiSoundPath("blue.mp3"),
+    natsukiRed: natsukiSoundPath("red.mp3"),
     natsukiOpenedDomain: natsukiSoundPath("openedDomain.mp3"),
     reversalRed: natsukiSoundPath("reversalRed.mp3"),
     portalTeleport: babidiSoundPath("teleport.mp3"),

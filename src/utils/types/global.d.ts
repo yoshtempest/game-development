@@ -940,6 +940,8 @@ declare global {
     | "shieldStack"
     | "ORA"
     | "hollowPurple"
+    | "natsukiBlue"
+    | "natsukiRed"
     | "natsukiRioiki"
     | "domainInitiate"
     | "natsukiOpenedDomain"
