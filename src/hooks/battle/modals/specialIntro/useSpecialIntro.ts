@@ -51,6 +51,7 @@ export function useSpecialIntro({
     character: string;
     ability?: string;
     form?: MarshadowBattleForm;
+    backgroundFile?: string;
   } | null>(null);
   const freezeAllowedRef = useWorldFreezeAllowedRef();
   const activeRef = useRef(false);
@@ -66,6 +67,7 @@ export function useSpecialIntro({
       ability?: string,
       form?: MarshadowBattleForm,
       onCancel?: () => void,
+      backgroundFile?: string,
     ) => {
       // Intro desligado na config: a ação sai imediatamente, sem overlay e
       // sem slow-motion (a habilidade já trava o player por conta própria).
@@ -80,15 +82,23 @@ export function useSpecialIntro({
       specialIntroLockRef.current = true;
       onActivateRef.current = onActivate;
       onCancelRef.current = onCancel ?? null;
-      setSpecialIntro({ character, ability, form });
+
+      const isDualPurpleIntro =
+        character === "natsuki" && ability === "purple" && !backgroundFile;
+
+      setSpecialIntro({
+        character,
+        ability,
+        form,
+        backgroundFile: isDualPurpleIntro ? "background.webp" : backgroundFile,
+      });
       // Online só a Expansão de Domínio desacelera o mundo; nas outras o
       // overlay aparece e a luta segue.
       if (freezeAllowedRef.current || ability === "domainExpansion") {
         setTimeScale(SPECIAL_INTRO_TIME_SCALE);
       }
 
-      timers.clear();
-      timers.schedule(() => {
+      const finish = () => {
         activeRef.current = false;
         specialIntroLockRef.current = false;
 
@@ -99,7 +109,24 @@ export function useSpecialIntro({
         setSpecialIntro(null);
         resetTimeScale();
         activate?.();
-      }, SPECIAL_INTRO_DURATION);
+      };
+
+      timers.clear();
+      if (isDualPurpleIntro) {
+        // Purple do Natsuki exibe duas intros em sequência (#919):
+        // background.webp seguido de background2.webp.
+        timers.schedule(() => {
+          setSpecialIntro({
+            character,
+            ability,
+            form,
+            backgroundFile: "background2.webp",
+          });
+          timers.schedule(finish, SPECIAL_INTRO_DURATION);
+        }, SPECIAL_INTRO_DURATION);
+      } else {
+        timers.schedule(finish, SPECIAL_INTRO_DURATION);
+      }
 
       return true;
     },
@@ -153,6 +180,7 @@ export function useSpecialIntro({
     specialIntroCharacter: specialIntro?.character ?? null,
     specialIntroAbility: specialIntro?.ability ?? null,
     specialIntroForm: specialIntro?.form ?? null,
+    specialIntroBackgroundFile: specialIntro?.backgroundFile ?? null,
     startSpecialIntro,
     cancelSpecialIntro,
   };

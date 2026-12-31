@@ -257,6 +257,7 @@ export function BattleScene(props: Props) {
     kamehamehaUsable,
     specialIntroAbility,
     specialIntroForm,
+    specialIntroBackgroundFile,
     atomicHalo,
     atomicExplosion,
     atomicCuts,
@@ -877,6 +878,7 @@ export function BattleScene(props: Props) {
     specialIntroActive,
     specialIntroCharacter,
     specialIntroForm,
+    specialIntroBackgroundFile,
     alfaDigActive,
     player,
   };

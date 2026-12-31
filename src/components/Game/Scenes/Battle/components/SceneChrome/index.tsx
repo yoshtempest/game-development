@@ -62,6 +62,9 @@ type Props = {
   specialIntroActive: boolean;
   specialIntroCharacter: ComponentProps<typeof SpecialIntro>["character"];
   specialIntroForm: ComponentProps<typeof SpecialIntro>["form"];
+  specialIntroBackgroundFile?: ComponentProps<
+    typeof SpecialIntro
+  >["backgroundFile"];
   alfaDigActive: boolean;
   /** Jogador local, de onde saem os status em vigor. */
   player: Player;
@@ -109,6 +112,7 @@ export function BattleSceneChrome({
   specialIntroActive,
   specialIntroCharacter,
   specialIntroForm,
+  specialIntroBackgroundFile,
   alfaDigActive,
   player,
 }: Props) {
@@ -195,6 +199,7 @@ export function BattleSceneChrome({
           character={specialIntroCharacter}
           ability={specialIntroAbility}
           form={specialIntroForm}
+          backgroundFile={specialIntroBackgroundFile}
           paused={battlePaused}
         />
       )}

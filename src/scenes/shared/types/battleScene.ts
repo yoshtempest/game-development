@@ -196,6 +196,9 @@ export type BattleSceneApi = {
   >["specialIntroCharacter"];
   /** Forma do personagem no intro (o background do laser vive em vastolordForm/). */
   specialIntroForm: ReturnType<typeof useSpecialIntro>["specialIntroForm"];
+  specialIntroBackgroundFile: ReturnType<
+    typeof useSpecialIntro
+  >["specialIntroBackgroundFile"];
   lootBags: import("@/utils/types/battle/loot").BattleLootBag[];
   lootActive: boolean;
   lootNotifications: import("@/utils/types/battle/loot").LootNotification[];

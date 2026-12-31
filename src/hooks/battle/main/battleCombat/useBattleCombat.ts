@@ -542,6 +542,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     specialIntroCharacter,
     specialIntroAbility,
     specialIntroForm,
+    specialIntroBackgroundFile,
     startSpecialIntro,
     cancelSpecialIntro,
   } = useSpecialIntro({ setTimeScale, resetTimeScale, isMenuOpen });
@@ -853,6 +854,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     specialIntroActive,
     specialIntroCharacter,
     specialIntroForm,
+    specialIntroBackgroundFile,
     extraPunches,
     extraPunchSprite,
     killerQueen,

@@ -57,6 +57,7 @@ export function playerAbilityBackgroundPath(
   character: string,
   ability: string,
   form: MarshadowBattleForm = "default",
+  file = "background.webp",
 ) {
-  return playerAbilityPath(character, ability, "background.webp", form);
+  return playerAbilityPath(character, ability, file, form);
 }

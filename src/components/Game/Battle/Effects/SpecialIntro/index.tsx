@@ -12,6 +12,8 @@ type Props = {
    * habilidades da Forma Vastolord (o laser) têm sprites em `vastolordForm/`.
    */
   form?: MarshadowBattleForm | null;
+  /** Arquivo de background alternativo dentro da pasta da habilidade (padrão: `background.webp`). */
+  backgroundFile?: string | null;
   /** Pausa da batalha (menu aberto): congela a animação CSS no lugar. */
   paused?: boolean;
   /** Nome da habilidade exibido acima da imagem (opcional). */
@@ -22,13 +24,26 @@ export function SpecialIntro({
   character,
   ability = null,
   form,
+  backgroundFile,
   paused = false,
 }: Props) {
   if (!active || !character) return null;
 
   const backgroundSrc = ability
-    ? playerAbilityBackgroundPath(character, ability, form ?? undefined)
+    ? playerAbilityBackgroundPath(
+        character,
+        ability,
+        form ?? undefined,
+        backgroundFile ?? undefined,
+      )
     : playerPath(`/${character}/specialBackground.webp`);
 
-  return <AbilityOverlay active={active} src={backgroundSrc} paused={paused} />;
+  return (
+    <AbilityOverlay
+      key={backgroundSrc}
+      active={active}
+      src={backgroundSrc}
+      paused={paused}
+    />
+  );
 }
