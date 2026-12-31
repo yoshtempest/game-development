@@ -26,6 +26,7 @@ import {
   getWorldFlag,
   type ChiefWorldId,
 } from "@/data/scene/worldChiefs";
+import { WORLD_RESIDENT_NPCS } from "@/data/scene/worldNpcs";
 import { npcPath } from "@/utils/paths";
 
 type Props = {
@@ -57,6 +58,7 @@ export function WorldPlace({ place, worldId }: Props) {
 
   const { npcs, npcNames } = useMemo(() => {
     const { rumor, challenge, beaten } = WORLD_TALKS[worldId];
+    const residents = WORLD_RESIDENT_NPCS[worldId] ?? [];
     const fight = () =>
       navigateWithFade(getWorldBattleRoute(worldId), {
         state: { npcLevel: chief.level },
@@ -95,8 +97,26 @@ export function WorldPlace({ place, worldId }: Props) {
             },
           },
         ),
+        ...residents.map((resident) =>
+          createNpc(resident.sprite, resident.gridX, resident.gridY, {
+            id: resident.id,
+            interaction: (dialogueSystem) => {
+              dialogueSystem.start([
+                {
+                  src: resident.sprite,
+                  name: resident.name,
+                  message: resident.dialogue,
+                },
+              ]);
+            },
+          }),
+        ),
       ],
-      npcNames: { doofusRick: "Doofus Rick", [chief.npcType]: chiefName },
+      npcNames: {
+        doofusRick: "Doofus Rick",
+        [chief.npcType]: chiefName,
+        ...Object.fromEntries(residents.map((r) => [r.id, r.name])),
+      },
     };
   }, [
     worldId,
