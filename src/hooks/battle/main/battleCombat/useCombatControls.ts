@@ -54,13 +54,14 @@ export function useCombatControls({
   const { PLAYER_SIZE } = props;
   const isSrGuaxinim = player.character === "srGuaxinim";
 
-  // Ataque do Machine Gama: rajada que sai da cabeça dele, sem portal (#705).
+  // Ataque do Machine Gama: rajada que sai da cabeça dele, sem portal (#705, #927).
   const machineGamaAttackReadyAtRef = useRef(0);
   const fireMachineGama = () => {
     const now = Date.now();
     if (now < machineGamaAttackReadyAtRef.current) return;
     machineGamaAttackReadyAtRef.current =
       now + BabidiDomainConstants.ATTACK_COOLDOWN_MS;
+    setPlayer((p) => (p.machineGamaControl ? { ...p, state: "attack" } : p));
     babidiMissileFireBurstRef.current?.(
       getMachineGamaHead(player, PLAYER_SIZE),
       BabidiDomainConstants.ATTACK_MISSILES,

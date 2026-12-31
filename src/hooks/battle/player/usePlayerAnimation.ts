@@ -159,6 +159,13 @@ export function usePlayerAnimation(
             return { ...p, state: queuedStep?.windupState ?? "preAttack" };
           }
         }
+        if (
+          p.machineGamaControl &&
+          p.machineGamaThrusters &&
+          step.next === "idle"
+        ) {
+          return { ...p, state: "jump" };
+        }
         return { ...p, state: step.next };
       });
     }, realDuration);
