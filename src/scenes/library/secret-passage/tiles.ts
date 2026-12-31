@@ -21,4 +21,5 @@ export const secretPassageTiles = [
       : GUARD_BATTLE_ROUTES.LANDO,
   ),
   createDoorTile(8, 11, LIBRARY_ROUTES.TWO),
+  createDoorTile(14, 10, "/laboratorio-secreto"),
 ];

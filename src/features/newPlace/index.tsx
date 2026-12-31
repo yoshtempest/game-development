@@ -15,6 +15,7 @@ import { ToxicWorldPlace } from "./places/ToxicWorld";
 import { EvilMortyOfficePlace } from "./places/EvilMortyOffice";
 import { CatMindPlace } from "./places/CatMind";
 import { TimeWindowPlace } from "./places/TimeWindow";
+import { SecretLabPlace } from "./places/SecretLab";
 import { WorldPlace } from "./places/World";
 import {
   CAT_MIND_ROUTE,
@@ -49,6 +50,7 @@ const PLACE_CONTENT: Partial<Record<string, ComponentType<Props>>> = {
   "/bocaina/almanax": AlmanaxPlace,
   "/bocaina/loja": GeneralShopPlace,
   "/bocaina/pescador": FisherShopPlace,
+  "/laboratorio-secreto": SecretLabPlace,
 };
 
 export function NewPlaceFeature({ place }: Props) {

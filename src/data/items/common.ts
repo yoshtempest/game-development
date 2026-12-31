@@ -59,4 +59,11 @@ export const COMMON = createItems({
     description: "Uma Skool gelada. Não é a melhor, mas quebra o galho.",
     type: "none",
   },
+  manim_remedy: {
+    image: itemPath("potion.webp"),
+    name: "Remédios do Manim",
+    description:
+      "Fórmula manipulada à força pelo Manim no laboratório secreto para curar a Maurão.",
+    type: "none",
+  },
 } as const);

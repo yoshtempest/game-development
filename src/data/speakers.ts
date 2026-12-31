@@ -67,7 +67,9 @@ export const SPEAKERS = {
   },
   shenlong: { name: "Shenlong", base: "/shenlong", pose: "default" },
   leo: { name: "Léo", base: "/leo", pose: "right" },
+  manim: { name: "Manim", base: "/manim", pose: "default" },
   maurao: { name: "Maurão", base: "/maurao", pose: "default" },
+  mauraoNormal: { name: "Maurão", base: "/maurao/normal", pose: "default" },
   maugrelo: { name: "Maugrelo", base: "/maugrelo", pose: "right" },
   homemDesconhecido: {
     name: "Homem desconhecido",

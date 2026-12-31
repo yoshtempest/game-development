@@ -1,6 +1,7 @@
 import {
   BARRAGEM_ROUTES,
   BOCAINA_ROUTE,
+  LIBRARY_ROUTES,
   PORTAL_ROOM_ROUTES,
 } from "@/scenes/shared/routes";
 import { backgroundAudioPath } from "@/utils/paths";
@@ -161,6 +162,13 @@ export const NEW_PLACES: readonly NewPlace[] = [
     name: "Tanque dos Cravos",
     issues: [758],
     audioSrc: backgroundAudioPath("worlds/SkyrimDragonborn.mp3"),
+  },
+  {
+    path: "/laboratorio-secreto",
+    name: "Laboratório Secreto",
+    issues: [928],
+    entrance: LIBRARY_ROUTES.THREE,
+    audioSrc: backgroundAudioPath("explore/Persona5BeneathTheMask.m4a"),
   },
 
   // ── Mundos ──

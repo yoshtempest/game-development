@@ -37,4 +37,16 @@ export const SIDE_QUESTS = createQuests({
     progress: 0,
     completed: false,
   },
+  maurao_remedy: {
+    name: "Os remédios da Maurão",
+    image: npcPath("/manim/default.webp"),
+    description:
+      "Encontre o Manim no laboratório secreto (passagem pela Passagem Secreta da Biblioteca), derrote-o e leve os remédios para a Maurão.",
+    rewardsType: "xp",
+    rewards: 120,
+    type: "sidequest",
+    counter: 1,
+    progress: 0,
+    completed: false,
+  },
 } as const);
