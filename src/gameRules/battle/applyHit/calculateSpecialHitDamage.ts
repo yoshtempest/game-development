@@ -23,5 +23,9 @@ export function calculateSpecialHitDamage(
       params.player.character === "natsuki" ? baseSpecial * 2 : baseSpecial;
   }
 
-  return computeHitDamage({ ...params, rawDmg });
+  // Natsuki só pode realizar acerto crítico em ataques normais (incluindo Punho Divergente, #920).
+  const critRate =
+    params.player.character === "natsuki" ? 0 : params.critRate;
+
+  return computeHitDamage({ ...params, critRate, rawDmg });
 }

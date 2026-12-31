@@ -153,7 +153,13 @@ export function usePlayerBattle({
         vastolordMult *
         (isRiposte ? RIPOSTE_MULTIPLIER : 1);
 
-      const hitCritRate = critRate * (options?.critMultiplier ?? 1) + (options?.critBonus ?? 0);
+      const rawHitCritRate =
+        critRate * (options?.critMultiplier ?? 1) + (options?.critBonus ?? 0);
+      // Natsuki só realiza acerto crítico em ataques normais (inclui Punho Divergente, #920).
+      const hitCritRate =
+        player.character === "natsuki" && options?.isBasicAttack !== true
+          ? 0
+          : rawHitCritRate;
 
       const guard = evaluateStatusGuards(player);
       if (guard === "frozen") return;
