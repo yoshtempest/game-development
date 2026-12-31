@@ -32,13 +32,14 @@ export const EMATRON_ACTIVE_ABILITIES: ActiveAbility[] = [
   createActiveAbility({
     id: "ssj",
     name: "Super Saiyajin",
-    description: `Por ${SsjConstants.DURATION_MS / 1000}s o Ki custa metade, o Ematron anda ${SsjConstants.SPEED}x mais rápido e causa ${SsjConstants.DAMAGE}x o dano. Cooldown de ${SsjConstants.COOLDOWN_MS / 1000}s.`,
+    description:
+      "Evolui 1 forma por ativação consumindo 100% do Ki (Nv 15: SSJ1, Nv 30: SSJ2, Nv 50: SSJ3, Nv 70: SSJ4, Nv 100: Instinto Superior). Cada forma multiplica os status em 1,5x e reduz o custo de Ki pela metade.",
     cooldownMs: SsjConstants.COOLDOWN_MS,
   }),
   createActiveAbility({
     id: "kaioken",
     name: "Kaioken",
-    description: `Liga e desliga à vontade: o dano é multiplicado por ${KaiokenConstants.DAMAGE} e a armadura cai pela metade. Soma com o Super Saiyajin.`,
+    description: `Liga e desliga à vontade: o dano é multiplicado por ${KaiokenConstants.DAMAGE} e a defesa cai pela metade. Soma com o Super Saiyajin.`,
   }),
   hakaiAbility("ematron"),
 ];

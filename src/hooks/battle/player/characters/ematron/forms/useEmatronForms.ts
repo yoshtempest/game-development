@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef } from "react";
 
 import { useSkillGuard } from "@/hooks/battle/player/characters/skillGuard/useSkillGuard";
 import { useLaricellCooldown } from "@/hooks/battle/player/characters/laricell/useLaricellCooldown";
-import { useEagerState } from "@/hooks/useEagerState";
 import { useLatestRef } from "@/hooks/useLatestRef";
 import {
   KaiokenConstants,
@@ -11,6 +10,8 @@ import {
 import { ONE_HUNDRED_MS } from "@/data/ms";
 import {
   getFormSpeed,
+  getMaxSsjStage,
+  getNextSsjStage,
   NO_EMATRON_FORMS,
 } from "@/gameRules/battle/characters/ematron/forms";
 import { clearGameInterval, setGameInterval } from "@/utils/gameTicker";
@@ -19,15 +20,17 @@ import type { EmatronFormsApi, Props } from "./types";
 const TICK_MS = ONE_HUNDRED_MS;
 
 /**
- * Super Saiyajin e Kaioken do Ematron (#247). O hook só liga, desliga e conta
- * o tempo: dano e armadura saem de `forms` no funil que já existe
- * (`useBattlePresentation` e `useBattleSystem`), e o Ki, do `useEmatronKi`.
+ * Super Saiyajin (progressivo por nível, #936) e Kaioken (#937) do Ematron.
+ * Cada ativação de SSJ consome 100% do Ki e avança 1 estágio (SSJ1 → SSJ2 →
+ * SSJ3 → SSJ4 → Instinto Superior), mantendo a forma até o fim da batalha.
  */
 export function useEmatronForms({
   forms,
   setForms,
   player,
   setPlayer,
+  level,
+  battleManaRef,
   freezeActionsUntilRef,
   isPausedRef,
   battleEndedRef,
@@ -36,11 +39,10 @@ export function useEmatronForms({
   playSound,
   onUsed,
 }: Props): EmatronFormsApi {
-  const ssjLeftRef = useRef(0);
   const toggledAtRef = useRef(0);
-  const [ssjActiveSeconds, setSsjActiveSeconds] = useEagerState(0);
   const onUsedRef = useLatestRef(onUsed);
   const playSoundRef = useLatestRef(playSound);
+  const formsRef = useLatestRef(forms);
   const { arm, isReady, remaining } = useLaricellCooldown({
     isPausedRef,
     cooldownReduction,
@@ -54,13 +56,32 @@ export function useEmatronForms({
     battleEndedRef,
   });
 
-  const { ssj, kaioken } = forms;
+  const { ssj, ssjStage, kaioken } = forms;
+  const maxSsjStage = getMaxSsjStage(level);
+  const nextSsjStage = getNextSsjStage(ssjStage, level);
+  const mana = battleManaRef.current;
+  const hasFullKi =
+    mana !== null && mana.playerMaxMana > 0 && mana.playerMana >= mana.playerMaxMana;
 
   const ssjPress = useCallback(() => {
-    if (!usableRef.current || ssjLeftRef.current > 0 || !isReady()) return;
-    ssjLeftRef.current = SsjConstants.DURATION_MS;
-    setSsjActiveSeconds(SsjConstants.DURATION_MS / 1000);
-    setForms((previous) => ({ ...previous, ssj: true }));
+    if (!usableRef.current || !isReady()) return;
+    const next = getNextSsjStage(formsRef.current.ssjStage, level);
+    if (!next) return;
+    const currentMana = battleManaRef.current;
+    if (
+      !currentMana ||
+      currentMana.playerMaxMana <= 0 ||
+      currentMana.playerMana < currentMana.playerMaxMana
+    ) {
+      return;
+    }
+    if (!currentMana.consumeMana(currentMana.playerMana)) return;
+
+    setForms((previous) => ({
+      ...previous,
+      ssj: true,
+      ssjStage: next,
+    }));
     freezeActionsUntilRef.current = Math.max(
       freezeActionsUntilRef.current,
       Date.now() + SsjConstants.RELEASE_LOCK_MS,
@@ -70,12 +91,14 @@ export function useEmatronForms({
     arm(SsjConstants.COOLDOWN_MS);
   }, [
     arm,
+    battleManaRef,
+    formsRef,
     freezeActionsUntilRef,
     isReady,
+    level,
     onUsedRef,
     playSoundRef,
     setForms,
-    setSsjActiveSeconds,
     usableRef,
   ]);
 
@@ -95,20 +118,11 @@ export function useEmatronForms({
     if (!isAnyActive) return;
     const id = setGameInterval(() => {
       if (battleEndedRef.current) {
-        ssjLeftRef.current = 0;
-        setSsjActiveSeconds(0);
         setForms(NO_EMATRON_FORMS);
-        return;
-      }
-      if (isPausedRef.current || ssjLeftRef.current <= 0) return;
-      ssjLeftRef.current = Math.max(0, ssjLeftRef.current - TICK_MS);
-      setSsjActiveSeconds(Math.ceil(ssjLeftRef.current / 1000));
-      if (ssjLeftRef.current === 0) {
-        setForms((previous) => ({ ...previous, ssj: false }));
       }
     }, TICK_MS);
     return () => clearGameInterval(id);
-  }, [isAnyActive, battleEndedRef, isPausedRef, setForms, setSsjActiveSeconds]);
+  }, [isAnyActive, battleEndedRef, setForms]);
 
   const speed = getFormSpeed(forms);
   useEffect(() => {
@@ -120,9 +134,10 @@ export function useEmatronForms({
   return {
     forms,
     ssjPress,
-    ssjUsable: usable && !ssj && remaining <= 0,
-    ssjRemaining: ssj ? 0 : remaining,
-    ssjActiveSeconds,
+    ssjUsable: usable && nextSsjStage !== null && hasFullKi && remaining <= 0,
+    ssjRemaining: remaining,
+    nextSsjStage,
+    maxSsjStage,
     kaiokenPress,
     kaiokenUsable: usable,
   };

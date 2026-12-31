@@ -26,7 +26,7 @@ export function EmatronFormAura({
 }: Props) {
   const tones = [
     forms.kaioken && styles.kaioken,
-    forms.ssj && styles.ssj,
+    forms.ssj && (forms.ssjStage === 5 ? styles.ultraInstinct : styles.ssj),
   ].filter((tone) => typeof tone === "string");
 
   return (

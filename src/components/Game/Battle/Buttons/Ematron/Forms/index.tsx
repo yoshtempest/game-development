@@ -1,4 +1,5 @@
 import { GenericAbilityButton } from "@/components/Game/Battle/Buttons/GenericAbilityButton";
+import { getSsjStageLabel } from "@/gameRules/battle/characters/ematron/forms";
 import type { EmatronFormsApi } from "@/hooks/battle/player/characters/ematron/forms/types";
 
 type Props = {
@@ -7,18 +8,36 @@ type Props = {
 };
 
 const SSJ_ACCENT = "#ffd21f";
+const UI_ACCENT = "#d8f0ff";
 const KAIOKEN_ACCENT = "#ff3b2f";
 
 export function EmatronSsjButton({ api, disabled }: Props) {
-  const { forms, ssjActiveSeconds, ssjUsable, ssjRemaining, ssjPress } = api;
+  const {
+    forms,
+    nextSsjStage,
+    maxSsjStage,
+    ssjUsable,
+    ssjRemaining,
+    ssjPress,
+  } = api;
+  const currentLabel = getSsjStageLabel(forms.ssjStage);
+  const nextLabel = nextSsjStage ? getSsjStageLabel(nextSsjStage) : null;
+  const label =
+    maxSsjStage === 0
+      ? "SSJ (Nv15)"
+      : nextLabel
+        ? currentLabel
+          ? `${currentLabel}→${nextLabel}`
+          : nextLabel
+        : (currentLabel ?? "SSJ");
+
   return (
     <GenericAbilityButton
       characterId="ematron"
       abilityId="ssj"
-      // Transformado, o botão vira o relógio da forma.
-      label={forms.ssj ? `SSJ ${ssjActiveSeconds}s` : "SSJ"}
-      accent={SSJ_ACCENT}
-      ready={ssjRemaining <= 0}
+      label={label}
+      accent={forms.ssjStage === 5 || nextSsjStage === 5 ? UI_ACCENT : SSJ_ACCENT}
+      ready={ssjRemaining <= 0 && ssjUsable}
       remaining={ssjRemaining}
       disabled={disabled || !ssjUsable}
       onClick={ssjPress}

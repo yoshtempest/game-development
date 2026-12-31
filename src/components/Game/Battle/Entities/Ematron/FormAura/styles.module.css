@@ -35,6 +35,10 @@
   filter: drop-shadow(0 0 10px #ffd21f);
 }
 
+.ultraInstinct {
+  filter: saturate(0.1) brightness(1.6) drop-shadow(0 0 14px #c8eeff);
+}
+
 /* A mesma arte puxada para o vermelho, um pouco maior para as duas somarem. */
 .kaioken {
   scale: 1.12;

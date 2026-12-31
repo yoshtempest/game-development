@@ -1,4 +1,6 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { BattleManaApi } from "@/contexts/Battle/BattleManaContext";
+import type { SsjStage } from "@/data/characters/ematron/forms";
 import type { EmatronForms } from "@/gameRules/battle/characters/ematron/forms";
 
 /**
@@ -14,6 +16,8 @@ export type EmatronFormsState = {
 export type Props = EmatronFormsState & {
   player: Player;
   setPlayer: Dispatch<SetStateAction<Player>>;
+  level: number;
+  battleManaRef: RefObject<BattleManaApi | null>;
   freezeActionsUntilRef: RefObject<number>;
   isPausedRef: RefObject<boolean>;
   battleEndedRef: RefObject<boolean>;
@@ -29,8 +33,10 @@ export type EmatronFormsApi = {
   ssjUsable: boolean;
   /** Segundos de cooldown. */
   ssjRemaining: number;
-  /** Segundos que faltam da transformação. */
-  ssjActiveSeconds: number;
+  /** Próximo estágio SSJ alcançável no nível atual, ou null se no teto. */
+  nextSsjStage: SsjStage | null;
+  /** Maior estágio SSJ desbloqueado no nível atual (0 se < Nv 15). */
+  maxSsjStage: SsjStage;
   kaiokenPress: () => void;
   kaiokenUsable: boolean;
 };

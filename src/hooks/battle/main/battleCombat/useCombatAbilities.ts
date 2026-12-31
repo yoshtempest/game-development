@@ -139,11 +139,13 @@ export function useCombatAbilities({
     areaHit: handleAbilityAreaHit,
   });
 
-  // Formas do Ematron (#247): dano e armadura já saem do funil comum.
+  // Formas do Ematron (#247, #936, #937): dano e armadura já saem do funil comum.
   const ematronForms = useEmatronForms({
     ...ematronFormsState,
     player,
     setPlayer,
+    level: battle.char.level,
+    battleManaRef,
     freezeActionsUntilRef,
     isPausedRef,
     battleEndedRef: battle.isEnding,
