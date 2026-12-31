@@ -11,6 +11,7 @@ import { useBattleCombatActions } from "@/hooks/battle/main/battleCombatActions/
 import { usePhaseTransition } from "@/hooks/battle/death/phaseTransition/usePhaseTransition";
 import { useSigilo } from "@/hooks/battle/player/characters/drika/useSigilo";
 import { useDrikaAbilities } from "@/hooks/battle/player/characters/drika/useDrikaAbilities";
+import { useRickPrimeAssist } from "@/hooks/battle/useRickPrimeAssist";
 import { useBattleSync } from "@/hooks/battle/sync/useSync";
 import { useStatusDots } from "@/hooks/battle/effects/statusDots/useStatusDots";
 import { useTrainingEffects } from "@/hooks/battle/effects/useTrainingEffects";
@@ -822,6 +823,15 @@ export function useBattleCombat(props: BattleCombatProps) {
     startSpecialIntro,
     areaHit: handleAbilityAreaHit,
     onUsed: onAbilityUsed,
+  });
+
+  useRickPrimeAssist({
+    npcType,
+    playerCharacter: player.character,
+    npcRootedUntilRef,
+    isPausedRef,
+    battleEndedRef: battle.isEnding,
+    playSound,
   });
 
   // Drika: cada hit acertado rola chance de alma (20%/50% crit, ou 2%/20% na ThrowScythe),

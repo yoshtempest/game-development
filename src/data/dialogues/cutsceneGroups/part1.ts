@@ -1,6 +1,7 @@
-import { cutscenePath } from "@/utils/paths";
+import { cutscenePath, npcPath } from "@/utils/paths";
 
 const portrait = (name: string) => cutscenePath(`firstCutscene/${name}.webp`);
+const rickPrimePortrait = npcPath("/rickPrime/right.webp");
 
 export const firstCutscenePart1 = [
   {
@@ -38,12 +39,6 @@ export const firstCutscenePart1 = [
       "...Quando as pessoas acreditam que perderam o controle sobre suas próprias vidas, tornam-se muito mais fáceis de manipular.",
   },
   {
-    src: portrait("muzan"),
-    name: "???",
-    message:
-      "Humanos são frágeis. Sempre foram. Basta pressioná-los e eles revelam sua verdadeira natureza.",
-  },
-  {
     src: portrait("sukuna"),
     name: "???",
     message:
@@ -55,22 +50,28 @@ export const firstCutscenePart1 = [
     message: "...É isso que torna tudo tão divertido.",
   },
   {
-    src: portrait("alucard"),
+    src: portrait("aizen"),
     name: "???",
     message:
-      "Que espetáculo deprimente... Uma sala cheia de monstros discutindo como transformar sofrimento humano em entretenimento.",
+      "Antes de prosseguirmos... convidamos alguém capaz de atravessar qualquer dimensão. Você não pretende se juntar ao nosso conselho?",
+  },
+  {
+    src: rickPrimePortrait,
+    name: "???",
+    message:
+      "Me juntar a um clube do livro de vilões carentes? Nem ferrando. Vocês todos são inferiores demais pra eu dividir a mesma sala.",
   },
   {
     src: portrait("cell"),
     name: "???",
     message:
-      "Monstros? Não seja hipócrita. Eu simplesmente reconheço a superioridade de quem possui poder.",
+      "Inferiores? Cuidado com o que diz. Eu sou o ápice da perfeição.",
   },
   {
-    src: portrait("alucard"),
+    src: rickPrimePortrait,
     name: "???",
     message:
-      "E eu reconheço algo ainda mais interessante: todos vocês precisam de humanos para provar que são superiores a eles.",
+      "Você é um inseto verde com complexo de ego. Se eu aparecer nas suas lutas só pra atrapalhar, não chorem depois.",
   },
   {
     name: "Silêncio",
@@ -79,24 +80,12 @@ export const firstCutscenePart1 = [
   {
     src: portrait("pegasus"),
     name: "???",
-    message: "Ohhh...! Que observação deliciosamente cruel!",
-  },
-  {
-    src: portrait("tomura"),
-    name: "???",
-    message:
-      "Vocês ficam falando de controle, poder e manipulação... mas no final tudo isso destrói aquilo que vocês dizem querer controlar.",
+    message: "Ohhh...! Que recusa deliciosamente arrogante!",
   },
   {
     src: portrait("doflamingo"),
     name: "???",
-    message: "Você está ficando sentimental.",
-  },
-  {
-    src: portrait("tomura"),
-    name: "???",
-    message:
-      "Não. Só acho irritante destruir tudo antes de poder aproveitar o caos.",
+    message: "Fufufufu... Deixem esse velho arrogante pra lá.",
   },
   {
     src: portrait("lula"),

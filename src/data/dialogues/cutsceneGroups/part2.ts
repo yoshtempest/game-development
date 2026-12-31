@@ -1,12 +1,14 @@
-import { cutscenePath } from "@/utils/paths";
+import { cutscenePath, npcPath } from "@/utils/paths";
 
 const portrait = (name: string) => cutscenePath(`firstCutscene/${name}.webp`);
+const rickPrimePortrait = npcPath("/rickPrime/right.webp");
 
 export const firstCutscenePart2 = [
   {
-    src: portrait("alucard"),
+    src: rickPrimePortrait,
     name: "???",
-    message: "Ah... agora sim a reunião ficou interessante.",
+    message:
+      "Já deu de teatro. Quando cansarem de brincar de conselho, me avisem — ou melhor, nem avisem.",
   },
   {
     src: portrait("pegasus"),
@@ -116,8 +118,8 @@ export const firstCutscenePart2 = [
       "Talvez o problema seja quem possui o direito de decidir o que é 'certo'",
   },
   {
-    src: portrait("muzan"),
+    src: portrait("sukuna"),
     name: "???",
-    message: "Humanos discutem demais.",
+    message: "Hmph. Conversa demais, sangue de menos.",
   },
 ];
