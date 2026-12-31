@@ -40,7 +40,7 @@ export function buildAdoptionCatsAtStep(
 
 export const FOOD_PLATE_SPOIL_MS = 60_000; // 1 minuto
 export const RAPARIGA_CHECK_INTERVAL_MS = 2_000; // 5 segundos
-export const RAPARIGA_SPAWN_CHANCE = 1; // 5%
+export const RAPARIGA_SPAWN_CHANCE = 0.05; // 5%
 export const RAPARIGA_EAT_DURATION_MS = 60_000; // 1 minuto
 export const STEP_MS = 300; // Igual ao Janderson
 export const TURN_MS = 300;
