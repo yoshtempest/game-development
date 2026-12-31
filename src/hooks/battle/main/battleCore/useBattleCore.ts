@@ -79,6 +79,7 @@ export function useBattleCore({
   npcType,
   isAlfa,
   training,
+  forcedPlayerLevel,
   obstacles,
   lootActiveRef,
   onPlayerDeathRef,
@@ -774,7 +775,7 @@ export function useBattleCore({
     // Luta amistosa: o HP salvo pertence à build normal (nível/outro maxHp),
     // então começar com ele deixaria um lado em desvantagem antes do round.
     savedPlayerHP:
-      coop?.pvpFriendly || props.forcedPlayerLevel != null
+      coop?.pvpFriendly || forcedPlayerLevel != null
         ? null
         : savedPlayerHPRef.current,
     npcStatMultiplier,
@@ -782,7 +783,7 @@ export function useBattleCore({
     npcOverride: coop?.pvp ? coop.pvpOpponent : null,
     isPvp: coop?.pvp ?? false,
     pvpFriendly: coop?.pvpFriendly ?? false,
-    forcedPlayerLevel: props.forcedPlayerLevel,
+    forcedPlayerLevel,
     weapon: yvelWeapon,
     samuelWeapon,
     berserkerMultiplierRef,

@@ -814,7 +814,7 @@ export function useBattleCombat(props: BattleCombatProps) {
     summons,
     playerMaxHp: battle.playerMaxHp,
     setPlayerHP: battle.setPlayerHP,
-    freezeActionsUntilRef,
+    freezeActionsUntilRef: core.freezeActionsUntilRef,
     isPausedRef,
     battleEndedRef: battle.isEnding,
     npcRootedUntilRef,

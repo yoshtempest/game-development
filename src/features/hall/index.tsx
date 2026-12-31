@@ -18,6 +18,7 @@ import {
   mauraoWaitingRemedyDialogue,
 } from "@/data/dialogues/hall/pandemony/remedy";
 import { npcPath } from "@/utils/paths";
+import type { DialogueSystem } from "@/utils/types/sceneHooks";
 
 type Props = {
   sceneId: SceneId;
@@ -66,7 +67,7 @@ export function HallScene({ sceneId }: Props) {
         src: mauraoNormalVisible
           ? npcPath("/maurao/normal/default.webp")
           : npc.src,
-        interaction: (dialogueSystem) => {
+        interaction: (dialogueSystem: DialogueSystem) => {
           if (mauraoNormalVisible) {
             dialogueSystem.start(mauraoNormalDialogue);
             return;

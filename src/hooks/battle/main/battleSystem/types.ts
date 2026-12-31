@@ -1,4 +1,5 @@
 import type { ParryTaps } from "@/gameRules/battle/parry";
+import type { DamageKind } from "@/utils/types/battle/damageKind";
 import type { NpcTrait } from "@/utils/types/npc/npc";
 import type { SamuelWeapon } from "@/data/characters/samurion/grimoire";
 import type { RaparigaCatId } from "@/data/characters/pets/petSkills";

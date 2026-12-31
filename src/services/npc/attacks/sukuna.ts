@@ -1,4 +1,4 @@
-import { DefaultNpcAttack } from "@/services/npc/defaultNpcAttack";
+import { DefaultNpcAttack } from "@/services/npc/npcAttack";
 import type {
   BehaviorContext,
   BehaviorResult,

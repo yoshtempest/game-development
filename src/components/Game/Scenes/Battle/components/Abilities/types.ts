@@ -41,6 +41,8 @@ type SceneSlice = Pick<
   | "yraSeals"
   | "gutsSkills"
   | "samuelWeaponSkills"
+  | "drikaArm"
+  | "drikaAbilities"
   | "openSigilo"
   | "sphere"
   | "bluePress"

@@ -962,6 +962,8 @@ export function BattleScene(props: Props) {
       yraSeals,
       gutsSkills,
       samuelWeaponSkills,
+      drikaArm,
+      drikaAbilities,
       openSigilo,
       sphere,
       bluePress,
